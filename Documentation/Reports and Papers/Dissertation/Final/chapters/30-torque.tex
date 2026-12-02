@@ -10,11 +10,11 @@
 \noindent\textbf{Author contributions.} Conceptualization, B.B. and C.M.; Methodology, B.B., C.M., M.E., and A.H.; Software, B.B., C.M., L.B., and M.E.; Validation, B.B. and A.H.; Formal Analysis, B.B.; Investigation, B.B., C.M., L.B., and M.E.; Resources, B.B., L.B., and A.H.; Data Curation, B.B. and M.E.; Writing -- Original Draft Preparation, B.B.; Writing -- Review \& Editing, B.B., C.M., L.B., M.E., and A.H.; Visualization, B.B. and A.H.; Supervision, B.B. and A.H.; Project Administration, B.B. and A.H.; Funding Acquisition, A.H.\par}
 \clearpage
 
-This chapter connects the actuator force characterization of Chapter~\ref{ch:muscles} to torque about the robot knee. The earlier torque model assumed inextensible muscle paths on rigid links. Isometric tests on pinned and biomimetic knees show where those assumptions fail. The methods introduce design factors for length offsets, attachment compliance, and wrapping loss, then explain how actuator-placement searches use the improved prediction. Validation tests evaluate the design factors, and physical tests assess whether the redesigned routes meet selected human-muscle torque targets.
+This chapter connects the actuator force characterization of Chapter~\ref{ch:muscles} to torque about the robot knee. The earlier torque model assumed inextensible muscle paths on rigid links. Isometric tests on pinned and biomimetic knees show where those assumptions fail. The methods introduce design factors for length offsets, attachment compliance, and wrapping loss, then explain how actuator-placement searches use the improved prediction. Validation trials evaluate the design factors, and physical tests assess whether the redesigned routes meet selected human-muscle torque targets.
 
 \section{Methods}
 
-I built a modular test stand to measure flexor and extensor torque with either a pinned knee or a biomimetic four-bar knee. The tests varied actuator diameter and resting length, joint contact, and tendon attachment. I first compared measured torque with predictions based on the characterized BPA force model. I then set the design factors for length offset, compliance, and wrapping loss using separate training and validation tests, and used the improved model to redesign routes against human-muscle torque targets. Isometric tests evaluated the resulting hardware.
+I built a modular test stand to measure flexor and extensor torque with either a pinned knee or a biomimetic four-bar knee. The tests varied actuator diameter and resting length, joint contact, and tendon attachment. I first compared measured torque with predictions based on the characterized BPA force model. I then set the design factors for length offset, compliance, and wrapping loss using separate training and validation trials, and used the improved model to redesign routes against human-muscle torque targets. Isometric tests evaluated the resulting hardware.
 \subsection{Robot Leg Model and Knee Test Stands}\label{sec:robot_model}
 
 
@@ -26,7 +26,7 @@ The modular test stand accommodates either knee joint and both flexor and extens
     \begin{center}
     \includegraphics[width=0.73\textwidth]{testJigs_reviewed.pdf}
     \end{center}
-    \caption{Pinned-knee test apparatus: CAD assembly \textbf{(A)}, labeled mechanism at \ang{-30} \textbf{(B)}, and extensor isometric test at \ang{-120} \textbf{(C)}.}\label{fig:testJigs}
+    \caption{Pinned-knee test apparatus: \textbf{(A)} CAD assembly, \textbf{(B)} labeled mechanism at \ang{-30}, and \textbf{(C)} extensor isometric test at \ang{-120}.}\label{fig:testJigs}
 \end{figure}
 
 The leg assembly geometry and dimensions are based on bone scans of a $6 \, \text{ft}$  (\qty{1.83}{\metre}) tall person \citep{bolen_determination_2019,seth_opensim_2018,delp_interactive_1990,delp_opensim_2007}. Two knee joints were tested, one pure rotational joint, and one biomimetic joint with rotation and translation. Each joint is driven by two antagonistic Festo actuators. Both robot joints have the same center of rotation in the femur frame at $\theta_{\mathbf{k}}=0 \deg$.
@@ -42,7 +42,7 @@ Details on the biomimetic robot knee used in this study can be found in \citep{s
     \caption{Biomimetic-knee instantaneous center of rotation relative to the tibial frame. White circles are measured points; knee outlines show \ang{0} (solid), \ang{-60}, and \ang{-120} (dash-dot).}\label{fig:ICR}
 \end{figure}
 
-Both knee types use uniarticular flexor and extensor actuators. Each knee joint type was tested with a single $\diameter$\qty{10}{\mm} Festo BPA per muscle. The biomimetic knee was additionally tested with $\diameter$\qty{20}{\mm} Festo BPAs in a paired configuration: the extensor with two BPAs in parallel, and the flexor with two BPAs whose pathways are mirrored about the $Z$ axis. Each artificial muscle is pinned at the muscle origin location on the femur while the other end is either pinned or attached to the muscle insertion location on the tibia via an artificial tendon.
+Both knee types use uniarticular flexor and extensor actuators. Each knee joint type was tested with a single $\diameter$\qty{10}{\mm} Festo BPA per muscle. The biomimetic knee was additionally tested with $\diameter$\qty{20}{\mm} Festo BPAs in a paired configuration: the extensor with two BPAs in parallel, and the flexor with two BPA paths whose distal attachments are reflected across the sagittal plane and whose proximal attachments are staggered for pelvic clearance. Each artificial muscle is pinned at the muscle origin location on the femur while the other end is either pinned or attached to the muscle insertion location on the tibia via an artificial tendon.
 
 The modeled geometry and torque calculation follow \citet{bolen_determination_2019,morrow_optimization_2020}. Torque about the knee is generated by the moment of the BPA force about the joint's instantaneous center of rotation (ICR). Two vectors enter that moment: the position vector $\mathbf{d}$, drawn from the ICR to the point where the actuator force is applied, and the force vector $\mathbf{F} = \norm{\mathbf{F}}\hat{\mathbf{u}}$, whose direction $\hat{\mathbf{u}}$ is the line of action of the actuator. The moment of the force about the joint is $\mathbf{M} = \mathbf{d} \times \mathbf{F}$, and the signed knee-axis torque is $M_{\mathbf{k}}=\hat{\mathbf{z}}_{\mathbf{k}}\cdot(\mathbf{d}\times\mathbf{F})$. For force acting in the plane normal to the knee axis, the moment-arm magnitude is
 
@@ -92,7 +92,7 @@ where $r$ is the scalar moment arm of Eq.~\eqref{eq:momentarm_def}, here measure
 
 The classical torque calculation treated links and attachments as rigid: the routed path depended on joint geometry but did not change under actuator load. Data collected during the first flexor experiments (Section~\ref{sec:results_torque}) showed that this assumption does not hold for a pneumatic system: measured muscle lengths were consistently shorter than predicted, and measured torque deviated from prediction in a load-dependent manner. This section describes the design factors developed to account for a constant length offset, series compliance in the attachment hardware and artificial tendons, and the loss of usable muscle length when a BPA wraps around the joint.
 
-The design factors represent the combined effects of the attachment brackets, fixtures, artificial tendons, and test-stand loading path. They are identified from measured torque because the torque prediction requires their aggregate effect on actuator length, rather than a separate structural model of every component. The design factor $\chi_0$ represents the length offset at zero load, $\chi_1$ and $\chi_2$ describe effective stiffness in the local bracket frame, and $\chi_3$ scales the wrapping-length loss. The compliance calculation couples force and displacement: force deflects the attachments, and the resulting change in muscle length changes force. The multiobjective procedure of Section~\ref{sec:identification} evaluates candidate terms on fitting and validation tests.
+The design factors represent the combined effects of the attachment brackets, fixtures, artificial tendons, and test-stand loading path. They are identified from measured torque because the torque prediction requires their aggregate effect on actuator length, rather than a separate structural model of every component. The design factor $\chi_0$ represents the length offset at zero load, $\chi_1$ and $\chi_2$ describe effective stiffness in the local bracket frame, and $\chi_3$ scales the wrapping-length loss. The compliance calculation couples force and displacement: force deflects the attachments, and the resulting change in muscle length changes force. The multiobjective identification procedure below evaluates candidate terms on training and validation trials.
 
 \subsubsection{Length Offset and System Stiffness}\label{sec:offset_stiffness}
 
@@ -135,7 +135,7 @@ Both attachment brackets, the insertion-side bracket on the tibia and the origin
 \begin{figure}[htbp]
 \centering
 \includegraphics[height=0.72\textheight]{xiFrameTransform.pdf}
-\caption{Bracket-frame construction from attachment point $\mathbf{p}_A$ or $\mathbf{p}_B$: yaw about fixed $\hat{\mathbf z}_s$ aligns the sagittal projection \textbf{(A)}; pitch about current $\hat{\mathbf y}_{br}$ aligns the full point vector \textbf{(B)}.}
+\caption{Bracket-frame construction from attachment point $\mathbf{p}_A$ or $\mathbf{p}_B$: \textbf{(A)} yaw about fixed $\hat{\mathbf z}_s$ aligns the sagittal projection; \textbf{(B)} pitch about current $\hat{\mathbf y}_{br}$ aligns the full point vector.}
 \label{fig:xiFrameTransform}
 \end{figure}
 
@@ -289,7 +289,7 @@ As the knee flexes, the extensor BPA contacts the anterior joint surface and ben
      \end{cases}\label{eq:deltaL}
 \end{equation}
 
-where $\Delta l$ is the change in usable length of the BPA, $R$ is the wrapping radius, $\abs{\theta_{\mathrm{wrap}}-\theta_{\mathbf{k}}}$ is the angle through which the BPA is bent once contact begins, and $\theta_{\mathrm{wrap}}$ is the knee flexion angle at which the BPA starts to bend over the knee joint, determined from solid modeling. $\zeta$ is the additive complement to relative strain, such that
+Here $\Delta l$ is the change in usable length of the BPA, $R$ is the wrapping radius, $\abs{\theta_{\mathrm{wrap}}-\theta_{\mathbf{k}}}$ is the angle through which the BPA is bent once contact begins, and $\theta_{\mathrm{wrap}}$ is the knee flexion angle at which the BPA starts to bend over the knee joint, determined from solid modeling. $\zeta$ is the additive complement to relative strain, such that
 
 \begin{equation}
     \zeta = 1-\varepsilon^*  \\
@@ -313,7 +313,7 @@ Figure~\ref{fig:bpaWrapping} shows a sagittal schematic of an extensor BPA cross
 
 \subsubsection{Identification of the Torque-Model Design Factors}\label{sec:identification}
 
-I identified the design factors in two stages using \texttt{gamultiobj} in MATLAB. The flexor stage fits $(\chi_0,\chi_1,\chi_2)$ with compliance at both attachments. The selected training/validation split trains on the $l_0=\qty{48.5}{\cm}$ and \qty{41.0}{\cm} tests and validates on the \qty{45.7}{\cm} and \qty{40.6}{\cm} tendon tests. The extensor stage locks $(\chi_1,\chi_2)$ to that same flexor-front member and fits only $(\chi_0,\chi_3)$. Its selected training/validation split trains on the \qty{43.6}{\cm}, \qty{43.2}{\cm}-tendon, and \qty{45.7}{\cm} tests and validates on the \qty{40.0}{\cm} plain, \qty{40.0}{\cm}-tendon, and \qty{46.5}{\cm} tests. The extensor length offset is allowed to be negative. Appendix~\ref{app:model_geometry} records the test constants, bounds, stiffness-axis assignments, and adopted values in Tables~\ref{tab:app_flxpin_tests}, \ref{tab:app_extpin_tests}, \ref{tab:app_opt_bounds}, \ref{tab:app_stiffness_arrays}, and~\ref{tab:AdoptedXi}.
+I identified the design factors in two stages using \texttt{gamultiobj} in MATLAB. The flexor stage fits $(\chi_0,\chi_1,\chi_2)$ with compliance at both attachments. Its training trials use $l_0=\qty{48.5}{\cm}$ and \qty{41.0}{\cm}; its validation trials use \qty{45.7}{\cm} and \qty{40.6}{\cm} with a tendon. The extensor stage locks $(\chi_1,\chi_2)$ to that same flexor-front member and fits only $(\chi_0,\chi_3)$. Its training trials use \qty{43.6}{\cm}, \qty{43.2}{\cm} with a tendon, and \qty{45.7}{\cm}; its validation trials use \qty{40.0}{\cm} plain, \qty{40.0}{\cm} with a tendon, and \qty{46.5}{\cm}. The extensor length offset is allowed to be negative. Appendix~\ref{app:model_geometry} records the test constants, bounds, stiffness-axis assignments, and adopted values in Tables~\ref{tab:app_flxpin_tests}, \ref{tab:app_extpin_tests}, \ref{tab:app_opt_bounds}, \ref{tab:app_stiffness_arrays}, and~\ref{tab:AdoptedXi}.
 
 
 
@@ -339,9 +339,9 @@ g_{3,i}(\boldsymbol{\chi})/g_{3,i}^{(0)}
 \end{bmatrix},
 \label{eq:gof_objective}
 \end{equation}
-where $g_{1,i}$, $g_{2,i}$, and $g_{3,i}$ are the RMSE, FVU, and maximum absolute residual of Equations~\eqref{eq:gof_components}--\eqref{eq:gof_max}, the superscript $(0)$ marks the value for the baseline model, which uses the same kinematics and actuator force model with the design factors disabled, and $\mathcal{T}$ is the set of tests used for training. The mean of the baseline-normalized components makes the three objectives dimensionless and the training tests commensurate. The search carried no constraints beyond the parameter bounds of each stage, and the returned Pareto fronts (the candidate parameter sets for which improving one objective requires worsening another) were filtered to members scoring at or below this baseline on every component of every test in that stage's identification pool.
+where $g_{1,i}$, $g_{2,i}$, and $g_{3,i}$ are the RMSE, FVU, and maximum absolute residual of Equations~\eqref{eq:gof_components}--\eqref{eq:gof_max}, the superscript $(0)$ marks the value for the baseline model, which uses the same kinematics and actuator force model with the design factors disabled, and $\mathcal{T}$ is the set of training trials. The mean of the baseline-normalized components makes the three objectives dimensionless and the training trials commensurate. The returned Pareto fronts contain candidate parameter sets for which improving one objective requires worsening another.
 
-MATLAB \texttt{gamultiobj} uses NSGA-II to return the Pareto front \citep{deb_nsga2_2002, mathworks_optimization_2025}. Tables~\ref{tab:FlxPinGof} and~\ref{tab:ExtPinGof} compare the fitted and baseline errors on the training tests and on the actuator configurations held out of each fit. The search uses bounded, normalized parameters, with logarithmic stiffness coordinates. Population, mutation, crossover, and stopping settings are retained with the archived run records.
+MATLAB \texttt{gamultiobj} uses NSGA-II to return the Pareto front \citep{deb_nsga2_2002, mathworks_optimization_2025}. Tables~\ref{tab:FlxPinGof} and~\ref{tab:ExtPinGof} compare the fitted and baseline errors on the training trials and on the actuator configurations held out of each fit. The search uses bounded, normalized parameters, with logarithmic stiffness coordinates. Population, mutation, crossover, and stopping settings are retained with the archived run records.
 
 \subsection{Actuator Placement and Route Redesign}\label{sec:mesh_opt}\label{sec:optimization}
 
@@ -379,12 +379,14 @@ Direction mismatch & $10$ & Mean $1-\hat{\mathbf{M}}^H_j\cdot\hat{\mathbf{M}}^R_
 
 \subsection{Constrained Knee-Route Redesign}\label{sec:constrained_redesign}
 
+The direct extensor route met its predicted torque target, but its actuator loads broke printed and machined parts during testing. I added a shaped tibial guide to change the tendon's line of action as the knee rotates. Increasing the perpendicular distance from the knee's instantaneous center of rotation to that line reduces the tendon tension needed for a given joint torque. The cam search holds the actuator attachments and resting length fixed while varying three tibial contact-point locations and the tendon length (Figure~\ref{fig:cam_route}).
+
 The dissertation's route redesign extends the placement search as a constrained continuous optimization over the design vector $\mathbf{x} = [\mathbf{p}_{1},\, \mathbf{p}_{\mathrm{end}},\, l_{0},\, l_{\mathrm{tendon}}]$, the BPA origin $\mathbf{p}_{1}$, insertion $\mathbf{p}_{\mathrm{end}}$, resting length, and tendon length (Appendix~\ref{app:model_geometry}), so that the flexor and extensor configurations meet or exceed human knee torque capability over the range of motion. Because the route prediction (contact activation, wrapping, and deflection under load) is expensive to evaluate and only moderately smooth, the redesign minimizes a single scalar cost assembled from weighted penalty terms. The cost has the form
 \begin{equation}
     J = w_{w}\,J_{\text{worst}} + w_{t}\,J_{\text{torque}} + \textstyle\sum_{a} J_{a} + J_{\text{geom}} + J_{\text{len}},
     \label{eq:opt_cost}
 \end{equation}
-where $J_{\text{worst}}$ is the largest fraction by which robot torque falls short of the human target at any angle across the range of motion, weighted heavily ($w_{w} = 10^{5}$); $J_{\text{torque}}$ is the mean-squared shortfall fraction ($w_{t} = 10^{3}$), weighted two orders of magnitude below the worst-angle term so that no shortfall at a single angle can be traded away for a better average; the $J_{a}$ are configuration-specific auxiliary penalties; and $J_{\text{geom}}$ and $J_{\text{len}}$ are regularizers that keep the endpoints and actuator lengths near their seed values. The two leading terms are built from the normalized shortfall
+where $J_{\text{worst}}$ is the largest fraction by which robot torque falls short of the human target at any angle across the range of motion, weighted heavily ($w_{w} = 10^{5}$); $J_{\text{torque}}$ is the mean-squared shortfall fraction ($w_{t} = 10^{3}$), weighted two orders of magnitude below the worst-angle term to prioritize reducing the largest sampled shortfall; the $J_{a}$ are configuration-specific auxiliary penalties; and $J_{\text{geom}}$ and $J_{\text{len}}$ are regularizers that keep the endpoints and actuator lengths near their seed values. The two leading terms are built from the normalized shortfall
 \begin{equation}
 s_{j} = \frac{\max\!\left(0,\; (1+m_{r})\abs{M^{\mathrm{H}}_{j}} - \abs{M^{\mathrm{R}}_{j}}\right)}{\tau},
 \qquad
@@ -402,7 +404,7 @@ J_{\mathrm{ext}} =\;& 10^{5}J_{\text{worst}} + 10^{3}J_{\text{torque}} + J_{\tex
 & + J_{\text{strain,lo}} + J_{\text{contr}} + J_{\text{geom}} + J_{\text{len}}.
 \label{eq:opt_cost_ext}
 \end{align}
-Tables~\ref{tab:mesh_penalties}--\ref{tab:mesh_cam_penalties} define the normalized penalties and their weights. A candidate is rejected if its route cannot be constructed or its torque or strain calculation is not finite.
+In Equations~\eqref{eq:opt_cost_flx} and~\eqref{eq:opt_cost_ext}, each auxiliary $J$ term denotes its weighted contribution. Tables~\ref{tab:mesh_penalties}--\ref{tab:mesh_cam_penalties} define the underlying penalties and their weights. A candidate is rejected if its route cannot be constructed or its torque or strain calculation is not finite.
 
 \begin{table}[htbp]
 \caption{Torque penalties in the constrained knee-route search. FLEX and EXT identify configuration-specific terms.}\label{tab:mesh_penalties}
@@ -411,7 +413,7 @@ Tables~\ref{tab:mesh_penalties}--\ref{tab:mesh_cam_penalties} define the normali
 \toprule
 \textbf{Term} & \textbf{Weight} & \textbf{Meaning} \\
 \midrule
-$J_{\text{worst}}$ worst-angle shortfall & $10^{5}$ & Largest fraction by which predicted torque magnitude falls short of the required envelope (human curve plus margin $m_{r}$) at any angle; dominates so that no single-angle shortfall can be traded for a better average. \\
+$J_{\text{worst}}$ worst-angle shortfall & $10^{5}$ & Largest fraction by which predicted torque magnitude falls short of the required envelope (human curve plus margin $m_{r}$) at any angle; gives priority to reducing the largest sampled shortfall. \\
 $J_{\text{torque}}$ mean-square shortfall & $10^{3}$ & Mean squared shortfall fraction across all angles. \\
 $J_{\text{shape}}$ shape agreement (FLEX) & $10^{-2}$ & Small mean-square tracking error of the full torque curve beyond the requirement. \\
 $J_{\text{over}}$ overshoot (EXT) & $10^{-3}$ & Mean-square fraction by which torque exceeds the plain human curve, discouraging over-designed moment arms. \\
@@ -428,8 +430,8 @@ $J_{\text{off}}$ off-axis excess (FLEX) & $10^{3}$ & Worst and mean squared exce
 \textbf{Term} & \textbf{Weight} & \textbf{Meaning} \\
 \midrule
 $J_{\text{rest}}$ rest-length feasibility & $10^{6}$ & Squared violation of resting length plus tendon plus fittings covering the longest path over the range of motion. \\
-$J_{\text{strain,hi}}$ upper strain limit & \shortstack[l]{FLEX: $10^{7}$\\EXT: $10^{4}$} & Squared violation of the maximum admissible relative strain and contraction. \\
-$J_{\text{strain,lo}}$ stretch limit & \shortstack[l]{FLEX: $10^{7}$\\EXT: $10^{4}$} & Squared violation of the minimum strain, forbidding a stretched (slack-free) actuator. \\
+$J_{\text{strain,hi}}$ upper strain limit & \begin{tabular}[t]{@{}l@{}}FLEX: $10^{7}$\\EXT: $10^{4}$\end{tabular} & Squared violation of the maximum admissible relative strain and contraction. \\
+$J_{\text{strain,lo}}$ stretch limit & \begin{tabular}[t]{@{}l@{}}FLEX: $10^{7}$\\EXT: $10^{4}$\end{tabular} & Squared violation of the minimum strain, forbidding a stretched (slack-free) actuator. \\
 $J_{\text{contr}}$ contraction cap (EXT) & $10^{6}$ & Squared violation of the measured maximum usable contraction; also enforced as a hard constraint. \\
 $J_{\text{wrap}}$ wrap release (FLEX) & $10^{3}$ & Penalty when the moving wrap contact fails to release during the extension sweep, scaled by the remaining turn of the wrap. \\
 $J_{\text{geom}}$ endpoint regularizer & $10^{-2}$ & Keeps origin and insertion near their seed values; the flexor scales each axis separately, allowing large proximal motion of the origin. \\
@@ -454,11 +456,11 @@ Infeasible sentinels & $10^{11}$, $10^{12}$ & Non-finite predictions, or a route
 \end{tabularx}
 \end{table}
 
-Human torque targets are computed from the Gait2392 lower-extremity model: biceps femoris short head for the flexor and vastus medialis for the extensor \citep{delp_opensim_2007,seth_opensim_2018}. At each knee angle, the OpenSim moment arm is multiplied by the muscle's maximum isometric force \citep{delp_interactive_1990,hoy_musculoskeletal_1990,sherman_what_2013}. Appendix~\ref{app:muscle_calcs} gives the model parameters and exported values. The search also enforces bone clearance, feasible wrapping, actuator contraction limits, and tendon geometry; a candidate that violates these requirements cannot be accepted.
+Human torque targets are computed from the Gait2392 lower-extremity model: biceps femoris short head for the flexor and vastus medialis for the extensor \citep{delp_opensim_2007,seth_opensim_2018}. At each knee angle, the OpenSim moment arm is multiplied by the muscle's isometric tensile force at that pose \citep{delp_interactive_1990,hoy_musculoskeletal_1990,sherman_what_2013}. Appendix~\ref{app:muscle_calcs} gives the model parameters and exported values. The search also enforces bone clearance, feasible wrapping, actuator contraction limits, and tendon geometry; a candidate that violates these requirements cannot be accepted.
 
 Both configurations use \texttt{surrogateopt} followed by \texttt{patternsearch} refinement \citep{mathworks_optimization_2025,audet_mads_2006}. The surrogate/refinement evaluation budgets are 3,000/15,000 for the direct extensor, 1,000/15,000 for the flexor, and 1,000/1,500 for the cam variant. Search can terminate earlier when its step-size and feasibility tolerances are satisfied.
 
-The cam redesign exists because the direct route met the torque envelope at actuator forces that broke the printed and machined parts during testing; increasing moment arm to reduce actuator force is the design response. Its objective adds three terms to the extensor cost,
+The cam objective adds three terms to the extensor cost,
 \begin{equation}
 J_{\mathrm{cam}} = J_{\mathrm{ext}}\!\left(\mathbf{x}_{\mathrm{full}}\right) + J_{\mathrm{arm}} + J_{\mathrm{armStep}} + J_{\mathrm{reg}},
 \qquad
@@ -489,11 +491,11 @@ Both pre-optimization force models overpredicted measured flexor-torque magnitud
 \begin{center}
 \includegraphics[width=0.9\textwidth]{FlxPin_preopt_publication.pdf}
 \end{center}
-\caption{Pinned-knee flexor torque before design-parameter optimization: \textbf{(A)} $l_0=\qty{48.5}{\cm}$, \textbf{(B)} $l_0=\qty{41.0}{\cm}$, \textbf{(C)} $l_0=\qty{45.7}{\cm}$, and \textbf{(D)} $l_0=\qty{40.6}{\cm}$ with a \qty{35}{\mm} tendon. Panels \textbf{(A)} and \textbf{(B)} are training tests; \textbf{(C)} and \textbf{(D)} are validation tests.}\label{fig:FlxPin_preopt}
+\caption{Pinned-knee flexor torque before design-parameter optimization: \textbf{(A)} $l_0=\qty{48.5}{\cm}$, \textbf{(B)} $l_0=\qty{41.0}{\cm}$, \textbf{(C)} $l_0=\qty{45.7}{\cm}$, and \textbf{(D)} $l_0=\qty{40.6}{\cm}$ with a \qty{35}{\mm} tendon. Panels \textbf{(A)} and \textbf{(B)} are training trials; \textbf{(C)} and \textbf{(D)} are validation trials.}\label{fig:FlxPin_preopt}
 \end{figure}
 
 \begin{table}[H]
-\caption{Lengths $l_0$ (resting BPA) and $l_{\mathrm{ten}}$ (artificial tendon) are both in cm. Pre-optimization pinned-knee flexor torque-prediction goodness of fit per test, comparing the three pre-optimization torque predictions of Figure~\ref{fig:FlxPin_preopt}: the Hunt-equation rigid-body prediction, the unoptimized prediction of the improved BPA characterization, and the back-calculated (hybrid) torque. RMSE and maximum absolute residual (Max.) are in $\mathrm{N\,m}$, and FVU denotes the fraction of variance unexplained.}
+\caption{Lengths $l_0$ (resting BPA) and $l_{\mathrm{ten}}$ (artificial tendon) are both in cm. Pre-optimization pinned-knee flexor torque-prediction goodness of fit per test, comparing the three pre-optimization torque predictions of Figure~\ref{fig:FlxPin_preopt}: the Hunt-equation rigid-body prediction, the unoptimized prediction of the improved BPA characterization, and the back-calculated (hybrid) torque. RMSE and maximum absolute residual (Max.) are in $\mathrm{N\,m}$, and FVU denotes the fraction of variance unexplained. All three predictions are compared over the same angular range supported by the Hunt equation.}
 \label{tab:FlxPinPreGof}
 \begingroup
 \renewcommand{\arraystretch}{1}%
@@ -515,13 +517,13 @@ $\boldsymbol{l_{0}}$ (\unit{\cm}) & $\boldsymbol{l_{\text{ten}}}$ (\unit{\cm}) &
 
 
 
-The optimized two-bracket flexor model (Section~\ref{sec:identification}) follows the measured torque across the range of motion, including the loss of torque near full extension that the rigid-body prediction does not produce (Figure~\ref{fig:FlxPin_optimized}, Tables~\ref{tab:AdoptedXi} and~\ref{tab:FlxPinGof}). Table~\ref{tab:app_gof} compares prediction errors with and without the design factors.
+The optimized two-bracket flexor model (Section~\ref{sec:identification}) follows the measured torque across the range of motion, including the loss of torque near full extension in panel \textbf{(A)} that the rigid-body prediction does not produce (Figure~\ref{fig:FlxPin_optimized}, Tables~\ref{tab:AdoptedXi} and~\ref{tab:FlxPinGof}). Table~\ref{tab:app_gof} compares prediction errors with and without the design factors.
 
 \begin{figure}[htbp]
 \begin{center}
 \includegraphics[width=0.9\textwidth]{FlxPin_optimized_publication.pdf}
 \end{center}
-\caption{Optimized pinned-knee flexor torque: \textbf{(A)} $l_0=\qty{48.5}{\cm}$, \textbf{(B)} $l_0=\qty{41.0}{\cm}$, \textbf{(C)} $l_0=\qty{45.7}{\cm}$, and \textbf{(D)} $l_0=\qty{40.6}{\cm}$ with a \qty{35}{\mm} tendon. Panels \textbf{(A)} and \textbf{(B)} are training tests; \textbf{(C)} and \textbf{(D)} are validation tests.}\label{fig:FlxPin_optimized}
+\caption{Optimized pinned-knee flexor torque: \textbf{(A)} $l_0=\qty{48.5}{\cm}$, \textbf{(B)} $l_0=\qty{41.0}{\cm}$, \textbf{(C)} $l_0=\qty{45.7}{\cm}$, and \textbf{(D)} $l_0=\qty{40.6}{\cm}$ with a \qty{35}{\mm} tendon. Panels \textbf{(A)} and \textbf{(B)} are training trials; \textbf{(C)} and \textbf{(D)} are validation trials.}\label{fig:FlxPin_optimized}
 \end{figure}
 
 \begin{table}[H]
@@ -536,12 +538,12 @@ The optimized two-bracket flexor model (Section~\ref{sec:identification}) follow
 \cmidrule(lr){3-5} \cmidrule(l){6-8}
 $\boldsymbol{l_{0}}$ (\unit{\cm}) & $\boldsymbol{l_{\text{ten}}}$ (\unit{\cm}) & \textbf{RMSE} & \textbf{FVU} & \textbf{Max.} & \textbf{RMSE} & \textbf{FVU} & \textbf{Max.} \\
 \midrule
-\multicolumn{8}{@{}l}{\textbf{Training}} \\
+\multicolumn{8}{@{}l}{\textbf{Training trials}} \\
 48.5 & -- & 7.617 & 2.1278 & 25.531 & 2.165 & 0.1718 & 5.467 \\
 41.0 & -- & 9.694 & 2.1149 & 21.076 & 1.084 & 0.0277 & 1.766 \\
 \multicolumn{2}{@{}l}{\hspace*{1em}Mean} & 8.656 & 2.1213 & 23.303 & 1.624 & 0.0998 & 3.617 \\
 \midrule
-\multicolumn{8}{@{}l}{\textbf{Validation}} \\
+\multicolumn{8}{@{}l}{\textbf{Validation trials}} \\
 45.7 & -- & 8.803 & 1.9380 & 26.264 & 1.368 & 0.0468 & 3.614 \\
 40.6 & 3.5 & 6.373 & 0.5935 & 16.859 & 1.611 & 0.0427 & 5.891 \\
 \multicolumn{2}{@{}l}{\hspace*{1em}Mean} & 7.588 & 1.2657 & 21.562 & 1.490 & 0.0447 & 4.752 \\
@@ -550,19 +552,19 @@ $\boldsymbol{l_{0}}$ (\unit{\cm}) & $\boldsymbol{l_{\text{ten}}}$ (\unit{\cm}) &
 \endgroup
 \end{table}
 
-The improved model reduces mean torque-prediction error in both the training and validation tests, with the optimized curves tracking the measurements across the tested range (Figure~\ref{fig:FlxPin_optimized} and Table~\ref{tab:FlxPinGof}). The baseline uses the same kinematics and force model with the design factors disabled; Figure~\ref{fig:FlxPin_preopt} separately compares the original rigid-body prediction.
+The improved model reduces mean torque-prediction error in both the training and validation trials, with the optimized curves tracking the measurements across the tested range (Figure~\ref{fig:FlxPin_optimized} and Table~\ref{tab:FlxPinGof}). The baseline uses the same kinematics and force model with the design factors disabled; Figure~\ref{fig:FlxPin_preopt} separately compares the original rigid-body prediction.
 
 
 
 \subsection{Extensor on Pin Joint}
 
-The design factors reduce mean pinned-knee extensor torque-prediction error in both the training and validation tests (Table~\ref{tab:ExtPinGof}). Figure~\ref{fig:pinned_extensor} compares the measured and predicted torque across knee angle. By inspection, the zero point of the measured torque was shifted to the right of the original model, consistent with an offset opposite in sign to the $\chi_{0}$ term in the previous section. The BPA in Figure~\ref{fig:pinned_extensor}\textbf{(C)} illustrates the pattern: the hybrid-method calculated torque correlates well with the originally predicted torque, while the actual measured torque diverges. The fitted wrapping term $\chi_{3}$ scales the loss of usable length in Equation~\eqref{eq:deltaL}. Table~\ref{tab:ExtPinGof} reports the improvement of the fit. Extensor-specific terms $(\chi_{0}, \chi_{3})$ were specified while stiffness terms $(\chi_{1}, \chi_{2})$ were kept the same as the previous section (see Table~\ref{tab:AdoptedXi}).
+The design factors reduce mean pinned-knee extensor torque-prediction error in both the training and validation trials (Table~\ref{tab:ExtPinGof}). Figure~\ref{fig:pinned_extensor} compares the measured and predicted torque across knee angle. By inspection, the zero point of the measured torque was shifted to the right of the original model, consistent with an offset opposite in sign to the $\chi_{0}$ term in the previous section. The BPA in Figure~\ref{fig:pinned_extensor}\textbf{(C)} illustrates the pattern: the hybrid-method calculated torque correlates well with the originally predicted torque, while the actual measured torque diverges. The fitted wrapping term $\chi_{3}$ scales the loss of usable length in Equation~\eqref{eq:deltaL}. Table~\ref{tab:ExtPinGof} reports the improvement of the fit. Extensor-specific terms $(\chi_{0}, \chi_{3})$ were specified while stiffness terms $(\chi_{1}, \chi_{2})$ were kept the same as the previous section (see Table~\ref{tab:AdoptedXi}).
 
 \begin{figure}[htbp]
 \begin{center}
 \includegraphics[width=\linewidth,height=0.73\textheight,keepaspectratio]{pinned_extensor_torque.pdf}
 \end{center}
-\caption[Training and validation of pinned-knee extensor torque]{Measured and predicted pinned-knee extensor torque. Training tests used resting lengths of \textbf{(A)} \qty{43.6}{\cm}, \textbf{(B)} \qty{43.2}{\cm} with a \qty{22}{\mm} tendon, and \textbf{(C)} \qty{45.7}{\cm}. Validation tests used \textbf{(D)} \qty{40.0}{\cm}, \textbf{(E)} \qty{40.0}{\cm} with a \qty{40}{\mm} tendon, and \textbf{(F)} \qty{46.5}{\cm}.}\label{fig:pinned_extensor}
+\caption[Training and validation of pinned-knee extensor torque]{Measured and predicted pinned-knee extensor torque. Training trials used resting lengths of \textbf{(A)} \qty{43.6}{\cm}, \textbf{(B)} \qty{43.2}{\cm} with a \qty{22}{\mm} tendon, and \textbf{(C)} \qty{45.7}{\cm}. Validation trials used \textbf{(D)} \qty{40.0}{\cm}, \textbf{(E)} \qty{40.0}{\cm} with a \qty{40}{\mm} tendon, and \textbf{(F)} \qty{46.5}{\cm}.}\label{fig:pinned_extensor}
 \end{figure}
 
 \begin{table}[H]
@@ -577,13 +579,13 @@ The design factors reduce mean pinned-knee extensor torque-prediction error in b
 \cmidrule(lr){3-5} \cmidrule(l){6-8}
 $\boldsymbol{l_{0}}$ (\unit{\cm}) & $\boldsymbol{l_{\text{ten}}}$ (\unit{\mm}) & \textbf{RMSE} & \textbf{FVU} & \textbf{Max.} & \textbf{RMSE} & \textbf{FVU} & \textbf{Max.} \\
 \midrule
-\multicolumn{8}{@{}l}{\textbf{Training}} \\
+\multicolumn{8}{@{}l}{\textbf{Training trials}} \\
 43.6 & -- & 2.437 & 0.9618 & 4.284 & 0.978 & 0.1634 & 1.818 \\
 43.2 & 22 & 2.878 & 4.7304 & 4.817 & 1.525 & 1.3270 & 2.481 \\
 45.7 & -- & 2.178 & 1.0586 & 4.974 & 0.490 & 0.0535 & 1.206 \\
 \multicolumn{2}{@{}l}{\hspace*{1em}Mean} & 2.498 & 2.2503 & 4.692 & 0.997 & 0.5146 & 1.835 \\
 \midrule
-\multicolumn{8}{@{}l}{\textbf{Validation}} \\
+\multicolumn{8}{@{}l}{\textbf{Validation trials}} \\
 40.0 & -- & 3.092 & 0.5638 & 4.842 & 1.244 & 0.1303 & 2.196 \\
 40.0 & 40 & 3.622 & 6.3919 & 7.845 & 1.350 & 0.8878 & 1.890 \\
 46.5 & -- & 0.949 & 0.3152 & 2.272 & 0.699 & 0.1714 & 1.559 \\
@@ -646,15 +648,11 @@ Flexor, $\diameter\qty{20}{\mm}$ & 14.8064 & 3.3672 & 23.7218 & 2.2070 & 0.0748 
 
 \section{Discussion}
 
-\subsection{Physical Basis of the Design Factors}\label{sec:disc_error}
-
-The design factors of Section~\ref{sec:improved_model} exist because the mechanical connection between the actuator and the joint is compliant and changes under load, and each term names one family of physical reasons. A constant length offset $\chi_{0}$ exists because of manufacturing and positioning tolerances: the printed bone segments, the machined knee links, and the end-cap fittings each carry dimensional tolerance, and the accumulated discrepancy appears as a length that is consistently shorter than the predicted path at every joint angle, including at zero load where no compliance can act. The stiffness terms $\chi_{1}$ and $\chi_{2}$ exist because loaded components displace: the isometric system is not rigid, and there is compliance in the winch cable of the test stand, the artificial tendons, and the cantilevered attachment brackets. The wrapping-loss term $\chi_{3}$ exists because a BPA that bends over the joint loses usable contraction length that no straight-line model accounts for; at high flexion the same loading was observed to stretch and compress shorter-$l_{0}$ actuators and to slip the BPA off the anterior head of the femur bolt by up to \qty{\pm 20}{\mm}, changing both the force vector and the torque.
-
-Wrapping a BPA around the knee remains an approximation with inherent error (Figure~\ref{fig:Ext_passthru}): high actuator force and a short moment arm make the torque sensitive to attachment deflection and small geometric errors \citep{young_analyzing_2019}. The pinned-knee tests therefore separate actuator-force error from attachment-compliance and routed-geometry error, and applying the identified terms to the biomimetic knee tests them where the moment arm and the instantaneous center of rotation move with knee angle. Isometric testing establishes a static capacity envelope; velocity dependence, damping, and behavior under controlled speed and load remain unidentified.
+The fitted model justified carrying effective length, stiffness, and wrapping corrections into route design. The redesign changed the actuator arrangement and tendon routing to meet selected human-muscle torque targets. The subsequent isometric tests established the capacity of the built routes at the tested angles and pressures. The design factors describe combined mechanical effects; their physical interpretation follows the design and test evidence in Section~\ref{sec:disc_error}.
 
 \subsection{Design-Factor Optimization}\label{sec:ongoing}
 
-The design factors identified in the two-stage fit (Section~\ref{sec:identification}) reduced torque-prediction error even on the pinned-knee tests held out of each fit. Relative to the baseline model without the design factors, the optimized model reduces mean RMSE by 81\,\% on the flexor training tests and 80\,\% on the flexor validation tests (Table~\ref{tab:FlxPinGof}), and by 60\,\% on the extensor training tests and 57\,\% on the extensor validation tests (Table~\ref{tab:ExtPinGof}); on the biomimetic extensor it reduces FVU by 85\,\% (Table~\ref{tab:BioTorqueGof}). Table~\ref{tab:AdoptedXi} records the identified terms: the stiffness pair is shared, and the wrapping factor was identified on the extensor and applied to wrapping in the redesigned flexor. The genetic multiobjective solver is retained for the identification, where the Pareto front is required for holdout validation, and the surrogate-plus-pattern-search pipeline serves the route redesign (Section~\ref{sec:mesh_opt}); the search bounds are recorded in Appendix~\ref{app:model_geometry} (Table~\ref{tab:app_opt_bounds}).
+The two-stage identification (Section~\ref{sec:identification}) reduced mean RMSE by 80\,\% on the pinned-flexor validation trials and 57\,\% on the pinned-extensor validation trials, relative to the model with the design factors disabled. The corresponding training reductions were 81\,\% and 60\,\%, respectively (Tables~\ref{tab:FlxPinGof} and~\ref{tab:ExtPinGof}). On the biomimetic extensor, FVU fell by 85\,\% (Table~\ref{tab:BioTorqueGof}). Table~\ref{tab:AdoptedXi} records the shared effective stiffness pair and the wrapping factor identified on the extensor and applied to wrapping in the redesigned flexor. The Pareto front supplied candidate factor sets for comparison across training and validation trials. The separate surrogate-plus-pattern-search procedure redesigned the routes (Section~\ref{sec:constrained_redesign}); Appendix~\ref{app:model_geometry} records the search bounds (Table~\ref{tab:app_opt_bounds}).
 
 \begin{table}[htbp]
 \centering\small
@@ -694,7 +692,7 @@ Angle of minimum margin & \ang{-20.2} & \ang{-106.9}\\
 \end{tabularx}
 \end{table}
 
-The cam-assisted extensor allows the tibial route points to trace a profile rather than remain fixed (Figure~\ref{fig:cam_route}\textbf{(A, B)}). Figure~\ref{fig:cam_route}\textbf{(C)} shows the assembly used for the extensor tests. Table~\ref{tab:cam_route_summary} summarizes the resulting capacity and geometry. The flexor uses two separately evaluated BPA paths and the wrapping factor identified on the extensor. Each route family minimizes its own weighted penalty sum; objective values are not directly comparable. These are mechanical design predictions; incorporation into the converted neuromechanical models remains future work.
+The flexor uses two separately evaluated BPA paths and the wrapping factor identified on the extensor. The cam-assisted extensor uses a shaped tibial guide to reduce the tendon tension needed for the required torque (Section~\ref{sec:constrained_redesign}). Its contact-point locations are fixed in tibial coordinates for a given design; as the knee extends, the active tendon contacts change and release successively, changing the free tendon's line of action (Figure~\ref{fig:cam_route}\textbf{(A, B)}). Figure~\ref{fig:cam_route}\textbf{(C)} shows the test assembly. Table~\ref{tab:cam_route_summary} reports the adjusted profile's predicted capacity and geometry; Appendix~\ref{sec:app_routing_extensions} distinguishes it from the numerical optimum. Each route family minimizes its own weighted penalty sum, so objective values are not directly comparable. Incorporation of these redesigned routes into the converted neuromechanical models remains future work.
 
 The cam summaries use two different normalizations. For the evaluated knee-angle grid $\Theta$, let $M_h(\theta)$ be the human-reference torque, $M_{h,\max}$ its peak magnitude, and $M_{\mathbf{k}}(\theta)$ the predicted knee-axis torque. The minimum surplus above the required envelope and the minimum relative margin above the human reference are
 \begin{equation}
@@ -737,37 +735,41 @@ Pressure headroom permits the required torque below the supply ceiling. In my op
 
 \subsection{Exceeding Human Torque Magnitude}\label{sec:redesign_physical}
 
-Both redesigned routes met or exceeded their selected human-muscle reference torques at measured knee angles spanning \ang{-119} to \ang{5}. The analysis transforms the measured load-cell wrench to the moving knee center and evaluates the model at each measured angle and pressure. Table~\ref{tab:final_test_dimensions} in Appendix~\ref{app:model_geometry} records the measured per-actuator dimensions and distinguishes them from the shared prediction inputs. Figures~\ref{fig:extensor_test} and~\ref{fig:flexor_test} compare these results with the selected human-muscle targets and the optimized \qty{620}{\kPa} predictions.
+Nine extensor and 15 flexor isometric tests established that both redesigned routes met or exceeded their selected human-muscle reference torque magnitudes at every tested angle across the knee's RoM. Both sets spanned \ang{-119} to \ang{5}. Figures~\ref{fig:extensor_test} and~\ref{fig:flexor_test} distinguish these discrete measurements from the continuous model predictions at the \qty{620}{\kPa} design pressure. The measured load-cell wrench was transformed to the moving knee center using the reduction in Appendix~\ref{sec:app_final_torque_reduction}. Table~\ref{tab:final_test_dimensions} in Appendix~\ref{app:model_geometry} distinguishes the measured per-actuator dimensions from the shared prediction inputs.
 
-The extensor measurements meet or exceed the vastus medialis reference torque at the measured angles. Measured extension torque ranges from \qty{29.02}{\newton\meter} to \qty{51.17}{\newton\meter}, with margins of \qtyrange{0.24}{3.52}{\newton\meter}, at pressures of \qtyrange{256}{488}{\kPa}. Measured torque was up to \qty{13.75}{\newton\meter} above the pressure-specific prediction. At \ang{-86.5}, it was \qty{2.06}{\newton\meter} below that prediction and still exceeded the human reference. This prediction uses the recorded angle and pressure with the modeled route. It is not the hybrid calculation, which additionally requires measured muscle length and moment arm.
+The cam-extensor measurements exceeded the vastus medialis reference. Measured extension torque ranged from \qty{29.02}{\newton\meter} to \qty{51.17}{\newton\meter}, with margins of \qtyrange{0.24}{3.52}{\newton\meter}, at pressures of \qtyrange{256}{488}{\kPa}.
 
-The flexor measurements meet or exceed the biceps femoris short-head reference magnitude, with margins from \qty{0.42}{\newton\meter} at \ang{-105} to \qty{17.0}{\newton\meter} at \ang{-14}. Agreement with the pressure-specific prediction varied with knee angle.
+The flexor measurements meet or exceed the biceps femoris short-head reference magnitude, with margins from \qty{0.42}{\newton\meter} at \ang{-105} to \qty{17.0}{\newton\meter} at \ang{-14}.
 
 \begin{figure}[p]
 \centering
 \includegraphics[width=0.97\textwidth]{extensor_validation.pdf}
-\caption[Cam-extensor torque measurements]{Measured cam-extensor torque exceeded the vastus medialis reference at the measured knee angles. Marker area scales with the measured pressure (\qtyrange{256}{488}{\kPa}).}
+\caption[Cam-extensor torque measurements]{Measured cam-extensor torque exceeded the vastus medialis reference at all nine tested knee angles. The curves show the human reference and the model prediction at \qty{620}{\kPa}. Magenta-2 diamonds identify measurements below \qty{600}{\kPa}; marker area scales with measured pressure (\qtyrange{256}{488}{\kPa}).}
 \label{fig:extensor_test}
 \end{figure}
 
 \begin{figure}[p]
 \centering
 \includegraphics[width=0.97\textwidth]{flexor_validation.pdf}
-\caption[Redesigned flexor torque measurements]{The two-BPA flexor exceeded the biceps femoris short-head reference torque magnitude at the measured knee angles. The installed actuator resting lengths were \qtylist{561;560}{\mm}.}
+\caption[Redesigned flexor torque measurements]{The two-BPA flexor exceeded the biceps femoris short-head reference torque magnitude at all 15 tested knee angles and their recorded pressures. The curves show the human reference and the model prediction at \qty{620}{\kPa}. Magenta-2 diamonds identify measurements below \qty{600}{\kPa}; blue circles identify the other measurements. Five measurements used pressures above that design ceiling. The installed actuator resting lengths were \qtylist{561;560}{\mm}.}
 \label{fig:flexor_test}
 \end{figure}
 
 \subsection{Tendon Reeving and Parallel BPAs}\label{sec:disc_pulley}
 
-Reeving the artificial tendon through a reverse block-and-tackle trades transmitted force for tendon travel (Figure~\ref{fig:reverse_pulley_principle}). Let $F_{\mathrm{BPA}}$ be the total input force, $n$ the number of cable parts supporting the moving block, $\Delta\ell_{\mathrm{BPA}}$ the BPA contraction, and $\Delta s_t$ the tendon travel. For an ideal massless cable and frictionless pulleys,
+For routes limited by BPA stroke, a reverse block-and-tackle increases tendon travel at the expense of insertion force (Figure~\ref{fig:reverse_pulley_principle}). Let $F_{\mathrm{pair}}$ be the pair's combined input force on the moving block, $F_t$ the output tendon tension, $\Delta\ell_{\mathrm{BPA}}$ the common actuator stroke, $\Delta s_t$ the tendon travel, and $n$ the number of taut cable spans supporting the block. Forces are in newtons, and stroke and travel are lengths in meters. For an ideal massless cable, frictionless pulleys, and parallel supporting spans, force balance gives
 \begin{equation}
-F_t=\frac{F_{\mathrm{BPA}}}{n},\qquad
-\Delta s_t=n\Delta\ell_{\mathrm{BPA}}.
+F_t=\frac{F_{\mathrm{pair}}}{n}.
 \label{eq:reverse_pulley_ideal}
 \end{equation}
-The illustrated two-BPA input is $F_{\mathrm{BPA}}=2F_{20}$; with $n=2$, $F_t=F_{20}$ and tendon travel doubles. The BPA-origin reaction magnitude is $F_{R,\mathrm{origin}}=F_{\mathrm{BPA}}$. Reeving, rather than the number of pulley wheels alone, determines $n$; the travel multiplier used in the route calculations is $G=n$.
+Conservation of cable length gives
+\begin{equation}
+\Delta s_t=n\Delta\ell_{\mathrm{BPA}}.
+\label{eq:reverse_pulley_travel}
+\end{equation}
+For two equally loaded BPAs, each supplying force $F_{20}$, the combined input is $F_{\mathrm{pair}}=2F_{20}$. With $n=2$, output tension is $F_t=F_{20}$: one BPA's force, or half the pair's combined force. Output travel is twice their common stroke. The pair's combined origin reaction has magnitude $F_{R,\mathrm{origin}}=F_{\mathrm{pair}}$. Reeving determines $n$; the travel multiplier used in the route calculations is $G=n$.
 
-This trade can extend the RoM over which a route meets its torque requirement. At $G=n=1$, force and travel ratios relative to the combined BPA input are unity, recovering direct transmission. The design calculations retain internal-load and mount-deflection effects in their stiffness-aware force balance. Appendix~\ref{sec:app_routing_extensions} gives the specific optimized knee-route comparisons and the five-site transmission study (Figure~\ref{fig:PulleySurfaces}); its biarticular evaluation planes hold the adjacent joint fixed, and physical verification remains future work.
+The number of BPAs in parallel and the reeving ratio can be adjusted to trade joint range of motion for torque capacity, or vice versa. At $G=n=1$, force and travel ratios relative to the combined BPA input are unity, recovering direct transmission. The design calculations retain internal-load and mount-deflection effects in their stiffness-aware force balance. Appendix~\ref{sec:app_routing_extensions} gives the specific optimized knee-route comparisons and the five-site transmission study (Figure~\ref{fig:PulleySurfaces}); its biarticular evaluation planes hold the adjacent joint fixed, and physical verification remains future work.
 
 \begin{figure}[htbp]
 \centering
@@ -796,4 +798,8 @@ Selected configurations & 65.81 & 99.31 \\
 \end{tabular}
 \end{table}
 
-With actuator force characterized, knee torque tested, and routes redesigned to meet selected human-muscle torque targets, the dissertation turns to the sensory side: Chapter~\ref{ch:database} assembles the measured afferent responses that the synthetic nervous system of Chapter~\ref{ch:sns} draws on.
+\subsection{Physical Basis of the Design Factors}\label{sec:disc_error}
+
+The pinned-flexor path was shorter than predicted before loading, consistent with accumulated tolerances in printed bone segments, machined knee links, and end-cap fittings. The fitted length offset $\chi_0$ represents this zero-load discrepancy; its opposite signs for the flexor and extensor (Table~\ref{tab:AdoptedXi}) preclude assuming every path is shorter. Under load, $\chi_1$ and $\chi_2$ represent the combined effective compliance of attachment brackets, artificial tendons, fixtures, and the test-stand winch cable, rather than each component's stiffness.
+
+The wrapping-loss term $\chi_3$ approximates usable contraction lost in bending. At high flexion, shorter-$l_0$ actuators stretched, compressed, and slipped laterally off the anterior femur bolt by up to \qty{\pm 20}{\mm}, changing force and torque. High force and short moment arms make wrapped torque sensitive to attachment deflection and geometric error (Figure~\ref{fig:Ext_passthru}; \citealp{young_analyzing_2019}). Pinned-knee tests separate actuator-force error from compliance and routed-geometry error; biomimetic-knee tests assess transfer with moving moment arms and an instantaneous center of rotation. Physical tests establish static capacity at measured configurations; velocity dependence, damping, and behavior under controlled speed and load remain unidentified. Chapter~\ref{ch:database} supplies sensory evidence for the controller tests.

@@ -161,3 +161,8 @@ exportgraphics(figT, fullfile(qcdir, 'Ext20mm_physical_20261026.png'), 'Resoluti
 exportgraphics(figT, fullfile(qcdir, 'QC_Ext20mm_cam_20261026.png'), 'Resolution',150);
 fprintf('WROTE Ext20mm_cam_20261026.eps + diss PDF/PNG + QC png\n'); close(figT);
 disp('DONE_Ext20mm_cam_20261026');
+
+% Write the active dissertation figure with its current legend and pressure groups.
+validationPlotDir = fullfile(root, 'Documentation/Reports and Papers/Dissertation/Figures/30-torque/Components/validation_review');
+addpath(validationPlotDir);
+plot_validation("extensor");

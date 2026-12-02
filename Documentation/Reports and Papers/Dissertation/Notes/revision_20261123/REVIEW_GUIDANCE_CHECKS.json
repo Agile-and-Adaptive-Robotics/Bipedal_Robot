@@ -1,0 +1,474 @@
+{
+  "questions": [
+    "did you have to do anything to correct after testing? If not, why call it out?",
+    "why is this important? what did you do about it?",
+    "There is a lot of emphases in this section on 'checking'. One assumes you are checking all your work... Additionally/alternatively you can show with data that things are what they should be."
+  ],
+  "entries": [
+    {
+      "display_number": 15,
+      "stable_review_id": 50,
+      "highlight": "With the software we initially used",
+      "comment_scope": "Phrase-level software identity; the surrounding opening paragraph supplies the purpose.",
+      "section_context": "Chapter 6 opening.",
+      "question_ids": [
+        2
+      ],
+      "contextual_assessment": "Identifying AnimatLab tells the reader which implementation made systematic comparison impractical. The proposal supplies that missing identity."
+    },
+    {
+      "display_number": 16,
+      "stable_review_id": 51,
+      "highlight": "circuits",
+      "comment_scope": "Word-level meaning: circuits must be identified as neural circuits.",
+      "section_context": "Chapter 6 opening.",
+      "question_ids": [
+        2
+      ],
+      "contextual_assessment": "The proposed neural-circuit qualifier identifies what the graphical tools construct. This is a definition repair, not a new test."
+    },
+    {
+      "display_number": 17,
+      "stable_review_id": 76,
+      "highlight": "T",
+      "comment_scope": "The tracked replacement adds a contrast before the fall; the full original paragraph is retained.",
+      "section_context": "Chapter 6 > The Limits of Hand Tuning in AnimatLab (source line 6).",
+      "question_ids": [
+        2
+      ],
+      "contextual_assessment": "However makes the observed contrast explicit: suspended movements did not transfer to ground support. It does not establish which mechanism caused the fall."
+    },
+    {
+      "display_number": 18,
+      "stable_review_id": 52,
+      "highlight": "A shared rhythm generator (RG) set the timing for both legs,",
+      "comment_scope": "Paragraph-level placement and relevance of the RG/PF description; the opening clause is its attachment point.",
+      "section_context": "Chapter 6 > The Limits of Hand Tuning in AnimatLab (source line 6).",
+      "question_ids": [
+        2
+      ],
+      "contextual_assessment": "The circuit architecture is relevant only when it explains the original coupled model and the transfer failure. Relocation ties it to that model rather than adding an isolated description."
+    },
+    {
+      "display_number": 19,
+      "stable_review_id": 53,
+      "highlight": "A late extensor command",
+      "comment_scope": "Meaning of the opening causal example, read with the whole fall-transition paragraph.",
+      "section_context": "Chapter 6 > The Limits of Hand Tuning in AnimatLab (source line 6).",
+      "question_ids": [
+        2
+      ],
+      "contextual_assessment": "The cause of the fall was not established. The proposal replaces an untested cause list with the unresolved neural-versus-mechanical question that motivates the tools."
+    },
+    {
+      "display_number": 20,
+      "stable_review_id": 54,
+      "highlight": "could each contribute to the fall",
+      "comment_scope": "Phrase-level wording in the causal sentence; its underlying unsupported causal list is handled by item 53.",
+      "section_context": "Chapter 6 > The Limits of Hand Tuning in AnimatLab (source line 6).",
+      "question_ids": [],
+      "contextual_assessment": "This is directly a wording issue. Q2 applies to the surrounding causal explanation through item 53; grammar alone does not establish a cause of the fall."
+    },
+    {
+      "display_number": 21,
+      "stable_review_id": 55,
+      "highlight": "recording neural commands, muscle force, joint motion, and sensory feedback on the same clock",
+      "comment_scope": "Meaning of the selected synchronization phrase, within the proposed experimental comparison.",
+      "section_context": "Chapter 6 > The Limits of Hand Tuning in AnimatLab (source line 6).",
+      "question_ids": [
+        2,
+        3
+      ],
+      "contextual_assessment": "The reader needs the compared quantities and recorded outputs. The proposal states forces and motion without adding an unsupported claim about synchronization accuracy."
+    },
+    {
+      "display_number": 22,
+      "stable_review_id": 56,
+      "highlight": "\\section{Moving the Neural and Mechanical Models into MuJoCo}\\label{sec:preliminary_sim_methods}\\label{sec:sns_existing_tools}\\label{sec:sns_gait_comparison_main}",
+      "comment_scope": "Section-level organization: identify the model configurations and their purpose before the details.",
+      "section_context": "Chapter 6 > Moving the Neural and Mechanical Models into MuJoCo (source line 28).",
+      "question_ids": [
+        2
+      ],
+      "contextual_assessment": "The model-first overview must explain what each configuration contributes before software and interface details. The proposed table relocation serves that purpose."
+    },
+    {
+      "display_number": 23,
+      "stable_review_id": 57,
+      "highlight": "Neural",
+      "comment_scope": "The word Neural in the section heading: which simulator advances the neural model.",
+      "section_context": "Chapter 6 > Moving the Neural and Mechanical Models into MuJoCo (source line 28).",
+      "question_ids": [],
+      "contextual_assessment": "This is a factual heading correction: SNS-Toolbox advances the neural model and MuJoCo advances mechanics. The three questions do not replace that factual check."
+    },
+    {
+      "display_number": 24,
+      "stable_review_id": 58,
+      "highlight": "I",
+      "comment_scope": "The purpose of the paragraph’s opening action, rather than the pronoun I itself.",
+      "section_context": "Chapter 6 > Moving the Neural and Mechanical Models into MuJoCo (source line 28).",
+      "question_ids": [
+        2
+      ],
+      "contextual_assessment": "The proposed opening states why the simulators were coupled: to vary neural control and mechanics separately."
+    },
+    {
+      "display_number": 25,
+      "stable_review_id": 59,
+      "highlight": "controller",
+      "comment_scope": "The selected controller term and its relationship to the SNS.",
+      "section_context": "Chapter 6 > Moving the Neural and Mechanical Models into MuJoCo (source line 28).",
+      "question_ids": [
+        2
+      ],
+      "contextual_assessment": "Naming the SNS controller clarifies what sends the motor commands in the described loop. No additional verification paragraph is needed."
+    },
+    {
+      "display_number": 26,
+      "stable_review_id": 60,
+      "highlight": "virtual harness",
+      "comment_scope": "Typography of the selected defined term.",
+      "section_context": "Chapter 6 > Moving the Neural and Mechanical Models into MuJoCo (source line 28).",
+      "question_ids": [],
+      "contextual_assessment": "This is a typography question. The term is already defined; remove the unexplained emphasis if approved rather than invent a scientific rationale for italics."
+    },
+    {
+      "display_number": 27,
+      "stable_review_id": 61,
+      "highlight": "I",
+      "comment_scope": "Paragraph and section sequence; I is only an attachment point for the concern about switching between neural and mechanical models.",
+      "section_context": "Chapter 6 > Moving the Neural and Mechanical Models into MuJoCo (source line 28).",
+      "question_ids": [
+        2
+      ],
+      "contextual_assessment": "The organization must let the reader identify each model and its purpose. Keep the interface explanation together and place W2L architecture with its own experiment."
+    },
+    {
+      "display_number": 28,
+      "stable_review_id": 62,
+      "highlight": "supplied",
+      "comment_scope": "The selected verb supplied and attribution of the reference model.",
+      "section_context": "Chapter 6 > Moving the Neural and Mechanical Models into MuJoCo (source line 28).",
+      "question_ids": [],
+      "contextual_assessment": "The direct issue is wording and attribution. Q2 is addressed by the broader reference-model paragraph; changing supplied alone adds no scientific evidence."
+    },
+    {
+      "display_number": 29,
+      "stable_review_id": 63,
+      "highlight": "supplies",
+      "comment_scope": "The selected verb supplies and attribution of the CAD geometry.",
+      "section_context": "Chapter 6 > Moving the Neural and Mechanical Models into MuJoCo (source line 28).",
+      "question_ids": [],
+      "contextual_assessment": "The direct issue is wording and attribution. The revised subject identifies the author’s use of the CAD assembly; it does not add another check."
+    },
+    {
+      "display_number": 30,
+      "stable_review_id": 64,
+      "highlight": "Experimental use",
+      "comment_scope": "The entire Experimental use column and the model-overview table’s purpose.",
+      "section_context": "Chapter 6 > Moving the Neural and Mechanical Models into MuJoCo (source line 28).",
+      "question_ids": [
+        2
+      ],
+      "contextual_assessment": "The table must explain why there are several configurations, not inventory test steps. Proposed question-oriented cells state the distinct comparison each model supports."
+    },
+    {
+      "display_number": 31,
+      "stable_review_id": 65,
+      "highlight": "MyoConverter",
+      "comment_scope": "The first-use identity and purpose of the selected program name.",
+      "section_context": "Chapter 6 > Moving the Neural and Mechanical Models into MuJoCo (source line 28) > Converting the Human Model and Comparing Muscle Force (line 66).",
+      "question_ids": [
+        2
+      ],
+      "contextual_assessment": "The reader must know what MyoConverter is and why it is used. The revised pending topic sentence gives the conversion goal before the program, format, and repairs."
+    },
+    {
+      "display_number": 32,
+      "stable_review_id": 66,
+      "highlight": "The",
+      "comment_scope": "Paragraph-level context for conversion errors; The only locates the transition being questioned.",
+      "section_context": "Chapter 6 > Moving the Neural and Mechanical Models into MuJoCo (source line 28) > Converting the Human Model and Comparing Muscle Force (line 66).",
+      "question_ids": [
+        1,
+        2
+      ],
+      "contextual_assessment": "The paragraph names the actual corrections: reversed hip actions and missing force scales. Introduce why the converted output needed repair instead of saying only that it was checked."
+    },
+    {
+      "display_number": 33,
+      "stable_review_id": 67,
+      "highlight": "I replaced a misplaced rectus femoris path point with one from the vastus medialis so the muscle followed the patella during extension",
+      "comment_scope": "The selected repair sentence and the scientific justification for substituting another muscle’s path point.",
+      "section_context": "Chapter 6 > Moving the Neural and Mechanical Models into MuJoCo (source line 28) > Converting the Human Model and Comparing Muscle Force (line 66).",
+      "question_ids": [
+        1,
+        3
+      ],
+      "contextual_assessment": "A substitution is reported, but its anatomical justification remains unresolved. Force agreement does not by itself validate borrowing a different muscle’s path point. The proposal keeps that limitation pending."
+    },
+    {
+      "display_number": 34,
+      "stable_review_id": 68,
+      "highlight": "The path sets the moment arm, which determines the torque a given muscle force produces.",
+      "comment_scope": "The relevance of the whole selected moment-arm sentence at this location.",
+      "section_context": "Chapter 6 > Moving the Neural and Mechanical Models into MuJoCo (source line 28) > Converting the Human Model and Comparing Muscle Force (line 66).",
+      "question_ids": [
+        2
+      ],
+      "contextual_assessment": "A general torque definition does not explain what this particular repair changed. The proposed removal avoids repeating earlier mechanics while the specific repair remains under review."
+    },
+    {
+      "display_number": 35,
+      "stable_review_id": 77,
+      "highlight": "the MuJoCo panel is a native rendering of the conversion at its saved default pose. The six foot--ground contact pairs remained active for trials with ground loading and were disabled for tests with the feet clear",
+      "comment_scope": "The selected pose/rendering and contact sentences, and whether these details belong in this paragraph.",
+      "section_context": "Chapter 6 > Moving the Neural and Mechanical Models into MuJoCo (source line 28) > Converting the Human Model and Comparing Muscle Force (line 66).",
+      "question_ids": [
+        1,
+        2
+      ],
+      "contextual_assessment": "The body text introduces contact settings without tying them to a repair or a result. Keep the render identity in its caption and the contact implementation in Appendix D; do not expand an incidental detail into another main-text explanation."
+    },
+    {
+      "display_number": 36,
+      "stable_review_id": 78,
+      "highlight": "To isolate the effects of the muscle equations, I prescribed the joint motion and muscle activations from a reference walk.",
+      "comment_scope": "The selected topic sentence needs an explicit outcome, model, and comparison.",
+      "section_context": "Chapter 6 > Moving the Neural and Mechanical Models into MuJoCo (source line 28) > Converting the Human Model and Comparing Muscle Force (line 66).",
+      "question_ids": [
+        2,
+        3
+      ],
+      "contextual_assessment": "The replacement identifies active muscle force as the outcome, the human conversion as the model, the two equations, and their fixed prescribed inputs."
+    },
+    {
+      "display_number": 37,
+      "stable_review_id": 79,
+      "highlight": "static optimization supplied the activations and corresponding active forces",
+      "comment_scope": "The selected static-optimization statement must identify what was estimated and avoid supplied.",
+      "section_context": "Chapter 6 > Moving the Neural and Mechanical Models into MuJoCo (source line 28) > Converting the Human Model and Comparing Muscle Force (line 66).",
+      "question_ids": [
+        2,
+        3
+      ],
+      "contextual_assessment": "Explain that static optimization estimates activations and reference forces for the recorded motion. Distinguish these estimates from measured forces or neural-controller output."
+    },
+    {
+      "display_number": 38,
+      "stable_review_id": 80,
+      "highlight": "The comparison",
+      "comment_scope": "The selected comparison reference lacks its two compared calculations.",
+      "section_context": "Chapter 6 > Moving the Neural and Mechanical Models into MuJoCo (source line 28) > Converting the Human Model and Comparing Muscle Force (line 66).",
+      "question_ids": [
+        3
+      ],
+      "contextual_assessment": "The comparison is interpretable only after both force calculations and their reference are named. The common paragraph replacement states them explicitly."
+    },
+    {
+      "display_number": 39,
+      "stable_review_id": 81,
+      "highlight": "matched",
+      "comment_scope": "The verb matched assigns the action to a comparison rather than to the experimental procedure.",
+      "section_context": "Chapter 6 > Moving the Neural and Mechanical Models into MuJoCo (source line 28) > Converting the Human Model and Comparing Muscle Force (line 66).",
+      "question_ids": [
+        3
+      ],
+      "contextual_assessment": "The procedure prescribes common positions, speeds, and activations. That controlled input, not a comparison that matches something, establishes what the calculation tests."
+    },
+    {
+      "display_number": 40,
+      "stable_review_id": 82,
+      "highlight": "same physical directions",
+      "comment_scope": "The selected direction phrase needs a concrete coordinate-convention meaning.",
+      "section_context": "Chapter 6 > Moving the Neural and Mechanical Models into MuJoCo (source line 28) > Converting the Human Model and Comparing Muscle Force (line 66).",
+      "question_ids": [
+        1,
+        3
+      ],
+      "contextual_assessment": "The code maps coordinate signs before replay. Its missing saved sign-map file prevents a fresh sign-by-sign verification; no mapping change is proposed or silently treated as verified."
+    },
+    {
+      "display_number": 41,
+      "stable_review_id": 83,
+      "highlight": "The MuJoCo calculations used the same converted muscle paths when comparing the native and OpenSim active-force equations.",
+      "comment_scope": "The whole force-method paragraph is unclear; the final selected sentence is its attachment point.",
+      "section_context": "Chapter 6 > Moving the Neural and Mechanical Models into MuJoCo (source line 28) > Converting the Human Model and Comparing Muscle Force (line 66).",
+      "question_ids": [
+        2,
+        3
+      ],
+      "contextual_assessment": "The single paragraph replacement supplies purpose, method, reference, and fixed quantities. Six comments do not call for six extra methodological paragraphs."
+    },
+    {
+      "display_number": 42,
+      "stable_review_id": 84,
+      "highlight": "The two largest gains in $R^2$ occurred in rectus femoris and the short head of biceps femoris (Table~\\ref{tab:force-r2})",
+      "comment_scope": "The results paragraph and its connection to the force-comparison method.",
+      "section_context": "Chapter 6 > Moving the Neural and Mechanical Models into MuJoCo (source line 28) > Converting the Human Model and Comparing Muscle Force (line 66).",
+      "question_ids": [
+        3
+      ],
+      "contextual_assessment": "The existing RMSE values provide data, but the reader needs the equation change and comparison defined first. The proposal preserves the numbers and avoids claiming that fixed-path replay diagnoses all geometry or neural errors."
+    },
+    {
+      "display_number": 43,
+      "stable_review_id": 85,
+      "highlight": "I implemented a compliant-tendon Thelen model with active and passive force",
+      "comment_scope": "The implementation clause and the paragraph’s topic sentence: where the model was implemented.",
+      "section_context": "Chapter 6 > Moving the Neural and Mechanical Models into MuJoCo (source line 28) > Converting the Human Model and Comparing Muscle Force (line 66).",
+      "question_ids": [
+        1,
+        3
+      ],
+      "contextual_assessment": "No correction after this force test is claimed. The reason to retain a short test summary is the quantified agreement with an independent OpenSim calculation; identify the Python implementation first."
+    },
+    {
+      "display_number": 44,
+      "stable_review_id": 86,
+      "highlight": "In three prescribed-motion tests, it reproduced the OpenSim muscle-force traces to within \\qty{0.19}{\\newton} root-mean-square error at a \\qty{2}{\\milli\\second} time step.",
+      "comment_scope": "The selected test-result sentence needs the test inputs, reference, and protocol.",
+      "section_context": "Chapter 6 > Moving the Neural and Mechanical Models into MuJoCo (source line 28) > Converting the Human Model and Comparing Muscle Force (line 66).",
+      "question_ids": [
+        3
+      ],
+      "contextual_assessment": "The proposal identifies prescribed sinusoidal length changes, constant activation within each trial, the OpenSim reference, force error, and time step. This is evidence for an implementation, not a walking result."
+    },
+    {
+      "display_number": 45,
+      "stable_review_id": 87,
+      "highlight": "Substituting",
+      "comment_scope": "The whole paragraph’s construction. Substituting is only the attachment word; the comment is not a request to replace that verb.",
+      "section_context": "Chapter 6 > Moving the Neural and Mechanical Models into MuJoCo (source line 28) > Converting the Human Model and Comparing Muscle Force (line 66).",
+      "question_ids": [
+        2
+      ],
+      "contextual_assessment": "Simply merging the paragraph would not explain its contribution. The full thread asks whether the clearance study belongs in this tools chapter; the removal proposal remains an author decision."
+    },
+    {
+      "display_number": 46,
+      "stable_review_id": 88,
+      "highlight": "Substituting",
+      "comment_scope": "The whole paragraph and scientific scope of the clearance investigation. Substituting is only the attachment word.",
+      "section_context": "Chapter 6 > Moving the Neural and Mechanical Models into MuJoCo (source line 28) > Converting the Human Model and Comparing Muscle Force (line 66).",
+      "question_ids": [
+        2
+      ],
+      "contextual_assessment": "The study’s knowledge gap and inclusion are not justified by the reported retuning result alone. The proposal distinguishes main-text omission from removing the appendix study; it does not add speculative motivation."
+    },
+    {
+      "display_number": 47,
+      "stable_review_id": 89,
+      "highlight": "required height",
+      "comment_scope": "The exact phrase required height: identify whose criterion it is and its value.",
+      "section_context": "Chapter 6 > Moving the Neural and Mechanical Models into MuJoCo (source line 28) > Converting the Human Model and Comparing Muscle Force (line 66).",
+      "question_ids": [
+        2
+      ],
+      "contextual_assessment": "The proposal identifies the 10 mm simulation scoring criterion. Why that threshold was chosen is not established here; do not present it as a biological or external physical requirement."
+    },
+    {
+      "display_number": 48,
+      "stable_review_id": 90,
+      "highlight": "Matching stance time and matching joint motion posed separate tuning problems. A feedback search matched joint excursions more closely while increasing the error in ankle posture. Fitting the unshifted joint angles and each leg's stance time separately brought both stance fractions within three percentage points of the human recording over the \\qtyrange{2}{16}{\\second} interval, which included reduced walking drive and a return toward standing. During constant drive, the right and left feet were loaded for \\qty{77.5}{\\percent} and \\qty{75.4}{\\percent} of the interval. That fit increased mean joint-angle error, and the timing agreement did not persist in a longer trial. Appendix~\\ref{sec:app_ik_overlay} compares model joint angles and stance timing with a human walking recording.",
+      "comment_scope": "The entire selected paragraph and the justification for including the stance-fitting investigation.",
+      "section_context": "Chapter 6 > Moving the Neural and Mechanical Models into MuJoCo (source line 28) > Converting the Human Model and Comparing Muscle Force (line 66).",
+      "question_ids": [
+        2,
+        3
+      ],
+      "contextual_assessment": "The paragraph reports numbers and limitations, but those do not supply the missing scientific motivation. The proposed scope decision preserves evidence while avoiding a longer unsupported investigation narrative."
+    },
+    {
+      "display_number": 49,
+      "stable_review_id": 69,
+      "highlight": "I developed \\path{gait2392_robotbody.osim} by moving the Gait2392 attachments and intermediate path points to give the BPAs sufficient travel and clearance (Chapter~\\ref{ch:torque}) \\citep{bolen_bipedal_2019,morrow_optimization_2020}.",
+      "comment_scope": "The selected opening sentence must identify the robot counterpart as an OpenSim model before its file details.",
+      "section_context": "Chapter 6 > Moving the Neural and Mechanical Models into MuJoCo (source line 28) > Relocating the Actuators on the Robot Counterpart (line 89).",
+      "question_ids": [
+        2
+      ],
+      "contextual_assessment": "Identify the OpenSim robot counterpart and its purpose before the filename and path edits. The proposal supplies that topic sentence without claiming a physical trial."
+    },
+    {
+      "display_number": 50,
+      "stable_review_id": 70,
+      "highlight": "re-enabled 19 previously disabled right-side muscles",
+      "comment_scope": "The selected re-enabling claim and its justification/authorization, not just its placement. The earlier inferred justification is withdrawn.",
+      "section_context": "Chapter 6 > Moving the Neural and Mechanical Models into MuJoCo (source line 28) > Relocating the Actuators on the Robot Counterpart (line 89).",
+      "question_ids": [
+        1,
+        2
+      ],
+      "contextual_assessment": "Not answered by the existing record: the script’s blanket re-enabling is not established as a necessary correction or an authorized change. The invented test-specific justification is withdrawn; provenance and impact remain open."
+    },
+    {
+      "display_number": 51,
+      "stable_review_id": 71,
+      "highlight": "including vastus medialis",
+      "comment_scope": "Why the selected muscle is named; this does not authorize enabling a larger group.",
+      "section_context": "Chapter 6 > Moving the Neural and Mechanical Models into MuJoCo (source line 28) > Relocating the Actuators on the Robot Counterpart (line 89).",
+      "question_ids": [
+        2
+      ],
+      "contextual_assessment": "Naming vastus medialis is relevant because it was the commanded route. That fact does not justify enabling all 19 disabled muscles; the former author-required attribution is withdrawn."
+    },
+    {
+      "display_number": 52,
+      "stable_review_id": 72,
+      "highlight": "native-muscle bridge diagnostic",
+      "comment_scope": "Meaning and purpose of the selected diagnostic label.",
+      "section_context": "Chapter 6 > Moving the Neural and Mechanical Models into MuJoCo (source line 28) > Relocating the Actuators on the Robot Counterpart (line 89).",
+      "question_ids": [
+        2,
+        3
+      ],
+      "contextual_assessment": "The proposal states the interface purpose and readouts: command delivery to the chosen muscle and force returned to Simulink. It preserves the result and the absence of a reflex loop."
+    },
+    {
+      "display_number": 53,
+      "stable_review_id": 73,
+      "highlight": "control",
+      "comment_scope": "The selected control condition behind the reported force difference.",
+      "section_context": "Chapter 6 > Moving the Neural and Mechanical Models into MuJoCo (source line 28) > Relocating the Actuators on the Robot Counterpart (line 89).",
+      "question_ids": [
+        3
+      ],
+      "contextual_assessment": "A 0.25 N difference needs a defined comparator and fixed conditions. The proposed sentence is conditional until the paired trial record identifies the actual control."
+    },
+    {
+      "display_number": 54,
+      "stable_review_id": 74,
+      "highlight": "sleeve length",
+      "comment_scope": "The physical dimension denoted by the selected length term.",
+      "section_context": "Chapter 6 > Moving the Neural and Mechanical Models into MuJoCo (source line 28) > Relocating the Actuators on the Robot Counterpart (line 89).",
+      "question_ids": [
+        2
+      ],
+      "contextual_assessment": "The length term must identify the physical quantity used in the force model. The source-backed proposal distinguishes fixed resting length from changing contraction."
+    },
+    {
+      "display_number": 55,
+      "stable_review_id": 75,
+      "highlight": "The goal of the CAD model",
+      "comment_scope": "The selected opening phrase assigns a simulation purpose to the CAD design; distinguish those purposes.",
+      "section_context": "Chapter 6 > Building the Mechanical Model from Robot CAD (source line 106).",
+      "question_ids": [
+        2
+      ],
+      "contextual_assessment": "The proposed topic sentence explains why CAD geometry was imported for controller tests without assigning that purpose to the CAD assembly’s fabrication role."
+    },
+    {
+      "display_number": 56,
+      "stable_review_id": 15,
+      "highlight": "",
+      "comment_scope": "benchmark claim",
+      "section_context": null,
+      "question_ids": [
+        3
+      ],
+      "contextual_assessment": "Performance claims need matched workloads, timing scope, and the saved benchmark evidence. Separate whole-loop speed from neural-step speed; do not describe a repeat check as a new result."
+    }
+  ],
+  "new_advisor_events": 0
+}

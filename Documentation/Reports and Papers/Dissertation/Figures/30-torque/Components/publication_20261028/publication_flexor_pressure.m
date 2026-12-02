@@ -112,3 +112,8 @@ out=struct('angle',K_deg,'pressure_kPa',Presh,'prediction',predAP,'parameters',X
 fid=fopen(fullfile(root,'tmp/paper_bridge/figscripts/flexor_pressure_publication.json'),'w');fprintf(fid,'%s',jsonencode(out));fclose(fid);close(f);
 
 
+
+% Write the active dissertation figure with its current legend and pressure groups.
+validationPlotDir = fullfile(root, 'Documentation/Reports and Papers/Dissertation/Figures/30-torque/Components/validation_review');
+addpath(validationPlotDir);
+plot_validation("flexor");

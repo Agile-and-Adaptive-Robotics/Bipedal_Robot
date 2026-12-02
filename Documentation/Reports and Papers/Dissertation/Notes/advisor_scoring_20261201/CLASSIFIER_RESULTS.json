@@ -1,0 +1,353 @@
+{
+  "advisor_signals": [
+    {
+      "id": "DEC01-T-1072c0955f551dc1",
+      "author": "ajh26",
+      "time": "1 Dec, 8:28 am",
+      "date": "2026-12-01",
+      "file": "60-sns.tex",
+      "kind": "replace",
+      "original": "T",
+      "proposed": "However, t",
+      "issue": "animatlab_fall_transition",
+      "tags": [
+        "narrative_structure"
+      ],
+      "original_score": -1,
+      "reason": "The advisor has added a contrast between suspended stepping-like motion and the fall after ground contact. The live tracked change is still pending; its replacement text is not present in the local source.",
+      "anchor": {
+        "text": "In the ME610 Neuromechanical Modeling course, Connor Morrow and I coupled the spinal circuit of \\citet{deng_neuromechanical_2019} to the sagittal-plane biped of \\citet{li_bipedal_2017} in AnimatLab, a graphical program that links neurons, muscles, and sensory feedback \\citep{cofer_animatlab_2010}. We tuned neural currents, synaptic weights, and muscle parameters by hand. The legs made stepping-like movements with the feet off the ground. The model fell over when we lowered it onto its feet and released it (Figure~\\ref{fig:animatlab_model_architecture}). Hunt and I reported this experiment at the NIH BRAIN Initiative Investigators Meeting \\citep{bolenTorqueValuesArtificialKnee2021June15-17}.",
+        "context": "In the ME610 Neuromechanical Modeling course, Connor Morrow and I coupled the spinal circuit of \\citet{deng_neuromechanical_2019} to the sagittal-plane biped of \\citet{li_bipedal_2017} in AnimatLab, a graphical program that links neurons, muscles, and sensory feedback \\citep{cofer_animatlab_2010}. We tuned neural currents, synaptic weights, and muscle parameters by hand. The legs made stepping-like movements with the feet off the ground. The model fell over when we lowered it onto its feet and released it (Figure~\\ref{fig:animatlab_model_architecture}). Hunt and I reported this experiment at the NIH BRAIN Initiative Investigators Meeting \\citep{bolenTorqueValuesArtificialKnee2021June15-17}."
+      },
+      "tracked_identity_basis": "author/time/file/operation/old/new/original-context SHA-256; no platform UUID exposed",
+      "source": "advisor_feedback_20261201/LIVE_ANCHORS.json"
+    },
+    {
+      "id": "DEC01-C-6b0ef78d9cc39ad820bfa46e",
+      "comment_id": "6b0ef78d9cc39ad820bfa46e",
+      "author": "ajh26",
+      "time": "1 Dec, 8:36 am",
+      "date": "2026-12-01",
+      "file": "60-sns.tex",
+      "kind": "comment",
+      "text": "random details that aren't explained well enough, and probably aren't important to the story. Why would it matter to the reader that it is the saved default pose? I feel like that is almost implied. You never mention foot-ground contact pairs before. It is unclear how they work. One would assume that your model has ground contact, so it is unclear why you would specifically mention them.",
+      "issue": "human_render_contact_detail",
+      "tags": [
+        "reader_context",
+        "concision_and_repetition"
+      ],
+      "original_score": -2,
+      "reason": "The advisor questions why the body text stresses the saved default pose and introduces six foot–ground contact pairs without explanation. The facts identify rendering and simulation configurations, but their appearance here interrupts the account of the path repair.",
+      "anchor": {
+        "text": "the MuJoCo panel is a native rendering of the conversion at its saved default pose. The six foot--ground contact pairs remained active for trials with ground loading and were disabled for tests with the feet clear ",
+        "context": "At the knee, I replaced a misplaced rectus femoris path point with one from the vastus medialis so the muscle followed the patella during extension. The path sets the moment arm, which determines the torque a given muscle force produces. Figure~\\ref{fig:gait2392_human_models} shows the human model in both programs at their initial poses; the MuJoCo panel is a native rendering of the conversion at its saved default pose. The six foot--ground contact pairs remained active for trials with ground loading and were disabled for tests with the feet clear (Appendix~\\ref{sec:app_conversion_repairs})."
+      },
+      "source": "advisor_feedback_20261201/LIVE_ANCHORS.json",
+      "score_provenance": "Codex severity classification of an actual advisor message under Ben’s rubric, not a numerical grade assigned by the advisor"
+    },
+    {
+      "id": "DEC01-C-6b0ef7e316530b6df2d3074d",
+      "comment_id": "6b0ef7e316530b6df2d3074d",
+      "author": "ajh26",
+      "time": "1 Dec, 8:37 am",
+      "date": "2026-12-01",
+      "file": "60-sns.tex",
+      "kind": "comment",
+      "text": "On what?",
+      "issue": "matched_force_method",
+      "tags": [
+        "reader_context",
+        "evidence_and_validation"
+      ],
+      "original_score": -1,
+      "reason": "\"To isolate the effects of the muscle equations\" does not say effects on what, or identify the body to which the prescribed motion and activation were applied.",
+      "anchor": {
+        "text": "To isolate the effects of the muscle equations, I prescribed the joint motion and muscle activations from a reference walk.",
+        "context": "To isolate the effects of the muscle equations, I prescribed the joint motion and muscle activations from a reference walk. OpenSim static optimization supplied the activations and corresponding active forces \\citep{opensim_static_optimization_docs}. The comparison matched joint positions and speeds and mapped the hip rotations to the same physical directions. The MuJoCo calculations used the same converted muscle paths when comparing the native and OpenSim active-force equations."
+      },
+      "source": "advisor_feedback_20261201/LIVE_ANCHORS.json",
+      "score_provenance": "Codex severity classification of an actual advisor message under Ben’s rubric, not a numerical grade assigned by the advisor"
+    },
+    {
+      "id": "DEC01-C-6b0ef823945fc0552a5c9cc9",
+      "comment_id": "6b0ef823945fc0552a5c9cc9",
+      "author": "ajh26",
+      "time": "1 Dec, 8:38 am",
+      "date": "2026-12-01",
+      "file": "60-sns.tex",
+      "kind": "comment",
+      "text": "static optimization of what? Using that supplied word again",
+      "issue": "matched_force_method",
+      "tags": [
+        "definitions_and_terminology",
+        "ownership_and_narration"
+      ],
+      "original_score": -2,
+      "reason": "The advisor asks what was optimized and repeats the earlier objection to treating software as an actor that supplied the result. The passage does not distinguish estimating muscle recruitment from evaluating a muscle equation.",
+      "anchor": {
+        "text": "static optimization supplied the activations and corresponding active forces ",
+        "context": "To isolate the effects of the muscle equations, I prescribed the joint motion and muscle activations from a reference walk. OpenSim static optimization supplied the activations and corresponding active forces \\citep{opensim_static_optimization_docs}. The comparison matched joint positions and speeds and mapped the hip rotations to the same physical directions. The MuJoCo calculations used the same converted muscle paths when comparing the native and OpenSim active-force equations."
+      },
+      "source": "advisor_feedback_20261201/LIVE_ANCHORS.json",
+      "score_provenance": "Codex severity classification of an actual advisor message under Ben’s rubric, not a numerical grade assigned by the advisor"
+    },
+    {
+      "id": "DEC01-C-6b0ef8589cc39ad820bfa49f",
+      "comment_id": "6b0ef8589cc39ad820bfa49f",
+      "author": "ajh26",
+      "time": "1 Dec, 8:39 am",
+      "date": "2026-12-01",
+      "file": "60-sns.tex",
+      "kind": "comment",
+      "text": "what was compared?",
+      "issue": "matched_force_method",
+      "tags": [
+        "evidence_and_validation"
+      ],
+      "original_score": -2,
+      "reason": "\"The comparison\" arrives without an explicit statement of the two force calculations and their reference. A reader cannot tell whether the paragraph compares simulators, body geometry, measured forces, or controllers.",
+      "anchor": {
+        "text": "The comparison",
+        "context": "To isolate the effects of the muscle equations, I prescribed the joint motion and muscle activations from a reference walk. OpenSim static optimization supplied the activations and corresponding active forces \\citep{opensim_static_optimization_docs}. The comparison matched joint positions and speeds and mapped the hip rotations to the same physical directions. The MuJoCo calculations used the same converted muscle paths when comparing the native and OpenSim active-force equations."
+      },
+      "source": "advisor_feedback_20261201/LIVE_ANCHORS.json",
+      "score_provenance": "Codex severity classification of an actual advisor message under Ben’s rubric, not a numerical grade assigned by the advisor"
+    },
+    {
+      "id": "DEC01-C-6b0ef8739cc39ad820bfa4a6",
+      "comment_id": "6b0ef8739cc39ad820bfa4a6",
+      "author": "ajh26",
+      "time": "1 Dec, 8:40 am",
+      "date": "2026-12-01",
+      "file": "60-sns.tex",
+      "kind": "comment",
+      "text": "how does a comparison match something? ",
+      "issue": "matched_force_method",
+      "tags": [
+        "ownership_and_narration",
+        "evidence_and_validation"
+      ],
+      "original_score": -1,
+      "reason": "The sentence gives the comparison the action of matching positions and speeds. The actual controlled action is prescribing the same inputs to each calculation.",
+      "anchor": {
+        "text": "matched",
+        "context": "To isolate the effects of the muscle equations, I prescribed the joint motion and muscle activations from a reference walk. OpenSim static optimization supplied the activations and corresponding active forces \\citep{opensim_static_optimization_docs}. The comparison matched joint positions and speeds and mapped the hip rotations to the same physical directions. The MuJoCo calculations used the same converted muscle paths when comparing the native and OpenSim active-force equations."
+      },
+      "source": "advisor_feedback_20261201/LIVE_ANCHORS.json",
+      "score_provenance": "Codex severity classification of an actual advisor message under Ben’s rubric, not a numerical grade assigned by the advisor"
+    },
+    {
+      "id": "DEC01-C-6b0ef84dfcef1eea59c74a64",
+      "comment_id": "6b0ef84dfcef1eea59c74a64",
+      "author": "ajh26",
+      "time": "1 Dec, 8:39 am",
+      "date": "2026-12-01",
+      "file": "60-sns.tex",
+      "kind": "comment",
+      "text": "huh?",
+      "issue": "matched_force_method",
+      "tags": [
+        "definitions_and_terminology",
+        "mechanism"
+      ],
+      "original_score": -1,
+      "reason": "The phrase \"same physical directions\" does not identify whether it refers to rotation signs, coordinate frames, path directions, or force directions.",
+      "anchor": {
+        "text": "same physical directions",
+        "context": "To isolate the effects of the muscle equations, I prescribed the joint motion and muscle activations from a reference walk. OpenSim static optimization supplied the activations and corresponding active forces \\citep{opensim_static_optimization_docs}. The comparison matched joint positions and speeds and mapped the hip rotations to the same physical directions. The MuJoCo calculations used the same converted muscle paths when comparing the native and OpenSim active-force equations."
+      },
+      "source": "advisor_feedback_20261201/LIVE_ANCHORS.json",
+      "score_provenance": "Codex severity classification of an actual advisor message under Ben’s rubric, not a numerical grade assigned by the advisor"
+    },
+    {
+      "id": "DEC01-C-6b0ef88fe9bb702bb2b06371",
+      "comment_id": "6b0ef88fe9bb702bb2b06371",
+      "author": "ajh26",
+      "time": "1 Dec, 8:40 am",
+      "date": "2026-12-01",
+      "file": "60-sns.tex",
+      "kind": "comment",
+      "text": "I have no idea what is going on in this paragraph",
+      "issue": "matched_force_method",
+      "tags": [
+        "reader_context",
+        "narrative_structure"
+      ],
+      "original_score": -2,
+      "reason": "The advisor says the whole paragraph is unintelligible. Patching the individual nouns without restating the experimental comparison would leave the same structural problem.",
+      "anchor": {
+        "text": "The MuJoCo calculations used the same converted muscle paths when comparing the native and OpenSim active-force equations.",
+        "context": "To isolate the effects of the muscle equations, I prescribed the joint motion and muscle activations from a reference walk. OpenSim static optimization supplied the activations and corresponding active forces \\citep{opensim_static_optimization_docs}. The comparison matched joint positions and speeds and mapped the hip rotations to the same physical directions. The MuJoCo calculations used the same converted muscle paths when comparing the native and OpenSim active-force equations."
+      },
+      "source": "advisor_feedback_20261201/LIVE_ANCHORS.json",
+      "score_provenance": "Codex severity classification of an actual advisor message under Ben’s rubric, not a numerical grade assigned by the advisor"
+    },
+    {
+      "id": "DEC01-C-6b0ef8a2f1654ed4721ecd2d",
+      "comment_id": "6b0ef8a2f1654ed4721ecd2d",
+      "author": "ajh26",
+      "time": "1 Dec, 8:41 am",
+      "date": "2026-12-01",
+      "file": "60-sns.tex",
+      "kind": "comment",
+      "text": "Still lost",
+      "issue": "matched_force_result",
+      "tags": [
+        "result_first",
+        "evidence_and_validation"
+      ],
+      "original_score": -2,
+      "reason": "The result starts with gains in R-squared before the preceding paragraph has established what the forces and calculations represent. The reader remains lost when the result is introduced.",
+      "anchor": {
+        "text": "The two largest gains in $R^2$ occurred in rectus femoris and the short head of biceps femoris (Table~\\ref{tab:force-r2})",
+        "context": "The two largest gains in $R^2$ occurred in rectus femoris and the short head of biceps femoris (Table~\\ref{tab:force-r2}). With MuJoCo's native equations, the root-mean-square errors in active force were \\qty{27.8}{\\newton} and \\qty{39.4}{\\newton}, respectively. Applying the OpenSim active-force equations to the same converted muscle paths reduced those errors to \\qty{3.6}{\\newton} and \\qty{1.9}{\\newton}, without fitting to the walking forces. This comparison gives a researcher a way to distinguish an error in muscle geometry or force calculation from a change in neural recruitment (Appendix~\\ref{sec:muscle-models-compare})."
+      },
+      "source": "advisor_feedback_20261201/LIVE_ANCHORS.json",
+      "score_provenance": "Codex severity classification of an actual advisor message under Ben’s rubric, not a numerical grade assigned by the advisor"
+    },
+    {
+      "id": "DEC01-C-6b0efb49945fc0552a5c9dbb",
+      "comment_id": "6b0efb49945fc0552a5c9dbb",
+      "author": "ajh26",
+      "time": "1 Dec, 8:52 am",
+      "date": "2026-12-01",
+      "file": "60-sns.tex",
+      "kind": "comment",
+      "text": "Where? Also, this should probably be your topic sentence.",
+      "issue": "thelen_implementation_test",
+      "tags": [
+        "reader_context",
+        "contribution_and_credit"
+      ],
+      "original_score": -2,
+      "reason": "The advisor asks where the author implemented the Thelen model and suggests leading with that contribution instead of the general statement about passive stretch.",
+      "anchor": {
+        "text": "I implemented a compliant-tendon Thelen model with active and passive force ",
+        "context": "Passive stretch contributes to muscle force and thus to joint torque and force feedback. I implemented a compliant-tendon Thelen model with active and passive force \\citep{thelen_adjustment_2003,opensim_muscle_curves_44}. In three prescribed-motion tests, it reproduced the OpenSim muscle-force traces to within \\qty{0.19}{\\newton} root-mean-square error at a \\qty{2}{\\milli\\second} time step."
+      },
+      "source": "advisor_feedback_20261201/LIVE_ANCHORS.json",
+      "score_provenance": "Codex severity classification of an actual advisor message under Ben’s rubric, not a numerical grade assigned by the advisor"
+    },
+    {
+      "id": "DEC01-C-6b0efb758c963b50dd761c4d",
+      "comment_id": "6b0efb758c963b50dd761c4d",
+      "author": "ajh26",
+      "time": "1 Dec, 8:53 am",
+      "date": "2026-12-01",
+      "file": "60-sns.tex",
+      "kind": "comment",
+      "text": "unclear how this test is performed. Perhaps if you explain above better, this might make more sense.",
+      "issue": "thelen_implementation_test",
+      "tags": [
+        "evidence_and_validation",
+        "reader_context"
+      ],
+      "original_score": -2,
+      "reason": "The force-error bound is not interpretable without identifying the imposed motion, activation conditions, reference calculation, and compared output.",
+      "anchor": {
+        "text": "In three prescribed-motion tests, it reproduced the OpenSim muscle-force traces to within \\qty{0.19}{\\newton} root-mean-square error at a \\qty{2}{\\milli\\second} time step.",
+        "context": "Passive stretch contributes to muscle force and thus to joint torque and force feedback. I implemented a compliant-tendon Thelen model with active and passive force \\citep{thelen_adjustment_2003,opensim_muscle_curves_44}. In three prescribed-motion tests, it reproduced the OpenSim muscle-force traces to within \\qty{0.19}{\\newton} root-mean-square error at a \\qty{2}{\\milli\\second} time step."
+      },
+      "source": "advisor_feedback_20261201/LIVE_ANCHORS.json",
+      "score_provenance": "Codex severity classification of an actual advisor message under Ben’s rubric, not a numerical grade assigned by the advisor"
+    },
+    {
+      "id": "DEC01-C-6b0efba3e9bb702bb2b06456",
+      "comment_id": "6b0efba3e9bb702bb2b06456",
+      "author": "ajh26",
+      "time": "1 Dec, 8:53 am",
+      "date": "2026-12-01",
+      "file": "60-sns.tex",
+      "kind": "comment",
+      "text": "One sentence paragraph.",
+      "issue": "muscle_clearance_scope",
+      "tags": [
+        "concision_and_repetition",
+        "narrative_structure"
+      ],
+      "original_score": -1,
+      "reason": "The advisor calls this a one-sentence paragraph. The exact current passage contains two sentences, so the literal sentence count differs from the comment. The subsequent message on the same thread challenges whether the experiment belongs in the dissertation; simply joining this paragraph to another would not address that concern.",
+      "anchor": {
+        "text": "Substituting",
+        "context": "Substituting those equations for the rectus femoris and the short head of biceps femoris on both legs reduced left-foot clearance below the required height during stepping with a virtual pelvic harness. Retuning motor recruitment restored clearance on both sides under the same harness settings (Appendix~\\ref{sec:app_muscle_clearance})."
+      },
+      "source": "advisor_feedback_20261201/LIVE_ANCHORS.json",
+      "score_provenance": "Codex severity classification of an actual advisor message under Ben’s rubric, not a numerical grade assigned by the advisor"
+    },
+    {
+      "id": "DEC01-C-6b0efc40b2151f514f94201e",
+      "comment_id": "6b0efc40b2151f514f94201e",
+      "author": "ajh26",
+      "time": "1 Dec, 8:56 am",
+      "date": "2026-12-01",
+      "file": "60-sns.tex",
+      "kind": "comment",
+      "text": "Also, this detail probably isn't needed. This seems like a scientific investigation, of which we have not discussed and you have not fully justified. If you want a paper about the importance of muscle models, you need to find the gap in knowledge and build experiments around it. Leave the speculation and partial tests out of the dissertation.",
+      "issue": "muscle_clearance_scope",
+      "tags": [
+        "scope_and_uncertainty",
+        "gap_and_motivation"
+      ],
+      "original_score": -3,
+      "reason": "The advisor explicitly asks to leave speculation and partial tests out, arguing that a muscle-model investigation needs a justified knowledge gap and experiments designed around it. This is a substantive scope objection, not a request to add another sentence of background.",
+      "anchor": {
+        "text": "Substituting",
+        "context": "Substituting those equations for the rectus femoris and the short head of biceps femoris on both legs reduced left-foot clearance below the required height during stepping with a virtual pelvic harness. Retuning motor recruitment restored clearance on both sides under the same harness settings (Appendix~\\ref{sec:app_muscle_clearance})."
+      },
+      "source": "advisor_feedback_20261201/LIVE_ANCHORS.json",
+      "score_provenance": "Codex severity classification of an actual advisor message under Ben’s rubric, not a numerical grade assigned by the advisor"
+    },
+    {
+      "id": "DEC01-C-6b0efb97b2151f514f941ff3",
+      "comment_id": "6b0efb97b2151f514f941ff3",
+      "author": "ajh26",
+      "time": "1 Dec, 8:53 am",
+      "date": "2026-12-01",
+      "file": "60-sns.tex",
+      "kind": "comment",
+      "text": "who required it?",
+      "issue": "muscle_clearance_scope",
+      "tags": [
+        "definitions_and_terminology",
+        "scope_and_uncertainty"
+      ],
+      "original_score": -1,
+      "reason": "\"The required height\" sounds like an external requirement, but the current passage does not identify its source or value.",
+      "anchor": {
+        "text": "required height ",
+        "context": "Substituting those equations for the rectus femoris and the short head of biceps femoris on both legs reduced left-foot clearance below the required height during stepping with a virtual pelvic harness. Retuning motor recruitment restored clearance on both sides under the same harness settings (Appendix~\\ref{sec:app_muscle_clearance})."
+      },
+      "source": "advisor_feedback_20261201/LIVE_ANCHORS.json",
+      "score_provenance": "Codex severity classification of an actual advisor message under Ben’s rubric, not a numerical grade assigned by the advisor"
+    },
+    {
+      "id": "DEC01-C-6b0efc76945fc0552a5c9e07",
+      "comment_id": "6b0efc76945fc0552a5c9e07",
+      "author": "ajh26",
+      "time": "1 Dec, 8:57 am",
+      "date": "2026-12-01",
+      "file": "60-sns.tex",
+      "kind": "comment",
+      "text": "Again, leave the pseudo science out.",
+      "issue": "stance_fit_scope",
+      "tags": [
+        "scope_and_uncertainty",
+        "gap_and_motivation"
+      ],
+      "original_score": -3,
+      "reason": "The advisor repeats the scope objection on the whole stance/kinematic fitting paragraph. The current paragraph already limits its timing agreement to an interval that includes return to standing and reports the poorer constant-drive duty fractions; those numerical qualifications do not answer why this investigation belongs in the chapter.",
+      "anchor": {
+        "text": "Matching stance time and matching joint motion posed separate tuning problems. A feedback search matched joint excursions more closely while increasing the error in ankle posture. Fitting the unshifted joint angles and each leg's stance time separately brought both stance fractions within three percentage points of the human recording over the \\qtyrange{2}{16}{\\second} interval, which included reduced walking drive and a return toward standing. During constant drive, the right and left feet were loaded for \\qty{77.5}{\\percent} and \\qty{75.4}{\\percent} of the interval. That fit increased mean joint-angle error, and the timing agreement did not persist in a longer trial. Appendix~\\ref{sec:app_ik_overlay} compares model joint angles and stance timing with a human walking recording.",
+        "context": "Matching stance time and matching joint motion posed separate tuning problems. A feedback search matched joint excursions more closely while increasing the error in ankle posture. Fitting the unshifted joint angles and each leg's stance time separately brought both stance fractions within three percentage points of the human recording over the \\qtyrange{2}{16}{\\second} interval, which included reduced walking drive and a return toward standing. During constant drive, the right and left feet were loaded for \\qty{77.5}{\\percent} and \\qty{75.4}{\\percent} of the interval. That fit increased mean joint-angle error, and the timing agreement did not persist in a longer trial. Appendix~\\ref{sec:app_ik_overlay} compares model joint angles and stance timing with a human walking recording."
+      },
+      "source": "advisor_feedback_20261201/LIVE_ANCHORS.json",
+      "score_provenance": "Codex severity classification of an actual advisor message under Ben’s rubric, not a numerical grade assigned by the advisor"
+    }
+  ],
+  "observed_total": -26,
+  "observed_count": 15,
+  "new_comments": 14,
+  "new_tracked_edits": 1,
+  "capture": "advisor_feedback_20261201/LIVE_ANCHORS.json",
+  "rubric": "-1 wording/clarification or tracked edit; -2 substantive revision; -3 factual/interpretive scope issue. Severity is classified by Codex from actual messages. No deduction is applied to Ben’s unreviewed November proposals."
+}

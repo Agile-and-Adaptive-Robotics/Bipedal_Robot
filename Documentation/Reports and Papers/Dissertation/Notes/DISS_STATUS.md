@@ -1,3 +1,23 @@
+## Latest full figure audit
+
+`Notes/revision_20261123/WORKING_DISSERTATION.pdf` is the latest 360-page working proof. All 80 active assets, 71 PDF sources, and 74 figure pages were covered; five additional crop assets and three minor layout/style issues were repaired. See `Notes/revision_20261123/FULL_FIGURE_AUDIT_REPORT.md`. Both submission PDFs and live Overleaf remain unchanged.
+
+## Latest working figure/caption proof
+
+Latest full working PDF: `Notes/revision_20261123/WORKING_DISSERTATION.pdf` (360 pages), including glossary, W2L108 correction, and approved Chapter 2 repairs. Clean connectome exports physically exclude surrounding source-article content. See `Notes/revision_20261123/CHAPTER2_REPAIR_REPORT.md` and `DOT_DISSERTATION_HANDOFF.md`. Submission PDFs and live Overleaf remain unchanged.
+
+## Current working proof with glossary
+
+The working sources now include `Final/chapters/09-glossary.tex` after the List of Figures. Full proof: `Notes/revision_20261123/WORKING_DISSERTATION_WITH_GLOSSARY.pdf` (360 pages; glossary Roman xx–xxiii). The official Friday and later 356-page submission PDFs remain preserved and unchanged; this is a separate working revision. Verification: `Notes/revision_20261123/GLOSSARY_INTEGRATION.md`.
+
+## Official Friday submission identified by Ben
+
+`C:\Users\Ben Bolen\Downloads\Bolen submission 11-21-26.pdf` is the official Friday submission (353 pages; SHA-256 `df04ca72089d7de7efde1bd2552412a64920f4eb1e6928de5f685c1f23f1f765`). It supersedes the provisional November 20 reconstruction as the comparison baseline. The later 356-page ETD revision remains a separate preserved version. See `Notes/revision_20261123/OFFICIAL_FRIDAY_VERSION_COMPARISON.md`.
+
+## Author-designated ETD submission — 23 November 2026
+
+The live Overleaf dissertation and root `Bolen_Dissertation.pdf` (356 pages; SHA-256 `d3c2eba6dd4c557bfb89ea7068adce6d4fcfd50c97a8ae524c6dc9e80e7d3bae`) are the ETD submission identified by Ben. The PDF and source snapshot are preserved under `Notes/revision_20261123/Archive/etd_submission`. Subsequent working proofs are separate; this designation does not authorize replacing the submission.
+
 ## Current manuscript
 
 The current [355-page dissertation](../Bolen_Dissertation.pdf) and [source ZIP](../Bolen_Dissertation.zip) include the connectome design scripts, Appendix C actuator configurations, and the human-model reruns. [Changes and reproducible comparisons](advisor_feedback_20261120/FSA_AND_ACTUATOR_REVISION.md) and [build checks, source hashes, and printed pages](advisor_feedback_20261120/FSA_DELIVERY.json) are available. The previous [chapter and model-figure review](advisor_feedback_20261120/REVIEW.md) and its [source changes](advisor_feedback_20261120/FOLLOWUP_CHANGES.diff) remain available.
@@ -208,3 +228,8 @@ Rebuilt local dissertation: 304 pages, no compile errors or undefined references
 ## Coupled-model reruns and graphical reflex validation, November 20, 2026
 
 The complete revised dissertation is in Final and in the root PDF and source ZIP. The 352-page local build and the live Overleaf compile were verified. The 54-route pressure-driven robotbody and four-muscle human studies, graphical knee and arm controls, figure changes, and remaining limitations are documented in [the revision record](advisor_feedback_20261120/FULL_CURRICULUM_AND_GUI.md).
+
+
+## Advisor review capture — December 1, 2026
+
+Report-only update: 14 new advisor comments and one tracked replacement captured from live Chapter 6. The unresolved review now has 76 items; all 61 prior entries and approval states are preserved because Ben has not reviewed them. New stable IDs 76–90 include full passages, proposals, evidence, and pending author decisions. Scoring adds 15 events / −26; cumulative 527 / −703 is feedback accounting, not an advisor grade. See revision_20261123/UNRESOLVED_PROPOSED_CHANGES.pdf and advisor_scoring_20261201/SCORE_UPDATE.md. Manuscript sources, figures, official submission PDFs, and live Overleaf content remain unchanged.

@@ -1,0 +1,21 @@
+{
+  "author_correction": "Ben states that he did not authorize re-enabling 19 disabled muscles.",
+  "affected_stable_ids": [
+    70,
+    71
+  ],
+  "affected_display_points": [
+    50,
+    51
+  ],
+  "withdrawn_claims": [
+    "All 19 were needed for the native-muscle command test.",
+    "This was an author-required fact."
+  ],
+  "verified_source": "Solid_Models/OpenSim/Gait2392_Robotbody/repair_robotbody_muscles.py:107–116",
+  "source_finding": "The script changes every appliesForce=false element to true. The comment assumes test-time disables; it does not demonstrate necessity or author authorization.",
+  "current_scope": "Review correction only; no model or manuscript change.",
+  "advisor_scoring_events_added": 0,
+  "investigation_owner": "ZCode, explicitly assigned by Ben",
+  "codex_scope": "Preserve the author correction and hand off; no model-effect investigation or model modification."
+}

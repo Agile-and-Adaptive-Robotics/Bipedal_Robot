@@ -1,9 +1,12 @@
+\ifdefined\pdfminorversion
+\pdfminorversion=7
+\fi
 \documentclass[double,12pt]{psutex}
 \usepackage{graphicx}
 \usepackage{rotating} % Rotation of figures/tables on a portrait page: {sidewaysfigure}, {sidewaystable} (PSU ETD: rotate the content 90 deg CCW, not the page)
 \usepackage{tablefootnote} %Packaged added to allow footnotes in the tabular environment, use \tablefootnote command
 
-\usepackage{xurl, hyperref, microtype}
+\usepackage{xurl, microtype}
 
 \hyphenation{op-tical net-works semi-conduc-tor}
 
@@ -60,6 +63,17 @@
 \usepackage[flushleft]{threeparttable}
 \usepackage{dcolumn}
 \usepackage{longtable}
+\usepackage{needspace}
+\usepackage{hyperref}
+\makeatletter
+\patchcmd{\ttl@select}{\ttl@Hy@saveanchor}{}{}{\PackageError{headinglinks}{Cannot defer heading anchor}{}}
+\patchcmd{\ttl@select}{\ttl@c{#2}{#3}{#4}}{\ttl@c{#2}{#3}{\ttl@Hy@saveanchor#4}}{}{\PackageError{headinglinks}{Cannot attach anchor to heading text}{}}
+\ifdefined\MakeLinkTarget
+  \def\ttl@Hy@refstepcounter#1{%
+    \LinkTargetOff\refstepcounter{#1}\LinkTargetOn
+    \def\ttl@Hy@saveanchor{\MakeLinkTarget{#1}}}
+\fi
+\makeatother
 \newcolumntype{L}{>{\raggedright\arraybackslash}X} % left-aligned flexible column for tabularx tables (journal-table imports)
 
 \DeclareMathOperator*{\argmin}{argmin}
@@ -177,6 +191,7 @@ David Turcic}
 \tableofcontents
 \listoftables
 \listoffigures
+\include{chapters/09-glossary}
 % \listofappendices removed 2026-09-08: it stayed blank because the class only
 % fills it under the [seploa] option, which would MOVE the appendices out of
 % the ToC. Appendices belong in the ToC per PSU ETD rules, so the list is

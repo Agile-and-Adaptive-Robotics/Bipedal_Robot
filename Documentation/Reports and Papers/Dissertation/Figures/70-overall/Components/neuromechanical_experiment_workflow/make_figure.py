@@ -101,9 +101,10 @@ stroke([(left,299),(left,314),(right,314),(right,299)])
 down_arrow(mid, 314, 332)
 
 card(4, 332, 388, 69, READOUT, "Compare each repeat with the baseline",
-     ["Align recordings at stimulus onset or the same foot-contact event.",
-      "Compare neural activity, muscle force, joint motion, and foot loads.",
-      "Identify the first signal that differs from baseline."])
+     ["Align at stimulus onset to compare contact latency.",
+      "Align at heel strike to compare gait-phase patterns.",
+      "Compare neural activity, muscle force, motion, and foot loads.",
+      "Retain event times; identify the first differing signal."])
 
 fig.savefig(CHAPTER/(NAME+".pdf"), metadata={
     "Title": "Controlled neuromechanical experiments",

@@ -1,0 +1,11 @@
+# Preserve binary artwork and deliveries; do not apply text/EOL conversion.
+*.pdf binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.zip binary
+*.fig binary
+*.mat binary
+
+# Retain the received ZCode evidence snapshots byte-for-byte.
+"Documentation/Reports and Papers/Dissertation/Notes/revision_20261123/ZCode_sources/**" -text

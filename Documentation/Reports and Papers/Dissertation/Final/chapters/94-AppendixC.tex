@@ -3,7 +3,7 @@
 
 This appendix documents the numeric geometry and compliance parameters behind the force and torque models of Chapters~\ref{ch:muscles} and~\ref{ch:torque} as they exist in the project's MATLAB code, with file names given so that any value can be traced to the code that produced it. Route and bracket coordinates are coded in meters and reported here in millimeters; stiffnesses are coded and reported in newtons per meter. The bracket reference points are interpretation choices for the 3D-printed (Onyx FDM) attachment hardware, set from CAD by me; moving a reference point changes the identified stiffness values, so the points are recorded here alongside the values they produced.
 
-\section{Static BPA Pathway Data}
+\section{Static BPA Pathway Data}\label{sec:app_static_path_data}
 
 The static BPA model routes each actuator as a straight-segment polyline through via points stored in a per-test \texttt{Location} array of dimensions $M\times3\times N$, where $N$ is the number of joint frames in the motion sweep and $M$ the number of via points; the first row in the distal link frame is marked by a cross-point index. There are no binormal or surface-frame quantities: at each frame the force direction is the normalized vector from the cross-point row to the previous row transformed into the crossing frame,
 \begin{equation}
@@ -16,7 +16,7 @@ Table~\ref{tab:app_flxpin_tests} lists the five pinned-knee flexor tests, each w
 
 Table~\ref{tab:app_extpin_route} lists the extensor pinned-knee route of test 1 at $\theta_{\mathbf{k}}=\ang{-125}$; rows 1--6 are femur-frame and row 7 is tibia-frame, and as the knee extends, rows 2--6 release onto $\mathbf{p}_{1}$ (wrap released at $\ang{+35}$). 
 
-Table~\ref{tab:app_extpin_tests} gives the constants for all nine pinned-knee extensor tests. The validation indices come from \nolinkurl{minimizeExt10mmX3_results.mat}. The retrospective predictions in Table~\ref{tab:app_gof_ext_all} use \nolinkurl{Dig_crossPredict.m}, line 46.
+Table~\ref{tab:app_extpin_tests} gives the constants for all nine pinned-knee extensor tests. The original training and validation trial assignments are given below. The retrospective predictions in Table~\ref{tab:app_gof_ext_all} use \nolinkurl{Dig_crossPredict.m}, line 46.
 
 Table~\ref{tab:app_flxpin_tests} lists pinned-knee flexor test BPA constants, read directly from \nolinkurl{FlxPinBPASet.mat} (kf(1)--kf(5)). Labels are the laboratory shorthand used in the fitting logs (\nolinkurl{minimizeFlxPin10mm_2brk.m} line 51); $l_{0}$, tendon, and pressure are the values used by the model. All tests use $\diameter$\qty{10}{\mm} BPAs; the \qty{47}{\cm} test's measured angles carry the $\ang{+5.3}$ encoder correction at load time (\nolinkurl{minimizeFlxPin.m} lines 77--80). The test was not used in the two-bracket identification, and the improved-model fit reported for it in Table~\ref{tab:app_gof} is a post hoc evaluation; of the remaining four, the adopted fit trained on kf(1) and kf(5) and used kf(2) and kf(4) for validation.
 
@@ -76,7 +76,7 @@ p7 & 42.50  & $-75.90$ & 0 \\
 \end{tabular}
 \end{table}
 
-Table~\ref{tab:app_extpin_tests} lists pinned-knee extensor test BPA constants, read directly from \nolinkurl{ExtPinBPASet.mat} (ke(1)--ke(9)). Labels are the laboratory shorthand used in the fitting logs (\nolinkurl{Dig_resultsTable.m} line 32); $l_{0}$, tendon, and pressure are the values used by the model; the shorthand rounds several lengths (e.g.\ ``\qty{42}{\cm}'' is $l_{0}=\qty{0.415}{\meter}$ and ``\qty{43}{\cm}-tendon'' is $l_{0}=\qty{0.432}{\meter}$). All tests use $\diameter$\qty{10}{\mm} BPAs. The design factors of Section~\ref{sec:improved_model} used tests \{1, 2, 5, 6, 7, 8\}: the adopted fit trained on \{5, 6, 7\} and used tests 1, 2, and 8 for validation; tests 3, 4, and 9 were not used in identification; their retrospective predictions are included in Table~\ref{tab:app_gof_ext_all}.
+Table~\ref{tab:app_extpin_tests} lists pinned-knee extensor trial BPA constants, read directly from \nolinkurl{ExtPinBPASet.mat} (ke(1)--ke(9)). Labels are the laboratory shorthand used in the fitting logs (\nolinkurl{Dig_resultsTable.m} line 32); $l_{0}$, tendon, and pressure are the values used by the model; the shorthand rounds several lengths (e.g.\ ``\qty{42}{\cm}'' is $l_{0}=\qty{0.415}{\meter}$ and ``\qty{43}{\cm}-tendon'' is $l_{0}=\qty{0.432}{\meter}$). All trials use $\diameter$\qty{10}{\mm} BPAs. The original extensor study used trials \{1, 2, 5, 6, 7, 8\}: training trials were \{5, 6, 7\}, and validation trials were \{1, 2, 8\}. Trials 3, 4, and 9 were not used in identification; their retrospective predictions are included in Table~\ref{tab:app_gof_ext_all}.
 
 \begin{table}[htbp]
 \caption{Pinned-knee extensor test constants from \nolinkurl{ExtPinBPASet.mat}. All actuators have \qty{10}{\mm} diameter; test names use laboratory shorthand.}
@@ -98,7 +98,7 @@ ke(9) & \qty{48}{\cm}          & 0.480 & 0     & 605.9 & 443.1 & not used \\
 \end{tabular}
 \end{table}
 
-The single-BPA biomimetic flexor tests in Figure~\ref{fig:FlxGrp}\textbf{(A)} and Figure~\ref{fig:FlxGrp}\textbf{(B)} use the femur-frame origin $\mathbf{p}_1=[-50.0,\,35.0,\,50.0]\,\unit{\mm}$ and tibia $\theta_1$ insertion $\mathbf{p}_2=[-12.24,\,-8.87,\,27.87]\,\unit{\mm}$. The insertion is mapped first from the tibia $\theta_1$ frame into the knee-ICR frame and then into the femur frame at each knee angle. These endpoints also seed the later two-BPA redesign, with $l_0=\qty{415}{\mm}$ and a \qty{25}{\mm} design tendon parameter. The redesigned flexor route adds a moving tibial wrap point on a standoff surface of radius \texttt{bpaRb}, with its $z$ coordinate on the projected origin--insertion line. The extensor seed route and contact-release schedule are given in Table~\ref{tab:app_ext_seed}.
+The single-BPA biomimetic flexor tests in Figure~\ref{fig:FlxGrp}\textbf{(A)} and Figure~\ref{fig:FlxGrp}\textbf{(B)} use the femur-frame origin $\mathbf{p}_1=[-50.0,\,35.0,\,50.0]\,\unit{\mm}$ and tibia $\theta_1$ insertion $\mathbf{p}_2=[-12.24,\,-8.87,\,27.87]\,\unit{\mm}$. The insertion is mapped first from the tibia $\theta_1$ frame into the knee-ICR frame and then into the femur frame at each knee angle. These endpoints also seed the later two-BPA redesign, with $l_0=\qty{415}{\mm}$ and a \qty{25}{\mm} design tendon parameter. The redesigned flexor route adds a moving tibial wrap point on a standoff surface of radius \texttt{bpaRb}, with its $z$ coordinate on the projected origin--insertion line. Table~\ref{tab:app_ext_seed} gives the extensor seed route; the contact-release angles are listed in Section~\ref{sec:app_static_path_data}.
 
 The biomimetic-knee evaluator inputs are listed in Tables~\ref{tab:app_flxbio_tests} and~\ref{tab:app_extbio_tests}. These tables report the saved model dimensions loaded by \texttt{minimizeFlx} and \texttt{minimizeExt}; the laboratory test names are nominal labels. The reduced-pressure flexor row identifies the reference model used with the separate pressure measurements.
 
@@ -148,7 +148,7 @@ Extensor 2 & 826 & 85 \\
 
 \FloatBarrier
 
-The prediction inputs are distinct from the per-actuator measurements in Table~\ref{tab:final_test_dimensions}. The flexor predictions use a shared resting length of \qty{561.49}{\mm}. The saved route tendon parameter and the effective prediction input are related by
+The prediction inputs are distinct from the per-actuator measurements in Table~\ref{tab:final_test_dimensions}. The flexor predictions use a shared resting length of \qty{561.49}{\mm} and maximum usable contraction of 0.235. The route optimization used 0.255; the final plotted prediction uses the measured contraction setting. The saved route tendon parameter and the effective prediction input are related by
 \begin{equation}
 \begin{aligned}
 l_{\mathrm{ten,model}} &= l_{\mathrm{ten,design}}-\qty{20}{\mm}=\qty{5}{\mm},\\
@@ -157,6 +157,21 @@ l_{m,\mathrm{geom}}(\theta) &= L_{\mathrm{route}}(\theta)-l_{\mathrm{ten,model}}
 \label{eq:app_flexor_tendon_inputs}
 \end{equation}
 Here $l_{\mathrm{ten,design}}=\qty{25}{\mm}$ is the route parameter and $L_{\mathrm{route}}$ is the total routed length. The geometric BPA length $l_{m,\mathrm{geom}}$ is the length before applying the design factors for offset, compliance, and wrapping. The \qty{20}{\mm} input adjustment is distinct from the \qty{21}{\mm} end-fitting length $l_{\mathrm{fitting}}$ subtracted at each end. The measured cable lengths in Table~\ref{tab:final_test_dimensions} are hardware dimensions, not replacements for this shared effective prediction input. The extensor predictions retain the shared resting length of \qty{827.74}{\mm} and approximate \qty{92.49}{\mm} tendon parameter. These original prediction inputs are retained; no new evaluation with the measured dimensions is implied.
+
+\subsection{Final-Test Torque Reduction}\label{sec:app_final_torque_reduction}
+A wrench stacks moment and force as $\mathcal{F}=[\mathbf{m}^{\mathsf T},\mathbf{f}^{\mathsf T}]^{\mathsf T}$. Let $T_{\mathrm{LC},k}=[R,\mathbf{p};\mathbf{0}^{\mathsf T},1]$ map knee-frame coordinates into the frame of the measured load-cell wrench. Its adjoint is
+\begin{equation}
+\operatorname{Ad}_{T_{\mathrm{LC},k}}=
+\begin{bmatrix}R&0\\{}[\mathbf{p}]_{\times}R&R\end{bmatrix},
+\qquad [\mathbf{p}]_{\times}\mathbf{v}=\mathbf{p}\times\mathbf{v}.
+\end{equation}
+The transpose transfers the measured wrench to the knee frame, including the moment induced by the force:
+\begin{equation}
+\mathcal{F}_k=\operatorname{Ad}_{T_{\mathrm{LC},k}}^{\mathsf T}\mathcal{F}_{\mathrm{LC}},
+\qquad M_k=\hat{\mathbf{z}}_k\cdot\mathbf{m}_k.
+\label{eq:app_final_measured_torque}
+\end{equation}
+Here $M_k$ is the measured torque about the knee's flexion--extension axis. The transform follows the knee's angle-dependent instantaneous center of rotation.
 
 \section{Joint Transformation Matrices}
 
@@ -237,7 +252,7 @@ Biomimetic flexor                   & $[X_{1},\,X_{2},\,X_{2}]$ & \nolinkurl{min
 
 The wrapping-loss term $X_{3}$ (Equations~\ref{eq:deltaL}--\ref{eq:x3}) is evaluated as $X_{3}\,R\,\lvert\Delta\theta\rvert\,\zeta^{2}$ per contact arc. On the pinned extensor the two physical contact arcs use $R_{1} = \qty{12}{\mm}$ ($\ang{27}$ to $\ang{-23}$) and $R_{2} = \qty{40}{\mm}$, with arc-length normalizers $27.75/(ang_{1} - ang_{2})$ and $92.46/(ang_{2}+\ang{120})$; on the biomimetic configurations the bend measure is $w_{\text{rap}}\lvert\theta_{\text{turn}}\rvert$ with $w_{\text{rap}} = \qty{25}{\mm}$ [Provenance: \nolinkurl{minimizeExtX3.m} lines 333--359; \nolinkurl{buildKneeFlexorRoute20mm.m} line 268; \nolinkurl{MonoPamDataExplicit_balanceX3.m} lines 489--494]. Table~\ref{tab:app_opt_bounds} records the optimizer parameterization and bounds of the adopted identification: the two-bracket flexor fit solves all three terms, and the extensor refit locks $(X_{1}, X_{2})$ to the adopted flexor-front values (the extensor front was generated with the pair fixed to the adopted values of Table~\ref{tab:AdoptedXi} and only $(X_{0}, X_{3})$ searched), enforcing a single stiffness pair across configurations.
 
-The physical design factors $X_i$ used elsewhere in this appendix correspond to $\chi_i$; the lowercase $x_i$ below are the optimizer coordinates. The initial flexor population in Table~\ref{tab:app_opt_bounds} used $X_0\in[\num{5},\num{15}]\,\unit{\mm}$, $X_1\in[\num{5e4},\num{5e5}]\,\unit{\newton\per\meter}$, and $X_2\in[\num{7e3},\num{1.5e4}]\,\unit{\newton\per\meter}$.
+The physical design factors $X_i$ used elsewhere in this appendix correspond to $\chi_i$; the lowercase $x_i$ below are the optimizer coordinates. The initial flexor population used $X_0\in[\num{5},\num{15}]\,\unit{\mm}$, $X_1\in[\num{5e4},\num{5e5}]\,\unit{\newton\per\meter}$, and $X_2\in[\num{7e3},\num{1.5e4}]\,\unit{\newton\per\meter}$.
 
 \begin{table}[htbp]
 \caption{Optimizer coordinates and equivalent bounds on the physical design factors. The numerical optimizer variables are $x_i$; length offsets $\chi_0$ are reported in millimeters, stiffnesses in \unit{\newton\per\meter}, and $\chi_3$ is dimensionless. The extensor refit fixes the stiffness pair at the adopted flexor values.}
@@ -264,7 +279,7 @@ The adopted design factors are listed in Table~\ref{tab:AdoptedXi}. The flexor u
 
 Tables~\ref{tab:app_gof} and~\ref{tab:app_gof_ext_all} report every recorded pinned-knee test with and without the adopted design factors. ``Before'' uses the characterized BPA force model with zero length offset, no wrapping loss, and rigid attachments; ``after'' uses the adopted design factors. Both predictions use the same measured angles and test inputs. RMSE and maximum absolute residual have units of N\,m, and FVU is dimensionless. The sample-size convention for FVU is given in Chapter~\ref{ch:torque}, Equation~\eqref{eq:gof_fvu}.
 
-The adopted flexor identification uses tests 1 and 5 for training and tests 2 and 4 for validation. Test 3 (\qty{47}{\cm}) was not used in identification. The extensor identification uses tests 5, 6, and 7 for training and tests 1, 2, and 8 for validation. Tests 3, 4, and 9 (\qty{42}{\cm}, \qty{42}{\cm} with tendon, and \qty{48}{\cm}) were excluded from identification. Results for unused tests are retrospective predictions, not validation results.
+The adopted flexor identification uses trials 1 and 5 for training and trials 2 and 4 for validation. Test 3 (\qty{47}{\cm}) was not used in identification. The extensor identification uses trials 5, 6, and 7 for training and trials 1, 2, and 8 for validation. Tests 3, 4, and 9 (\qty{42}{\cm}, \qty{42}{\cm} with tendon, and \qty{48}{\cm}) were excluded from identification. Results for unused trials are retrospective predictions, not validation results.
 
 \begin{table}[htbp]
 \centering\small\setlength{\tabcolsep}{3pt}
@@ -314,9 +329,9 @@ The values were evaluated with \nolinkurl{minimizeFlxPin.m} and \nolinkurl{minim
 
 \section{Redesigned Extensor Route Geometry}\label{app:route_geometry}
 
-The direct redesigned extensor route is preserved in \nolinkurl{Vas_Pam_20mm_Result_20260925.mat}; the cam-assisted route supersedes it as the design of record. Figure~\ref{fig:app_route_geometry} shows the direct route at full flexion, immediately before each contact release, and at full extension. The plotted event pose precedes the first inactive grid pose used to report each release angle in Table~\ref{tab:app_ext_seed}. All route points, including p8, are present in the saved geometry; plotting-title metadata do not define the route.
+Figure~\ref{fig:app_bone_mesh} first locates the direct route on the lower-body skeleton and enlarges the knee at \ang{0}. Figure~\ref{fig:app_route_geometry} follows it as the knee extends. The superseded direct redesigned extensor route is preserved in \nolinkurl{Vas_Pam_20mm_Result_20260925.mat}; the cam-assisted route supersedes it as the design of record. Figure~\ref{fig:app_route_geometry} shows the direct route at full flexion, immediately before each contact release, and at full extension. The plotted event pose precedes the first inactive grid pose used to report each release angle listed in Section~\ref{sec:app_static_path_data}. All route points, including p8, are present in the saved geometry; plotting-title metadata do not define the route.
 
-The optimized origin is $\mathbf p_1=[40.0,137.0,0]\,\unit{\mm}$ in the femur frame, and the insertion is $\mathbf p_{\mathrm{End}}=[34.4,-197.1,0]\,\unit{\mm}$ in the tibia frame. Resting length is \qty{827.7}{\mm}, and tendon length is \qty{36.8}{\mm}. The displayed envelopes and bend-radius checks explain the route's geometric constraints.
+The optimized origin is $\mathbf p_1=[40.0,137.0,0]\,\unit{\mm}$ in the femur frame, and the insertion is $\mathbf p_{\mathrm{End}}=[34.4,-197.1,0]\,\unit{\mm}$ in the tibia frame. Resting length is \qty{827.7}{\mm}, and tendon length is \qty{36.8}{\mm} for this direct route. The cam-route prediction uses the separate \qty{92.49}{\mm} tendon parameter described in Section~\ref{sec:app_static_path_data}. The displayed envelopes and bend-radius checks explain the route's geometric constraints.
 
 Figure~\ref{fig:app_bone_mesh} first locates the optimized route on the OpenSim lower-body bone-surface point clouds (\texttt{Open\_Sim\_Bone\_Geometry}), then enlarges the knee region at exactly zero knee angle. The femur, tibia, pelvis and hip, sacrum, lumbar spine, and foot have distinct colors. The black BPA--tendon route and gray patterned human vastus paths distinguish mechanical routing from anatomical context. The optimized route carries a total BPA-plus-tendon path length of \qty{0.784}{\m} at this pose. Animated sweeps of both redesigned routes over the full flexion range are archived with the optimization results (\texttt{Knee\_Extensor\_20mm.gif}, 2.3~MB, and \texttt{Knee\_Flexor\_20mm.gif}, 4.7~MB, in \texttt{Code/Matlab/Mesh\_Optimization/Results}).
 
@@ -332,7 +347,7 @@ Figure~\ref{fig:app_bone_mesh} first locates the optimized route on the OpenSim 
 \centering
 \includegraphics[width=\textheight]{direct_route_contact_detail.pdf}
 % ALT TEXT: see direct_route_contact_detail.alt.txt beside the figure file.
-\caption[Extensor route at contact-release poses]{Saved extensor route at eight contact-release poses, enlarged in the femur frame. Titles identify the next released contact. The proximal origin lies outside this close-up; Figure~\ref{fig:app_bone_mesh} supplies anatomical context.}
+\caption[Extensor route and contact releases]{\textbf{(A)} Direct extensor route at full flexion. \textbf{(B--G)} Poses immediately before each of six contacts releases. \textbf{(H)} Full extension. All views are enlarged in the femur frame. Titles identify the next released contact where applicable. The proximal origin lies outside this close-up; Figure~\ref{fig:app_bone_mesh} supplies anatomical context.}
 \label{fig:app_route_geometry}
 \end{sidewaysfigure}
 
@@ -374,7 +389,7 @@ where $\operatorname{dist}$ is the planar clearance between the trimmed chord an
 \mathbf{q}(\vartheta) = \mathbf{e}(\vartheta) + R_{\mathrm{BPA}}\,\hat{\mathbf{n}}(\vartheta),
 \label{eq:app_offset_curve}
 \end{equation}
-where $\mathbf{e}(\vartheta)$ traces the physical profile and $\hat{\mathbf{n}}(\vartheta)$ is its outward normal; the offset curve shares the tangent of the physical profile, its radius of curvature is $\rho(\vartheta) = \rho_{\mathrm{phys}}(\vartheta) + R_{\mathrm{BPA}}$, and the candidate contact positions themselves are seeded at tangent points of this curve. Because the envelopes are drawn at the fully inflated radius while the routed BPA is contracted at the release angles, each envelope radius may be relaxed by $\delta_c = \qty{3}{\mm}$ inside the gate, floored at the bone profile plus \qty{0.5}{\mm}; a rotation-gate opening that still fails the relaxed collision gate indicates that the seed placement, not the gate, must move.
+where $\mathbf{e}(\vartheta)$ traces the physical profile and $\hat{\mathbf{n}}(\vartheta)$ is its outward normal; the offset curve shares the tangent of the physical profile, its radius of curvature is $\rho(\vartheta) = \rho_{\mathrm{phys}}(\vartheta) + R_{\mathrm{BPA}}$, and the candidate contact positions themselves are seeded at tangent points of this curve. For the numerical release calculation, each envelope radius may be relaxed by $\delta_c = \qty{3}{\mm}$ inside the gate, floored at the bone profile plus \qty{0.5}{\mm}. This relaxation is a numerical clearance tolerance, not a measured reduction in BPA radius. A rotation-gate opening that still fails the relaxed collision gate indicates that the seed placement, not the gate, must move.
 
 At full flexion the algorithm repeatedly removes contacts for which both conditions are met, until the remaining route satisfies the starting conditions. A collinearity check can also remove an already aligned contact. Its tolerance was zero for the reported design, and every seed row in Table~\ref{tab:app_ext_seed} started active. Each subsequent pose releases at most one contact. If several qualify, the algorithm selects the one with the largest elimination margin and retests the others at the next pose. The release angle is the first grid angle at which the contact is inactive. Reading the same saved sequence in reverse gives an inferred re-engagement angle, the adjacent grid pose at which the contact is active again.
 
@@ -400,12 +415,12 @@ The restructured pass encountered a route-builder concatenation error for twelve
 
 Both the optimized cam and the adjusted design in Chapter~\ref{ch:torque} exceeded the required knee torque over the modeled range. The minimum surplus above the requirement, normalized by peak human torque ($s_{\mathrm{req}}$), decreased from $+31.30$\,\% to $+30.83$\,\% after adjustment. The minimum margin relative to the human torque at each angle ($m_h$) decreased from $+42.34$\,\% to $+39.77$\,\% (Equation~\eqref{eq:cam_summary_definitions}).
 
-Figure~\ref{fig:PulleySurfaces} compares predicted insertion-torque magnitudes at five constant pressures with the maximum-isometric OpenSim reference. The model uses two BPAs and a two-part tackle (force gain 1, travel gain 2) with actuator sizes re-solved. The five muscles retain their original test conditions, including zero ankle angle for medial gastrocnemius and evaluation at the hip for rectus femoris.
+Figure~\ref{fig:PulleySurfaces} compares predicted insertion-torque magnitudes at five constant pressures with the pose-dependent maximum-isometric OpenSim reference. The model uses two BPAs and a two-part tackle (output tension equal to one BPA\textquotesingle s force, half the pair\textquotesingle s combined input; output travel twice the common actuator stroke; Equations~\eqref{eq:reverse_pulley_ideal} and~\eqref{eq:reverse_pulley_travel}) with actuator sizes re-solved. The five muscles retain their original test conditions, including zero ankle angle for medial gastrocnemius and evaluation at the hip for rectus femoris.
 
 \begin{sidewaysfigure}[p]
 \centering
 \includegraphics[width=\textheight]{pulley_torque_isobars.pdf}
-\caption{Predicted torque at five saved pressure levels for two BPAs through a two-part tackle, with sizes re-solved. The human reference gives maximum isometric torque.}
+\caption{Predicted insertion-torque magnitudes at five saved pressure levels for two BPAs through a two-part tackle, with sizes re-solved: \textbf{(A)} soleus, \textbf{(B)} tibialis anterior, \textbf{(C)} biceps femoris short head, \textbf{(D)} medial gastrocnemius, and \textbf{(E)} rectus femoris. The human reference gives maximum isometric torque.}
 \label{fig:PulleySurfaces}
 \end{sidewaysfigure}
 

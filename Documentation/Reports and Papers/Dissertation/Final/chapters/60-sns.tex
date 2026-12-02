@@ -17,7 +17,7 @@ In the ME610 Neuromechanical Modeling course, Connor Morrow and I coupled the sp
 \textbf{(B)}\\[2pt]
 \includegraphics[width=\linewidth,height=0.19\textheight,keepaspectratio]{LI_DENG_FALL_FRAME.png}
 \end{minipage}
-\caption[Original controller-transfer experiment]{The legs of the Li--Deng model made stepping-like movements while the body was held above the ground \textbf{(A)}. The model fell over when its feet contacted the ground and it was released \textbf{(B)}.}
+\caption[Original controller-transfer experiment]{\textbf{(A)} The legs of the Li--Deng model made stepping-like movements while the body was held above the ground. \textbf{(B)} The model fell over when its feet contacted the ground and it was released.}
 \label{fig:animatlab_model_architecture}
 \end{figure}
 
@@ -67,35 +67,35 @@ Single-joint arm & Graphical reflex circuit and two nominal \qty{20}{\milli\mete
 
 MyoConverter translated the OpenSim joints and muscle paths into MJCF, the XML format MuJoCo uses to describe a mechanical model \citep{caggiano_myosuite_2022,wang_myosim_2022}. The conversion reversed two hip actions and assigned eight muscles a maximum active force of only \qty{1}{\newton}. I corrected the hip axes and restored the force scales from OpenSim.
 
-At the knee, I replaced a misplaced rectus femoris path point with one from the vastus medialis so the muscle followed the patella during extension. The path sets the moment arm, which determines the torque a given muscle force produces. Figure~\ref{fig:gait2392_human_models} shows the human model in both programs. The six foot--ground contact pairs remained active for trials with ground loading and were disabled for tests with the feet clear (Appendix~\ref{sec:app_conversion_repairs}).
+At the knee, I replaced a misplaced rectus femoris path point with one from the vastus medialis so the muscle followed the patella during extension. The path sets the moment arm, which determines the torque a given muscle force produces. Figure~\ref{fig:gait2392_human_models} shows the human model in both programs at their initial poses; the MuJoCo panel is a native rendering of the conversion at its saved default pose. The six foot--ground contact pairs remained active for trials with ground loading and were disabled for tests with the feet clear (Appendix~\ref{sec:app_conversion_repairs}).
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.80\linewidth,height=0.22\textheight,keepaspectratio]{gait2392_human_models.pdf}
-\caption[Human muscle paths in OpenSim and MuJoCo]{The Gait2392 human model in the OpenSim Viewer \textbf{(A)} and its converted representation in MuJoCo \textbf{(B)}. Both views show the muscle routes at the initial pose.}
+\includegraphics[width=0.95\linewidth,height=0.43\textheight,keepaspectratio]{gait2392_human_models.pdf}
+\caption[Human muscle paths in OpenSim and MuJoCo]{\textbf{(A)} Gait2392 human model in the OpenSim Viewer at the initial pose. \textbf{(B)} Native MuJoCo rendering of the converted human model at its saved default pose. These views orient the reader to the models; they do not display the repaired patellar path in detail.}
 \label{fig:gait2392_human_models}
 \end{figure}
 
 To isolate the effects of the muscle equations, I prescribed the joint motion and muscle activations from a reference walk. OpenSim static optimization supplied the activations and corresponding active forces \citep{opensim_static_optimization_docs}. The comparison matched joint positions and speeds and mapped the hip rotations to the same physical directions. The MuJoCo calculations used the same converted muscle paths when comparing the native and OpenSim active-force equations.
 
-The choice of muscle equations mattered most for the rectus femoris and the short head of biceps femoris. With MuJoCo's native equations, the root-mean-square errors in active force were \qty{27.8}{\newton} and \qty{39.4}{\newton}, respectively. Applying the OpenSim active-force equations to the same converted muscle paths reduced those errors to \qty{3.6}{\newton} and \qty{1.9}{\newton}, without fitting to the walking forces. This comparison gives a researcher a way to distinguish an error in muscle geometry or force calculation from a change in neural recruitment (Appendix~\ref{sec:muscle-models-compare}).
+The two largest gains in $R^2$ occurred in rectus femoris and the short head of biceps femoris (Table~\ref{tab:force-r2}). With MuJoCo's native equations, the root-mean-square errors in active force were \qty{27.8}{\newton} and \qty{39.4}{\newton}, respectively. Applying the OpenSim active-force equations to the same converted muscle paths reduced those errors to \qty{3.6}{\newton} and \qty{1.9}{\newton}, without fitting to the walking forces. This comparison gives a researcher a way to distinguish an error in muscle geometry or force calculation from a change in neural recruitment (Appendix~\ref{sec:muscle-models-compare}).
 
 Passive stretch contributes to muscle force and thus to joint torque and force feedback. I implemented a compliant-tendon Thelen model with active and passive force \citep{thelen_adjustment_2003,opensim_muscle_curves_44}. In three prescribed-motion tests, it reproduced the OpenSim muscle-force traces to within \qty{0.19}{\newton} root-mean-square error at a \qty{2}{\milli\second} time step.
 
 Substituting those equations for the rectus femoris and the short head of biceps femoris on both legs reduced left-foot clearance below the required height during stepping with a virtual pelvic harness. Retuning motor recruitment restored clearance on both sides under the same harness settings (Appendix~\ref{sec:app_muscle_clearance}).
 
-Matching stance time and matching joint motion posed separate tuning problems. A feedback search matched joint excursions more closely while increasing the error in ankle posture. Fitting the unshifted joint angles and each leg's stance time separately brought both stance fractions within three percentage points of the human recording in the short trial. That fit increased mean joint-angle error, and the timing agreement did not persist in a longer trial. Appendix~\ref{sec:app_ik_overlay} compares model joint angles and stance timing with a human walking recording.
+Matching stance time and matching joint motion posed separate tuning problems. A feedback search matched joint excursions more closely while increasing the error in ankle posture. Fitting the unshifted joint angles and each leg's stance time separately brought both stance fractions within three percentage points of the human recording over the \qtyrange{2}{16}{\second} interval, which included reduced walking drive and a return toward standing. During constant drive, the right and left feet were loaded for \qty{77.5}{\percent} and \qty{75.4}{\percent} of the interval. That fit increased mean joint-angle error, and the timing agreement did not persist in a longer trial. Appendix~\ref{sec:app_ik_overlay} compares model joint angles and stance timing with a human walking recording.
 
 \subsection{Relocating the Actuators on the Robot Counterpart}
 
-I developed \path{gait2392_robotbody.osim} by moving the Gait2392 attachments and intermediate path points to give the BPAs sufficient travel and clearance (Chapter~\ref{ch:torque}) \citep{bolen_bipedal_2019,morrow_optimization_2020}. My script mirrored the proposed right-leg routes onto the left leg before conversion. The new paths put the muscles at different lengths at the same joint angles. At some poses the original human fiber and tendon parameters could no longer balance their forces. I modified the converter to omit those poses from its fit (Appendix~\ref{sec:app_conversion_repairs}). With its feet off the ground, the model produced repeated stepping-like movements using MuJoCo's biological muscle actuators. Figure~\ref{fig:gait2392_robot_models} shows the source geometry and the mirrored model used by a Simulink controller.
+I developed \path{gait2392_robotbody.osim} by moving the Gait2392 attachments and intermediate path points to give the BPAs sufficient travel and clearance (Chapter~\ref{ch:torque}) \citep{bolen_bipedal_2019,morrow_optimization_2020}. The OpenSim source in Figure~\ref{fig:gait2392_robot_models}\textbf{(A)} has 25 modified right-side routes and retains the original human routes on the left. My preparation script mirrored those routes onto the left before conversion and re-enabled 19 previously disabled right-side muscles, including vastus medialis. The new paths put the muscles at different lengths at the same joint angles. At some poses the original human fiber and tendon parameters could no longer balance their forces. I modified the converter to omit those poses from its fit (Appendix~\ref{sec:app_conversion_repairs}). With its feet off the ground, the model produced repeated stepping-like movements using MuJoCo's biological muscle actuators. Figure~\ref{fig:gait2392_robot_models} shows the source geometry and the mirrored model used by a Simulink controller.
 
-Through the adapted blockset, one SNS-Simscape motor neuron commanded the right vastus medialis in MuJoCo. Injecting current changed its actuator force by up to \qty{0.25}{\newton} relative to the control. The command reached the intended route, and its force returned to Simulink.
+In this native-muscle bridge diagnostic, one SNS-Simscape motor neuron commanded only right vastus medialis through the adapted blockset; the other 91 actuator commands were zero. Injecting current changed its actuator force by up to \qty{0.25}{\newton} relative to the control. The command reached the intended route, and its force returned to Simulink. This test verified command delivery and force readback; it did not close a reflex loop.
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.95\linewidth,height=0.30\textheight,keepaspectratio]{gait2392_robot_models.pdf}
-\caption[Robot muscle routes in OpenSim and the SNS-Simscape interface]{The OpenSim robot counterpart with rerouted right-leg muscles \textbf{(A)}. In the coupled model \textbf{(B)}, an SNS-Simscape motor neuron commands the bilateral model through the MuJoCo block, which returns the actuator force to Simulink. The MuJoCo view shows the pose recorded \qty{25}{\milli\second} into the trial.}
+\includegraphics[width=0.95\linewidth,height=0.68\textheight,keepaspectratio]{gait2392_robot_models.pdf}
+\caption[Robot muscle routes in OpenSim and the SNS-Simscape interface]{\textbf{(A)} OpenSim source with 25 modified right-side muscle routes and original human routes on the left. \textbf{(B)} Native MuJoCo rendering of the bilaterally mirrored conversion, \qty{25}{\milli\second} into the right vastus medialis activation trial. This configuration uses native biological muscle actuators. \textbf{(C)} An SNS-Simscape motor neuron commands right vastus medialis; the MuJoCo sensor bus returns modeled muscle force to Simulink. No sensory signal returns to the neuron in this diagnostic.}
 \label{fig:gait2392_robot_models}
 \end{figure}
 
@@ -171,9 +171,9 @@ In the arm model, two \qty{20}{\milli\meter} BPAs represented the biceps and tri
 \label{fig:sns_beverage_current}
 \end{figure}
 
-\subsection{Retesting a Controller after a CAD Change}\label{sec:sns_bridge_methods}\label{sec:crossengine_results}
+\subsection{Testing the Controller Interface}\label{sec:sns_bridge_methods}\label{sec:crossengine_results}
 
-Moving an actuator attachment changes its moment arm and the length sensed by the circuit. The controller and mechanical model can be edited separately so the effects of that change can be measured at the same neural drive and applied load. Figure~\ref{fig:sns_design_fit_workflow}\textbf{(A)} shows the workflow using the same left-leg W2L motor pathways before and after a geometry change.
+Moving an actuator attachment changes its moment arm and the length sensed by the circuit. The controller and mechanical model can be edited separately so the effects of that change can be measured at the same neural drive and applied load. Figure~\ref{fig:sns_design_fit_workflow}\textbf{(A)} shows how a researcher could repeat a controller test after moving an attachment. I tested whether the interface delivered actuator commands and returned the same measurements as an independent simulation.
 
 I adapted the MathWorks blockset to reset the MuJoCo model to its saved pose and return joint and muscle measurements to SNS-Simscape. In the bridge test, Simulink supplied a muscle command every \qty{1}{\milli\second}, and the mechanical model and sensors updated every \qty{5}{\milli\second}. The separate Gait2392 controller trials used a \qty{2}{\milli\second} update for both neurons and mechanics.
 
@@ -186,7 +186,7 @@ For the W2L rhythm generator, four RG signals in a 26-neuron Simulink circuit we
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=\linewidth]{controller_retest_and_optimization.pdf}
-\caption[Controller retesting and staged parameter optimization]{\textbf{(A)} Two left-leg pathways in the W2L Simulink circuit provide an example of what the graphical editor exposes. The CAD sequence at right shows how to repeat a controller test with revised geometry. \textbf{(B)} For each neural function or physical task, I specify the target, run bounded trials, and retest the selected settings.}
+\caption[Controller retesting and staged parameter optimization]{\textbf{(A)} Two left-leg pathways in the W2L Simulink circuit provide an example of what the graphical editor exposes. The CAD sequence at right proposes how to repeat a controller test with revised geometry; the reported verification tested the interface. \textbf{(B)} For each neural function or physical task, I specify the target, run bounded trials, and retest the selected settings.}
 \label{fig:sns_design_fit_workflow}
 \end{figure}
 
@@ -229,9 +229,9 @@ A fixed-base inverted pendulum isolated the balance problem. After a push, two o
 
 A knee can flex while the opposite foot carries little weight, and a fitted motor pattern can conceal a mistimed input. The trials therefore record foot loading alongside joint motion, and PF transmission alongside motor recruitment.
 
-Each trial must finish with finite states and joints within their prescribed bounds. With the feet off the ground, the test measures joint excursion, cadence, and bilateral phase. A ground step also requires an unloaded foot to clear the ground while the opposite foot carries load for a minimum interval. The thresholds differ for W2L108 and the CAD robot (Sections~\ref{sec:app_w2l108_ground} and~\ref{sec:app_cad_supported_stance}). Recorded forces quantify assistance over the scoring interval. Vertical lift, horizontal guidance, and rotational restraint enter separately because each affects what the feet must do.
+Each trial must finish with finite states and joints within their prescribed bounds. With the feet off the ground, the test measures joint excursion, cadence, and bilateral phase. W2L108 is the 108-neuron MuJoCo adaptation of the Li--Deng walker, tested on a moving treadmill. For this model and the CAD robot, a ground step requires an unloaded foot to clear the ground while the opposite foot carries load for a minimum interval. The separate W2L pathway-removal trials assess heel-strike phase and forward displacement (Section~\ref{sec:app_w2l_perturbations}). The thresholds differ for W2L108 and the CAD robot (Sections~\ref{sec:app_w2l108_ground} and~\ref{sec:app_cad_supported_stance}). Recorded forces quantify assistance over the scoring interval. Vertical lift, horizontal guidance, and rotational restraint enter separately because each affects what the feet must do.
 
-In a pathway-removal experiment, the unaffected controller parameters, drive, harness or guide settings, and applied perturbation stay fixed. For a stimulation experiment, the driver changes the injected current at one location and repeats the trial from the same state. For the Gait2392 trials, I developed a recorder that saves the timing of neural inputs and updates alongside joint states, muscle commands, foot loads, and harness forces. A researcher can align the signals at the stimulus or foot-contact event and locate the first response that differs. The saved joint states also allow the movement to be viewed again without running the controller a second time.
+In a pathway-removal experiment, the unaffected controller parameters, drive, harness or guide settings, and applied perturbation stay fixed. For a stimulation experiment, the driver changes the injected current at one location and repeats the trial from the same state. For the Gait2392 trials, I developed a recorder that saves the timing of neural inputs and updates alongside joint states, muscle commands, foot loads, and harness forces. To measure contact latency, a researcher aligns trials at stimulus onset and compares first-loading times. Aligning at heel strike instead compares the signal patterns around that gait event while retaining the original event times. The saved joint states also allow the movement to be viewed again without running the controller a second time.
 
 \subsection{Testing Bilateral Coordination with the Feet Off the Ground}\label{sec:preliminary_sim_results}\label{sec:sns_biw2l_results}
 
@@ -242,7 +242,7 @@ Both legs made repeated stepping-like movements with the same fitted weights (Fi
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=14cm]{biw2lvar_air_aligned_authoritative.pdf}
-\caption[BiW2Lvar+ coordination with sensory feedback and the feet off the ground]{Bilateral flexor RG voltage \textbf{(A)}, right knee-extensor and knee-flexor MN voltages \textbf{(B)}, knee angles \textbf{(C)}, and forces from the pelvic spring and separate lift channel \textbf{(D)} share the same \qtyrange{7}{11}{\second} interval. Flexion is negative, and voltages are relative to rest. The spring supported the body, frontal guidance remained active, and the lift channel and both feet recorded zero force. Ground contact was disabled.}
+\caption[BiW2Lvar+ coordination in air]{\textbf{(A)} Bilateral flexor RG voltage, \textbf{(B)} right knee-extensor and knee-flexor MN voltages, \textbf{(C)} knee angles, and \textbf{(D)} forces from the pelvic spring and separate lift channel share the same \qtyrange{7}{11}{\second} interval. Flexion is negative, and voltages are relative to rest. The spring supported the body, frontal guidance remained active, and the lift channel and both feet recorded zero force. Ground contact was disabled.}
 \label{fig:sns_biw2l_air}
 \end{figure}
 
@@ -256,22 +256,22 @@ New timing circuits used RG events to start and stop the bursts. They reproduced
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=\textwidth]{syn6_suspended_kinematics.pdf}
-\caption[Joint motion of syn6 with the feet off the ground]{Hip, knee, and ankle angles over seven cycles and their mean. The walking references are recorded OpenSim Subject01 kinematics and walking at \qty{1.25}{\meter\per\second} simulated by \citet{ong_predicting_2019}. Both legs share phase zero at maximum right-knee flexion. The bars identify stance and swing for the walking references. The model's feet carried no load. Knee flexion is negative.}
+\caption[Joint motion of syn6 with the feet off the ground]{Hip, knee, and ankle angles over seven cycles and their mean. The walking references are recorded OpenSim Subject01 kinematics and walking at \qty{1.25}{\meter\per\second} simulated by \citet{ong_predicting_2019}. Both legs share phase zero at maximum right-knee flexion. Dark gray and orange bar segments mark reference stance; pale gray segments mark swing. Pale blue traces show individual model cycles, and the blue curve is their mean. The model's feet carried no load. Knee flexion is negative.}
 \label{fig:sns_syn6_overlay}
 \end{figure}
 
 \subsection{Contact Feedback and Locomotion}\label{sec:sns_feedback_test}\label{sec:sns_ground_results}
 
-On level ground with a virtual pelvic harness, W2L heel strikes occurred about halfway through the opposite foot's cycle. Removing Ib force feedback alone preserved that alternation. Removing heel and toe contact feedback together with pooled extensor-force inputs and their associated spinal connections disrupted it, although the walker still moved forward (Figure~\ref{fig:sns_ablation_pair}). The drive, harness settings, and forward push stayed the same, isolating the effect of the removed group. Forward distance alone would have missed it. Further deletions could distinguish the individual pathways (Appendix~\ref{sec:app_w2l_perturbations}).
+On level ground with a virtual pelvic harness, W2L heel strikes occurred about halfway through the opposite foot's cycle. Removing Ib force feedback alone preserved median heel-strike phase near half a cycle. Removing heel and toe contact feedback together with pooled extensor-force inputs and their associated spinal connections shifted that median phase to 0.223 cycles, although the walker still moved forward (Figure~\ref{fig:sns_ablation_pair}). The drive, harness settings, and forward push stayed the same, isolating the effect of the removed group. Forward distance alone would have missed it. Further deletions could distinguish the individual pathways (Appendix~\ref{sec:app_w2l_perturbations}).
 
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=\textwidth,height=0.74\textheight,keepaspectratio]{w2l_feedback_short.pdf}
-\caption[W2L sensory-pathway removal]{RG voltages, joint angles, and heel normal forces over \qtyrange{12}{15}{\second} with sensory pathways intact (left column) and after their specified combined removal (right), with the same neural drive, virtual-harness settings, and forward push. The joints continued to flex and extend in both conditions. Bilateral contact phase was calculated over $4.5\leq t<30$\,s.}
+\caption[W2L sensory-pathway removal]{RG voltages, joint angles, and heel normal forces over \qtyrange{12}{15}{\second} with sensory pathways intact (left column) and after their specified combined removal (right), with the same neural drive, virtual-harness settings, and forward push. The joints continued to flex and extend in both conditions. Over the scoring interval $4.5\leq t<30$\,s, median left-strike phase within a right cycle was 0.498 intact, 0.494 after Ib-only removal (not plotted), and 0.223 after the combined removal. The illustrated interval is a short excerpt.}
 \label{fig:sns_ablation_pair}
 \end{figure}
 
-On a moving treadmill, the W2L108 walker alternately unloaded and cleared each foot while passive rails and guides carried part of its weight. Tuning for a self-supported waddle slowed the leg cycle to about \qty{2.1}{\second} and preserved alternation. Each foot carried weight for more of the trial while the apparatus supplied less lift. The swings remained too long and the time with both feet loaded fell short of the target. Shorter swings and continued extensor recruitment until the leading foot accepts weight are the next targets (Appendix~\ref{sec:app_w2l108_ground}).
+On a moving treadmill, the W2L108 walker alternately unloaded and cleared each foot while passive rails and guides carried part of its weight. Tuning for a waddle with more weight carried by the legs slowed the leg cycle to about \qty{2.1}{\second} and preserved alternation. Each foot carried weight for more of the trial while the apparatus supplied less lift. The swings remained too long and the time with both feet loaded fell short of the target. Shorter swings and continued extensor recruitment until the leading foot accepts weight are the next targets (Appendix~\ref{sec:app_w2l108_ground}).
 
 On the Gait2392 robot counterpart, the neural circuit drove all 54 pneumatic actuator routes during a \qty{16}{\second} ground trial. With the virtual pelvic harness carrying \qty{50.5}{\percent} of body weight, each foot accepted load while the opposite foot cleared the ground. The right foot cleared five times and the left six times. Those counts held when the initial posture, integration time step, and foot contact stiffness were each changed. The knees remained deeply flexed, at about \qtyrange{100}{118}{\degree}, and the fore--aft position of the center of mass changed by only about \qty{1.1}{\centi\meter}. These pressure-driven trials demonstrate alternating load transfer in a crouched posture with pelvic assistance (Appendix~\ref{sec:app_robotbody_pressure}).
 
@@ -281,8 +281,8 @@ The CAD model alternately cleared and loaded each foot while its harness carried
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=\textwidth,height=0.48\textheight,keepaspectratio]{cad_supported.png}
-\caption[CAD robot stepping with a virtual pelvic harness]{Views of the CAD robot at \qty{22.9}{\second}. Neural timing and torque-based recruitment drove 54 tensile actuators. During \qtyrange{16}{28}{\second}, the virtual harness carried \qty{77.5}{\percent} of body weight and restrained lateral displacement and rotation.}
+\includegraphics[width=\textwidth,height=0.48\textheight,keepaspectratio]{cad_supported.pdf}
+\caption[CAD robot stepping with a virtual pelvic harness]{CAD robot at \qty{22.9}{\second}: \textbf{(A)} sagittal view and \textbf{(B)} oblique view. Neural timing and torque-based recruitment drove 54 tensile actuators. During \qtyrange{16}{28}{\second}, the virtual harness carried \qty{77.5}{\percent} of body weight and restrained lateral displacement and rotation.}
 \label{fig:ah001_supported_control}
 \end{figure}
 
@@ -316,13 +316,13 @@ Reproducing a neural circuit under prescribed inputs is a first test of transfer
 
 A transfer test therefore needs measurements on both sides of a connection. All three W2L conditions produced forward motion, yet only the combined sensory deletion disrupted heel-strike phase. In syn6, acceptable motor recruitment concealed a PF channel that stayed active throughout the cycle. Measuring contact in W2L and transmitted synaptic activity in syn6 revealed which behavior the combined output concealed.
 
+Transferring a controller also changes how recruitment produces joint torque when the new body uses a different actuator model. In the biological knee, an increase in extensor drive and a decrease in flexor drive change muscle force through contracting fibers and elastic tendons. In the pneumatic arm, the measured relation between pressure, length, and force determines how far the elbow yields under the growing load. On the CAD robot, ideal tensile actuators quantify the force each route must transmit for foot clearance and load transfer. A pneumatic design must supply that force at the lengths and pressures reached during movement.
+
 \subsection{Distinguishing Neural Drive from Mechanical Support}
 
 The Gait2392 model continued stepping in place when its supplementary left and right drive reached zero. Its shared descending input and pelvic harness remained active. In a separate W2L experiment, the robot model progressed with reduced supplementary drive while its harness still supported it (Appendix~\ref{sec:sns_controller_comparison}). Lowering neural drive and reducing mechanical assistance test different requirements for stepping.
 
 The support determines what coordination a trial can establish. With the feet held clear, the model can alternate its legs without supporting its weight. The W2L pathway trials tested contact timing under pelvic support. On the treadmill, passive rails carried part of the W2L108 model's weight. The CAD model transferred load between its feet while the harness supplied lift and steadied the pelvis. Unaided walking remains unestablished across these models.
-
-The muscle model determines how a change in recruitment reaches the joint. In the biological knee, an increase in extensor drive and a decrease in flexor drive change muscle force through contracting fibers and elastic tendons. In the pneumatic arm, the measured relation between pressure, length, and force determines how far the elbow yields under the growing load. On the CAD robot, ideal tensile actuators quantify the force each route must transmit for foot clearance and load transfer. A pneumatic design must supply that force at the lengths and pressures reached during movement.
 
 \section{Conclusion}
 

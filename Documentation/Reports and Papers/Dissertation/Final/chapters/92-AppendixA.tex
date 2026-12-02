@@ -155,8 +155,7 @@ At fixed total path length, series elasticity allows the tendon to lengthen as a
 \subsection{OpenSim Moment Arms and Human Torque Targets}
 \label{sec:app_opensim_targets}
 
-For each Gait2392 muscle, the signed tendon-excursion moment arm about the knee is
-$r_k(\theta_k)=-\partial l_{\mathrm{MT}}/\partial\theta_k$, in meters, with the knee angle in radians and the other independent coordinates fixed.
+The effective moment arm about the knee is the generalized knee torque per unit tendon tension, in meters. Under workless path constraints, it also equals the signed tendon-excursion derivative $r_k(\theta_k)=-\partial l_{\mathrm{MT}}/\partial\theta_k$, with the knee angle in radians and other independent coordinates fixed \citep{sherman_what_2013}. Prescribed moving path points need not satisfy that condition.
 Positive tension acting through a positive moment arm produces torque in the positive knee-coordinate direction.
 The reference torque in Section~\ref{sec:optimization} is $\tau_{k,\mathrm{ref}}(\theta_k)=r_k(\theta_k)F_{\mathrm{iso}}(\theta_k)$, in newton meters, where $F_{\mathrm{iso}}$ denotes the muscle's isometric tensile force at that pose.
 The archived \nolinkurl{OpenSim_Vasti_MomentArm.txt} and \nolinkurl{OpenSim_Bifem_MomentArm.txt} contain the moment arms.

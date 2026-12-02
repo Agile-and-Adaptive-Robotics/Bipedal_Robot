@@ -1,0 +1,1323 @@
+[
+  {
+    "review_id": 50,
+    "title": "Name the earlier simulation program",
+    "comment_id": "6b05d77e8c963b50dd7444f4",
+    "advisor_event_id": "NOV24-C-6b05d77e8c963b50dd7444f4",
+    "advisor_text": "unclear",
+    "author": "ajh26",
+    "time": "24 Nov, 10:29 am",
+    "source_file": "D:\\Github\\Bipedal_Robot\\Documentation\\Reports and Papers\\Dissertation\\Final\\chapters\\60-sns.tex",
+    "source_line": 4,
+    "working_printed_pages": [
+      "134"
+    ],
+    "original_text": "The robot's joint geometry and artificial muscle routes determine how a neural controller moves its body and what sensory feedback it receives. Testing that interaction requires models of the robot's mechanics and a human musculoskeletal model for comparison. With the software we initially used, slow simulations and manual tuning made a systematic search for controller settings impractical. I developed tools to construct circuits graphically, couple them to these mechanical models, and automate tuning. A researcher can change a sensory connection or an actuator attachment, repeat the trial under the same conditions, and measure the effect on muscle force and joint motion.",
+    "codex_proposal": "Replace \"With the software we initially used\" with \"In the initial AnimatLab implementation\". Keep the remainder of that sentence. This identifies the implementation discussed in the next section without adding another explanation of the pipeline.",
+    "zcode_proposal": null,
+    "approval_state": "Awaiting Ben’s approval; proposed wording has not been applied. This advisor comment remains open in Overleaf.",
+    "problem": "The opening identifies an earlier software limitation without naming the program. The advisor cannot identify which implementation was slow.",
+    "historical_examples": [
+      {
+        "id": "AD-T3",
+        "date": "2026-11-17",
+        "issue": "interface",
+        "tags": [
+          "mechanism",
+          "definitions_and_terminology"
+        ],
+        "cosine": 0.1494
+      },
+      {
+        "id": "NOV20-12",
+        "date": "2026-11-20",
+        "issue": "review_concision_and_repetition",
+        "tags": [
+          "concision_and_repetition"
+        ],
+        "cosine": 0.1418
+      },
+      {
+        "id": "INTRO-T14",
+        "date": "2026-11-18",
+        "issue": "intro_torque_prediction",
+        "tags": [
+          "evidence_and_validation",
+          "mechanism"
+        ],
+        "cosine": 0.1405
+      }
+    ],
+    "reader_question": "Which implementation required slow simulation and manual tuning?",
+    "observed_deduction": -1
+  },
+  {
+    "review_id": 51,
+    "title": "Identify the circuits as neural models",
+    "comment_id": "6b05d798fcef1eea59c57834",
+    "advisor_event_id": "NOV24-C-6b05d798fcef1eea59c57834",
+    "advisor_text": "neural models?",
+    "author": "ajh26",
+    "time": "24 Nov, 10:29 am",
+    "source_file": "D:\\Github\\Bipedal_Robot\\Documentation\\Reports and Papers\\Dissertation\\Final\\chapters\\60-sns.tex",
+    "source_line": 4,
+    "working_printed_pages": [
+      "134"
+    ],
+    "original_text": "The robot's joint geometry and artificial muscle routes determine how a neural controller moves its body and what sensory feedback it receives. Testing that interaction requires models of the robot's mechanics and a human musculoskeletal model for comparison. With the software we initially used, slow simulations and manual tuning made a systematic search for controller settings impractical. I developed tools to construct circuits graphically, couple them to these mechanical models, and automate tuning. A researcher can change a sensory connection or an actuator attachment, repeat the trial under the same conditions, and measure the effect on muscle force and joint motion.",
+    "codex_proposal": "Replace \"tools to construct circuits graphically\" with \"tools to construct neural circuits graphically\". Do not introduce a new controller family or change the claimed contribution.",
+    "zcode_proposal": null,
+    "approval_state": "Awaiting Ben’s approval; proposed wording has not been applied. This advisor comment remains open in Overleaf.",
+    "problem": "The word \"circuits\" does not tell this reader whether the author means neural models, electronic circuits, or software diagrams.",
+    "historical_examples": [
+      {
+        "id": "AD-T3",
+        "date": "2026-11-17",
+        "issue": "interface",
+        "tags": [
+          "mechanism",
+          "definitions_and_terminology"
+        ],
+        "cosine": 0.1494
+      },
+      {
+        "id": "NOV20-12",
+        "date": "2026-11-20",
+        "issue": "review_concision_and_repetition",
+        "tags": [
+          "concision_and_repetition"
+        ],
+        "cosine": 0.1418
+      },
+      {
+        "id": "INTRO-T14",
+        "date": "2026-11-18",
+        "issue": "intro_torque_prediction",
+        "tags": [
+          "evidence_and_validation",
+          "mechanism"
+        ],
+        "cosine": 0.1405
+      }
+    ],
+    "reader_question": "What kind of circuit do these tools construct?",
+    "observed_deduction": -1
+  },
+  {
+    "review_id": 52,
+    "title": "Move the isolated RG/PF description beside its introduction",
+    "comment_id": "6b05d7f92a433d83988198a5",
+    "advisor_event_id": "NOV24-C-6b05d7f92a433d83988198a5",
+    "advisor_text": "Non seq. this paragraph probably just raises questions.",
+    "author": "ajh26",
+    "time": "24 Nov, 10:31 am",
+    "source_file": "D:\\Github\\Bipedal_Robot\\Documentation\\Reports and Papers\\Dissertation\\Final\\chapters\\60-sns.tex",
+    "source_line": 24,
+    "working_printed_pages": [
+      "134"
+    ],
+    "original_text": "A shared rhythm generator (RG) set the timing for both legs, and the pattern-formation (PF) layer distributed that rhythm to motor neurons on each side. Opposing muscles acted at the hip, knee, and ankle, and the toe joint moved passively.",
+    "codex_proposal": "Move the existing two sentences beginning \"A shared rhythm generator (RG)\" into the first AnimatLab paragraph, immediately after the sentence naming the Li and Deng sources. Retain both sentences and their scientific content; then describe hand tuning, suspended motion, and the fall together. This is a relocation, not a new mechanistic claim.",
+    "zcode_proposal": null,
+    "approval_state": "Awaiting Ben’s approval; proposed wording has not been applied. This advisor comment remains open in Overleaf.",
+    "problem": "The standalone description of the rhythm generator, pattern-formation layer, muscles, and passive toe arrives after the figure without explaining how it advances the failed-transfer experiment.",
+    "historical_examples": [
+      {
+        "id": "OCT-C-6adb9e2ae78e0c132e6f0884",
+        "date": "2026-10-23",
+        "issue": "OCT-I-6adb9e2ae78e0c132e6f0884",
+        "tags": [
+          "definitions_and_terminology"
+        ],
+        "cosine": 0.2981
+      },
+      {
+        "id": "OCT-C-6adb9e42dd1a807d276c01ab",
+        "date": "2026-10-23",
+        "issue": "OCT-I-6adb9e42dd1a807d276c01ab",
+        "tags": [
+          "contribution_and_credit"
+        ],
+        "cosine": 0.294
+      },
+      {
+        "id": "OCT-T-371e671eb4ba34ac",
+        "date": "2026-10-23",
+        "issue": "OCT-I-371e671eb4ba34ac",
+        "tags": [
+          "contribution_and_credit",
+          "reader_context"
+        ],
+        "cosine": 0.2729
+      }
+    ],
+    "reader_question": "What was coupled in the original experiment, and what happened when it was released?",
+    "observed_deduction": -2
+  },
+  {
+    "review_id": 53,
+    "title": "Remove an untested causal list from the fall transition",
+    "comment_id": "6b05d80c2a433d83988198a9",
+    "advisor_event_id": "NOV24-C-6b05d80c2a433d83988198a9",
+    "advisor_text": "huh?",
+    "author": "ajh26",
+    "time": "24 Nov, 10:31 am",
+    "source_file": "D:\\Github\\Bipedal_Robot\\Documentation\\Reports and Papers\\Dissertation\\Final\\chapters\\60-sns.tex",
+    "source_line": 26,
+    "working_printed_pages": [
+      "135"
+    ],
+    "original_text": "A late extensor command, insufficient muscle force, or a small moment arm could each contribute to the fall. Moving a muscle attachment can change both the moment arm and the muscle stretch sensed by the circuit. Distinguishing these effects requires changing one part of the model and recording neural commands, muscle force, joint motion, and sensory feedback on the same clock.",
+    "codex_proposal": "Replace the entire paragraph beginning \"A late extensor command\" with: \"The fall did not identify whether neural recruitment or the mechanical model limited the movement. To distinguish them, I needed to vary neural connections and actuator geometry separately while recording the resulting forces and motion.\" This replaces speculation with the question motivating the next section. Use this single replacement for review items 53–55, rather than applying three overlapping edits.",
+    "zcode_proposal": null,
+    "approval_state": "Awaiting Ben’s approval; proposed wording has not been applied. This advisor comment remains open in Overleaf.",
+    "problem": "The phrase \"A late extensor command\" introduces a possible cause of the fall without showing that timing was measured or that it caused this failure. The surrounding paragraph lists other possible causes in the same way.",
+    "historical_examples": [
+      {
+        "id": "NOV20-12",
+        "date": "2026-11-20",
+        "issue": "review_concision_and_repetition",
+        "tags": [
+          "concision_and_repetition"
+        ],
+        "cosine": 0.6676
+      },
+      {
+        "id": "NOV20-16",
+        "date": "2026-11-20",
+        "issue": "review_evidence_and_validation",
+        "tags": [
+          "evidence_and_validation"
+        ],
+        "cosine": 0.1318
+      },
+      {
+        "id": "NOV20-38",
+        "date": "2026-11-20",
+        "issue": "review_reader_context",
+        "tags": [
+          "reader_context"
+        ],
+        "cosine": 0.107
+      }
+    ],
+    "reader_question": "What did the failed experiment establish, and what remained unknown?",
+    "observed_deduction": -2
+  },
+  {
+    "review_id": 54,
+    "title": "Repair the awkward causal sentence without retaining the speculation",
+    "comment_id": "6b05d82216530b6df2d136a4",
+    "advisor_event_id": "NOV24-C-6b05d82216530b6df2d136a4",
+    "advisor_text": "awkward",
+    "author": "ajh26",
+    "time": "24 Nov, 10:32 am",
+    "source_file": "D:\\Github\\Bipedal_Robot\\Documentation\\Reports and Papers\\Dissertation\\Final\\chapters\\60-sns.tex",
+    "source_line": 26,
+    "working_printed_pages": [
+      "135"
+    ],
+    "original_text": "A late extensor command, insufficient muscle force, or a small moment arm could each contribute to the fall. Moving a muscle attachment can change both the moment arm and the muscle stretch sensed by the circuit. Distinguishing these effects requires changing one part of the model and recording neural commands, muscle force, joint motion, and sensory feedback on the same clock.",
+    "codex_proposal": "Use the complete two-sentence replacement in review item 53. If the causal list is retained by author choice, the smaller wording repair is \"Each could have contributed to the fall,\" but that still needs evidence or explicit hypothetical framing. Codex recommends the item 53 replacement.",
+    "zcode_proposal": null,
+    "approval_state": "Awaiting Ben’s approval; proposed wording has not been applied. This advisor comment remains open in Overleaf.",
+    "problem": "The advisor marks \"could each contribute to the fall\" as awkward. Merely changing the word order would leave the unsupported causal list in place.",
+    "historical_examples": [
+      {
+        "id": "NOV20-12",
+        "date": "2026-11-20",
+        "issue": "review_concision_and_repetition",
+        "tags": [
+          "concision_and_repetition"
+        ],
+        "cosine": 0.6676
+      },
+      {
+        "id": "NOV20-16",
+        "date": "2026-11-20",
+        "issue": "review_evidence_and_validation",
+        "tags": [
+          "evidence_and_validation"
+        ],
+        "cosine": 0.1318
+      },
+      {
+        "id": "NOV20-38",
+        "date": "2026-11-20",
+        "issue": "review_reader_context",
+        "tags": [
+          "reader_context"
+        ],
+        "cosine": 0.107
+      }
+    ],
+    "reader_question": "Does the transition identify a demonstrated cause or an unresolved research question?",
+    "observed_deduction": -1
+  },
+  {
+    "review_id": 55,
+    "title": "Replace the unexplained common-clock phrase",
+    "comment_id": "6b05d83af6d52f777e6380f5",
+    "advisor_event_id": "NOV24-C-6b05d83af6d52f777e6380f5",
+    "advisor_text": "huh?",
+    "author": "ajh26",
+    "time": "24 Nov, 10:32 am",
+    "source_file": "D:\\Github\\Bipedal_Robot\\Documentation\\Reports and Papers\\Dissertation\\Final\\chapters\\60-sns.tex",
+    "source_line": 26,
+    "working_printed_pages": [
+      "135"
+    ],
+    "original_text": "A late extensor command, insufficient muscle force, or a small moment arm could each contribute to the fall. Moving a muscle attachment can change both the moment arm and the muscle stretch sensed by the circuit. Distinguishing these effects requires changing one part of the model and recording neural commands, muscle force, joint motion, and sensory feedback on the same clock.",
+    "codex_proposal": "Use the item 53 replacement, which says \"while recording the resulting forces and motion.\" Keep synchronization details with the actual interface methods where the time step and exchanged signals are defined. Do not add a new performance or synchronization claim to this transition.",
+    "zcode_proposal": null,
+    "approval_state": "Awaiting Ben’s approval; proposed wording has not been applied. This advisor comment remains open in Overleaf.",
+    "problem": "\"On the same clock\" can refer to solver synchronization, logging timestamps, or simultaneous physiological measurement. None is defined here.",
+    "historical_examples": [
+      {
+        "id": "NOV20-12",
+        "date": "2026-11-20",
+        "issue": "review_concision_and_repetition",
+        "tags": [
+          "concision_and_repetition"
+        ],
+        "cosine": 0.6676
+      },
+      {
+        "id": "NOV20-16",
+        "date": "2026-11-20",
+        "issue": "review_evidence_and_validation",
+        "tags": [
+          "evidence_and_validation"
+        ],
+        "cosine": 0.1318
+      },
+      {
+        "id": "NOV20-38",
+        "date": "2026-11-20",
+        "issue": "review_reader_context",
+        "tags": [
+          "reader_context"
+        ],
+        "cosine": 0.107
+      }
+    ],
+    "reader_question": "What measurements are needed to compare neural and mechanical changes?",
+    "observed_deduction": -1
+  },
+  {
+    "review_id": 56,
+    "title": "Lead the coupled-model section with the models and their purpose",
+    "comment_id": "6b075873b2151f514f92a677",
+    "advisor_event_id": "NOV25-C-6b075873b2151f514f92a677",
+    "advisor_text": "You should start this off with saying what models were developed and why. It is difficult to wade through this text to figure this out. The Table gives a nice overview, but that comes after quite a number of paragraphs that don't have context. \n\nIn this chapter, I detail the development of  7 neuromechanical models, 5 of which are whole leg models and 2 that are single joint models. These models can be used to test how different assumptions and modeling choices can alter the behavior of systems with similar underlying neural control. These models are as follows:",
+    "author": "ajh26",
+    "time": "25 Nov, 1:51 pm",
+    "source_file": "D:\\Github\\Bipedal_Robot\\Documentation\\Reports and Papers\\Dissertation\\Final\\chapters\\60-sns.tex",
+    "source_line": 28,
+    "working_printed_pages": [
+      "135"
+    ],
+    "original_text": "\\section{Moving the Neural and Mechanical Models into MuJoCo}\\label{sec:preliminary_sim_methods}\\label{sec:sns_existing_tools}\\label{sec:sns_gait_comparison_main}",
+    "codex_proposal": "After the renamed section heading in item 57, insert: \"This chapter uses seven neuromechanical model configurations to examine how neural control, muscle equations, and robot geometry affect movement. Five use legged bodies, and two isolate a single joint (Table~\\ref{tab:sns_model_configurations}).\" Move the existing overview table immediately after these sentences and before the software/interface paragraphs. Keep the AnimatLab failure in the preceding section. The seven are configurations in the table, not seven independently validated robot designs. Revise the table purposes as proposed in item 64. This coordinated reordering addresses items 56, 61, and 64 without three separate introductions.",
+    "zcode_proposal": null,
+    "approval_state": "Awaiting Ben’s approval; proposed wording has not been applied. This advisor comment remains open in Overleaf.",
+    "problem": "The advisor says the section provides several paragraphs of technical detail before readers know which models were developed or why. The comment supplies a proposed seven-model overview and asks that it precede the details.",
+    "historical_examples": [
+      {
+        "id": "OCT-C-6adba755e5979f005bd4caa0",
+        "date": "2026-10-23",
+        "issue": "OCT-I-MODEL-CONVERSION-CHECKS-1023",
+        "tags": [
+          "reader_context"
+        ],
+        "cosine": 0.1358
+      },
+      {
+        "id": "OCT-T-d62f396937043d80",
+        "date": "2026-10-23",
+        "issue": "OCT-I-d62f396937043d80",
+        "tags": [
+          "sources_and_citations",
+          "definitions_and_terminology"
+        ],
+        "cosine": 0.1078
+      },
+      {
+        "id": "AD-T3",
+        "date": "2026-11-17",
+        "issue": "interface",
+        "tags": [
+          "mechanism",
+          "definitions_and_terminology"
+        ],
+        "cosine": 0.0773
+      }
+    ],
+    "reader_question": "Which model configurations are used, and why does this chapter need more than one?",
+    "observed_deduction": -2
+  },
+  {
+    "review_id": 57,
+    "title": "Correct the section heading about where the neural model runs",
+    "comment_id": "6b0750798c963b50dd749c3e",
+    "advisor_event_id": "NOV25-C-6b0750798c963b50dd749c3e",
+    "advisor_text": "There neural model is not in MuJoCo",
+    "author": "ajh26",
+    "time": "25 Nov, 1:17 pm",
+    "source_file": "D:\\Github\\Bipedal_Robot\\Documentation\\Reports and Papers\\Dissertation\\Final\\chapters\\60-sns.tex",
+    "source_line": 28,
+    "working_printed_pages": [
+      "135"
+    ],
+    "original_text": "\\section{Moving the Neural and Mechanical Models into MuJoCo}\\label{sec:preliminary_sim_methods}\\label{sec:sns_existing_tools}\\label{sec:sns_gait_comparison_main}",
+    "codex_proposal": "Replace only the heading text with \"Coupling Neural Controllers to Mechanical Models\". Preserve all three existing \\label commands. Keep the paragraph explaining that SNS-Toolbox advances the neural model and MuJoCo advances the mechanics; do not describe the SNS equations as executing in MuJoCo.",
+    "zcode_proposal": null,
+    "approval_state": "Awaiting Ben’s approval; proposed wording has not been applied. This advisor comment remains open in Overleaf.",
+    "problem": "The heading says both neural and mechanical models move into MuJoCo, whereas the immediately following paragraph places the neural equations in SNS-Toolbox. The advisor explicitly identifies that factual distinction.",
+    "historical_examples": [
+      {
+        "id": "OCT-C-6adba755e5979f005bd4caa0",
+        "date": "2026-10-23",
+        "issue": "OCT-I-MODEL-CONVERSION-CHECKS-1023",
+        "tags": [
+          "reader_context"
+        ],
+        "cosine": 0.1358
+      },
+      {
+        "id": "OCT-T-d62f396937043d80",
+        "date": "2026-10-23",
+        "issue": "OCT-I-d62f396937043d80",
+        "tags": [
+          "sources_and_citations",
+          "definitions_and_terminology"
+        ],
+        "cosine": 0.1078
+      },
+      {
+        "id": "AD-T3",
+        "date": "2026-11-17",
+        "issue": "interface",
+        "tags": [
+          "mechanism",
+          "definitions_and_terminology"
+        ],
+        "cosine": 0.0773
+      }
+    ],
+    "reader_question": "Which program calculates neural activity, and which calculates body motion?",
+    "observed_deduction": -3
+  },
+  {
+    "review_id": 58,
+    "title": "State why MuJoCo and SNS-Toolbox were coupled",
+    "comment_id": "6b05d86ff6d52f777e638106",
+    "advisor_event_id": "NOV24-C-6b05d86ff6d52f777e638106",
+    "advisor_text": "It would be good to start this sentence with a goal/reason. 'In order to...'",
+    "author": "ajh26",
+    "time": "24 Nov, 10:33 am",
+    "source_file": "D:\\Github\\Bipedal_Robot\\Documentation\\Reports and Papers\\Dissertation\\Final\\chapters\\60-sns.tex",
+    "source_line": 30,
+    "working_printed_pages": [
+      "135"
+    ],
+    "original_text": "I coupled MuJoCo, a physics engine that calculates joint motion and contact forces \\citep{todorov_mujoco_2012}, with SNS-Toolbox, a Python simulator for the neurons and synapses of a synthetic nervous system (SNS) \\citep{nourse_sns_2023}. The controller sends motor commands to the mechanical model. The resulting muscle forces move the joints, and changes in muscle length, force, and foot contact return to the controller as sensory signals. A researcher can change a pathway and repeat the trial with the same body, neural drive, and mechanical restraints.",
+    "codex_proposal": "Replace \"I coupled MuJoCo\" with \"To vary neural control and body mechanics separately, I coupled MuJoCo\". Retain the definitions, citations, and signal exchange in the existing paragraph. Coordinate this with the overview relocation in item 56 so the purpose is not restated in another new paragraph.",
+    "zcode_proposal": null,
+    "approval_state": "Awaiting Ben’s approval; proposed wording has not been applied. This advisor comment remains open in Overleaf.",
+    "problem": "The paragraph begins with a software coupling action before telling readers what research comparison that action enables.",
+    "historical_examples": [
+      {
+        "id": "OCT-T-4a300cd73cc51dfc",
+        "date": "2026-10-23",
+        "issue": "OCT-I-SNS-PURPOSE-AND-DELIVERABLES-1023",
+        "tags": [
+          "mechanism",
+          "evidence_and_validation",
+          "contribution_and_credit"
+        ],
+        "cosine": 0.141
+      },
+      {
+        "id": "OCT-T-d62f396937043d80",
+        "date": "2026-10-23",
+        "issue": "OCT-I-d62f396937043d80",
+        "tags": [
+          "sources_and_citations",
+          "definitions_and_terminology"
+        ],
+        "cosine": 0.1231
+      },
+      {
+        "id": "OCT-C-6adba5bcdd1a807d276c0371",
+        "date": "2026-10-23",
+        "issue": "OCT-I-6adba5bcdd1a807d276c0371",
+        "tags": [
+          "copyediting"
+        ],
+        "cosine": 0.1204
+      }
+    ],
+    "reader_question": "What experiment becomes possible by coupling the two simulators?",
+    "observed_deduction": -2
+  },
+  {
+    "review_id": 59,
+    "title": "Name the SNS controller at the signal exchange",
+    "comment_id": "6b05d89216530b6df2d136cb",
+    "advisor_event_id": "NOV24-C-6b05d89216530b6df2d136cb",
+    "advisor_text": "do you mean SNS?",
+    "author": "ajh26",
+    "time": "24 Nov, 10:33 am",
+    "source_file": "D:\\Github\\Bipedal_Robot\\Documentation\\Reports and Papers\\Dissertation\\Final\\chapters\\60-sns.tex",
+    "source_line": 30,
+    "working_printed_pages": [
+      "135"
+    ],
+    "original_text": "I coupled MuJoCo, a physics engine that calculates joint motion and contact forces \\citep{todorov_mujoco_2012}, with SNS-Toolbox, a Python simulator for the neurons and synapses of a synthetic nervous system (SNS) \\citep{nourse_sns_2023}. The controller sends motor commands to the mechanical model. The resulting muscle forces move the joints, and changes in muscle length, force, and foot contact return to the controller as sensory signals. A researcher can change a pathway and repeat the trial with the same body, neural drive, and mechanical restraints.",
+    "codex_proposal": "Replace \"The controller sends motor commands to the mechanical model\" with \"The SNS controller sends motor commands to the mechanical model\". Retain the following description of force, motion, and sensory feedback.",
+    "zcode_proposal": null,
+    "approval_state": "Awaiting Ben’s approval; proposed wording has not been applied. This advisor comment remains open in Overleaf.",
+    "problem": "The first signal-exchange sentence calls the neural model \"The controller\" directly after defining SNS-Toolbox, leaving the relationship between the simulator, the SNS, and the controller implicit.",
+    "historical_examples": [
+      {
+        "id": "OCT-T-4a300cd73cc51dfc",
+        "date": "2026-10-23",
+        "issue": "OCT-I-SNS-PURPOSE-AND-DELIVERABLES-1023",
+        "tags": [
+          "mechanism",
+          "evidence_and_validation",
+          "contribution_and_credit"
+        ],
+        "cosine": 0.141
+      },
+      {
+        "id": "OCT-T-d62f396937043d80",
+        "date": "2026-10-23",
+        "issue": "OCT-I-d62f396937043d80",
+        "tags": [
+          "sources_and_citations",
+          "definitions_and_terminology"
+        ],
+        "cosine": 0.1231
+      },
+      {
+        "id": "OCT-C-6adba5bcdd1a807d276c0371",
+        "date": "2026-10-23",
+        "issue": "OCT-I-6adba5bcdd1a807d276c0371",
+        "tags": [
+          "copyediting"
+        ],
+        "cosine": 0.1204
+      }
+    ],
+    "reader_question": "What sends commands, and what receives the returned sensory signals?",
+    "observed_deduction": -1
+  },
+  {
+    "review_id": 60,
+    "title": "Remove unexplained emphasis from virtual harness",
+    "comment_id": "6b0750b516530b6df2d18db0",
+    "advisor_event_id": "NOV25-C-6b0750b516530b6df2d18db0",
+    "advisor_text": "why is this in italics?",
+    "author": "ajh26",
+    "time": "25 Nov, 1:18 pm",
+    "source_file": "D:\\Github\\Bipedal_Robot\\Documentation\\Reports and Papers\\Dissertation\\Final\\chapters\\60-sns.tex",
+    "source_line": 32,
+    "working_printed_pages": [
+      "136"
+    ],
+    "original_text": "A \\emph{virtual harness} applies simulated spring and damper forces to the pelvis. It can hold the feet off the ground or steady the body while the feet bear part of its weight. Measuring the forces at the pelvis and at each foot shows how the harness and legs share the load.",
+    "codex_proposal": "Replace \"A \\emph{virtual harness}\" with \"A virtual harness\". Keep all three defining sentences and their load-sharing distinction.",
+    "zcode_proposal": null,
+    "approval_state": "Awaiting Ben’s approval; proposed wording has not been applied. This advisor comment remains open in Overleaf.",
+    "problem": "The advisor asks why the term is italicized. The definition already explains the virtual harness without needing special emphasis.",
+    "historical_examples": [
+      {
+        "id": "NOV20-18",
+        "date": "2026-11-20",
+        "issue": "review_mechanism",
+        "tags": [
+          "mechanism"
+        ],
+        "cosine": 0.1006
+      },
+      {
+        "id": "NOV20-20",
+        "date": "2026-11-20",
+        "issue": "review_evidence_and_validation",
+        "tags": [
+          "evidence_and_validation"
+        ],
+        "cosine": 0.1005
+      },
+      {
+        "id": "OCT-C-6adb9e2ae78e0c132e6f0884",
+        "date": "2026-10-23",
+        "issue": "OCT-I-6adb9e2ae78e0c132e6f0884",
+        "tags": [
+          "definitions_and_terminology"
+        ],
+        "cosine": 0.0709
+      }
+    ],
+    "reader_question": "What forces does the virtual harness apply?",
+    "observed_deduction": -1
+  },
+  {
+    "review_id": 61,
+    "title": "Separate the overview from W2L controller architecture",
+    "comment_id": "6b0750defcef1eea59c5d0ca",
+    "advisor_event_id": "NOV25-C-6b0750defcef1eea59c5d0ca",
+    "advisor_text": "Why are we jumping back and forth between the neural model and the physical model? What is this section ultimately supposed to be about?",
+    "author": "ajh26",
+    "time": "25 Nov, 1:19 pm",
+    "source_file": "D:\\Github\\Bipedal_Robot\\Documentation\\Reports and Papers\\Dissertation\\Final\\chapters\\60-sns.tex",
+    "source_line": 34,
+    "working_printed_pages": [
+      "136"
+    ],
+    "original_text": "I developed the Walker Two-Layer (W2L) controller from the Li--Deng walker to test how contact feedback contributes to alternation (Appendix~\\ref{sec:app_w2l_perturbations}). Its central pattern generator (CPG) has one RG per leg. Connections between them set relative timing. Flexor and extensor PF populations distribute the rhythm to hip and knee motor neurons, and knee populations also contribute to ankle recruitment. Heel and toe contact signals return to the circuit.",
+    "codex_proposal": "Apply the model-first overview in item 56. Move the existing W2L paragraph, unchanged, to immediately before the W2L-specific contact-feedback results subsection. Keep the MuJoCo/SNS-Toolbox signal exchange together, then introduce the human reference, rerouted robot counterpart, and CAD-derived model in the same order as the table. Keep the harness definition immediately before the first experiment that uses it. Do not add duplicate W2L architecture summaries.",
+    "zcode_proposal": null,
+    "approval_state": "Awaiting Ben’s approval; proposed wording has not been applied. This advisor comment remains open in Overleaf.",
+    "problem": "The section alternates between software, pelvic support, W2L circuit architecture, the human model, and CAD geometry. The advisor cannot identify its organizing purpose.",
+    "historical_examples": [
+      {
+        "id": "OCT-C-6adb9e2ae78e0c132e6f0884",
+        "date": "2026-10-23",
+        "issue": "OCT-I-6adb9e2ae78e0c132e6f0884",
+        "tags": [
+          "definitions_and_terminology"
+        ],
+        "cosine": 0.2705
+      },
+      {
+        "id": "OCT-C-6adb9e42dd1a807d276c01ab",
+        "date": "2026-10-23",
+        "issue": "OCT-I-6adb9e42dd1a807d276c01ab",
+        "tags": [
+          "contribution_and_credit"
+        ],
+        "cosine": 0.2695
+      },
+      {
+        "id": "OCT-T-371e671eb4ba34ac",
+        "date": "2026-10-23",
+        "issue": "OCT-I-371e671eb4ba34ac",
+        "tags": [
+          "contribution_and_credit",
+          "reader_context"
+        ],
+        "cosine": 0.2501
+      }
+    ],
+    "reader_question": "Why does this paragraph follow the preceding one, and which model is being introduced?",
+    "observed_deduction": -2
+  },
+  {
+    "review_id": 62,
+    "title": "Replace anthropomorphic OpenSim attribution",
+    "comment_id": "6b075116b2151f514f92a4f3",
+    "advisor_event_id": "NOV25-C-6b075116b2151f514f92a4f3",
+    "advisor_text": "Odd choice of word. This implies OpenSim actively did something.",
+    "author": "ajh26",
+    "time": "25 Nov, 1:20 pm",
+    "source_file": "D:\\Github\\Bipedal_Robot\\Documentation\\Reports and Papers\\Dissertation\\Final\\chapters\\60-sns.tex",
+    "source_line": 36,
+    "working_printed_pages": [
+      "136"
+    ],
+    "original_text": "OpenSim, software for simulating muscles and skeletons \\citep{delp_opensim_2007}, supplied the Gait2392 human reference model. It has 23 degrees of freedom and 92 musculotendon actuators (Chapter~\\ref{ch:background}). I created a robot counterpart by relocating muscle paths for braided pneumatic actuators (BPAs), artificial muscles that shorten under pressure. Figure~\\ref{fig:simulation_workflow} shows how the OpenSim and SOLIDWORKS models are prepared for controller tests.",
+    "codex_proposal": "Replace the first sentence with \"I used the Gait2392 human musculoskeletal model in OpenSim, software for simulating muscles and skeletons \\citep{delp_opensim_2007}.\" Keep the following sentence about 23 degrees of freedom and 92 musculotendon actuators, and retain the distinction from the rerouted robot counterpart.",
+    "zcode_proposal": null,
+    "approval_state": "Awaiting Ben’s approval; proposed wording has not been applied. This advisor comment remains open in Overleaf.",
+    "problem": "The verb \"supplied\" makes OpenSim sound like an actor that selected or provided the reference model, rather than identifying the model the author used.",
+    "historical_examples": [
+      {
+        "id": "OCT-C-6adb9ed7dd1a807d276c01e2",
+        "date": "2026-10-23",
+        "issue": "OCT-I-6adb9ed7dd1a807d276c01e2",
+        "tags": [
+          "reader_context"
+        ],
+        "cosine": 0.1668
+      },
+      {
+        "id": "OCT-T-8472cce44f103fe4",
+        "date": "2026-10-23",
+        "issue": "OCT-I-8472cce44f103fe4",
+        "tags": [
+          "gap_and_motivation"
+        ],
+        "cosine": 0.1519
+      },
+      {
+        "id": "INTRO-T04",
+        "date": "2026-11-18",
+        "issue": "intro_actuator_model",
+        "tags": [
+          "mechanism",
+          "evidence_and_validation"
+        ],
+        "cosine": 0.1519
+      }
+    ],
+    "reader_question": "Which reference model did the author use, and in which software?",
+    "observed_deduction": -1
+  },
+  {
+    "review_id": 63,
+    "title": "Replace the same source-attribution wording for SOLIDWORKS",
+    "comment_id": "6b075139fcef1eea59c5d0e5",
+    "advisor_event_id": "NOV25-C-6b075139fcef1eea59c5d0e5",
+    "advisor_text": "again",
+    "author": "ajh26",
+    "time": "25 Nov, 1:20 pm",
+    "source_file": "D:\\Github\\Bipedal_Robot\\Documentation\\Reports and Papers\\Dissertation\\Final\\chapters\\60-sns.tex",
+    "source_line": 38,
+    "working_printed_pages": [
+      "136"
+    ],
+    "original_text": "The SOLIDWORKS assembly supplies the geometry of the AARL robot's joints and actuator attachments. I adapted the MuJoCo--Simulink blockset from MathWorks Robotics to send actuator commands from Simulink, MATLAB's block-diagram simulator, to MuJoCo and return muscle and joint measurements \\citep{mathworks_mujoco_blockset} (Section~\\ref{sec:sns_bridge_methods}). Table~\\ref{tab:sns_model_configurations} identifies the body and actuation used in each experiment.",
+    "codex_proposal": "Replace the first sentence with \"I used the AARL robot assembly in SOLIDWORKS to define the robot model's joint geometry and actuator attachments.\" Keep the following blockset adaptation and citation. This identifies the assembly as geometry and the author as performing the import.",
+    "zcode_proposal": null,
+    "approval_state": "Awaiting Ben’s approval; proposed wording has not been applied. This advisor comment remains open in Overleaf.",
+    "problem": "The advisor repeats the verb-choice criticism at \"supplies\" in the SOLIDWORKS paragraph. This is a second attributable comment, linked to the same editorial issue rather than deduplicated away.",
+    "historical_examples": [
+      {
+        "id": "NOV20-33",
+        "date": "2026-11-20",
+        "issue": "review_mechanism",
+        "tags": [
+          "mechanism"
+        ],
+        "cosine": 0.1474
+      },
+      {
+        "id": "NOV20-36",
+        "date": "2026-11-20",
+        "issue": "review_definitions_and_terminology",
+        "tags": [
+          "definitions_and_terminology"
+        ],
+        "cosine": 0.1402
+      },
+      {
+        "id": "OCT-T-5d6f233fbdef6382",
+        "date": "2026-10-23",
+        "issue": "OCT-I-SNS-PURPOSE-AND-DELIVERABLES-1023",
+        "tags": [
+          "contribution_and_credit"
+        ],
+        "cosine": 0.1222
+      }
+    ],
+    "reader_question": "What geometry came from the assembly, and what did the author do with it?",
+    "observed_deduction": -1
+  },
+  {
+    "review_id": 64,
+    "title": "Replace procedural table uses with the question each model addresses",
+    "comment_id": "6b0758de2a433d839881f1bf",
+    "advisor_event_id": "NOV25-C-6b0758de2a433d839881f1bf",
+    "advisor_text": "I find your list of experimental uses here confusing. They don't really say why there are so many models. They are hyperspecific.",
+    "author": "ajh26",
+    "time": "25 Nov, 1:53 pm",
+    "source_file": "D:\\Github\\Bipedal_Robot\\Documentation\\Reports and Papers\\Dissertation\\Final\\chapters\\60-sns.tex",
+    "source_line": 47,
+    "working_printed_pages": [
+      "137"
+    ],
+    "original_text": "\\begin{table}[!htbp]\n\\centering\\small\n\\caption[Mechanical models and actuators]{Mechanical models in order of introduction, with the actuator and observation used in each experiment.}\n\\label{tab:sns_model_configurations}\n\\begin{tabularx}{\\textwidth}{@{}>{\\raggedright\\arraybackslash}p{0.23\\textwidth}>{\\raggedright\\arraybackslash}p{0.31\\textwidth}>{\\raggedright\\arraybackslash}X@{}}\n\\toprule\nMechanical model & Actuation and controller & Experimental use \\\\\n\\midrule\nLi--Deng walker in AnimatLab & Opposing muscle models with contractile and elastic elements (Hill-type) and a shared RG & Compare stepping-like motion with the feet off the ground to the fall on release. \\\\\nW2L walker in MuJoCo & Leg muscle actuators and bilateral circuits with contact feedback & Test footfall coordination on fixed ground and, with a later controller, on a moving treadmill. \\\\\nGait2392 human & Biological muscles with prescribed activations for the force test and neural drive for movement & Compare muscle forces at matched poses and test recruitment with continuously varying neural signals or discrete spikes. \\\\\nGait2392 robot counterpart & Rerouted muscles or pressure-driven BPAs with neural control & Measure the effect of pressure at one site, then test ground loading and clearance with both legs actuated. \\\\\nCAD robot & A neural rhythm sets step timing. An engineering controller converts torque requests to forces for 54 ideal actuators. & Test whether one foot can accept load while the other clears the ground with a virtual pelvic harness. \\\\\nSingle-joint knee & Graphical reflex circuit and two Gait2392 biological muscles with elastic tendons & Stimulate the extensor Ia pathway and test whether the extensor is recruited, the flexor is inhibited, and the knee extends. \\\\\nSingle-joint arm & Graphical reflex circuit and two nominal \\qty{20}{\\milli\\meter} diameter BPAs & Increase the cup load and test whether feedback reduces elbow sag. \\\\\n\\bottomrule\n\\end{tabularx}\n\\end{table}",
+    "codex_proposal": "Change the column heading to \"Question addressed\". Replace the third-column cells, in existing row order, with: (1) \"What limits transfer of the published neural circuit to another legged model?\" (2) \"How does foot-contact feedback affect coordination between the legs?\" (3) \"How do muscle equations and neural recruitment affect predicted human-model motion?\" (4) \"How do robot muscle routes and pneumatic actuator forces affect the movement?\" (5) \"Can a controller produce stepping with the robot's designed joint and attachment geometry?\" (6) \"Can a graphical reflex circuit coordinate an opposing biological muscle pair?\" (7) \"Can pressure-driven reflex control reduce sag as an external load increases?\" Keep the model and actuation columns, all seven rows, and the detailed experiment conditions in their methods/results. Replace the long caption with \"Mechanical model configurations, their actuation, and the question addressed by each.\" These are questions, not assertions that every model achieved its goal.",
+    "zcode_proposal": null,
+    "approval_state": "Awaiting Ben’s approval; proposed wording has not been applied. This advisor comment remains open in Overleaf.",
+    "problem": "The advisor finds the Experimental use column too specific to explain why seven configurations are needed. The requested change is about the purpose of each model, not merely shorter row text.",
+    "historical_examples": [
+      {
+        "id": "NOV20-36",
+        "date": "2026-11-20",
+        "issue": "review_definitions_and_terminology",
+        "tags": [
+          "definitions_and_terminology"
+        ],
+        "cosine": 0.0922
+      },
+      {
+        "id": "NOV20-32",
+        "date": "2026-11-20",
+        "issue": "review_narrative_structure",
+        "tags": [
+          "narrative_structure"
+        ],
+        "cosine": 0.0917
+      },
+      {
+        "id": "OCT-T-ec078fca35f8cc76",
+        "date": "2026-10-23",
+        "issue": "OCT-I-SNS-PURPOSE-AND-DELIVERABLES-1023",
+        "tags": [
+          "definitions_and_terminology"
+        ],
+        "cosine": 0.0894
+      }
+    ],
+    "reader_question": "What distinct comparison does each model contribute?",
+    "observed_deduction": -2
+  },
+  {
+    "review_id": 65,
+    "title": "Define MyoConverter at its first appearance",
+    "comment_id": "6b0751f02a433d839881f044",
+    "advisor_event_id": "NOV25-C-6b0751f02a433d839881f044",
+    "advisor_text": "What is MyoConverter? A program? A website? A person?",
+    "author": "ajh26",
+    "time": "25 Nov, 1:24 pm",
+    "source_file": "D:\\Github\\Bipedal_Robot\\Documentation\\Reports and Papers\\Dissertation\\Final\\chapters\\60-sns.tex",
+    "source_line": 68,
+    "working_printed_pages": [
+      "138"
+    ],
+    "original_text": "MyoConverter translated the OpenSim joints and muscle paths into MJCF, the XML format MuJoCo uses to describe a mechanical model \\citep{caggiano_myosuite_2022,wang_myosim_2022}. The conversion reversed two hip actions and assigned eight muscles a maximum active force of only \\qty{1}{\\newton}. I corrected the hip axes and restored the force scales from OpenSim.",
+    "codex_proposal": "Replace the first sentence with \"I used MyoConverter, a program for converting OpenSim models to MuJoCo, to translate the joints and muscle paths into MJCF, MuJoCo's XML model format \\citep{caggiano_myosuite_2022,wang_myosim_2022}.\" Retain both citations. The definition names the tool and the action without adding installation or version requirements.",
+    "zcode_proposal": null,
+    "approval_state": "Awaiting Ben’s approval; proposed wording has not been applied. This advisor comment remains open in Overleaf.",
+    "problem": "The text uses MyoConverter as an actor before identifying it as software. The advisor asks whether it is a program, website, or person.",
+    "historical_examples": [
+      {
+        "id": "NOV20-14",
+        "date": "2026-11-20",
+        "issue": "review_contribution_and_credit",
+        "tags": [
+          "contribution_and_credit"
+        ],
+        "cosine": 0.2434
+      },
+      {
+        "id": "NOV20-13",
+        "date": "2026-11-20",
+        "issue": "review_definitions_and_terminology",
+        "tags": [
+          "definitions_and_terminology"
+        ],
+        "cosine": 0.1714
+      },
+      {
+        "id": "NOV20-16",
+        "date": "2026-11-20",
+        "issue": "review_evidence_and_validation",
+        "tags": [
+          "evidence_and_validation"
+        ],
+        "cosine": 0.1693
+      }
+    ],
+    "reader_question": "What is MyoConverter, and what did it convert?",
+    "observed_deduction": -1
+  },
+  {
+    "review_id": 66,
+    "title": "Introduce the conversion errors as the reason for repairs",
+    "comment_id": "6b0752d72a433d839881f07c",
+    "advisor_event_id": "NOV25-C-6b0752d72a433d839881f07c",
+    "advisor_text": "You need more sentences that give context. A great sentence to set up the next stuff would be \"However, this [program,website,person] does not work perfectly, and several errors had to be corrected.\" Then provide details of the errors and corrections.",
+    "author": "ajh26",
+    "time": "25 Nov, 1:27 pm",
+    "source_file": "D:\\Github\\Bipedal_Robot\\Documentation\\Reports and Papers\\Dissertation\\Final\\chapters\\60-sns.tex",
+    "source_line": 68,
+    "working_printed_pages": [
+      "138"
+    ],
+    "original_text": "MyoConverter translated the OpenSim joints and muscle paths into MJCF, the XML format MuJoCo uses to describe a mechanical model \\citep{caggiano_myosuite_2022,wang_myosim_2022}. The conversion reversed two hip actions and assigned eight muscles a maximum active force of only \\qty{1}{\\newton}. I corrected the hip axes and restored the force scales from OpenSim.",
+    "codex_proposal": "After the tool-definition sentence in item 65, replace the remaining two sentences with \"The converted model required corrections: two hip actions were reversed, and eight muscles had maximum active forces of only \\qty{1}{\\newton}. I corrected the hip axes and restored the force scales from OpenSim.\" This incorporates the context into the existing error sentence rather than adding a generic paragraph that the program does not work perfectly.",
+    "zcode_proposal": null,
+    "approval_state": "Awaiting Ben’s approval; proposed wording has not been applied. This advisor comment remains open in Overleaf.",
+    "problem": "The paragraph jumps from the converter to two numerical errors without explaining that the converted output required correction. The advisor supplies an explicit bridge and requests the actual corrections.",
+    "historical_examples": [
+      {
+        "id": "NOV20-14",
+        "date": "2026-11-20",
+        "issue": "review_contribution_and_credit",
+        "tags": [
+          "contribution_and_credit"
+        ],
+        "cosine": 0.2434
+      },
+      {
+        "id": "NOV20-13",
+        "date": "2026-11-20",
+        "issue": "review_definitions_and_terminology",
+        "tags": [
+          "definitions_and_terminology"
+        ],
+        "cosine": 0.1714
+      },
+      {
+        "id": "NOV20-16",
+        "date": "2026-11-20",
+        "issue": "review_evidence_and_validation",
+        "tags": [
+          "evidence_and_validation"
+        ],
+        "cosine": 0.1693
+      }
+    ],
+    "reader_question": "What was wrong after conversion, and what did the author correct?",
+    "observed_deduction": -2
+  },
+  {
+    "review_id": 67,
+    "title": "Resolve the scientific justification for the rectus femoris path substitution",
+    "comment_id": "6b075326fcef1eea59c5d15e",
+    "advisor_event_id": "NOV25-C-6b075326fcef1eea59c5d15e",
+    "advisor_text": "I have questions about the scientific merit of this approach. Why wouldn't you just move the misplaced path point to the correct spot?",
+    "author": "ajh26",
+    "time": "25 Nov, 1:29 pm",
+    "source_file": "D:\\Github\\Bipedal_Robot\\Documentation\\Reports and Papers\\Dissertation\\Final\\chapters\\60-sns.tex",
+    "source_line": 70,
+    "working_printed_pages": [
+      "138"
+    ],
+    "original_text": "At the knee, I replaced a misplaced rectus femoris path point with one from the vastus medialis so the muscle followed the patella during extension. The path sets the moment arm, which determines the torque a given muscle force produces. Figure~\\ref{fig:gait2392_human_models} shows the human model in both programs at their initial poses; the MuJoCo panel is a native rendering of the conversion at its saved default pose. The six foot--ground contact pairs remained active for trials with ground loading and were disabled for tests with the feet clear (Appendix~\\ref{sec:app_conversion_repairs}).",
+    "codex_proposal": "Pending the source-geometry comparison, replace the first sentence with the narrower record: \"The converted rectus femoris path failed to follow the patella during extension. I substituted a patella-tracking point from vastus medialis (Appendix~\\ref{sec:app_conversion_repairs}).\" This reports the intervention and does not certify it as anatomically correct. Before approving a scientific justification, compare the original OpenSim rectus femoris moving point and its knee-angle dependence with the converted and substituted paths, and report the resulting moment arm over the tested range. If the substitution cannot be justified, propose restoring the source rectus femoris mapping and rerunning affected comparisons as a separate scientific change. Do not silently change geometry, reuse the existing force agreement as proof of anatomical equivalence, or launch new simulations in this editorial pass.",
+    "zcode_proposal": null,
+    "approval_state": "Awaiting Ben’s approval; proposed wording has not been applied. This advisor comment remains open in Overleaf. Source verification is also required before the scientific wording can be finalized.",
+    "problem": "The advisor questions whether borrowing a vastus medialis point is a scientifically justified rectus femoris repair. The current text explains the intended patella tracking, but neither it nor Appendix D establishes equivalence to the original rectus femoris path.",
+    "historical_examples": [
+      {
+        "id": "NOV20-16",
+        "date": "2026-11-20",
+        "issue": "review_evidence_and_validation",
+        "tags": [
+          "evidence_and_validation"
+        ],
+        "cosine": 0.1555
+      },
+      {
+        "id": "OCT-C-6ada5cf77a7809a62f7cf239",
+        "date": "2026-10-22",
+        "issue": "OCT-I-6ada5cf77a7809a62f7cf239",
+        "tags": [
+          "mechanism"
+        ],
+        "cosine": 0.1429
+      },
+      {
+        "id": "NOV20-18",
+        "date": "2026-11-20",
+        "issue": "review_mechanism",
+        "tags": [
+          "mechanism"
+        ],
+        "cosine": 0.1175
+      }
+    ],
+    "reader_question": "Why was another muscle's point appropriate, and what evidence distinguishes a repair from an approximation?",
+    "observed_deduction": -3
+  },
+  {
+    "review_id": 68,
+    "title": "Remove the detached moment-arm tutorial sentence",
+    "comment_id": "6b07534516530b6df2d18e30",
+    "advisor_event_id": "NOV25-C-6b07534516530b6df2d18e30",
+    "advisor_text": "We spent a whole chapter on this already, seems like a random tidbit to throw in here.",
+    "author": "ajh26",
+    "time": "25 Nov, 1:29 pm",
+    "source_file": "D:\\Github\\Bipedal_Robot\\Documentation\\Reports and Papers\\Dissertation\\Final\\chapters\\60-sns.tex",
+    "source_line": 70,
+    "working_printed_pages": [
+      "138"
+    ],
+    "original_text": "At the knee, I replaced a misplaced rectus femoris path point with one from the vastus medialis so the muscle followed the patella during extension. The path sets the moment arm, which determines the torque a given muscle force produces. Figure~\\ref{fig:gait2392_human_models} shows the human model in both programs at their initial poses; the MuJoCo panel is a native rendering of the conversion at its saved default pose. The six foot--ground contact pairs remained active for trials with ground loading and were disabled for tests with the feet clear (Appendix~\\ref{sec:app_conversion_repairs}).",
+    "codex_proposal": "Delete only \"The path sets the moment arm, which determines the torque a given muscle force produces.\" Keep the proposed specific repair statement in item 67 and its Appendix D reference. If a mechanical explanation is retained, it should give the measured effect of this repair, after that effect is established, rather than repeat the general torque definition.",
+    "zcode_proposal": null,
+    "approval_state": "Awaiting Ben’s approval; proposed wording has not been applied. This advisor comment remains open in Overleaf.",
+    "problem": "The advisor says the generic moment-arm sentence repeats material from an earlier chapter and interrupts this description of a specific conversion repair.",
+    "historical_examples": [
+      {
+        "id": "NOV20-16",
+        "date": "2026-11-20",
+        "issue": "review_evidence_and_validation",
+        "tags": [
+          "evidence_and_validation"
+        ],
+        "cosine": 0.1555
+      },
+      {
+        "id": "OCT-C-6ada5cf77a7809a62f7cf239",
+        "date": "2026-10-22",
+        "issue": "OCT-I-6ada5cf77a7809a62f7cf239",
+        "tags": [
+          "mechanism"
+        ],
+        "cosine": 0.1429
+      },
+      {
+        "id": "NOV20-18",
+        "date": "2026-11-20",
+        "issue": "review_mechanism",
+        "tags": [
+          "mechanism"
+        ],
+        "cosine": 0.1175
+      }
+    ],
+    "reader_question": "What did this particular repair change?",
+    "observed_deduction": -2
+  },
+  {
+    "review_id": 69,
+    "title": "Name the rerouted robot source as an OpenSim model before its filename",
+    "comment_id": "6b0755e416530b6df2d18ec2",
+    "advisor_event_id": "NOV25-C-6b0755e416530b6df2d18ec2",
+    "advisor_text": "More context needed. First you should state that you developed an OpenSim model of the robot. That is not clear here.",
+    "author": "ajh26",
+    "time": "25 Nov, 1:40 pm",
+    "source_file": "D:\\Github\\Bipedal_Robot\\Documentation\\Reports and Papers\\Dissertation\\Final\\chapters\\60-sns.tex",
+    "source_line": 91,
+    "working_printed_pages": [
+      "141"
+    ],
+    "original_text": "I developed \\path{gait2392_robotbody.osim} by moving the Gait2392 attachments and intermediate path points to give the BPAs sufficient travel and clearance (Chapter~\\ref{ch:torque}) \\citep{bolen_bipedal_2019,morrow_optimization_2020}. The OpenSim source in Figure~\\ref{fig:gait2392_robot_models}\\textbf{(A)} has 25 modified right-side routes and retains the original human routes on the left. My preparation script mirrored those routes onto the left before conversion and re-enabled 19 previously disabled right-side muscles, including vastus medialis. The new paths put the muscles at different lengths at the same joint angles. At some poses the original human fiber and tendon parameters could no longer balance their forces. I modified the converter to omit those poses from its fit (Appendix~\\ref{sec:app_conversion_repairs}). With its feet off the ground, the model produced repeated stepping-like movements using MuJoCo's biological muscle actuators. Figure~\\ref{fig:gait2392_robot_models} shows the source geometry and the mirrored model used by a Simulink controller.",
+    "codex_proposal": "Replace the first sentence with \"I developed an OpenSim model of the robot by relocating the Gait2392 muscle attachments and intermediate path points to provide sufficient BPA travel and clearance (Chapter~\\ref{ch:torque}) \\citep{bolen_bipedal_2019,morrow_optimization_2020}.\" Put the filename in Appendix D, where readers need the source for reproduction. Keep the following distinction between the asymmetric OpenSim illustration and the mirrored conversion.",
+    "zcode_proposal": null,
+    "approval_state": "Awaiting Ben’s approval; proposed wording has not been applied. This advisor comment remains open in Overleaf.",
+    "problem": "The paragraph opens with a filename and path-editing details instead of first saying that the author developed an OpenSim model of the robot. The advisor explicitly asks for that context.",
+    "historical_examples": [
+      {
+        "id": "NOV20-24",
+        "date": "2026-11-20",
+        "issue": "review_definitions_and_terminology",
+        "tags": [
+          "definitions_and_terminology"
+        ],
+        "cosine": 0.3225
+      },
+      {
+        "id": "NOV20-21",
+        "date": "2026-11-20",
+        "issue": "review_contribution_and_credit",
+        "tags": [
+          "contribution_and_credit"
+        ],
+        "cosine": 0.3142
+      },
+      {
+        "id": "NOV20-25",
+        "date": "2026-11-20",
+        "issue": "review_mechanism",
+        "tags": [
+          "mechanism"
+        ],
+        "cosine": 0.3097
+      }
+    ],
+    "reader_question": "What was developed before the attachments were moved?",
+    "observed_deduction": -2
+  },
+  {
+    "review_id": 70,
+    "title": "Explain why disabled muscles were re-enabled",
+    "comment_id": "6b0754b68c963b50dd749d4e",
+    "advisor_event_id": "NOV25-C-6b0754b68c963b50dd749d4e",
+    "advisor_text": "huh? did you talk about this before? why are you talking about it now?",
+    "author": "ajh26",
+    "time": "25 Nov, 1:35 pm",
+    "source_file": "D:\\Github\\Bipedal_Robot\\Documentation\\Reports and Papers\\Dissertation\\Final\\chapters\\60-sns.tex",
+    "source_line": 91,
+    "working_printed_pages": [
+      "141"
+    ],
+    "original_text": "I developed \\path{gait2392_robotbody.osim} by moving the Gait2392 attachments and intermediate path points to give the BPAs sufficient travel and clearance (Chapter~\\ref{ch:torque}) \\citep{bolen_bipedal_2019,morrow_optimization_2020}. The OpenSim source in Figure~\\ref{fig:gait2392_robot_models}\\textbf{(A)} has 25 modified right-side routes and retains the original human routes on the left. My preparation script mirrored those routes onto the left before conversion and re-enabled 19 previously disabled right-side muscles, including vastus medialis. The new paths put the muscles at different lengths at the same joint angles. At some poses the original human fiber and tendon parameters could no longer balance their forces. I modified the converter to omit those poses from its fit (Appendix~\\ref{sec:app_conversion_repairs}). With its feet off the ground, the model produced repeated stepping-like movements using MuJoCo's biological muscle actuators. Figure~\\ref{fig:gait2392_robot_models} shows the source geometry and the mirrored model used by a Simulink controller.",
+    "codex_proposal": "In the robot-preparation paragraph, replace \"My preparation script mirrored those routes onto the left before conversion and re-enabled 19 previously disabled right-side muscles, including vastus medialis\" with \"My preparation script mirrored the modified routes onto the left before conversion.\" At the start of the following command-test paragraph, insert \"For the native-muscle command test, I re-enabled 19 previously disabled right-side muscles, including the right vastus medialis that received the command.\" Keep the count and distinguish re-enabling a route from actively commanding it. Coordinate this relocation with item 71 and the full diagnostic wording in item 72.",
+    "zcode_proposal": null,
+    "approval_state": "Awaiting Ben’s approval; proposed wording has not been applied. This advisor comment remains open in Overleaf.",
+    "problem": "The statement that 19 muscles were re-enabled appears among geometric changes without identifying which configuration required them or why. The count is an implementation detail until tied to the native-muscle command test.",
+    "historical_examples": [
+      {
+        "id": "NOV20-24",
+        "date": "2026-11-20",
+        "issue": "review_definitions_and_terminology",
+        "tags": [
+          "definitions_and_terminology"
+        ],
+        "cosine": 0.3225
+      },
+      {
+        "id": "NOV20-21",
+        "date": "2026-11-20",
+        "issue": "review_contribution_and_credit",
+        "tags": [
+          "contribution_and_credit"
+        ],
+        "cosine": 0.3142
+      },
+      {
+        "id": "NOV20-25",
+        "date": "2026-11-20",
+        "issue": "review_mechanism",
+        "tags": [
+          "mechanism"
+        ],
+        "cosine": 0.3097
+      }
+    ],
+    "reader_question": "Which model configuration required those muscles, and which one was commanded?",
+    "observed_deduction": -2
+  },
+  {
+    "review_id": 71,
+    "title": "Tie vastus medialis to the actual commanded route",
+    "comment_id": "6b0754a0fcef1eea59c5d1ad",
+    "advisor_event_id": "NOV25-C-6b0754a0fcef1eea59c5d1ad",
+    "advisor_text": "random fact",
+    "author": "ajh26",
+    "time": "25 Nov, 1:35 pm",
+    "source_file": "D:\\Github\\Bipedal_Robot\\Documentation\\Reports and Papers\\Dissertation\\Final\\chapters\\60-sns.tex",
+    "source_line": 91,
+    "working_printed_pages": [
+      "141"
+    ],
+    "original_text": "I developed \\path{gait2392_robotbody.osim} by moving the Gait2392 attachments and intermediate path points to give the BPAs sufficient travel and clearance (Chapter~\\ref{ch:torque}) \\citep{bolen_bipedal_2019,morrow_optimization_2020}. The OpenSim source in Figure~\\ref{fig:gait2392_robot_models}\\textbf{(A)} has 25 modified right-side routes and retains the original human routes on the left. My preparation script mirrored those routes onto the left before conversion and re-enabled 19 previously disabled right-side muscles, including vastus medialis. The new paths put the muscles at different lengths at the same joint angles. At some poses the original human fiber and tendon parameters could no longer balance their forces. I modified the converter to omit those poses from its fit (Appendix~\\ref{sec:app_conversion_repairs}). With its feet off the ground, the model produced repeated stepping-like movements using MuJoCo's biological muscle actuators. Figure~\\ref{fig:gait2392_robot_models} shows the source geometry and the mirrored model used by a Simulink controller.",
+    "codex_proposal": "Use the single relocated sentence in item 70: \"For the native-muscle command test, I re-enabled 19 previously disabled right-side muscles, including the right vastus medialis that received the command.\" Do not delete the author-required fact, imply that all 19 muscles received commands, or duplicate the sentence in both paragraphs.",
+    "zcode_proposal": null,
+    "approval_state": "Awaiting Ben’s approval; proposed wording has not been applied. This advisor comment remains open in Overleaf.",
+    "problem": "The phrase \"including vastus medialis\" reads as an arbitrary example until the next paragraph reveals that this was the only commanded muscle.",
+    "historical_examples": [
+      {
+        "id": "NOV20-24",
+        "date": "2026-11-20",
+        "issue": "review_definitions_and_terminology",
+        "tags": [
+          "definitions_and_terminology"
+        ],
+        "cosine": 0.3225
+      },
+      {
+        "id": "NOV20-21",
+        "date": "2026-11-20",
+        "issue": "review_contribution_and_credit",
+        "tags": [
+          "contribution_and_credit"
+        ],
+        "cosine": 0.3142
+      },
+      {
+        "id": "NOV20-25",
+        "date": "2026-11-20",
+        "issue": "review_mechanism",
+        "tags": [
+          "mechanism"
+        ],
+        "cosine": 0.3097
+      }
+    ],
+    "reader_question": "Why is vastus medialis named here?",
+    "observed_deduction": -1
+  },
+  {
+    "review_id": 72,
+    "title": "Replace the unexplained diagnostic label with its purpose and signals",
+    "comment_id": "6b0754d8b2151f514f92a5ae",
+    "advisor_event_id": "NOV25-C-6b0754d8b2151f514f92a5ae",
+    "advisor_text": "huh?",
+    "author": "ajh26",
+    "time": "25 Nov, 1:36 pm",
+    "source_file": "D:\\Github\\Bipedal_Robot\\Documentation\\Reports and Papers\\Dissertation\\Final\\chapters\\60-sns.tex",
+    "source_line": 93,
+    "working_printed_pages": [
+      "141"
+    ],
+    "original_text": "In this native-muscle bridge diagnostic, one SNS-Simscape motor neuron commanded only right vastus medialis through the adapted blockset; the other 91 actuator commands were zero. Injecting current changed its actuator force by up to \\qty{0.25}{\\newton} relative to the control. The command reached the intended route, and its force returned to Simulink. This test verified command delivery and force readback; it did not close a reflex loop.",
+    "codex_proposal": "After the relocated preparation sentence in item 70, replace \"In this native-muscle bridge diagnostic, one SNS-Simscape motor neuron\" with \"To test command delivery and force readback between Simulink and MuJoCo, one SNS-Simscape motor neuron\". Keep the right-vastus-medialis-only command, 91 zero commands, force result, and no-reflex-loop limitation. The proposed text identifies a test of the software interface; it does not present this as the later pressure-driven BPA model.",
+    "zcode_proposal": null,
+    "approval_state": "Awaiting Ben’s approval; proposed wording has not been applied. This advisor comment remains open in Overleaf.",
+    "problem": "\"Native-muscle bridge diagnostic\" combines three implementation labels without first stating what the test was meant to establish. The advisor flags the term as unclear.",
+    "historical_examples": [
+      {
+        "id": "NOV20-31",
+        "date": "2026-11-20",
+        "issue": "review_definitions_and_terminology",
+        "tags": [
+          "definitions_and_terminology"
+        ],
+        "cosine": 0.1242
+      },
+      {
+        "id": "NOV20-12",
+        "date": "2026-11-20",
+        "issue": "review_concision_and_repetition",
+        "tags": [
+          "concision_and_repetition"
+        ],
+        "cosine": 0.1018
+      },
+      {
+        "id": "AD-C1",
+        "date": "2026-11-17",
+        "issue": "context",
+        "tags": [
+          "reader_context",
+          "gap_and_motivation"
+        ],
+        "cosine": 0.0874
+      }
+    ],
+    "reader_question": "What crossed the interface, and what did the test establish?",
+    "observed_deduction": -1
+  },
+  {
+    "review_id": 73,
+    "title": "Identify the control used for the 0.25 N difference",
+    "comment_id": "6b0754fbfcef1eea59c5d1bf",
+    "advisor_event_id": "NOV25-C-6b0754fbfcef1eea59c5d1bf",
+    "advisor_text": "what control?",
+    "author": "ajh26",
+    "time": "25 Nov, 1:36 pm",
+    "source_file": "D:\\Github\\Bipedal_Robot\\Documentation\\Reports and Papers\\Dissertation\\Final\\chapters\\60-sns.tex",
+    "source_line": 93,
+    "working_printed_pages": [
+      "141"
+    ],
+    "original_text": "In this native-muscle bridge diagnostic, one SNS-Simscape motor neuron commanded only right vastus medialis through the adapted blockset; the other 91 actuator commands were zero. Injecting current changed its actuator force by up to \\qty{0.25}{\\newton} relative to the control. The command reached the intended route, and its force returned to Simulink. This test verified command delivery and force readback; it did not close a reflex loop.",
+    "codex_proposal": "Keep the \\qty{0.25}{\\newton} value pending the paired test record. If the record confirms otherwise identical runs with and without the injected current, replace the result sentence with \"Injecting current changed the right vastus medialis actuator force by up to \\qty{0.25}{\\newton} compared with the same trial without injected current.\" If the comparator instead changed activation, pose, or solver settings, name that actual condition and the quantities held fixed. The quoted replacement is conditional, not approved or verified; the prior review cites test_robot_bridge.m:37–55, but that script and its paired output have not been located in this capture. Do not manufacture a zero-current control from the word control.",
+    "zcode_proposal": null,
+    "approval_state": "Awaiting Ben’s approval; proposed wording has not been applied. This advisor comment remains open in Overleaf. Source verification is also required before the scientific wording can be finalized.",
+    "problem": "The manuscript reports an increase relative to \"the control\" without defining the comparison trial. The advisor cannot assess the 0.25 N result from that label.",
+    "historical_examples": [
+      {
+        "id": "NOV20-31",
+        "date": "2026-11-20",
+        "issue": "review_definitions_and_terminology",
+        "tags": [
+          "definitions_and_terminology"
+        ],
+        "cosine": 0.1242
+      },
+      {
+        "id": "NOV20-12",
+        "date": "2026-11-20",
+        "issue": "review_concision_and_repetition",
+        "tags": [
+          "concision_and_repetition"
+        ],
+        "cosine": 0.1018
+      },
+      {
+        "id": "AD-C1",
+        "date": "2026-11-17",
+        "issue": "context",
+        "tags": [
+          "reader_context",
+          "gap_and_motivation"
+        ],
+        "cosine": 0.0874
+      }
+    ],
+    "reader_question": "What differed between the two force traces, and what remained fixed?",
+    "observed_deduction": -2
+  },
+  {
+    "review_id": 74,
+    "title": "Use the established actuator length term",
+    "comment_id": "6b0755632a433d839881f110",
+    "advisor_event_id": "NOV25-C-6b0755632a433d839881f110",
+    "advisor_text": "huh?",
+    "author": "ajh26",
+    "time": "25 Nov, 1:38 pm",
+    "source_file": "D:\\Github\\Bipedal_Robot\\Documentation\\Reports and Papers\\Dissertation\\Final\\chapters\\60-sns.tex",
+    "source_line": 102,
+    "working_printed_pages": [
+      "141"
+    ],
+    "original_text": "I implemented the Chapter~\\ref{ch:muscles} BPA actuator force model in MuJoCo and SNS-Simscape. On the Gait2392 robot counterpart, motor-neuron activity commands pressure at 27 actuator sites per side. Pressure, sleeve length, and the arrangement of BPAs at each site determine the resulting force. Tables~\\ref{tab:survey_dofs_sizes} and~\\ref{tab:capability_by_site} list the sites and compare baseline and selected torque coverage. Appendix~\\ref{sec:app_robotbody_pressure} describes how I transferred the actuator designs to both legs. With the pelvis fixed, raising pressure in the right vastus initially extended the knee, while raising pressure in the short head of biceps femoris initially flexed it. Section~\\ref{sec:sns_ground_results} tests the same actuator design under ground loading.",
+    "codex_proposal": "Replace \"Pressure, sleeve length, and the arrangement of BPAs at each site determine the resulting force\" with \"Pressure, BPA resting length and contraction, and the number and arrangement of BPAs at each site determine the resulting force.\" Keep the Chapter 3 force-model reference. Code/MuJoCo_SNS/bpa_muscle.py:104 defines resting_length as BPA sleeve resting length; its force calculation at lines 157–185 uses the current musculotendon length to calculate contraction. This distinguishes the fixed design length from the changing length during motion. No parameter or force value changes.",
+    "zcode_proposal": null,
+    "approval_state": "Awaiting Ben’s approval; proposed wording has not been applied. This advisor comment remains open in Overleaf.",
+    "problem": "The BPA paragraph introduces \"sleeve length\" without connecting it to the length defined by the actuator force model. The advisor cannot tell which physical dimension enters the force calculation.",
+    "historical_examples": [
+      {
+        "id": "NOV20-31",
+        "date": "2026-11-20",
+        "issue": "review_definitions_and_terminology",
+        "tags": [
+          "definitions_and_terminology"
+        ],
+        "cosine": 0.1554
+      },
+      {
+        "id": "NOV20-27",
+        "date": "2026-11-20",
+        "issue": "review_contribution_and_credit",
+        "tags": [
+          "contribution_and_credit"
+        ],
+        "cosine": 0.1241
+      },
+      {
+        "id": "INTRO-T04",
+        "date": "2026-11-18",
+        "issue": "intro_actuator_model",
+        "tags": [
+          "mechanism",
+          "evidence_and_validation"
+        ],
+        "cosine": 0.1147
+      }
+    ],
+    "reader_question": "Which actuator length enters this force model?",
+    "observed_deduction": -1,
+    "source_evidence": "Code/MuJoCo_SNS/bpa_muscle.py:104,157–185 (resting length and contraction)"
+  },
+  {
+    "review_id": 75,
+    "title": "Distinguish the CAD design purpose from the simulation purpose",
+    "comment_id": "6b075689fcef1eea59c5d213",
+    "advisor_event_id": "NOV25-C-6b075689fcef1eea59c5d213",
+    "advisor_text": "Isn't the goal of the CAD model to make parts for the robot?",
+    "author": "ajh26",
+    "time": "25 Nov, 1:43 pm",
+    "source_file": "D:\\Github\\Bipedal_Robot\\Documentation\\Reports and Papers\\Dissertation\\Final\\chapters\\60-sns.tex",
+    "source_line": 108,
+    "working_printed_pages": [
+      "143"
+    ],
+    "original_text": "The goal of the CAD model was to take a step toward running a neural controller on the physical robot. Its proportions resemble Gait2392, while its four-bar knees and actuator attachments follow the AARL design. I imported the SOLIDWORKS assembly into MuJoCo and Simscape Multibody so both could use that geometry. In MuJoCo, STL surface meshes describe the rigid parts, and MJCF specifies their mass, inertia, joints, and actuator attachments. Simscape Multibody represents the bodies and joints as Simulink blocks (Chapters~\\ref{ch:background} and~\\ref{ch:torque}).",
+    "codex_proposal": "Replace only the first sentence with \"I imported the robot's CAD geometry to test a neural controller on a mechanical model with the designed joints and actuator attachments before testing it on the physical robot.\" Retain the geometry, source software, mass/inertia, and joint-description sentences. This states the purpose of this import without redefining the CAD assembly's design and fabrication role or implying that the simulated test was a physical trial.",
+    "zcode_proposal": null,
+    "approval_state": "Awaiting Ben’s approval; proposed wording has not been applied. This advisor comment remains open in Overleaf.",
+    "problem": "The first sentence assigns the controller-testing goal to the CAD model itself. The advisor points out that the CAD model also serves the physical design and fabrication of the robot.",
+    "historical_examples": [
+      {
+        "id": "NOV20-32",
+        "date": "2026-11-20",
+        "issue": "review_narrative_structure",
+        "tags": [
+          "narrative_structure"
+        ],
+        "cosine": 0.3369
+      },
+      {
+        "id": "NOV20-34",
+        "date": "2026-11-20",
+        "issue": "review_mechanism",
+        "tags": [
+          "mechanism"
+        ],
+        "cosine": 0.3025
+      },
+      {
+        "id": "NOV20-35",
+        "date": "2026-11-20",
+        "issue": "review_contribution_and_credit",
+        "tags": [
+          "contribution_and_credit"
+        ],
+        "cosine": 0.2494
+      }
+    ],
+    "reader_question": "Why was the CAD geometry imported into a simulator?",
+    "observed_deduction": -2
+  }
+]

@@ -1,0 +1,379 @@
+{
+ "tag": "run1",
+ "cwd": "D:\\temp\\zcode_dissertation_review\\session_20261122\\spiking_v4",
+ "numpy": "1.21.6",
+ "mujoco": "2.3.7",
+ "drive_nA": 2.5,
+ "t_end_s": 20.0,
+ "tables_note": "best_walk_params.json (study ground_walk_v4b_kine, pf_gain 2.18) on fitted refit",
+ "tables_of_record": {
+  "descend_to_rg_e": 1.517816924128661,
+  "descend_to_rg_f": 1.4,
+  "rg_mutual_inh": 4.0,
+  "rg_to_pf": 1.958143194900379,
+  "rg_nap_h": 0.35,
+  "rg_tau": 0.05,
+  "descend_tau": 0.1,
+  "descend_to_pf_drive": 0.05,
+  "conditional_gains_nonzero": {
+   "rg_mutual_inh": 4.0,
+   "rg_adapt_inh": 2.5,
+   "rg_to_pf": 1.958143194900379,
+   "pf_recip_inh": 4.0,
+   "pf_to_mn": 2.0,
+   "posture_to_mn": 1.0,
+   "ia_to_mn": 0.6,
+   "ia_to_antagonist": 0.4,
+   "ii_to_mn": 0.4,
+   "ib_to_mn_inh": 0.35,
+   "ib_group_exc": 0.5,
+   "ib_exc_to_mn": 0.6,
+   "bal_lat_to_abd": 0.8,
+   "bal_trunk": 1.0,
+   "descend_to_rg_e": 1.517816924128661,
+   "descend_to_rg_f": 1.4,
+   "posture_to_rg_e": 0.8,
+   "drive_to_pf": 0.05,
+   "posture_gain": 1.0,
+   "ankle_post_walk_trim": 1.0,
+   "pm_T": 1.2,
+   "c1_gain": 1.0,
+   "alpha_to_mn": 0.5
+  },
+  "nap": {
+   "g_ion": 12.0,
+   "e_ion": 8.0,
+   "k_m": 1.0,
+   "slope_m": 0.8,
+   "e_m": 2.0,
+   "k_h": 1.0,
+   "slope_h": -2.0,
+   "e_h": 3.5,
+   "tau_max_h": 0.35
+  }
+ },
+ "calibration_of_record": {
+  "f_ref": 40.0,
+  "sat_ref": 0.9567314087583332,
+  "k_s2s_exc": 1.875375,
+  "k_s2s_inh": 0.9996497940385192,
+  "k_sn_exc": 5.408716406021604,
+  "k_sn_inh": 1.2284015375404085,
+  "k_ns": 0.35,
+  "g_inc_readout": 1.70931982421875,
+  "rg_thr_inc": 4.0
+ },
+ "spike_cell_table": {
+  "v_rest": -70.0,
+  "v_thr": -50.0,
+  "v_reset": -60.0,
+  "bias": 16.0,
+  "aff_v_thr": -52.0,
+  "aff_v_reset": -58.0,
+  "rc_v_thr": -52.5,
+  "rc_v_reset": -58.0,
+  "rg_thr_inc": 1.0,
+  "rg_thr_floor": -48.0,
+  "pf_thr_inc": 0.3,
+  "pf_tau_theta": 0.15,
+  "pf_thr_floor": -49.0
+ },
+ "tau_syn": {
+  "exc": 0.005,
+  "inh": 0.02,
+  "readout": 0.02
+ },
+ "n_actuators": 92,
+ "census_ns": {
+  "label": "non-spiking",
+  "neurons": 410,
+  "inputs": 376,
+  "connections": 1364,
+  "spiking_cells": 0,
+  "graded_cells": 410
+ },
+ "ns": {
+  "peaks_total": 50,
+  "peaks_last10s": 26,
+  "period_mean_s": 0.3992244897959184,
+  "period_std_s": 0.16440607582323974,
+  "period_cv": 0.4118136036876979,
+  "period_min_s": 0.3739999999999988,
+  "period_max_s": 1.5380000000000003,
+  "build_s": 0.09923440008424222,
+  "run_s": 30.59405919990968,
+  "sim_over_wall": 0.653721687250283
+ },
+ "census_spiking": {
+  "label": "spiking",
+  "neurons": 422,
+  "inputs": 376,
+  "connections": 1376,
+  "spiking_cells": 310,
+  "graded_cells": 112
+ },
+ "spiking": {
+  "peaks_total": 31,
+  "peaks_last10s": 15,
+  "period_mean_s": 0.6210666666666668,
+  "period_std_s": 0.0016110727964792986,
+  "period_cv": 0.0025940416431075005,
+  "period_min_s": 0.614,
+  "period_max_s": 0.6220000000000017,
+  "raw_RG_rate_Hz": {
+   "RG_E_r": 4.9,
+   "RG_F_r": 3.2,
+   "RG_E_l": 4.9,
+   "RG_F_l": 3.2
+  },
+  "build_s": 0.20343550003599375,
+  "run_s": 252.2111909999512,
+  "sim_over_wall": 0.07929862239936795,
+  "n_sub": 4,
+  "network_dt_s": 0.0005
+ },
+ "archived_comparison": {
+  "nonspiking_period_s": 0.3992244897959184,
+  "spiking_period_s": 0.6210666666666668,
+  "percent_difference": 55.56827863544969
+ },
+ "cell_kinds": {
+  "RG_E_r": "spiking",
+  "RG_F_r": "spiking",
+  "PF_E1_r": "spiking"
+ },
+ "total_spikes_RG": {
+  "RG_E_r": 98,
+  "RG_F_r": 64,
+  "RG_E_l": 98,
+  "RG_F_l": 64
+ },
+ "total_spikes_other": {
+  "RG_E_l": 98,
+  "RG_F_l": 64,
+  "InE_r": 324,
+  "InF_r": 192,
+  "InE_l": 324,
+  "InF_l": 192,
+  "CIN_F_r": 192,
+  "CIN_E_r": 0,
+  "CIN_F_l": 192,
+  "CIN_E_l": 0
+ },
+ "SUPPLEMENTARY": {
+  "spiking_bursts": {
+   "RG_E_r": {
+    "n_bursts": 47,
+    "period_s": 0.3106086956521739,
+    "period_sd_s": 0.08783073599404258,
+    "spikes_per_burst_mean": 1.4893617021276595,
+    "spikes_per_burst_min": 1,
+    "spikes_per_burst_max": 2,
+    "burst_duration_s": 0.045659574468084975,
+    "within_burst_rate_Hz": 10.718738688010328,
+    "duty_fraction": 0.15019596864501636,
+    "onset_first_s": 5.22,
+    "onset_last_s": 19.508
+   },
+   "RG_F_r": {
+    "n_bursts": 48,
+    "period_s": 0.3071489361702127,
+    "period_sd_s": 0.16410673469181183,
+    "spikes_per_burst_mean": 1.0,
+    "spikes_per_burst_min": 1,
+    "spikes_per_burst_max": 1,
+    "burst_duration_s": 0.0,
+    "within_burst_rate_Hz": NaN,
+    "duty_fraction": 0.0,
+    "onset_first_s": 5.3420000000000005,
+    "onset_last_s": 19.778
+   },
+   "RG_E_l": {
+    "n_bursts": 47,
+    "period_s": 0.3106086956521739,
+    "period_sd_s": 0.08783073599404258,
+    "spikes_per_burst_mean": 1.4893617021276595,
+    "spikes_per_burst_min": 1,
+    "spikes_per_burst_max": 2,
+    "burst_duration_s": 0.045659574468084975,
+    "within_burst_rate_Hz": 10.718738688010328,
+    "duty_fraction": 0.15019596864501636,
+    "onset_first_s": 5.22,
+    "onset_last_s": 19.508
+   },
+   "RG_F_l": {
+    "n_bursts": 48,
+    "period_s": 0.3071489361702127,
+    "period_sd_s": 0.16410673469181183,
+    "spikes_per_burst_mean": 1.0,
+    "spikes_per_burst_min": 1,
+    "spikes_per_burst_max": 1,
+    "burst_duration_s": 0.0,
+    "within_burst_rate_Hz": NaN,
+    "duty_fraction": 0.0,
+    "onset_first_s": 5.3420000000000005,
+    "onset_last_s": 19.778
+   }
+  },
+  "graded_bursts": {
+   "r": {
+    "n_onsets": 41,
+    "period_s": 0.3748,
+    "period_sd_s": 0.0009797958971136346,
+    "duty_E_fraction": 1.0,
+    "RG_E_min_max_mV": [
+     1.8966349468342947,
+     5.657225925858953
+    ],
+    "RG_F_min_max_mV": [
+     -2.0859998579482424,
+     0.9302937694842788
+    ]
+   },
+   "l": {
+    "n_onsets": 41,
+    "period_s": 0.3748,
+    "period_sd_s": 0.0009797958971136346,
+    "duty_E_fraction": 1.0,
+    "RG_E_min_max_mV": [
+     1.8966349468342947,
+     5.657225925858953
+    ],
+    "RG_F_min_max_mV": [
+     -2.0859998579482424,
+     0.9302937694842788
+    ]
+   }
+  },
+  "spiking_LR_phase_RG_E": {
+   "phase": 0.0,
+   "coherence": 1.0
+  },
+  "graded_LR_phase_RG_E": {
+   "phase": 0.0,
+   "coherence": 1.0
+  },
+  "spiking_EF_phase_right": {
+   "phase": 0.3073994717727834,
+   "coherence": 0.9999555045578628
+  },
+  "common_detector_period": {
+   "nonspiking": {
+    "n_peaks": 39,
+    "period_s": 0.3747894736842106,
+    "period_sd_s": 0.0009775881905791791
+   },
+   "spiking": {
+    "n_peaks": 25,
+    "period_s": 0.6171666666666665,
+    "period_sd_s": 0.019865520101142606
+   },
+   "spiking_spike_envelope": {
+    "n_peaks": 24,
+    "period_s": 0.6193043478260869,
+    "period_sd_s": 0.03865391007007049
+   },
+   "definition": "100 ms boxcar, prominence 25 % of range, min distance 0.15 s, t >= 5 s"
+  },
+  "archived_analog_detector_after_5s": {
+   "n_peaks": 40,
+   "period_s": 0.3748205128205128,
+   "period_sd_s": 0.000983760312474405
+  },
+  "archived_analog_detector_full_run": {
+   "n_peaks": 50,
+   "period_s": 0.3992244897959184,
+   "period_sd_s": 0.16440607582323968,
+   "periods_s": [
+    1.538,
+    0.398,
+    0.382,
+    0.376,
+    0.376,
+    0.374,
+    0.376,
+    0.374,
+    0.376,
+    0.374,
+    0.374,
+    0.376,
+    0.374,
+    0.376,
+    0.374,
+    0.376,
+    0.374,
+    0.374,
+    0.376,
+    0.374,
+    0.376,
+    0.374,
+    0.374,
+    0.376,
+    0.374,
+    0.376,
+    0.374,
+    0.374,
+    0.376,
+    0.374,
+    0.376,
+    0.374,
+    0.374,
+    0.376,
+    0.374,
+    0.376,
+    0.374,
+    0.374,
+    0.376,
+    0.374,
+    0.376,
+    0.374,
+    0.376,
+    0.374,
+    0.374,
+    0.376,
+    0.374,
+    0.376,
+    0.374
+   ]
+  },
+  "waveform_rmse_unshifted_normalized_EF": 0.41132380540259467,
+  "waveform_rmse_best_lag_normalized_EF": {
+   "lag_s": 0.312,
+   "rmse": 0.4043146363779933
+  },
+  "graded_RG_E_r_h_gate": {
+   "min": 0.1049934973442384,
+   "max": 0.21685148548256725,
+   "mean": 0.1563536438838238
+  },
+  "spiking_RG_threshold": {
+   "RG_E_r": {
+    "theta_0": -50.0,
+    "theta_min_mV": -46.57589521882916,
+    "theta_max_mV": -39.310681802842915,
+    "membrane_min_max_mV": [
+     -64.78574668782028,
+     -43.31522370378378
+    ]
+   },
+   "RG_F_r": {
+    "theta_0": -50.0,
+    "theta_min_mV": -47.944235351737944,
+    "theta_max_mV": -42.016862962655686,
+    "membrane_min_max_mV": [
+     -66.24854446119429,
+     -46.034728789823305
+    ]
+   }
+  },
+  "spiking_RG_drive_equilibrium_analytic_mV": {
+   "g_drive_uS": 0.26561796172251567,
+   "V_eq_mV": -42.666903941933306,
+   "threshold_mV": -50.0,
+   "bias_nA": 16.0,
+   "thr_inc_mV_per_spike": 4.0,
+   "tau_theta_s": 0.35,
+   "thr_floor_mV": -48.0
+  }
+ }
+}

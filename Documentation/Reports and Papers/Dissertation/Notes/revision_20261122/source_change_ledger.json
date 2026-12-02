@@ -1,0 +1,2074 @@
+[
+  {
+    "file": "Final/main.tex",
+    "line": 6,
+    "before": "\\usepackage{xurl, hyperref, microtype}",
+    "after": "\\usepackage{xurl, microtype}",
+    "old_lines": [
+      6,
+      6
+    ],
+    "new_lines": [
+      6,
+      6
+    ]
+  },
+  {
+    "file": "Final/main.tex",
+    "line": 63,
+    "before": "",
+    "after": "\\usepackage{hyperref}\n\\makeatletter\n\\patchcmd{\\ttl@select}{\\ttl@Hy@saveanchor}{}{}{\\PackageError{headinglinks}{Cannot defer heading anchor}{}}\n\\patchcmd{\\ttl@select}{\\ttl@c{#2}{#3}{#4}}{\\ttl@c{#2}{#3}{\\ttl@Hy@saveanchor#4}}{}{\\PackageError{headinglinks}{Cannot attach anchor to heading text}{}}\n\\ifdefined\\MakeLinkTarget\n  \\def\\ttl@Hy@refstepcounter#1{%\n    \\LinkTargetOff\\refstepcounter{#1}\\LinkTargetOn\n    \\def\\ttl@Hy@saveanchor{\\MakeLinkTarget{#1}}}\n\\fi\n\\makeatother",
+    "old_lines": [
+      63,
+      62
+    ],
+    "new_lines": [
+      63,
+      72
+    ]
+  },
+  {
+    "file": "Final/thesis.bib",
+    "line": 463,
+    "before": "\tauthor = {SÃ¡rosi, JÃ³zsef},",
+    "after": "\tauthor = {S{\\'a}rosi, J{\\'o}zsef},",
+    "old_lines": [
+      463,
+      463
+    ],
+    "new_lines": [
+      463,
+      463
+    ]
+  },
+  {
+    "file": "Final/thesis.bib",
+    "line": 471,
+    "before": "",
+    "after": "\tdoi = {10.14232/analecta.2013.1-2.39-49},\n\tnumber = {1--2},",
+    "old_lines": [
+      471,
+      470
+    ],
+    "new_lines": [
+      471,
+      472
+    ]
+  },
+  {
+    "file": "Final/thesis.bib",
+    "line": 474,
+    "before": "\tvolume = {2013},\n\turl = {http://www.analecta.hu/index.php/issues/201312/60-investigation-of-accuracy-of-the-newest-function-approximation-for-the-force-generated-by-pneumatic-artificial-muscle/file},",
+    "after": "\tvolume = {7},\n\turl = {https://epa.oszk.hu/02500/02592/00004/pdf/EPA02592_Analecta_7_1-2_039-049.pdf},",
+    "old_lines": [
+      472,
+      473
+    ],
+    "new_lines": [
+      474,
+      475
+    ]
+  },
+  {
+    "file": "Final/thesis.bib",
+    "line": 479,
+    "before": "\tauthor = {SÃ¡rosi, JÃ³zsef and Fabulya, ZoltÃ¡n and Gyeviki, JÃ¡nos and Keszthelyi-SzabÃ³, GÃ¡bor and Szendr Ho, PÃ©ter},",
+    "after": "\tauthor = {S{\\'a}rosi, J{\\'o}zsef and Fabulya, Zolt{\\'a}n and Gyeviki, J{\\'a}nos and Keszthelyi-Szab{\\'o}, G{\\'a}bor and Szendr{\\H{o}}, P{\\'e}ter},",
+    "old_lines": [
+      477,
+      477
+    ],
+    "new_lines": [
+      479,
+      479
+    ]
+  },
+  {
+    "file": "Final/thesis.bib",
+    "line": 482,
+    "before": "\tpages = {1--2},\n\tfile = {SÃ¡rosi - 2012 - New model for the force of fluidic muscles.pdf:C\\:\\\\Users\\\\Ben\\\\Zotero\\\\storage\\\\4IP5XWR5\\\\SÃ¡rosi - 2012 - New model for the force of fluidic muscles.pdf:application/pdf},",
+    "after": "\tpages = {39--49},\n",
+    "old_lines": [
+      480,
+      481
+    ],
+    "new_lines": [
+      482,
+      483
+    ]
+  },
+  {
+    "file": "Final/thesis.bib",
+    "line": 534,
+    "before": "@misc{seth_opensim_2011,",
+    "after": "@article{seth_opensim_2011,\n\tdoi = {10.1016/j.piutam.2011.04.021},\n\tpages = {212--232},\n\tvolume = {2},\n\tjournal = {Procedia IUTAM},",
+    "old_lines": [
+      532,
+      532
+    ],
+    "new_lines": [
+      534,
+      538
+    ]
+  },
+  {
+    "file": "Final/thesis.bib",
+    "line": 896,
+    "before": "\tauthor = {SÃ¡rosi, JÃ³zsef and PiteÄ¾, JÃ¡n and TÃ³thovÃ¡, MÃ¡ria and HoÅ¡ovskÃ½, Alexander and BÃ­rÃ³, IstvÃ¡n},",
+    "after": "\tauthor = {S{\\'a}rosi, J{\\'o}zsef and PiteÄ¾, JÃ¡n and TÃ³thovÃ¡, MÃ¡ria and HoÅ¡ovskÃ½, Alexander and BÃ­rÃ³, IstvÃ¡n},",
+    "old_lines": [
+      890,
+      890
+    ],
+    "new_lines": [
+      896,
+      896
+    ]
+  },
+  {
+    "file": "Final/thesis.bib",
+    "line": 1187,
+    "before": "\tpages = {627--639},",
+    "after": "\tpages = {617--639},",
+    "old_lines": [
+      1181,
+      1181
+    ],
+    "new_lines": [
+      1187,
+      1187
+    ]
+  },
+  {
+    "file": "Final/thesis.bib",
+    "line": 1207,
+    "before": "\tauthor = {Rybak, Ilya A. and Dougherty, Kevin J. and Shevtsova, Natalia A.},",
+    "after": "\tauthor = {Rybak, Ilya A. and Dougherty, Kimberly J. and Shevtsova, Natalia A.},",
+    "old_lines": [
+      1201,
+      1201
+    ],
+    "new_lines": [
+      1207,
+      1207
+    ]
+  },
+  {
+    "file": "Final/thesis.bib",
+    "line": 1280,
+    "before": "\tauthor = {Akay, Turgay and Tourtellotte, William G. and Arber, Silvia and Jessell, Thomas M.},",
+    "after": "\tauthor = {Akay, Turgay and Tourtellotte, Warren G. and Arber, Silvia and Jessell, Thomas M.},",
+    "old_lines": [
+      1274,
+      1274
+    ],
+    "new_lines": [
+      1280,
+      1280
+    ]
+  },
+  {
+    "file": "Final/thesis.bib",
+    "line": 1348,
+    "before": "\ttitle = {Relative {Contribution} of {Proprioceptive} and {Vestibular} {Sensory} {Systems} to {Locomotion}: {An} {Overview}},",
+    "after": "\ttitle = {Relative Contribution of Proprioceptive and Vestibular Sensory Systems to Locomotion: Opportunities for Discovery in the Age of Molecular Science},",
+    "old_lines": [
+      1342,
+      1342
+    ],
+    "new_lines": [
+      1348,
+      1348
+    ]
+  },
+  {
+    "file": "Final/thesis.bib",
+    "line": 1376,
+    "before": "\tauthor = {Nourse, William R. P. and Jackson, Axel and Szczecinski, Nicholas S. and Quinn, Roger D.},",
+    "after": "\tauthor = {Nourse, William R. P. and Jackson, Clayton and Szczecinski, Nicholas S. and Quinn, Roger D.},",
+    "old_lines": [
+      1370,
+      1370
+    ],
+    "new_lines": [
+      1376,
+      1376
+    ]
+  },
+  {
+    "file": "Final/thesis.bib",
+    "line": 1382,
+    "before": "\ttitle = {Analyzing the {Interplay} {Between} {Local} {CPG} {Activity} and {Sensory} {Signals} for {Inter}-leg {Coordination} in {Stick} {Insect}},",
+    "after": "\ttitle = {Analyzing the Interplay Between Local {CPG} Activity and Sensory Signals for Inter-leg Coordination in {Drosophila}},",
+    "old_lines": [
+      1376,
+      1376
+    ],
+    "new_lines": [
+      1382,
+      1382
+    ]
+  },
+  {
+    "file": "Final/thesis.bib",
+    "line": 1386,
+    "before": "\tauthor = {Nourse, William R. P. and Szczecinski, Nicholas S. and Hunt, Alexander J. and Quinn, Roger D.},",
+    "after": "\tauthor = {Nourse, William and Szczecinski, Nicholas and Haustein, Moritz and Bockem{\\\"u}hl, Till and B{\\\"u}schges, Ansgar and Quinn, Roger},",
+    "old_lines": [
+      1380,
+      1380
+    ],
+    "new_lines": [
+      1386,
+      1386
+    ]
+  },
+  {
+    "file": "Final/thesis.bib",
+    "line": 1402,
+    "before": "\ttitle = {A {Dynamic} {Neural} {Network} {Designed} {Using} {Analytical} {Methods} {Produces} {Dynamic} {Control} {Properties} {Similar} to {Human} {Test} {Subjects}},",
+    "after": "\ttitle = {A Dynamic Neural Network Designed Using Analytical Methods Produces Dynamic Control Properties Similar to an Analogous Classical Controller},",
+    "old_lines": [
+      1396,
+      1396
+    ],
+    "new_lines": [
+      1402,
+      1402
+    ]
+  },
+  {
+    "file": "Final/thesis.bib",
+    "line": 1441,
+    "before": "\tpages = {10410--10417},",
+    "after": "\tpages = {8104--8111},",
+    "old_lines": [
+      1435,
+      1435
+    ],
+    "new_lines": [
+      1441,
+      1441
+    ]
+  },
+  {
+    "file": "Final/thesis.bib",
+    "line": 1458,
+    "before": "\ttitle = {Stable {Control} of {Force}, {Position}, and {Stiffness} for a {Pneumatic} {Muscle} {Actuator} {Joint}},",
+    "after": "\ttitle = {Stable Control of Force, Position, and Stiffness for Robot Joints Powered via Pneumatic Muscles},",
+    "old_lines": [
+      1452,
+      1452
+    ],
+    "new_lines": [
+      1458,
+      1458
+    ]
+  },
+  {
+    "file": "Final/thesis.bib",
+    "line": 1460,
+    "before": "\tdoi = {10.1109/TII.2018.2849330},\n\tnumber = {2},",
+    "after": "\tdoi = {10.1109/TII.2019.2916228},\n\tnumber = {12},",
+    "old_lines": [
+      1454,
+      1455
+    ],
+    "new_lines": [
+      1460,
+      1461
+    ]
+  },
+  {
+    "file": "Final/thesis.bib",
+    "line": 1463,
+    "before": "\tauthor = {Ugurlu, Barkan and Forni, Paolo E. and Dallali, Hadi and Caldwell, Darwin G. and Tsagarakis, Nikos G.},",
+    "after": "\tauthor = {Ugurlu, Barkan and Forni, Paolo and Doppmann, Corinne and Sariyildiz, Emre and Morimoto, Jun},",
+    "old_lines": [
+      1457,
+      1457
+    ],
+    "new_lines": [
+      1463,
+      1463
+    ]
+  },
+  {
+    "file": "Final/thesis.bib",
+    "line": 1465,
+    "before": "\tpages = {1240--1251},",
+    "after": "\tpages = {6270--6279},",
+    "old_lines": [
+      1459,
+      1459
+    ],
+    "new_lines": [
+      1465,
+      1465
+    ]
+  },
+  {
+    "file": "Final/thesis.bib",
+    "line": 1514,
+    "before": "\ttitle = {A {Sensor}-{Less} {Torque} {Control} {Interface} for {Pneumatic} {Muscle} {Actuators}},",
+    "after": "\ttitle = {A Novel Framework for a Systematic Integration of Pneumatic-Muscle-Actuator-Driven Joints into Robotic Systems Via a Torque Control Interface},",
+    "old_lines": [
+      1508,
+      1508
+    ],
+    "new_lines": [
+      1514,
+      1514
+    ]
+  },
+  {
+    "file": "Final/thesis.bib",
+    "line": 1519,
+    "before": "\tauthor = {Martens, Martin and Passon, Alexander and Boblan, Ingo},",
+    "after": "\tauthor = {Martens, Mirco and Seel, Thomas and Zawatzki, Johannes and Boblan, Ivo},",
+    "old_lines": [
+      1513,
+      1513
+    ],
+    "new_lines": [
+      1519,
+      1519
+    ]
+  },
+  {
+    "file": "Final/thesis.bib",
+    "line": 1652,
+    "before": "\tauthor = {Li, Wansheng and Szczecinski, Nicholas S. and Quinn, Roger D.},",
+    "after": "\tauthor = {Li, Wei and Szczecinski, Nicholas S. and Quinn, Roger D.},",
+    "old_lines": [
+      1646,
+      1646
+    ],
+    "new_lines": [
+      1652,
+      1652
+    ]
+  },
+  {
+    "file": "Final/thesis.bib",
+    "line": 1681,
+    "before": "\tdoi = {10.1016/j.jneumeth.2010.02.005},",
+    "after": "\tdoi = {10.1016/j.jneumeth.2010.01.005},",
+    "old_lines": [
+      1675,
+      1675
+    ],
+    "new_lines": [
+      1681,
+      1681
+    ]
+  },
+  {
+    "file": "Final/thesis.bib",
+    "line": 1720,
+    "before": "\tauthor = {Frey, Jonas and Mattamala, Roi and Park, Hae-Won and Mittal, Mayank and Martius, Georg and Osborne, Michael A. and Sparrow, Robert and Hutter, Marco},",
+    "after": "\tnumber = {116},\n\tauthor = {Frey, Jonas and Mattamala, Mat{\\'i}as and Park, Hae-Won and Mittal, Mayank and Martius, Georg and Osborne, Maike and Sparrow, Robert and Hutter, Marco},",
+    "old_lines": [
+      1714,
+      1714
+    ],
+    "new_lines": [
+      1720,
+      1721
+    ]
+  },
+  {
+    "file": "Final/thesis.bib",
+    "line": 1725,
+    "before": "\tpages = {aee0787},",
+    "after": "\tpages = {eaee0787},",
+    "old_lines": [
+      1718,
+      1718
+    ],
+    "new_lines": [
+      1725,
+      1725
+    ]
+  },
+  {
+    "file": "Final/thesis.bib",
+    "line": 1739,
+    "before": "\tauthor = {Zhagiparova, Altynai and Golubev, Viktor and Kim, Daekyu},",
+    "after": "\tauthor = {Zhagiparova, Aliya and Golubev, Vladimir and Kim, Daewon},",
+    "old_lines": [
+      1732,
+      1732
+    ],
+    "new_lines": [
+      1739,
+      1739
+    ]
+  },
+  {
+    "file": "Final/thesis.bib",
+    "line": 1791,
+    "before": "\tauthor = {Grummer, Ryan and Jackson, Christian B. and Quinn, Roger D.},",
+    "after": "\tauthor = {Grummer, Ryan and Jackson, Clayton B. and Quinn, Roger D.},",
+    "old_lines": [
+      1784,
+      1784
+    ],
+    "new_lines": [
+      1791,
+      1791
+    ]
+  },
+  {
+    "file": "Final/thesis.bib",
+    "line": 1803,
+    "before": "\tauthor = {Armstead, Bryson and Jackson, Christian and Nourse, William and Quinn, Roger D.},",
+    "after": "\tpages = {50--61},\n\tauthor = {Armstead, Benjamin L. and Jackson, Clayton B. and Nourse, William R. P. and Quinn, Roger D.},",
+    "old_lines": [
+      1796,
+      1796
+    ],
+    "new_lines": [
+      1803,
+      1804
+    ]
+  },
+  {
+    "file": "Final/thesis.bib",
+    "line": 1824,
+    "before": "\tauthor = {Li, Yinlong and Jiang, Yinlai and Hosoda, Kou},",
+    "after": "\tauthor = {Li, Yiqi and Jiang, Yelin and Hosoda, Koh},",
+    "old_lines": [
+      1816,
+      1816
+    ],
+    "new_lines": [
+      1824,
+      1824
+    ]
+  },
+  {
+    "file": "Final/thesis.bib",
+    "line": 1873,
+    "before": "\tauthor = {Haeufle, Daniel F. B. and Schmortte, Benjamin and Geyer, Hartmut and Seyfarth, Andre},",
+    "after": "\tauthor = {Haeufle, Daniel F. B. and Schmortte, Birgit and Geyer, Hartmut and M{\\\"u}ller, Roy and Schmitt, Syn},",
+    "old_lines": [
+      1865,
+      1865
+    ],
+    "new_lines": [
+      1873,
+      1873
+    ]
+  },
+  {
+    "file": "Final/thesis.bib",
+    "line": 1883,
+    "before": "\tauthor = {Ichimura, Daisuke and Yamazaki, Tetsuro},",
+    "after": "\tauthor = {Ichimura, Daisuke and Yamazaki, Tadashi},",
+    "old_lines": [
+      1875,
+      1875
+    ],
+    "new_lines": [
+      1883,
+      1883
+    ]
+  },
+  {
+    "file": "Final/thesis.bib",
+    "line": 1893,
+    "before": "\tauthor = {Fukuoka, Yasuhiro and Habu, Yasuyuki and Inoue, Ning},",
+    "after": "\tnumber = {5},\n\tauthor = {Fukuoka, Yasuhiro and Habu, Yasushi and Inoue, Kouta and Ogura, Satoshi and Mori, Yoshikazu},",
+    "old_lines": [
+      1885,
+      1885
+    ],
+    "new_lines": [
+      1893,
+      1894
+    ]
+  },
+  {
+    "file": "Final/thesis.bib",
+    "line": 2472,
+    "before": "",
+    "after": "\n@article{steele_experimental_2023,\n  author = {Steele, Alexander G. and Etoundi, Apploinaire and Hunt, Alexander J.},\n  title = {Experimental Verification of Kinematics and Kinetics in a Biomimetic Bipedal Robot},\n  journal = {Journal of Mechanisms and Robotics},\n  volume = {15},\n  number = {1},\n  pages = {014503},\n  year = {2023},\n  doi = {10.1115/1.4054441},\n}",
+    "old_lines": [
+      2463,
+      2462
+    ],
+    "new_lines": [
+      2472,
+      2482
+    ]
+  },
+  {
+    "file": "Final/chapters/10-introduction.tex",
+    "line": 6,
+    "before": "\\section{Motivation}",
+    "after": "\\section{Motivation}\\label{sec:motivation}",
+    "old_lines": [
+      6,
+      6
+    ],
+    "new_lines": [
+      6,
+      6
+    ]
+  },
+  {
+    "file": "Final/chapters/10-introduction.tex",
+    "line": 12,
+    "before": "The next mechanical design consideration is predicting joint torque of an assembled robot. When an artificial muscle pulls on a limb segment, it creates torque about the joint. This torque is what moves the body through space, causing the limbs to interact with objects and the ground. The artificial muscle force is transmitted to the skeleton through mounting brackets and artificial tendons. Brackets and fixtures can deflect under load, tendons can stretch, and contact with the skeleton bends an actuator. All this changes the force and torque that an artificial muscle applies to the limb. This compliance and actuator bending can therefore cause rigid-body predictions of torque typically used in robotic models to differ from actual torque. Initial tests showed that joint torque and the usable range of motion (RoM) on a knee joint were lower than predicted. I therefore built an isometric knee-torque test jig to develop a model of how the artificial muscle interacts with the limb and to better predict the expected joint torque. The improved model was then used to design and test artificial musculotendon routes that can meet or exceed their human-muscle torque equivalents. The details of this process are described in Chapter~\\ref{ch:torque}.",
+    "after": "The next mechanical design consideration is predicting joint torque of an assembled robot. Actuator tension produces a joint moment when its line of action has a moment arm about the joint axis. This joint moment rotates the adjacent limb segments. During ground contact, foot--ground forces contribute to acceleration of the body\\textquotesingle s center of mass. The artificial muscle force is transmitted to the skeleton through mounting brackets and artificial tendons. Brackets and fixtures can deflect under load, tendons can stretch, and contact with the skeleton bends an actuator. All this changes the force and torque that an artificial muscle applies to the limb. This compliance and actuator bending can therefore cause rigid-body predictions of torque typically used in robotic models to differ from actual torque. Initial tests showed that joint torque and the usable range of motion (RoM) on a knee joint were lower than predicted. I therefore built an isometric knee-torque test jig to develop a model of how the artificial muscle interacts with the limb and to better predict the expected joint torque. The improved model was then used to design and test artificial musculotendon routes that can meet or exceed their human-muscle torque equivalents. The details of this process are described in Chapter~\\ref{ch:torque}.",
+    "old_lines": [
+      12,
+      12
+    ],
+    "new_lines": [
+      12,
+      12
+    ]
+  },
+  {
+    "file": "Final/chapters/10-introduction.tex",
+    "line": 16,
+    "before": "The sensory pathways documented in the database suggest how the nervous system uses feedback from the legs to coordinate movement. To simulate what those pathways contribute, it is possible to combine a neural circuit model with the mechanical model of the body it controls. The circuit activates muscles, their forces move the joints, and the resulting changes in muscle stretch and load feed back to the circuit and shape its next commands. The robot’s artificial muscles differ from human muscles in how much force they produce and where they pull on the skeleton. A circuit that coordinates the legs of the human model will therefore produce a different movement in the robot model, and that movement will change the sensory feedback the circuit receives. To measure the effect of the mechanics, I wanted to repeat the same experiment on both models with the controller held fixed. I also wanted to test changes to the controller while keeping the mechanical model fixed. Our first neuromechanical model ran slowly, and we tuned its controller by hand, making a series of these comparisons impractical. I therefore developed tools to build circuits graphically, automate their tuning, and run those comparisons on a human musculoskeletal model and on models built from our robot's mechanical design (Chapter~\\ref{ch:sns}). With human movement as a reference, the new system can simulate how changing a sensory connection or moving an artificial muscle attachment affects a mechanical model's coordination.",
+    "after": "The sensory pathways documented in the database suggest how the nervous system uses feedback from the legs to coordinate movement. To simulate what those pathways contribute, it is possible to combine a neural circuit model with the mechanical model of the body it controls. The circuit activates muscles, their forces move the joints, and the resulting changes in muscle stretch and load feed back to the circuit and shape its next commands. The robot’s artificial muscles differ from human muscles in how much force they produce and where they pull on the skeleton. A circuit that coordinates the legs of the human model will therefore produce a different movement in the robot model, and that movement will change the sensory feedback the circuit receives. To measure the effect of the mechanics, I wanted to repeat the same experiment on both models with the controller held fixed. I also wanted to test changes to the controller while keeping the mechanical model fixed. Connor Morrow and I built our first neuromechanical model for a course project (Section~\\ref{sec:prior_walker}). It ran slowly, and we tuned its controller by hand, making a series of these comparisons impractical. I therefore developed tools to build circuits graphically, automate their tuning, and run those comparisons on a human musculoskeletal model and on models built from our robot's mechanical design (Chapter~\\ref{ch:sns}). With human movement as a reference, the new system can simulate how changing a sensory connection or moving an artificial muscle attachment affects a mechanical model's coordination.",
+    "old_lines": [
+      16,
+      16
+    ],
+    "new_lines": [
+      16,
+      16
+    ]
+  },
+  {
+    "file": "Final/chapters/15-background.tex",
+    "line": 39,
+    "before": "\\caption[Representative robotic actuator technologies]{Representative actuator mechanisms: electric motor \\textbf{(A)}, braided pneumatic actuator \\textbf{(B)}, hydraulic cylinder \\textbf{(C)}, and dielectric elastomer \\textbf{(D)} \\citep{suzumori_trends_2018, liang_comparative_2020}.}",
+    "after": "\\caption[Representative robotic actuator technologies]{Representative actuator mechanisms: \\textbf{(A)} electric motor, \\textbf{(B)} braided pneumatic actuator, \\textbf{(C)} hydraulic cylinder, and \\textbf{(D)} dielectric elastomer \\citep{suzumori_trends_2018, liang_comparative_2020}.}",
+    "old_lines": [
+      39,
+      39
+    ],
+    "new_lines": [
+      39,
+      39
+    ]
+  },
+  {
+    "file": "Final/chapters/15-background.tex",
+    "line": 60,
+    "before": "Previous studies have generated empirical models of the force--length--pressure relationship of BPAs. \\citet{sarosi_comparative_2017} discuss several high-fidelity BPA force models. They present a static force model with a 21-coefficient polynomial function for a Festo MAS-20-200N (i.e., $\\diameter$\\qty{20}{\\mm}, $l_0=\\qty{200}{\\mm}$) with an impressive $\\text{R}^2=0.9994$, as well as S\\'arosi's static force model for a Festo DMSP-20-400N-RM-RM (i.e., $\\diameter$\\qty{20}{\\mm}, $l_0=\\qty{400}{\\mm}$), with six coefficients and a $\\text{R}^2=0.9995$ \\citep{sarosi_new_2012, sarosi_investigation_2013}. Martens and Boblan present an even more accurate model, in terms of absolute error, using five coefficients for a DMSP-10-250 (i.e., $\\diameter$\\qty{10}{\\mm}, $l_0=\\qty{250}{\\mm}$) and a DMSP-20-300 (i.e., $\\diameter$\\qty{20}{\\mm}, $l_0=\\qty{300}{\\mm}$) \\citep{martens_modeling_2017}. However, as demonstrated in this work, different resting lengths produce different force--length curves, preventing the use of these single-length models for designing systems with different resting lengths.",
+    "after": "Previous studies have generated empirical models of the force--length--pressure relationship of BPAs. \\citet{sarosi_comparative_2017} discuss several high-fidelity BPA force models. They present a static force model with a 21-coefficient polynomial function for a Festo MAS-20-200N (i.e., $\\diameter$\\qty{20}{\\mm}, $l_0=\\qty{200}{\\mm}$) with an impressive $\\text{R}^2=0.9994$, as well as S\\'arosi's static force model for a Festo DMSP-20-400N-RM-RM (i.e., $\\diameter$\\qty{20}{\\mm}, $l_0=\\qty{400}{\\mm}$), with six coefficients and a $\\text{R}^2=0.9995$ \\citep{sarosi_new_2012, sarosi_investigation_2013}. Martens and Boblan compare their five-coefficient model with the S{\\'a}rosi model on the same two measured force maps for a DMSP-10-250 (i.e., $\\diameter$\\qty{10}{\\mm}, $l_0=\\qty{250}{\\mm}$) and a DMSP-20-300 (i.e., $\\diameter$\\qty{20}{\\mm}, $l_0=\\qty{300}{\\mm}$) \\citep{martens_modeling_2017}. Their maximum absolute errors, normalized by peak measured force, were \\qty{4.4}{\\percent} and \\qty{2.35}{\\percent}, compared with \\qty{5.1}{\\percent} and \\qty{3.59}{\\percent} for the S{\\'a}rosi model on those respective actuators. However, as demonstrated in this work, different resting lengths produce different force--length curves, preventing the use of these single-length models for designing systems with different resting lengths.",
+    "old_lines": [
+      60,
+      60
+    ],
+    "new_lines": [
+      60,
+      60
+    ]
+  },
+  {
+    "file": "Final/chapters/15-background.tex",
+    "line": 96,
+    "before": "Moment arms relate muscle force to joint torque. For a fixed-axis joint, the signed moment arm is $r_{\\mathrm{m}}=\\hat{\\mathbf{a}}\\cdot(\\mathbf{r}\\times\\hat{\\mathbf{u}})$, where $\\hat{\\mathbf{a}}$ is the joint-axis direction, $\\mathbf{r}$ locates a point on the muscle's line of action relative to the joint, and $\\hat{\\mathbf{u}}$ is the force direction \\citep{brand_model_1982}. The tendon-excursion method instead evaluates the sensitivity of musculotendon length to the joint coordinate, with sign determined by the coordinate and force conventions \\citep{menegaldo_moment_2004}. For multiarticular muscles, the result also depends on adjacent-joint configurations \\citep{zajac_determining_1989, young_analyzing_2019}. OpenSim uses length sensitivities, so the reference moment arms in this dissertation are properties of the Gait2392-derived geometry \\citep{delp_opensim_2007, seth_opensim_2018}. Chapter~\\ref{ch:torque} compares the robot's resulting torque predictions with test-stand measurements.",
+    "after": "Moment arms relate muscle force to joint torque. For a fixed-axis joint, the signed moment arm is $r_{\\mathrm{m}}=\\hat{\\mathbf{a}}\\cdot(\\mathbf{r}\\times\\hat{\\mathbf{u}})$, where $\\hat{\\mathbf{a}}$ is the joint-axis direction, $\\mathbf{r}$ locates a point on the muscle's line of action relative to the joint, and $\\hat{\\mathbf{u}}$ is the force direction \\citep{brand_model_1982}. The tendon-excursion method instead evaluates the sensitivity of musculotendon length to the joint coordinate, with sign determined by the coordinate and force conventions \\citep{menegaldo_moment_2004}. For multiarticular muscles, the result also depends on adjacent-joint configurations \\citep{zajac_determining_1989, young_analyzing_2019}. OpenSim evaluates moment arms by applying unit tendon tension and mapping the resulting forces to the joint coordinate, including coordinate coupling \\citep{sherman_what_2013}. Equivalence to the tendon-excursion derivative requires workless path constraints; prescribed moving points can violate that assumption. The reference curves in this dissertation are the archived Gait2392-derived OpenSim values (Appendix~\\ref{sec:app_opensim_targets}). Chapter~\\ref{ch:torque} compares the robot's resulting torque predictions with test-stand measurements.",
+    "old_lines": [
+      96,
+      96
+    ],
+    "new_lines": [
+      96,
+      96
+    ]
+  },
+  {
+    "file": "Final/chapters/15-background.tex",
+    "line": 110,
+    "before": "\\caption[Steele biomimetic knee mechanism]{Biomimetic knee mechanism. \\textbf{(A)} Sagittal cutaway at full extension showing the crossed four-bar linkage. \\textbf{(B)} Exploded view of the mechanical stop. Reproduced from \\citet[Fig.~6]{steele_biomimetic_2018-1} under CC BY 4.0.}",
+    "after": "\\caption[Steele biomimetic knee mechanism]{Biomimetic knee mechanism. \\textbf{(A)} Sagittal cutaway at full extension showing the crossed four-bar linkage. \\textbf{(B)} Exploded view of the mechanical stop. Reproduced from \\citet[Fig.~6]{steele_experimental_2023} under CC BY 4.0.}",
+    "old_lines": [
+      110,
+      110
+    ],
+    "new_lines": [
+      110,
+      110
+    ]
+  },
+  {
+    "file": "Final/chapters/15-background.tex",
+    "line": 149,
+    "before": "\\caption{Biceps femoris long-head paths and isometric torque surfaces for the human OpenSim model and the robot model. \\textbf{(A, B)} Muscle paths. \\textbf{(C, D)} Knee torque. \\textbf{(E, F)} Hip torque. The human model is shown in the left column and the robot model in the right column \\citep[Fig.~8]{bolen_bipedal_2019}.}",
+    "after": "\\caption{Biceps femoris long-head paths and isometric torques. \\textbf{(A, B)} Paths. \\textbf{(C, D)} Knee torque. \\textbf{(E, F)} Hip torque. The human OpenSim model is on the left and the robot model on the right. Angle ranges and torque color scales vary by panel \\citep[Fig.~8]{bolen_bipedal_2019}.}",
+    "old_lines": [
+      149,
+      149
+    ],
+    "new_lines": [
+      149,
+      149
+    ]
+  },
+  {
+    "file": "Final/chapters/15-background.tex",
+    "line": 238,
+    "before": "Synthetic nervous systems (SNSs) implement candidate neural circuits with conductance-based spiking and non-spiking neurons. Work in the Quinn laboratory at Case Western Reserve University and related laboratories, including my own, has applied this approach to pneumatic dog-robot control \\citep{hunt_development_2017}, human balance \\citep{hilts_dynamic_2019}, rat hindlimb mechanics \\citep{young_analyzing_2019}, the neuromechanical walker of \\citet{deng_neuromechanical_2019}, and Muscle Mutt, the canine-inspired BPA robot developed at the Agile and Adaptive Robotics Laboratory (AARL) at Portland State University \\citep{scharzenberger_design_2019}. Related work includes sensory-entrained bipedal CPGs \\citep{li_bipedal_2017}, insect-inspired inter-leg coordination \\citep{nourse_analyzing_2019}, reinforcement-reflex hybrids \\citep{goldsmith_investigating_2021}, and adaptive hindlimb walking controllers \\citep{schilling_adaptive_2022}.",
+    "after": "Synthetic nervous systems (SNSs) implement candidate neural circuits with conductance-based spiking and non-spiking neurons. Work in the Quinn laboratory at Case Western Reserve University and related laboratories, including my own, has applied this approach to pneumatic dog-robot control \\citep{hunt_development_2017}, models of human balance control \\citep{hilts_dynamic_2019}, rat hindlimb mechanics \\citep{young_analyzing_2019}, the neuromechanical walker of \\citet{deng_neuromechanical_2019}, and Muscle Mutt, the canine-inspired BPA robot developed at the Agile and Adaptive Robotics Laboratory (AARL) at Portland State University \\citep{scharzenberger_design_2019}. Related work includes sensory-entrained bipedal CPGs \\citep{li_bipedal_2017}, insect-inspired inter-leg coordination \\citep{nourse_analyzing_2019}, reinforcement-reflex hybrids \\citep{goldsmith_investigating_2021}, and adaptive hindlimb walking controllers \\citep{schilling_adaptive_2022}.",
+    "old_lines": [
+      238,
+      238
+    ],
+    "new_lines": [
+      238,
+      238
+    ]
+  },
+  {
+    "file": "Final/chapters/15-background.tex",
+    "line": 290,
+    "before": "The argument is ultimately bidirectional, completing the loop described in Section~\\ref{sec:project}. Experiments that are unethical, impractical, or statistically unreachable in humans and animals become routine on the robot; the resulting insights into neuromechanical control feed back into biology, into the design of the next robot iteration, and directly into prosthetic and orthotic devices that face the same problem of controlling muscle-like actuators for human users, whose central pattern generator controllers are an active topic in lower-limb exoskeleton research \\citep{duan_gait_2024, pery_benchmarking_2026}. The ethical case and the scientific case are the same case: the robot is the instrument that makes these experiments possible.",
+    "after": "The argument is ultimately bidirectional, completing the loop described in Section~\\ref{sec:motivation}. Experiments that are unethical, impractical, or statistically unreachable in humans and animals become routine on the robot; the resulting insights into neuromechanical control feed back into biology, into the design of the next robot iteration, and directly into prosthetic and orthotic devices that face the same problem of controlling muscle-like actuators for human users, whose central pattern generator controllers are an active topic in lower-limb exoskeleton research \\citep{duan_gait_2024, pery_benchmarking_2026}. The ethical case and the scientific case are the same case: the robot is the instrument that makes these experiments possible.",
+    "old_lines": [
+      290,
+      290
+    ],
+    "new_lines": [
+      290,
+      290
+    ]
+  },
+  {
+    "file": "Final/chapters/20-muscles.tex",
+    "line": 14,
+    "before": "\\noindent Sections~\\ref{sec:force_model}--\\ref{sec:force_experiment}, Section~\\ref{sec:results_force}, and Sections~\\ref{sec:disc_effects}--\\ref{sec:disc_bio}, with their associated figures and tables, appeared in the following article.\\par",
+    "after": "\\noindent This chapter is adapted from the coauthored article cited below. I have reorganized its methods, force models, results, and discussion for the dissertation, with further discussion of robot actuator brackets and comparative biomechanics. The published figures and tables are reproduced under the authors\\textquotesingle\\ \\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0 license}.\\par",
+    "old_lines": [
+      14,
+      14
+    ],
+    "new_lines": [
+      14,
+      14
+    ]
+  },
+  {
+    "file": "Final/chapters/20-muscles.tex",
+    "line": 372,
+    "before": "10 mm & 257 & S'arosi & 143.8 & 1.3903 & 235.8\\\\",
+    "after": "10 mm & 257 & S{\\'a}rosi & 143.8 & 1.3903 & 235.8\\\\",
+    "old_lines": [
+      372,
+      372
+    ],
+    "new_lines": [
+      372,
+      372
+    ]
+  },
+  {
+    "file": "Final/chapters/20-muscles.tex",
+    "line": 375,
+    "before": "10 mm & 233 & S'arosi & 132.7 & 1.1655 & 222.6\\\\",
+    "after": "10 mm & 233 & S{\\'a}rosi & 132.7 & 1.1655 & 222.6\\\\",
+    "old_lines": [
+      375,
+      375
+    ],
+    "new_lines": [
+      375,
+      375
+    ]
+  },
+  {
+    "file": "Final/chapters/20-muscles.tex",
+    "line": 378,
+    "before": "20 mm & 300 & S'arosi & 132.1 & 0.1992 & 313.4\\\\",
+    "after": "20 mm & 300 & S{\\'a}rosi & 132.1 & 0.1992 & 313.4\\\\",
+    "old_lines": [
+      378,
+      378
+    ],
+    "new_lines": [
+      378,
+      378
+    ]
+  },
+  {
+    "file": "Final/chapters/20-muscles.tex",
+    "line": 381,
+    "before": "20 mm & 450 & S'arosi & 177.7 & 0.1785 & 294.8\\\\",
+    "after": "20 mm & 450 & S{\\'a}rosi & 177.7 & 0.1785 & 294.8\\\\",
+    "old_lines": [
+      381,
+      381
+    ],
+    "new_lines": [
+      381,
+      381
+    ]
+  },
+  {
+    "file": "Final/chapters/30-torque.tex",
+    "line": 13,
+    "before": "This chapter connects the actuator force characterization of Chapter~\\ref{ch:muscles} to torque about the robot knee. The earlier torque model assumed inextensible muscle paths on rigid links. Isometric tests on pinned and biomimetic knees show where those assumptions fail. The methods introduce design factors for length offsets, attachment compliance, and wrapping loss, then explain how actuator-placement searches use the improved prediction. Validation tests evaluate the design factors, and physical tests assess whether the redesigned routes meet selected human-muscle torque targets.",
+    "after": "This chapter connects the actuator force characterization of Chapter~\\ref{ch:muscles} to torque about the robot knee. The earlier torque model assumed inextensible muscle paths on rigid links. Isometric tests on pinned and biomimetic knees show where those assumptions fail. The methods introduce design factors for length offsets, attachment compliance, and wrapping loss, then explain how actuator-placement searches use the improved prediction. Validation trials evaluate the design factors, and physical tests assess whether the redesigned routes meet selected human-muscle torque targets.",
+    "old_lines": [
+      13,
+      13
+    ],
+    "new_lines": [
+      13,
+      13
+    ]
+  },
+  {
+    "file": "Final/chapters/30-torque.tex",
+    "line": 17,
+    "before": "I built a modular test stand to measure flexor and extensor torque with either a pinned knee or a biomimetic four-bar knee. The tests varied actuator diameter and resting length, joint contact, and tendon attachment. I first compared measured torque with predictions based on the characterized BPA force model. I then set the design factors for length offset, compliance, and wrapping loss using separate training and validation tests, and used the improved model to redesign routes against human-muscle torque targets. Isometric tests evaluated the resulting hardware.",
+    "after": "I built a modular test stand to measure flexor and extensor torque with either a pinned knee or a biomimetic four-bar knee. The tests varied actuator diameter and resting length, joint contact, and tendon attachment. I first compared measured torque with predictions based on the characterized BPA force model. I then set the design factors for length offset, compliance, and wrapping loss using separate training and validation trials, and used the improved model to redesign routes against human-muscle torque targets. Isometric tests evaluated the resulting hardware.",
+    "old_lines": [
+      17,
+      17
+    ],
+    "new_lines": [
+      17,
+      17
+    ]
+  },
+  {
+    "file": "Final/chapters/30-torque.tex",
+    "line": 29,
+    "before": "    \\caption{Pinned-knee test apparatus: CAD assembly \\textbf{(A)}, labeled mechanism at \\ang{-30} \\textbf{(B)}, and extensor isometric test at \\ang{-120} \\textbf{(C)}.}\\label{fig:testJigs}",
+    "after": "    \\caption{Pinned-knee test apparatus: \\textbf{(A)} CAD assembly, \\textbf{(B)} labeled mechanism at \\ang{-30}, and \\textbf{(C)} extensor isometric test at \\ang{-120}.}\\label{fig:testJigs}",
+    "old_lines": [
+      29,
+      29
+    ],
+    "new_lines": [
+      29,
+      29
+    ]
+  },
+  {
+    "file": "Final/chapters/30-torque.tex",
+    "line": 45,
+    "before": "Both knee types use uniarticular flexor and extensor actuators. Each knee joint type was tested with a single $\\diameter$\\qty{10}{\\mm} Festo BPA per muscle. The biomimetic knee was additionally tested with $\\diameter$\\qty{20}{\\mm} Festo BPAs in a paired configuration: the extensor with two BPAs in parallel, and the flexor with two BPAs whose pathways are mirrored about the $Z$ axis. Each artificial muscle is pinned at the muscle origin location on the femur while the other end is either pinned or attached to the muscle insertion location on the tibia via an artificial tendon.",
+    "after": "Both knee types use uniarticular flexor and extensor actuators. Each knee joint type was tested with a single $\\diameter$\\qty{10}{\\mm} Festo BPA per muscle. The biomimetic knee was additionally tested with $\\diameter$\\qty{20}{\\mm} Festo BPAs in a paired configuration: the extensor with two BPAs in parallel, and the flexor with two BPA paths whose distal attachments are reflected across the sagittal plane and whose proximal attachments are staggered for pelvic clearance. Each artificial muscle is pinned at the muscle origin location on the femur while the other end is either pinned or attached to the muscle insertion location on the tibia via an artificial tendon.",
+    "old_lines": [
+      45,
+      45
+    ],
+    "new_lines": [
+      45,
+      45
+    ]
+  },
+  {
+    "file": "Final/chapters/30-torque.tex",
+    "line": 95,
+    "before": "The design factors represent the combined effects of the attachment brackets, fixtures, artificial tendons, and test-stand loading path. They are identified from measured torque because the torque prediction requires their aggregate effect on actuator length, rather than a separate structural model of every component. The design factor $\\chi_0$ represents the length offset at zero load, $\\chi_1$ and $\\chi_2$ describe effective stiffness in the local bracket frame, and $\\chi_3$ scales the wrapping-length loss. The compliance calculation couples force and displacement: force deflects the attachments, and the resulting change in muscle length changes force. The multiobjective procedure of Section~\\ref{sec:identification} evaluates candidate terms on fitting and validation tests.",
+    "after": "The design factors represent the combined effects of the attachment brackets, fixtures, artificial tendons, and test-stand loading path. They are identified from measured torque because the torque prediction requires their aggregate effect on actuator length, rather than a separate structural model of every component. The design factor $\\chi_0$ represents the length offset at zero load, $\\chi_1$ and $\\chi_2$ describe effective stiffness in the local bracket frame, and $\\chi_3$ scales the wrapping-length loss. The compliance calculation couples force and displacement: force deflects the attachments, and the resulting change in muscle length changes force. The multiobjective identification procedure below evaluates candidate terms on training and validation trials.",
+    "old_lines": [
+      95,
+      95
+    ],
+    "new_lines": [
+      95,
+      95
+    ]
+  },
+  {
+    "file": "Final/chapters/30-torque.tex",
+    "line": 138,
+    "before": "\\caption{Bracket-frame construction from attachment point $\\mathbf{p}_A$ or $\\mathbf{p}_B$: yaw about fixed $\\hat{\\mathbf z}_s$ aligns the sagittal projection \\textbf{(A)}; pitch about current $\\hat{\\mathbf y}_{br}$ aligns the full point vector \\textbf{(B)}.}",
+    "after": "\\caption{Bracket-frame construction from attachment point $\\mathbf{p}_A$ or $\\mathbf{p}_B$: \\textbf{(A)} yaw about fixed $\\hat{\\mathbf z}_s$ aligns the sagittal projection; \\textbf{(B)} pitch about current $\\hat{\\mathbf y}_{br}$ aligns the full point vector.}",
+    "old_lines": [
+      138,
+      138
+    ],
+    "new_lines": [
+      138,
+      138
+    ]
+  },
+  {
+    "file": "Final/chapters/30-torque.tex",
+    "line": 292,
+    "before": "where $\\Delta l$ is the change in usable length of the BPA, $R$ is the wrapping radius, $\\abs{\\theta_{\\mathrm{wrap}}-\\theta_{\\mathbf{k}}}$ is the angle through which the BPA is bent once contact begins, and $\\theta_{\\mathrm{wrap}}$ is the knee flexion angle at which the BPA starts to bend over the knee joint, determined from solid modeling. $\\zeta$ is the additive complement to relative strain, such that",
+    "after": "Equation~\\eqref{eq:deltaL} gives the generic per-arc form. The implemented pinned-extensor calculation combines two normalized contact arcs; the redesigned wrapped route uses the active-arc bend measure in Appendix~\\ref{app:contact_release}. Here $\\Delta l$ is the change in usable length of the BPA, $R$ is the wrapping radius, $\\abs{\\theta_{\\mathrm{wrap}}-\\theta_{\\mathbf{k}}}$ is the angle through which the BPA is bent once contact begins, and $\\theta_{\\mathrm{wrap}}$ is the knee flexion angle at which the BPA starts to bend over the knee joint, determined from solid modeling. $\\zeta$ is the additive complement to relative strain, such that",
+    "old_lines": [
+      292,
+      292
+    ],
+    "new_lines": [
+      292,
+      292
+    ]
+  },
+  {
+    "file": "Final/chapters/30-torque.tex",
+    "line": 316,
+    "before": "I identified the design factors in two stages using \\texttt{gamultiobj} in MATLAB. The flexor stage fits $(\\chi_0,\\chi_1,\\chi_2)$ with compliance at both attachments. The selected training/validation split trains on the $l_0=\\qty{48.5}{\\cm}$ and \\qty{41.0}{\\cm} tests and validates on the \\qty{45.7}{\\cm} and \\qty{40.6}{\\cm} tendon tests. The extensor stage locks $(\\chi_1,\\chi_2)$ to that same flexor-front member and fits only $(\\chi_0,\\chi_3)$. Its selected training/validation split trains on the \\qty{43.6}{\\cm}, \\qty{43.2}{\\cm}-tendon, and \\qty{45.7}{\\cm} tests and validates on the \\qty{40.0}{\\cm} plain, \\qty{40.0}{\\cm}-tendon, and \\qty{46.5}{\\cm} tests. The extensor length offset is allowed to be negative. Appendix~\\ref{app:model_geometry} records the test constants, bounds, stiffness-axis assignments, and adopted values in Tables~\\ref{tab:app_flxpin_tests}, \\ref{tab:app_extpin_tests}, \\ref{tab:app_opt_bounds}, \\ref{tab:app_stiffness_arrays}, and~\\ref{tab:AdoptedXi}.",
+    "after": "I identified the design factors in two stages using \\texttt{gamultiobj} in MATLAB. The flexor stage fits $(\\chi_0,\\chi_1,\\chi_2)$ with compliance at both attachments. Its training trials use $l_0=\\qty{48.5}{\\cm}$ and \\qty{41.0}{\\cm}; its validation trials use \\qty{45.7}{\\cm} and \\qty{40.6}{\\cm} with a tendon. The extensor stage locks $(\\chi_1,\\chi_2)$ to that same flexor-front member and fits only $(\\chi_0,\\chi_3)$. Its training trials use \\qty{43.6}{\\cm}, \\qty{43.2}{\\cm} with a tendon, and \\qty{45.7}{\\cm}; its validation trials use \\qty{40.0}{\\cm} plain, \\qty{40.0}{\\cm} with a tendon, and \\qty{46.5}{\\cm}. The extensor length offset is allowed to be negative. Appendix~\\ref{app:model_geometry} records the test constants, bounds, stiffness-axis assignments, and adopted values in Tables~\\ref{tab:app_flxpin_tests}, \\ref{tab:app_extpin_tests}, \\ref{tab:app_opt_bounds}, \\ref{tab:app_stiffness_arrays}, and~\\ref{tab:AdoptedXi}.",
+    "old_lines": [
+      316,
+      316
+    ],
+    "new_lines": [
+      316,
+      316
+    ]
+  },
+  {
+    "file": "Final/chapters/30-torque.tex",
+    "line": 342,
+    "before": "where $g_{1,i}$, $g_{2,i}$, and $g_{3,i}$ are the RMSE, FVU, and maximum absolute residual of Equations~\\eqref{eq:gof_components}--\\eqref{eq:gof_max}, the superscript $(0)$ marks the value for the baseline model, which uses the same kinematics and actuator force model with the design factors disabled, and $\\mathcal{T}$ is the set of tests used for training. The mean of the baseline-normalized components makes the three objectives dimensionless and the training tests commensurate. The search carried no constraints beyond the parameter bounds of each stage, and the returned Pareto fronts (the candidate parameter sets for which improving one objective requires worsening another) were filtered to members scoring at or below this baseline on every component of every test in that stage's identification pool.",
+    "after": "where $g_{1,i}$, $g_{2,i}$, and $g_{3,i}$ are the RMSE, FVU, and maximum absolute residual of Equations~\\eqref{eq:gof_components}--\\eqref{eq:gof_max}, the superscript $(0)$ marks the value for the baseline model, which uses the same kinematics and actuator force model with the design factors disabled, and $\\mathcal{T}$ is the set of training trials. The mean of the baseline-normalized components makes the three objectives dimensionless and the training trials commensurate. The returned Pareto fronts contain candidate parameter sets for which improving one objective requires worsening another.",
+    "old_lines": [
+      342,
+      342
+    ],
+    "new_lines": [
+      342,
+      342
+    ]
+  },
+  {
+    "file": "Final/chapters/30-torque.tex",
+    "line": 344,
+    "before": "MATLAB \\texttt{gamultiobj} uses NSGA-II to return the Pareto front \\citep{deb_nsga2_2002, mathworks_optimization_2025}. Tables~\\ref{tab:FlxPinGof} and~\\ref{tab:ExtPinGof} compare the fitted and baseline errors on the training tests and on the actuator configurations held out of each fit. The search uses bounded, normalized parameters, with logarithmic stiffness coordinates. Population, mutation, crossover, and stopping settings are retained with the archived run records.",
+    "after": "MATLAB \\texttt{gamultiobj} uses NSGA-II to return the Pareto front \\citep{deb_nsga2_2002, mathworks_optimization_2025}. Tables~\\ref{tab:FlxPinGof} and~\\ref{tab:ExtPinGof} compare the fitted and baseline errors on the training trials and on the actuator configurations held out of each fit. The search uses bounded, normalized parameters, with logarithmic stiffness coordinates. Population, mutation, crossover, and stopping settings are retained with the archived run records.",
+    "old_lines": [
+      344,
+      344
+    ],
+    "new_lines": [
+      344,
+      344
+    ]
+  },
+  {
+    "file": "Final/chapters/30-torque.tex",
+    "line": 382,
+    "before": "",
+    "after": "The direct extensor route met its predicted torque target, but its actuator loads broke printed and machined parts during testing. I added a shaped tibial guide to change the tendon's line of action as the knee rotates. Increasing the perpendicular distance from the knee's instantaneous center of rotation to that line reduces the tendon tension needed for a given joint torque. The cam search holds the actuator attachments and resting length fixed while varying three tibial contact-point locations and the tendon length (Figure~\\ref{fig:cam_route}).\n",
+    "old_lines": [
+      382,
+      381
+    ],
+    "new_lines": [
+      382,
+      383
+    ]
+  },
+  {
+    "file": "Final/chapters/30-torque.tex",
+    "line": 389,
+    "before": "where $J_{\\text{worst}}$ is the largest fraction by which robot torque falls short of the human target at any angle across the range of motion, weighted heavily ($w_{w} = 10^{5}$); $J_{\\text{torque}}$ is the mean-squared shortfall fraction ($w_{t} = 10^{3}$), weighted two orders of magnitude below the worst-angle term so that no shortfall at a single angle can be traded away for a better average; the $J_{a}$ are configuration-specific auxiliary penalties; and $J_{\\text{geom}}$ and $J_{\\text{len}}$ are regularizers that keep the endpoints and actuator lengths near their seed values. The two leading terms are built from the normalized shortfall",
+    "after": "where $J_{\\text{worst}}$ is the largest fraction by which robot torque falls short of the human target at any angle across the range of motion, weighted heavily ($w_{w} = 10^{5}$); $J_{\\text{torque}}$ is the mean-squared shortfall fraction ($w_{t} = 10^{3}$), weighted two orders of magnitude below the worst-angle term to prioritize reducing the largest sampled shortfall; the $J_{a}$ are configuration-specific auxiliary penalties; and $J_{\\text{geom}}$ and $J_{\\text{len}}$ are regularizers that keep the endpoints and actuator lengths near their seed values. The two leading terms are built from the normalized shortfall",
+    "old_lines": [
+      387,
+      387
+    ],
+    "new_lines": [
+      389,
+      389
+    ]
+  },
+  {
+    "file": "Final/chapters/30-torque.tex",
+    "line": 407,
+    "before": "Tables~\\ref{tab:mesh_penalties}--\\ref{tab:mesh_cam_penalties} define the normalized penalties and their weights. A candidate is rejected if its route cannot be constructed or its torque or strain calculation is not finite.",
+    "after": "In Equations~\\eqref{eq:opt_cost_flx} and~\\eqref{eq:opt_cost_ext}, each auxiliary $J$ term denotes its weighted contribution. Tables~\\ref{tab:mesh_penalties}--\\ref{tab:mesh_cam_penalties} define the underlying penalties and their weights. A candidate is rejected if its route cannot be constructed or its torque or strain calculation is not finite.",
+    "old_lines": [
+      405,
+      405
+    ],
+    "new_lines": [
+      407,
+      407
+    ]
+  },
+  {
+    "file": "Final/chapters/30-torque.tex",
+    "line": 416,
+    "before": "$J_{\\text{worst}}$ worst-angle shortfall & $10^{5}$ & Largest fraction by which predicted torque magnitude falls short of the required envelope (human curve plus margin $m_{r}$) at any angle; dominates so that no single-angle shortfall can be traded for a better average. \\\\",
+    "after": "$J_{\\text{worst}}$ worst-angle shortfall & $10^{5}$ & Largest fraction by which predicted torque magnitude falls short of the required envelope (human curve plus margin $m_{r}$) at any angle; gives priority to reducing the largest sampled shortfall. \\\\",
+    "old_lines": [
+      414,
+      414
+    ],
+    "new_lines": [
+      416,
+      416
+    ]
+  },
+  {
+    "file": "Final/chapters/30-torque.tex",
+    "line": 459,
+    "before": "Human torque targets are computed from the Gait2392 lower-extremity model: biceps femoris short head for the flexor and vastus medialis for the extensor \\citep{delp_opensim_2007,seth_opensim_2018}. At each knee angle, the OpenSim moment arm is multiplied by the muscle's maximum isometric force \\citep{delp_interactive_1990,hoy_musculoskeletal_1990,sherman_what_2013}. Appendix~\\ref{app:muscle_calcs} gives the model parameters and exported values. The search also enforces bone clearance, feasible wrapping, actuator contraction limits, and tendon geometry; a candidate that violates these requirements cannot be accepted.",
+    "after": "Human torque targets are computed from the Gait2392 lower-extremity model: biceps femoris short head for the flexor and vastus medialis for the extensor \\citep{delp_opensim_2007,seth_opensim_2018}. At each knee angle, the OpenSim moment arm is multiplied by the muscle's isometric tensile force at that pose \\citep{delp_interactive_1990,hoy_musculoskeletal_1990,sherman_what_2013}. Appendix~\\ref{app:muscle_calcs} gives the model parameters and exported values. The search also enforces bone clearance, feasible wrapping, actuator contraction limits, and tendon geometry; a candidate that violates these requirements cannot be accepted.",
+    "old_lines": [
+      457,
+      457
+    ],
+    "new_lines": [
+      459,
+      459
+    ]
+  },
+  {
+    "file": "Final/chapters/30-torque.tex",
+    "line": 463,
+    "before": "The cam redesign exists because the direct route met the torque envelope at actuator forces that broke the printed and machined parts during testing; increasing moment arm to reduce actuator force is the design response. Its objective adds three terms to the extensor cost,",
+    "after": "The cam objective adds three terms to the extensor cost,",
+    "old_lines": [
+      461,
+      461
+    ],
+    "new_lines": [
+      463,
+      463
+    ]
+  },
+  {
+    "file": "Final/chapters/30-torque.tex",
+    "line": 494,
+    "before": "\\caption{Pinned-knee flexor torque before design-parameter optimization: \\textbf{(A)} $l_0=\\qty{48.5}{\\cm}$, \\textbf{(B)} $l_0=\\qty{41.0}{\\cm}$, \\textbf{(C)} $l_0=\\qty{45.7}{\\cm}$, and \\textbf{(D)} $l_0=\\qty{40.6}{\\cm}$ with a \\qty{35}{\\mm} tendon. Panels \\textbf{(A)} and \\textbf{(B)} are training tests; \\textbf{(C)} and \\textbf{(D)} are validation tests.}\\label{fig:FlxPin_preopt}",
+    "after": "\\caption{Pinned-knee flexor torque before design-parameter optimization: \\textbf{(A)} $l_0=\\qty{48.5}{\\cm}$, \\textbf{(B)} $l_0=\\qty{41.0}{\\cm}$, \\textbf{(C)} $l_0=\\qty{45.7}{\\cm}$, and \\textbf{(D)} $l_0=\\qty{40.6}{\\cm}$ with a \\qty{35}{\\mm} tendon. Panels \\textbf{(A)} and \\textbf{(B)} are training trials; \\textbf{(C)} and \\textbf{(D)} are validation trials.}\\label{fig:FlxPin_preopt}",
+    "old_lines": [
+      492,
+      492
+    ],
+    "new_lines": [
+      494,
+      494
+    ]
+  },
+  {
+    "file": "Final/chapters/30-torque.tex",
+    "line": 520,
+    "before": "The optimized two-bracket flexor model (Section~\\ref{sec:identification}) follows the measured torque across the range of motion, including the loss of torque near full extension that the rigid-body prediction does not produce (Figure~\\ref{fig:FlxPin_optimized}, Tables~\\ref{tab:AdoptedXi} and~\\ref{tab:FlxPinGof}). Table~\\ref{tab:app_gof} compares prediction errors with and without the design factors.",
+    "after": "The optimized two-bracket flexor model (Section~\\ref{sec:identification}) follows the measured torque across the range of motion, including the loss of torque near full extension in panel \\textbf{(A)} that the rigid-body prediction does not produce (Figure~\\ref{fig:FlxPin_optimized}, Tables~\\ref{tab:AdoptedXi} and~\\ref{tab:FlxPinGof}). Table~\\ref{tab:app_gof} compares prediction errors with and without the design factors.",
+    "old_lines": [
+      518,
+      518
+    ],
+    "new_lines": [
+      520,
+      520
+    ]
+  },
+  {
+    "file": "Final/chapters/30-torque.tex",
+    "line": 526,
+    "before": "\\caption{Optimized pinned-knee flexor torque: \\textbf{(A)} $l_0=\\qty{48.5}{\\cm}$, \\textbf{(B)} $l_0=\\qty{41.0}{\\cm}$, \\textbf{(C)} $l_0=\\qty{45.7}{\\cm}$, and \\textbf{(D)} $l_0=\\qty{40.6}{\\cm}$ with a \\qty{35}{\\mm} tendon. Panels \\textbf{(A)} and \\textbf{(B)} are training tests; \\textbf{(C)} and \\textbf{(D)} are validation tests.}\\label{fig:FlxPin_optimized}",
+    "after": "\\caption{Optimized pinned-knee flexor torque: \\textbf{(A)} $l_0=\\qty{48.5}{\\cm}$, \\textbf{(B)} $l_0=\\qty{41.0}{\\cm}$, \\textbf{(C)} $l_0=\\qty{45.7}{\\cm}$, and \\textbf{(D)} $l_0=\\qty{40.6}{\\cm}$ with a \\qty{35}{\\mm} tendon. Panels \\textbf{(A)} and \\textbf{(B)} are training trials; \\textbf{(C)} and \\textbf{(D)} are validation trials.}\\label{fig:FlxPin_optimized}",
+    "old_lines": [
+      524,
+      524
+    ],
+    "new_lines": [
+      526,
+      526
+    ]
+  },
+  {
+    "file": "Final/chapters/30-torque.tex",
+    "line": 541,
+    "before": "\\multicolumn{8}{@{}l}{\\textbf{Training}} \\\\",
+    "after": "\\multicolumn{8}{@{}l}{\\textbf{Training trials}} \\\\",
+    "old_lines": [
+      539,
+      539
+    ],
+    "new_lines": [
+      541,
+      541
+    ]
+  },
+  {
+    "file": "Final/chapters/30-torque.tex",
+    "line": 546,
+    "before": "\\multicolumn{8}{@{}l}{\\textbf{Validation}} \\\\",
+    "after": "\\multicolumn{8}{@{}l}{\\textbf{Validation trials}} \\\\",
+    "old_lines": [
+      544,
+      544
+    ],
+    "new_lines": [
+      546,
+      546
+    ]
+  },
+  {
+    "file": "Final/chapters/30-torque.tex",
+    "line": 555,
+    "before": "The improved model reduces mean torque-prediction error in both the training and validation tests, with the optimized curves tracking the measurements across the tested range (Figure~\\ref{fig:FlxPin_optimized} and Table~\\ref{tab:FlxPinGof}). The baseline uses the same kinematics and force model with the design factors disabled; Figure~\\ref{fig:FlxPin_preopt} separately compares the original rigid-body prediction.",
+    "after": "The improved model reduces mean torque-prediction error in both the training and validation trials, with the optimized curves tracking the measurements across the tested range (Figure~\\ref{fig:FlxPin_optimized} and Table~\\ref{tab:FlxPinGof}). The baseline uses the same kinematics and force model with the design factors disabled; Figure~\\ref{fig:FlxPin_preopt} separately compares the original rigid-body prediction.",
+    "old_lines": [
+      553,
+      553
+    ],
+    "new_lines": [
+      555,
+      555
+    ]
+  },
+  {
+    "file": "Final/chapters/30-torque.tex",
+    "line": 561,
+    "before": "The design factors reduce mean pinned-knee extensor torque-prediction error in both the training and validation tests (Table~\\ref{tab:ExtPinGof}). Figure~\\ref{fig:pinned_extensor} compares the measured and predicted torque across knee angle. By inspection, the zero point of the measured torque was shifted to the right of the original model, consistent with an offset opposite in sign to the $\\chi_{0}$ term in the previous section. The BPA in Figure~\\ref{fig:pinned_extensor}\\textbf{(C)} illustrates the pattern: the hybrid-method calculated torque correlates well with the originally predicted torque, while the actual measured torque diverges. The fitted wrapping term $\\chi_{3}$ scales the loss of usable length in Equation~\\eqref{eq:deltaL}. Table~\\ref{tab:ExtPinGof} reports the improvement of the fit. Extensor-specific terms $(\\chi_{0}, \\chi_{3})$ were specified while stiffness terms $(\\chi_{1}, \\chi_{2})$ were kept the same as the previous section (see Table~\\ref{tab:AdoptedXi}).",
+    "after": "The design factors reduce mean pinned-knee extensor torque-prediction error in both the training and validation trials (Table~\\ref{tab:ExtPinGof}). Figure~\\ref{fig:pinned_extensor} compares the measured and predicted torque across knee angle. By inspection, the zero point of the measured torque was shifted to the right of the original model, consistent with an offset opposite in sign to the $\\chi_{0}$ term in the previous section. The BPA in Figure~\\ref{fig:pinned_extensor}\\textbf{(C)} illustrates the pattern: the hybrid-method calculated torque correlates well with the originally predicted torque, while the actual measured torque diverges. The fitted wrapping term $\\chi_{3}$ scales the loss of usable length in Equation~\\eqref{eq:deltaL}. Table~\\ref{tab:ExtPinGof} reports the improvement of the fit. Extensor-specific terms $(\\chi_{0}, \\chi_{3})$ were specified while stiffness terms $(\\chi_{1}, \\chi_{2})$ were kept the same as the previous section (see Table~\\ref{tab:AdoptedXi}).",
+    "old_lines": [
+      559,
+      559
+    ],
+    "new_lines": [
+      561,
+      561
+    ]
+  },
+  {
+    "file": "Final/chapters/30-torque.tex",
+    "line": 567,
+    "before": "\\caption[Training and validation of pinned-knee extensor torque]{Measured and predicted pinned-knee extensor torque. Training tests used resting lengths of \\textbf{(A)} \\qty{43.6}{\\cm}, \\textbf{(B)} \\qty{43.2}{\\cm} with a \\qty{22}{\\mm} tendon, and \\textbf{(C)} \\qty{45.7}{\\cm}. Validation tests used \\textbf{(D)} \\qty{40.0}{\\cm}, \\textbf{(E)} \\qty{40.0}{\\cm} with a \\qty{40}{\\mm} tendon, and \\textbf{(F)} \\qty{46.5}{\\cm}.}\\label{fig:pinned_extensor}",
+    "after": "\\caption[Training and validation of pinned-knee extensor torque]{Measured and predicted pinned-knee extensor torque. Training trials used resting lengths of \\textbf{(A)} \\qty{43.6}{\\cm}, \\textbf{(B)} \\qty{43.2}{\\cm} with a \\qty{22}{\\mm} tendon, and \\textbf{(C)} \\qty{45.7}{\\cm}. Validation trials used \\textbf{(D)} \\qty{40.0}{\\cm}, \\textbf{(E)} \\qty{40.0}{\\cm} with a \\qty{40}{\\mm} tendon, and \\textbf{(F)} \\qty{46.5}{\\cm}.}\\label{fig:pinned_extensor}",
+    "old_lines": [
+      565,
+      565
+    ],
+    "new_lines": [
+      567,
+      567
+    ]
+  },
+  {
+    "file": "Final/chapters/30-torque.tex",
+    "line": 582,
+    "before": "\\multicolumn{8}{@{}l}{\\textbf{Training}} \\\\",
+    "after": "\\multicolumn{8}{@{}l}{\\textbf{Training trials}} \\\\",
+    "old_lines": [
+      580,
+      580
+    ],
+    "new_lines": [
+      582,
+      582
+    ]
+  },
+  {
+    "file": "Final/chapters/30-torque.tex",
+    "line": 588,
+    "before": "\\multicolumn{8}{@{}l}{\\textbf{Validation}} \\\\",
+    "after": "\\multicolumn{8}{@{}l}{\\textbf{Validation trials}} \\\\",
+    "old_lines": [
+      586,
+      586
+    ],
+    "new_lines": [
+      588,
+      588
+    ]
+  },
+  {
+    "file": "Final/chapters/30-torque.tex",
+    "line": 651,
+    "before": "\\subsection{Physical Basis of the Design Factors}\\label{sec:disc_error}\n\nThe design factors of Section~\\ref{sec:improved_model} exist because the mechanical connection between the actuator and the joint is compliant and changes under load, and each term names one family of physical reasons. A constant length offset $\\chi_{0}$ exists because of manufacturing and positioning tolerances: the printed bone segments, the machined knee links, and the end-cap fittings each carry dimensional tolerance, and the accumulated discrepancy appears as a length that is consistently shorter than the predicted path at every joint angle, including at zero load where no compliance can act. The stiffness terms $\\chi_{1}$ and $\\chi_{2}$ exist because loaded components displace: the isometric system is not rigid, and there is compliance in the winch cable of the test stand, the artificial tendons, and the cantilevered attachment brackets. The wrapping-loss term $\\chi_{3}$ exists because a BPA that bends over the joint loses usable contraction length that no straight-line model accounts for; at high flexion the same loading was observed to stretch and compress shorter-$l_{0}$ actuators and to slip the BPA off the anterior head of the femur bolt by up to \\qty{\\pm 20}{\\mm}, changing both the force vector and the torque.\n\nWrapping a BPA around the knee remains an approximation with inherent error (Figure~\\ref{fig:Ext_passthru}): high actuator force and a short moment arm make the torque sensitive to attachment deflection and small geometric errors \\citep{young_analyzing_2019}. The pinned-knee tests therefore separate actuator-force error from attachment-compliance and routed-geometry error, and applying the identified terms to the biomimetic knee tests them where the moment arm and the instantaneous center of rotation move with knee angle. Isometric testing establishes a static capacity envelope; velocity dependence, damping, and behavior under controlled speed and load remain unidentified.",
+    "after": "The fitted model justified carrying effective length, stiffness, and wrapping corrections into route design. The redesign changed the actuator arrangement and tendon routing to meet selected human-muscle torque targets. The subsequent isometric tests established the capacity of the built routes at the tested angles and pressures. The design factors describe combined mechanical effects; their physical interpretation follows the design and test evidence in Section~\\ref{sec:disc_error}.",
+    "old_lines": [
+      649,
+      653
+    ],
+    "new_lines": [
+      651,
+      651
+    ]
+  },
+  {
+    "file": "Final/chapters/30-torque.tex",
+    "line": 655,
+    "before": "The design factors identified in the two-stage fit (Section~\\ref{sec:identification}) reduced torque-prediction error even on the pinned-knee tests held out of each fit. Relative to the baseline model without the design factors, the optimized model reduces mean RMSE by 81\\,\\% on the flexor training tests and 80\\,\\% on the flexor validation tests (Table~\\ref{tab:FlxPinGof}), and by 60\\,\\% on the extensor training tests and 57\\,\\% on the extensor validation tests (Table~\\ref{tab:ExtPinGof}); on the biomimetic extensor it reduces FVU by 85\\,\\% (Table~\\ref{tab:BioTorqueGof}). Table~\\ref{tab:AdoptedXi} records the identified terms: the stiffness pair is shared, and the wrapping factor was identified on the extensor and applied to wrapping in the redesigned flexor. The genetic multiobjective solver is retained for the identification, where the Pareto front is required for holdout validation, and the surrogate-plus-pattern-search pipeline serves the route redesign (Section~\\ref{sec:mesh_opt}); the search bounds are recorded in Appendix~\\ref{app:model_geometry} (Table~\\ref{tab:app_opt_bounds}).",
+    "after": "The two-stage identification (Section~\\ref{sec:identification}) reduced mean RMSE by 80\\,\\% on the pinned-flexor validation trials and 57\\,\\% on the pinned-extensor validation trials, relative to the model with the design factors disabled. The corresponding training reductions were 81\\,\\% and 60\\,\\%, respectively (Tables~\\ref{tab:FlxPinGof} and~\\ref{tab:ExtPinGof}). On the biomimetic extensor, FVU fell by 85\\,\\% (Table~\\ref{tab:BioTorqueGof}). Table~\\ref{tab:AdoptedXi} records the shared effective stiffness pair and the wrapping factor identified on the extensor and applied to wrapping in the redesigned flexor. The Pareto front supplied candidate factor sets for comparison across training and validation trials. The separate surrogate-plus-pattern-search procedure redesigned the routes (Section~\\ref{sec:constrained_redesign}); Appendix~\\ref{app:model_geometry} records the search bounds (Table~\\ref{tab:app_opt_bounds}).",
+    "old_lines": [
+      657,
+      657
+    ],
+    "new_lines": [
+      655,
+      655
+    ]
+  },
+  {
+    "file": "Final/chapters/30-torque.tex",
+    "line": 695,
+    "before": "The cam-assisted extensor allows the tibial route points to trace a profile rather than remain fixed (Figure~\\ref{fig:cam_route}\\textbf{(A, B)}). Figure~\\ref{fig:cam_route}\\textbf{(C)} shows the assembly used for the extensor tests. Table~\\ref{tab:cam_route_summary} summarizes the resulting capacity and geometry. The flexor uses two separately evaluated BPA paths and the wrapping factor identified on the extensor. Each route family minimizes its own weighted penalty sum; objective values are not directly comparable. These are mechanical design predictions; incorporation into the converted neuromechanical models remains future work.",
+    "after": "The flexor uses two separately evaluated BPA paths and the wrapping factor identified on the extensor. The cam-assisted extensor uses a shaped tibial guide to reduce the tendon tension needed for the required torque (Section~\\ref{sec:constrained_redesign}). Its contact-point locations are fixed in tibial coordinates for a given design; as the knee extends, the active tendon contacts change and release successively, changing the free tendon's line of action (Figure~\\ref{fig:cam_route}\\textbf{(A, B)}). Figure~\\ref{fig:cam_route}\\textbf{(C)} shows the test assembly. Table~\\ref{tab:cam_route_summary} reports the adjusted profile's predicted capacity and geometry; Appendix~\\ref{sec:app_routing_extensions} distinguishes it from the numerical optimum. Each route family minimizes its own weighted penalty sum, so objective values are not directly comparable. Incorporation of these redesigned routes into the converted neuromechanical models remains future work.",
+    "old_lines": [
+      697,
+      697
+    ],
+    "new_lines": [
+      695,
+      695
+    ]
+  },
+  {
+    "file": "Final/chapters/30-torque.tex",
+    "line": 738,
+    "before": "Both redesigned routes met or exceeded their selected human-muscle reference torques at measured knee angles spanning \\ang{-119} to \\ang{5}. The analysis transforms the measured load-cell wrench to the moving knee center and evaluates the model at each measured angle and pressure. Table~\\ref{tab:final_test_dimensions} in Appendix~\\ref{app:model_geometry} records the measured per-actuator dimensions and distinguishes them from the shared prediction inputs. Figures~\\ref{fig:extensor_test} and~\\ref{fig:flexor_test} compare these results with the selected human-muscle targets and the optimized \\qty{620}{\\kPa} predictions.",
+    "after": "Nine extensor and 15 flexor isometric tests established that both redesigned routes met or exceeded their selected human-muscle reference torque magnitudes at every tested angle across the knee's RoM. Both sets spanned \\ang{-119} to \\ang{5}. Figures~\\ref{fig:extensor_test} and~\\ref{fig:flexor_test} distinguish these discrete measurements from the continuous model predictions at the \\qty{620}{\\kPa} design pressure. The measured load-cell wrench was transformed to the moving knee center using the reduction in Appendix~\\ref{sec:app_final_torque_reduction}. Table~\\ref{tab:final_test_dimensions} in Appendix~\\ref{app:model_geometry} distinguishes the measured per-actuator dimensions from the shared prediction inputs.",
+    "old_lines": [
+      740,
+      740
+    ],
+    "new_lines": [
+      738,
+      738
+    ]
+  },
+  {
+    "file": "Final/chapters/30-torque.tex",
+    "line": 740,
+    "before": "The extensor measurements meet or exceed the vastus medialis reference torque at the measured angles. Measured extension torque ranges from \\qty{29.02}{\\newton\\meter} to \\qty{51.17}{\\newton\\meter}, with margins of \\qtyrange{0.24}{3.52}{\\newton\\meter}, at pressures of \\qtyrange{256}{488}{\\kPa}. Measured torque was up to \\qty{13.75}{\\newton\\meter} above the pressure-specific prediction. At \\ang{-86.5}, it was \\qty{2.06}{\\newton\\meter} below that prediction and still exceeded the human reference. This prediction uses the recorded angle and pressure with the modeled route. It is not the hybrid calculation, which additionally requires measured muscle length and moment arm.",
+    "after": "The cam-extensor measurements exceeded the vastus medialis reference. Measured extension torque ranged from \\qty{29.02}{\\newton\\meter} to \\qty{51.17}{\\newton\\meter}, with margins of \\qtyrange{0.24}{3.52}{\\newton\\meter}, at pressures of \\qtyrange{256}{488}{\\kPa}.",
+    "old_lines": [
+      742,
+      742
+    ],
+    "new_lines": [
+      740,
+      740
+    ]
+  },
+  {
+    "file": "Final/chapters/30-torque.tex",
+    "line": 742,
+    "before": "The flexor measurements meet or exceed the biceps femoris short-head reference magnitude, with margins from \\qty{0.42}{\\newton\\meter} at \\ang{-105} to \\qty{17.0}{\\newton\\meter} at \\ang{-14}. Agreement with the pressure-specific prediction varied with knee angle.",
+    "after": "The flexor measurements exceeded the biceps femoris short-head reference magnitude, with margins from \\qty{0.42}{\\newton\\meter} at \\ang{-105} to \\qty{17.0}{\\newton\\meter} at \\ang{-14}. Recorded pressures ranged from \\qty{226.5}{\\kPa} to \\qty{638}{\\kPa}. Five measurements exceeded the \\qty{620}{\\kPa} design ceiling, including the smallest-margin point at \\qty{638}{\\kPa}. The measured capacity claim applies at those recorded pressures.",
+    "old_lines": [
+      744,
+      744
+    ],
+    "new_lines": [
+      742,
+      742
+    ]
+  },
+  {
+    "file": "Final/chapters/30-torque.tex",
+    "line": 747,
+    "before": "\\caption[Cam-extensor torque measurements]{Measured cam-extensor torque exceeded the vastus medialis reference at the measured knee angles. Marker area scales with the measured pressure (\\qtyrange{256}{488}{\\kPa}).}",
+    "after": "\\caption[Cam-extensor torque measurements]{Measured cam-extensor torque exceeded the vastus medialis reference at all nine tested knee angles. The curves show the human reference and the model prediction at \\qty{620}{\\kPa}. Marker area scales with measured pressure (\\qtyrange{256}{488}{\\kPa}).}",
+    "old_lines": [
+      749,
+      749
+    ],
+    "new_lines": [
+      747,
+      747
+    ]
+  },
+  {
+    "file": "Final/chapters/30-torque.tex",
+    "line": 754,
+    "before": "\\caption[Redesigned flexor torque measurements]{The two-BPA flexor exceeded the biceps femoris short-head reference torque magnitude at the measured knee angles. The installed actuator resting lengths were \\qtylist{561;560}{\\mm}.}",
+    "after": "\\caption[Redesigned flexor torque measurements]{The two-BPA flexor exceeded the biceps femoris short-head reference torque magnitude at all 15 tested knee angles and their recorded pressures. The curves show the human reference and the model prediction at \\qty{620}{\\kPa}. Five measurements used pressures above that design ceiling. The installed actuator resting lengths were \\qtylist{561;560}{\\mm}.}",
+    "old_lines": [
+      756,
+      756
+    ],
+    "new_lines": [
+      754,
+      754
+    ]
+  },
+  {
+    "file": "Final/chapters/30-torque.tex",
+    "line": 760,
+    "before": "Reeving the artificial tendon through a reverse block-and-tackle trades transmitted force for tendon travel (Figure~\\ref{fig:reverse_pulley_principle}). Let $F_{\\mathrm{BPA}}$ be the total input force, $n$ the number of cable parts supporting the moving block, $\\Delta\\ell_{\\mathrm{BPA}}$ the BPA contraction, and $\\Delta s_t$ the tendon travel. For an ideal massless cable and frictionless pulleys,",
+    "after": "For routes limited by BPA stroke, a reverse block-and-tackle increases tendon travel at the expense of insertion force (Figure~\\ref{fig:reverse_pulley_principle}). Let $F_{\\mathrm{pair}}$ be the pair's combined input force on the moving block, $F_t$ the output tendon tension, $\\Delta\\ell_{\\mathrm{BPA}}$ the common actuator stroke, $\\Delta s_t$ the tendon travel, and $n$ the number of taut cable spans supporting the block. Forces are in newtons, and stroke and travel are lengths in meters. For an ideal massless cable, frictionless pulleys, and parallel supporting spans, force balance gives",
+    "old_lines": [
+      762,
+      762
+    ],
+    "new_lines": [
+      760,
+      760
+    ]
+  },
+  {
+    "file": "Final/chapters/30-torque.tex",
+    "line": 762,
+    "before": "F_t=\\frac{F_{\\mathrm{BPA}}}{n},\\qquad\n\\Delta s_t=n\\Delta\\ell_{\\mathrm{BPA}}.",
+    "after": "F_t=\\frac{F_{\\mathrm{pair}}}{n}.",
+    "old_lines": [
+      764,
+      765
+    ],
+    "new_lines": [
+      762,
+      762
+    ]
+  },
+  {
+    "file": "Final/chapters/30-torque.tex",
+    "line": 765,
+    "before": "The illustrated two-BPA input is $F_{\\mathrm{BPA}}=2F_{20}$; with $n=2$, $F_t=F_{20}$ and tendon travel doubles. The BPA-origin reaction magnitude is $F_{R,\\mathrm{origin}}=F_{\\mathrm{BPA}}$. Reeving, rather than the number of pulley wheels alone, determines $n$; the travel multiplier used in the route calculations is $G=n$.",
+    "after": "Conservation of cable length gives\n\\begin{equation}\n\\Delta s_t=n\\Delta\\ell_{\\mathrm{BPA}}.\n\\label{eq:reverse_pulley_travel}\n\\end{equation}\nFor two equally loaded BPAs, each supplying force $F_{20}$, the combined input is $F_{\\mathrm{pair}}=2F_{20}$. With $n=2$, output tension is $F_t=F_{20}$: one BPA's force, or half the pair's combined force. Output travel is twice their common stroke. The pair's combined origin reaction has magnitude $F_{R,\\mathrm{origin}}=F_{\\mathrm{pair}}$. Reeving determines $n$; the travel multiplier used in the route calculations is $G=n$.",
+    "old_lines": [
+      768,
+      768
+    ],
+    "new_lines": [
+      765,
+      770
+    ]
+  },
+  {
+    "file": "Final/chapters/30-torque.tex",
+    "line": 801,
+    "before": "With actuator force characterized, knee torque tested, and routes redesigned to meet selected human-muscle torque targets, the dissertation turns to the sensory side: Chapter~\\ref{ch:database} assembles the measured afferent responses that the synthetic nervous system of Chapter~\\ref{ch:sns} draws on.",
+    "after": "\\subsection{Physical Basis of the Design Factors}\\label{sec:disc_error}\n\nThe pinned-flexor path was shorter than predicted before loading, consistent with accumulated tolerances in printed bone segments, machined knee links, and end-cap fittings. The fitted length offset $\\chi_0$ represents this zero-load discrepancy; its opposite signs for the flexor and extensor (Table~\\ref{tab:AdoptedXi}) preclude assuming every path is shorter. Under load, $\\chi_1$ and $\\chi_2$ represent the combined effective compliance of attachment brackets, artificial tendons, fixtures, and the test-stand winch cable, rather than each component's stiffness.\n\nThe wrapping-loss term $\\chi_3$ approximates usable contraction lost in bending. At high flexion, shorter-$l_0$ actuators stretched, compressed, and slipped laterally off the anterior femur bolt by up to \\qty{\\pm 20}{\\mm}, changing force and torque. High force and short moment arms make wrapped torque sensitive to attachment deflection and geometric error (Figure~\\ref{fig:Ext_passthru}; \\citealp{young_analyzing_2019}). Pinned-knee tests separate actuator-force error from compliance and routed-geometry error; biomimetic-knee tests assess transfer with moving moment arms and an instantaneous center of rotation. Physical tests establish static capacity at measured configurations; velocity dependence, damping, and behavior under controlled speed and load remain unidentified. Chapter~\\ref{ch:database} supplies sensory evidence for the controller tests.",
+    "old_lines": [
+      799,
+      799
+    ],
+    "new_lines": [
+      801,
+      805
+    ]
+  },
+  {
+    "file": "Final/chapters/50-database.tex",
+    "line": 78,
+    "before": "\\caption[The SADb Explorer app pivot table]{With afferent type and animal selected \\textbf{(A)}, the Ib row and Cat column intersect at 21 \\textbf{(B)}. Selecting the cell opens the matching papers in \\emph{Table}. The return control restores the pivot \\textbf{(C)}.}",
+    "after": "\\caption[The SADb Explorer app pivot table]{\\textbf{(A)} Select afferent type and animal. \\textbf{(B)} The Ib row and Cat column intersect at 21; selecting the cell opens the matching papers in \\emph{Table}. \\textbf{(C)} The return control restores the pivot.}",
+    "old_lines": [
+      78,
+      78
+    ],
+    "new_lines": [
+      78,
+      78
+    ]
+  },
+  {
+    "file": "Final/chapters/60-sns.tex",
+    "line": 20,
+    "before": "\\caption[Original controller-transfer experiment]{The legs of the Li--Deng model made stepping-like movements while the body was held above the ground \\textbf{(A)}. The model fell over when its feet contacted the ground and it was released \\textbf{(B)}.}",
+    "after": "\\caption[Original controller-transfer experiment]{\\textbf{(A)} The legs of the Li--Deng model made stepping-like movements while the body was held above the ground. \\textbf{(B)} The model fell over when its feet contacted the ground and it was released.}",
+    "old_lines": [
+      20,
+      20
+    ],
+    "new_lines": [
+      20,
+      20
+    ]
+  },
+  {
+    "file": "Final/chapters/60-sns.tex",
+    "line": 70,
+    "before": "At the knee, I replaced a misplaced rectus femoris path point with one from the vastus medialis so the muscle followed the patella during extension. The path sets the moment arm, which determines the torque a given muscle force produces. Figure~\\ref{fig:gait2392_human_models} shows the human model in both programs. The six foot--ground contact pairs remained active for trials with ground loading and were disabled for tests with the feet clear (Appendix~\\ref{sec:app_conversion_repairs}).",
+    "after": "At the knee, I replaced a misplaced rectus femoris path point with one from the vastus medialis so the muscle followed the patella during extension. The path sets the moment arm, which determines the torque a given muscle force produces. Figure~\\ref{fig:gait2392_human_models} shows the human model in both programs at their initial poses; the MuJoCo panel is a native rendering of the conversion at its saved default pose. The six foot--ground contact pairs remained active for trials with ground loading and were disabled for tests with the feet clear (Appendix~\\ref{sec:app_conversion_repairs}).",
+    "old_lines": [
+      70,
+      70
+    ],
+    "new_lines": [
+      70,
+      70
+    ]
+  },
+  {
+    "file": "Final/chapters/60-sns.tex",
+    "line": 74,
+    "before": "\\includegraphics[width=0.80\\linewidth,height=0.22\\textheight,keepaspectratio]{gait2392_human_models.pdf}\n\\caption[Human muscle paths in OpenSim and MuJoCo]{The Gait2392 human model in the OpenSim Viewer \\textbf{(A)} and its converted representation in MuJoCo \\textbf{(B)}. Both views show the muscle routes at the initial pose.}",
+    "after": "\\includegraphics[width=0.95\\linewidth,height=0.43\\textheight,keepaspectratio]{gait2392_human_models.pdf}\n\\caption[Human muscle paths in OpenSim and MuJoCo]{\\textbf{(A)} Gait2392 human model in the OpenSim Viewer at the initial pose. \\textbf{(B)} Native MuJoCo rendering of the converted human model at its saved default pose. These views orient the reader to the models; they do not display the repaired patellar path in detail.}",
+    "old_lines": [
+      74,
+      75
+    ],
+    "new_lines": [
+      74,
+      75
+    ]
+  },
+  {
+    "file": "Final/chapters/60-sns.tex",
+    "line": 81,
+    "before": "The choice of muscle equations mattered most for the rectus femoris and the short head of biceps femoris. With MuJoCo's native equations, the root-mean-square errors in active force were \\qty{27.8}{\\newton} and \\qty{39.4}{\\newton}, respectively. Applying the OpenSim active-force equations to the same converted muscle paths reduced those errors to \\qty{3.6}{\\newton} and \\qty{1.9}{\\newton}, without fitting to the walking forces. This comparison gives a researcher a way to distinguish an error in muscle geometry or force calculation from a change in neural recruitment (Appendix~\\ref{sec:muscle-models-compare}).",
+    "after": "The two largest gains in $R^2$ occurred in rectus femoris and the short head of biceps femoris (Table~\\ref{tab:force-r2}). With MuJoCo's native equations, the root-mean-square errors in active force were \\qty{27.8}{\\newton} and \\qty{39.4}{\\newton}, respectively. Applying the OpenSim active-force equations to the same converted muscle paths reduced those errors to \\qty{3.6}{\\newton} and \\qty{1.9}{\\newton}, without fitting to the walking forces. This comparison gives a researcher a way to distinguish an error in muscle geometry or force calculation from a change in neural recruitment (Appendix~\\ref{sec:muscle-models-compare}).",
+    "old_lines": [
+      81,
+      81
+    ],
+    "new_lines": [
+      81,
+      81
+    ]
+  },
+  {
+    "file": "Final/chapters/60-sns.tex",
+    "line": 87,
+    "before": "Matching stance time and matching joint motion posed separate tuning problems. A feedback search matched joint excursions more closely while increasing the error in ankle posture. Fitting the unshifted joint angles and each leg's stance time separately brought both stance fractions within three percentage points of the human recording in the short trial. That fit increased mean joint-angle error, and the timing agreement did not persist in a longer trial. Appendix~\\ref{sec:app_ik_overlay} compares model joint angles and stance timing with a human walking recording.",
+    "after": "Matching stance time and matching joint motion posed separate tuning problems. A feedback search matched joint excursions more closely while increasing the error in ankle posture. Fitting the unshifted joint angles and each leg's stance time separately brought both stance fractions within three percentage points of the human recording over the \\qtyrange{2}{16}{\\second} interval, which included reduced walking drive and a return toward standing. During constant drive, the right and left feet were loaded for \\qty{77.5}{\\percent} and \\qty{75.4}{\\percent} of the interval. That fit increased mean joint-angle error, and the timing agreement did not persist in a longer trial. Appendix~\\ref{sec:app_ik_overlay} compares model joint angles and stance timing with a human walking recording.",
+    "old_lines": [
+      87,
+      87
+    ],
+    "new_lines": [
+      87,
+      87
+    ]
+  },
+  {
+    "file": "Final/chapters/60-sns.tex",
+    "line": 91,
+    "before": "I developed \\path{gait2392_robotbody.osim} by moving the Gait2392 attachments and intermediate path points to give the BPAs sufficient travel and clearance (Chapter~\\ref{ch:torque}) \\citep{bolen_bipedal_2019,morrow_optimization_2020}. My script mirrored the proposed right-leg routes onto the left leg before conversion. The new paths put the muscles at different lengths at the same joint angles. At some poses the original human fiber and tendon parameters could no longer balance their forces. I modified the converter to omit those poses from its fit (Appendix~\\ref{sec:app_conversion_repairs}). With its feet off the ground, the model produced repeated stepping-like movements using MuJoCo's biological muscle actuators. Figure~\\ref{fig:gait2392_robot_models} shows the source geometry and the mirrored model used by a Simulink controller.",
+    "after": "I developed \\path{gait2392_robotbody.osim} by moving the Gait2392 attachments and intermediate path points to give the BPAs sufficient travel and clearance (Chapter~\\ref{ch:torque}) \\citep{bolen_bipedal_2019,morrow_optimization_2020}. The OpenSim source in Figure~\\ref{fig:gait2392_robot_models}\\textbf{(A)} has 25 modified right-side routes and retains the original human routes on the left. My preparation script mirrored those routes onto the left before conversion and re-enabled 19 previously disabled right-side muscles, including vastus medialis. The new paths put the muscles at different lengths at the same joint angles. At some poses the original human fiber and tendon parameters could no longer balance their forces. I modified the converter to omit those poses from its fit (Appendix~\\ref{sec:app_conversion_repairs}). With its feet off the ground, the model produced repeated stepping-like movements using MuJoCo's biological muscle actuators. Figure~\\ref{fig:gait2392_robot_models} shows the source geometry and the mirrored model used by a Simulink controller.",
+    "old_lines": [
+      91,
+      91
+    ],
+    "new_lines": [
+      91,
+      91
+    ]
+  },
+  {
+    "file": "Final/chapters/60-sns.tex",
+    "line": 93,
+    "before": "Through the adapted blockset, one SNS-Simscape motor neuron commanded the right vastus medialis in MuJoCo. Injecting current changed its actuator force by up to \\qty{0.25}{\\newton} relative to the control. The command reached the intended route, and its force returned to Simulink.",
+    "after": "In this native-muscle bridge diagnostic, one SNS-Simscape motor neuron commanded only right vastus medialis through the adapted blockset; the other 91 actuator commands were zero. Injecting current changed its actuator force by up to \\qty{0.25}{\\newton} relative to the control. The command reached the intended route, and its force returned to Simulink. This test verified command delivery and force readback; it did not close a reflex loop.",
+    "old_lines": [
+      93,
+      93
+    ],
+    "new_lines": [
+      93,
+      93
+    ]
+  },
+  {
+    "file": "Final/chapters/60-sns.tex",
+    "line": 97,
+    "before": "\\includegraphics[width=0.95\\linewidth,height=0.30\\textheight,keepaspectratio]{gait2392_robot_models.pdf}\n\\caption[Robot muscle routes in OpenSim and the SNS-Simscape interface]{The OpenSim robot counterpart with rerouted right-leg muscles \\textbf{(A)}. In the coupled model \\textbf{(B)}, an SNS-Simscape motor neuron commands the bilateral model through the MuJoCo block, which returns the actuator force to Simulink. The MuJoCo view shows the pose recorded \\qty{25}{\\milli\\second} into the trial.}",
+    "after": "\\includegraphics[width=0.95\\linewidth,height=0.68\\textheight,keepaspectratio]{gait2392_robot_models.pdf}\n\\caption[Robot muscle routes in OpenSim and the SNS-Simscape interface]{\\textbf{(A)} OpenSim source with 25 modified right-side muscle routes and original human routes on the left. \\textbf{(B)} Native MuJoCo rendering of the bilaterally mirrored conversion, \\qty{25}{\\milli\\second} into the right vastus medialis activation trial. This configuration uses native biological muscle actuators. \\textbf{(C)} An SNS-Simscape motor neuron commands right vastus medialis; the MuJoCo sensor bus returns modeled muscle force to Simulink. No sensory signal returns to the neuron in this diagnostic.}",
+    "old_lines": [
+      97,
+      98
+    ],
+    "new_lines": [
+      97,
+      98
+    ]
+  },
+  {
+    "file": "Final/chapters/60-sns.tex",
+    "line": 174,
+    "before": "\\subsection{Retesting a Controller after a CAD Change}\\label{sec:sns_bridge_methods}\\label{sec:crossengine_results}",
+    "after": "\\subsection{Testing the Controller Interface}\\label{sec:sns_bridge_methods}\\label{sec:crossengine_results}",
+    "old_lines": [
+      174,
+      174
+    ],
+    "new_lines": [
+      174,
+      174
+    ]
+  },
+  {
+    "file": "Final/chapters/60-sns.tex",
+    "line": 176,
+    "before": "Moving an actuator attachment changes its moment arm and the length sensed by the circuit. The controller and mechanical model can be edited separately so the effects of that change can be measured at the same neural drive and applied load. Figure~\\ref{fig:sns_design_fit_workflow}\\textbf{(A)} shows the workflow using the same left-leg W2L motor pathways before and after a geometry change.",
+    "after": "Moving an actuator attachment changes its moment arm and the length sensed by the circuit. The controller and mechanical model can be edited separately so the effects of that change can be measured at the same neural drive and applied load. Figure~\\ref{fig:sns_design_fit_workflow}\\textbf{(A)} shows how a researcher could repeat a controller test after moving an attachment. I tested whether the interface delivered actuator commands and returned the same measurements as an independent simulation.",
+    "old_lines": [
+      176,
+      176
+    ],
+    "new_lines": [
+      176,
+      176
+    ]
+  },
+  {
+    "file": "Final/chapters/60-sns.tex",
+    "line": 189,
+    "before": "\\caption[Controller retesting and staged parameter optimization]{\\textbf{(A)} Two left-leg pathways in the W2L Simulink circuit provide an example of what the graphical editor exposes. The CAD sequence at right shows how to repeat a controller test with revised geometry. \\textbf{(B)} For each neural function or physical task, I specify the target, run bounded trials, and retest the selected settings.}",
+    "after": "\\caption[Controller retesting and staged parameter optimization]{\\textbf{(A)} Two left-leg pathways in the W2L Simulink circuit provide an example of what the graphical editor exposes. The CAD sequence at right proposes how to repeat a controller test with revised geometry; the reported verification tested the interface. \\textbf{(B)} For each neural function or physical task, I specify the target, run bounded trials, and retest the selected settings.}",
+    "old_lines": [
+      189,
+      189
+    ],
+    "new_lines": [
+      189,
+      189
+    ]
+  },
+  {
+    "file": "Final/chapters/60-sns.tex",
+    "line": 232,
+    "before": "Each trial must finish with finite states and joints within their prescribed bounds. With the feet off the ground, the test measures joint excursion, cadence, and bilateral phase. A ground step also requires an unloaded foot to clear the ground while the opposite foot carries load for a minimum interval. The thresholds differ for W2L108 and the CAD robot (Sections~\\ref{sec:app_w2l108_ground} and~\\ref{sec:app_cad_supported_stance}). Recorded forces quantify assistance over the scoring interval. Vertical lift, horizontal guidance, and rotational restraint enter separately because each affects what the feet must do.",
+    "after": "Each trial must finish with finite states and joints within their prescribed bounds. With the feet off the ground, the test measures joint excursion, cadence, and bilateral phase. W2L108 is the 108-neuron treadmill adaptation of the Li--Deng walker. For this model and the CAD robot, a ground step requires an unloaded foot to clear the ground while the opposite foot carries load for a minimum interval. The separate W2L pathway-removal trials assess heel-strike phase and forward displacement (Section~\\ref{sec:app_w2l_perturbations}). The thresholds differ for W2L108 and the CAD robot (Sections~\\ref{sec:app_w2l108_ground} and~\\ref{sec:app_cad_supported_stance}). Recorded forces quantify assistance over the scoring interval. Vertical lift, horizontal guidance, and rotational restraint enter separately because each affects what the feet must do.",
+    "old_lines": [
+      232,
+      232
+    ],
+    "new_lines": [
+      232,
+      232
+    ]
+  },
+  {
+    "file": "Final/chapters/60-sns.tex",
+    "line": 234,
+    "before": "In a pathway-removal experiment, the unaffected controller parameters, drive, harness or guide settings, and applied perturbation stay fixed. For a stimulation experiment, the driver changes the injected current at one location and repeats the trial from the same state. For the Gait2392 trials, I developed a recorder that saves the timing of neural inputs and updates alongside joint states, muscle commands, foot loads, and harness forces. A researcher can align the signals at the stimulus or foot-contact event and locate the first response that differs. The saved joint states also allow the movement to be viewed again without running the controller a second time.",
+    "after": "In a pathway-removal experiment, the unaffected controller parameters, drive, harness or guide settings, and applied perturbation stay fixed. For a stimulation experiment, the driver changes the injected current at one location and repeats the trial from the same state. For the Gait2392 trials, I developed a recorder that saves the timing of neural inputs and updates alongside joint states, muscle commands, foot loads, and harness forces. To measure contact latency, a researcher aligns trials at stimulus onset and compares first-loading times. Aligning at heel strike instead compares the signal patterns around that gait event while retaining the original event times. The saved joint states also allow the movement to be viewed again without running the controller a second time.",
+    "old_lines": [
+      234,
+      234
+    ],
+    "new_lines": [
+      234,
+      234
+    ]
+  },
+  {
+    "file": "Final/chapters/60-sns.tex",
+    "line": 245,
+    "before": "\\caption[BiW2Lvar+ coordination with sensory feedback and the feet off the ground]{Bilateral flexor RG voltage \\textbf{(A)}, right knee-extensor and knee-flexor MN voltages \\textbf{(B)}, knee angles \\textbf{(C)}, and forces from the pelvic spring and separate lift channel \\textbf{(D)} share the same \\qtyrange{7}{11}{\\second} interval. Flexion is negative, and voltages are relative to rest. The spring supported the body, frontal guidance remained active, and the lift channel and both feet recorded zero force. Ground contact was disabled.}",
+    "after": "\\caption[BiW2Lvar+ coordination in air]{\\textbf{(A)} Bilateral flexor RG voltage, \\textbf{(B)} right knee-extensor and knee-flexor MN voltages, \\textbf{(C)} knee angles, and \\textbf{(D)} forces from the pelvic spring and separate lift channel share the same \\qtyrange{7}{11}{\\second} interval. Flexion is negative, and voltages are relative to rest. The spring supported the body, frontal guidance remained active, and the lift channel and both feet recorded zero force. Ground contact was disabled.}",
+    "old_lines": [
+      245,
+      245
+    ],
+    "new_lines": [
+      245,
+      245
+    ]
+  },
+  {
+    "file": "Final/chapters/60-sns.tex",
+    "line": 259,
+    "before": "\\caption[Joint motion of syn6 with the feet off the ground]{Hip, knee, and ankle angles over seven cycles and their mean. The walking references are recorded OpenSim Subject01 kinematics and walking at \\qty{1.25}{\\meter\\per\\second} simulated by \\citet{ong_predicting_2019}. Both legs share phase zero at maximum right-knee flexion. The bars identify stance and swing for the walking references. The model's feet carried no load. Knee flexion is negative.}",
+    "after": "\\caption[Joint motion of syn6 with the feet off the ground]{Hip, knee, and ankle angles over seven cycles and their mean. The walking references are recorded OpenSim Subject01 kinematics and walking at \\qty{1.25}{\\meter\\per\\second} simulated by \\citet{ong_predicting_2019}. Both legs share phase zero at maximum right-knee flexion. Dark gray and orange bar segments mark reference stance; pale gray segments mark swing. Pale blue traces show individual model cycles, and the blue curve is their mean. The model's feet carried no load. Knee flexion is negative.}",
+    "old_lines": [
+      259,
+      259
+    ],
+    "new_lines": [
+      259,
+      259
+    ]
+  },
+  {
+    "file": "Final/chapters/60-sns.tex",
+    "line": 265,
+    "before": "On level ground with a virtual pelvic harness, W2L heel strikes occurred about halfway through the opposite foot's cycle. Removing Ib force feedback alone preserved that alternation. Removing heel and toe contact feedback together with pooled extensor-force inputs and their associated spinal connections disrupted it, although the walker still moved forward (Figure~\\ref{fig:sns_ablation_pair}). The drive, harness settings, and forward push stayed the same, isolating the effect of the removed group. Forward distance alone would have missed it. Further deletions could distinguish the individual pathways (Appendix~\\ref{sec:app_w2l_perturbations}).",
+    "after": "On level ground with a virtual pelvic harness, W2L heel strikes occurred about halfway through the opposite foot's cycle. Removing Ib force feedback alone preserved median heel-strike phase near half a cycle. Removing heel and toe contact feedback together with pooled extensor-force inputs and their associated spinal connections shifted that median phase to 0.223 cycles, although the walker still moved forward (Figure~\\ref{fig:sns_ablation_pair}). The drive, harness settings, and forward push stayed the same, isolating the effect of the removed group. Forward distance alone would have missed it. Further deletions could distinguish the individual pathways (Appendix~\\ref{sec:app_w2l_perturbations}).",
+    "old_lines": [
+      265,
+      265
+    ],
+    "new_lines": [
+      265,
+      265
+    ]
+  },
+  {
+    "file": "Final/chapters/60-sns.tex",
+    "line": 270,
+    "before": "\\caption[W2L sensory-pathway removal]{RG voltages, joint angles, and heel normal forces over \\qtyrange{12}{15}{\\second} with sensory pathways intact (left column) and after their specified combined removal (right), with the same neural drive, virtual-harness settings, and forward push. The joints continued to flex and extend in both conditions. Bilateral contact phase was calculated over $4.5\\leq t<30$\\,s.}",
+    "after": "\\caption[W2L sensory-pathway removal]{RG voltages, joint angles, and heel normal forces over \\qtyrange{12}{15}{\\second} with sensory pathways intact (left column) and after their specified combined removal (right), with the same neural drive, virtual-harness settings, and forward push. The joints continued to flex and extend in both conditions. Over the scoring interval $4.5\\leq t<30$\\,s, median left-strike phase within a right cycle was 0.498 intact, 0.494 after Ib-only removal (not plotted), and 0.223 after the combined removal. The illustrated interval is a short excerpt.}",
+    "old_lines": [
+      270,
+      270
+    ],
+    "new_lines": [
+      270,
+      270
+    ]
+  },
+  {
+    "file": "Final/chapters/60-sns.tex",
+    "line": 274,
+    "before": "On a moving treadmill, the W2L108 walker alternately unloaded and cleared each foot while passive rails and guides carried part of its weight. Tuning for a self-supported waddle slowed the leg cycle to about \\qty{2.1}{\\second} and preserved alternation. Each foot carried weight for more of the trial while the apparatus supplied less lift. The swings remained too long and the time with both feet loaded fell short of the target. Shorter swings and continued extensor recruitment until the leading foot accepts weight are the next targets (Appendix~\\ref{sec:app_w2l108_ground}).",
+    "after": "On a moving treadmill, the W2L108 walker alternately unloaded and cleared each foot while passive rails and guides carried part of its weight. Tuning for a waddle with more weight carried by the legs slowed the leg cycle to about \\qty{2.1}{\\second} and preserved alternation. Each foot carried weight for more of the trial while the apparatus supplied less lift. The swings remained too long and the time with both feet loaded fell short of the target. Shorter swings and continued extensor recruitment until the leading foot accepts weight are the next targets (Appendix~\\ref{sec:app_w2l108_ground}).",
+    "old_lines": [
+      274,
+      274
+    ],
+    "new_lines": [
+      274,
+      274
+    ]
+  },
+  {
+    "file": "Final/chapters/60-sns.tex",
+    "line": 285,
+    "before": "\\caption[CAD robot stepping with a virtual pelvic harness]{Views of the CAD robot at \\qty{22.9}{\\second}. Neural timing and torque-based recruitment drove 54 tensile actuators. During \\qtyrange{16}{28}{\\second}, the virtual harness carried \\qty{77.5}{\\percent} of body weight and restrained lateral displacement and rotation.}",
+    "after": "\\caption[CAD robot stepping with a virtual pelvic harness]{CAD robot at \\qty{22.9}{\\second}: \\textbf{(A)} sagittal view and \\textbf{(B)} oblique view. Neural timing and torque-based recruitment drove 54 tensile actuators. During \\qtyrange{16}{28}{\\second}, the virtual harness carried \\qty{77.5}{\\percent} of body weight and restrained lateral displacement and rotation.}",
+    "old_lines": [
+      285,
+      285
+    ],
+    "new_lines": [
+      285,
+      285
+    ]
+  },
+  {
+    "file": "Final/chapters/60-sns.tex",
+    "line": 319,
+    "before": "",
+    "after": "Transferring a controller also changes how recruitment produces joint torque when the new body uses a different actuator model. In the biological knee, an increase in extensor drive and a decrease in flexor drive change muscle force through contracting fibers and elastic tendons. In the pneumatic arm, the measured relation between pressure, length, and force determines how far the elbow yields under the growing load. On the CAD robot, ideal tensile actuators quantify the force each route must transmit for foot clearance and load transfer. A pneumatic design must supply that force at the lengths and pressures reached during movement.\n",
+    "old_lines": [
+      319,
+      318
+    ],
+    "new_lines": [
+      319,
+      320
+    ]
+  },
+  {
+    "file": "Final/chapters/60-sns.tex",
+    "line": 327,
+    "before": "The muscle model determines how a change in recruitment reaches the joint. In the biological knee, an increase in extensor drive and a decrease in flexor drive change muscle force through contracting fibers and elastic tendons. In the pneumatic arm, the measured relation between pressure, length, and force determines how far the elbow yields under the growing load. On the CAD robot, ideal tensile actuators quantify the force each route must transmit for foot clearance and load transfer. A pneumatic design must supply that force at the lengths and pressures reached during movement.\n",
+    "after": "",
+    "old_lines": [
+      325,
+      326
+    ],
+    "new_lines": [
+      327,
+      326
+    ]
+  },
+  {
+    "file": "Final/chapters/70-overall.tex",
+    "line": 44,
+    "before": "",
+    "after": "\\makebox[\\textwidth][l]{\\textbf{(C)}}\\par\\smallskip",
+    "old_lines": [
+      44,
+      43
+    ],
+    "new_lines": [
+      44,
+      44
+    ]
+  },
+  {
+    "file": "Final/chapters/70-overall.tex",
+    "line": 127,
+    "before": "\\caption[Comparing controller and mechanical changes in simulation]{Each repeat changes one sensory pathway or one actuator route. Aligning the responses at the stimulus or foot contact reveals which signal diverges first. Appendix~\\ref{sec:app_execution_provenance} identifies the tools used to prepare, run, and inspect each trial.}",
+    "after": "\\caption[Comparing controller and mechanical changes in simulation]{Each repeat changes one sensory pathway or one actuator route. To measure contact latency, align trials at stimulus onset and compare first-loading times. To compare patterns around heel strike, align at heel strike while retaining the original event times. Appendix~\\ref{sec:app_execution_provenance} identifies the tools used to prepare, run, and inspect each trial.}",
+    "old_lines": [
+      126,
+      126
+    ],
+    "new_lines": [
+      127,
+      127
+    ]
+  },
+  {
+    "file": "Final/chapters/80-conclusion.tex",
+    "line": 8,
+    "before": "At the joint level (Chapter~\\ref{ch:torque}), the BPA model was combined with design factors for effective length, series compliance, and actuator bending. Identification on the pinned knee improved torque prediction, and the shared design factors also improved predictions on the biomimetic four-bar knee. The improved model supports route redesign: the optimized two-BPA flexor and cam-extensor configurations are predicted to meet their human-scaled torque targets across the design range. In the isometric tests, the redesigned flexor and cam-assisted extensor exceeded their respective human-muscle reference torques at the measured knee angles. Agreement with the pressure-specific predictions varied with knee angle.",
+    "after": "At the joint level (Chapter~\\ref{ch:torque}), the BPA model was combined with design factors for effective length, series compliance, and actuator bending. Identification on the pinned knee improved torque prediction, and the shared design factors also improved predictions on the biomimetic four-bar knee. The improved model supports route redesign: the optimized two-BPA flexor and cam-extensor configurations are predicted to meet their human-scaled torque targets across the design range. In the isometric tests, the redesigned flexor and cam-assisted extensor exceeded their respective human-muscle reference torques at the measured knee angles. The measurements establish capacity at their recorded pressures; five flexor trials exceeded the \\qty{620}{\\kPa} design ceiling.",
+    "old_lines": [
+      8,
+      8
+    ],
+    "new_lines": [
+      8,
+      8
+    ]
+  },
+  {
+    "file": "Final/chapters/80-conclusion.tex",
+    "line": 12,
+    "before": "Chapter~\\ref{ch:sns} brings together the Li--Deng/W2L and Gait2392 models, SNS-Simscape blocks, the MuJoCo--Simulink interface, and procedures for tuning and testing controllers. Matched circuit implementations reproduced the reference activity, and the interfaces carried motor commands and returned sensory measurements. In the simulated arm, stretch feedback recruited the biceps and reduced sag under load. The feet of the W2L robot model contacted the ground while a virtual harness supplied an upward force to its body. Under those conditions, disabling force feedback through the Ib pathways alone preserved alternating heel strikes. Disabling heel and toe contact, pooled extensor-force inputs, and their associated spinal connections together disrupted that timing while the model continued forward. Measuring both heel-strike timing and forward displacement under the same drive and support distinguished the effect on coordination from the effect on progression. General controller transfer and independent balance remain open.",
+    "after": "Chapter~\\ref{ch:sns} brings together the Li--Deng/W2L and Gait2392 models, SNS-Simscape blocks, the MuJoCo--Simulink interface, and procedures for tuning and testing controllers. With identical prescribed drive and heel inputs, the Simulink and NumPy W2L circuits reproduced the timing of ten bursts in four shared rhythm signals. The interfaces carried motor commands and returned sensory measurements. In the simulated arm, stretch feedback recruited the biceps and reduced sag under load. The feet of the W2L robot model contacted the ground while a virtual harness supplied an upward force to its body. Under those conditions, disabling force feedback through the Ib pathways alone preserved median heel-strike phase near half a cycle. Disabling heel and toe contact, pooled extensor-force inputs, and their associated spinal connections together disrupted that timing while the model continued forward. Measuring both heel-strike timing and forward displacement under the same drive and support distinguished the effect on coordination from the effect on progression. General controller transfer and independent balance remain open.",
+    "old_lines": [
+      12,
+      12
+    ],
+    "new_lines": [
+      12,
+      12
+    ]
+  },
+  {
+    "file": "Final/chapters/92-AppendixA.tex",
+    "line": 158,
+    "before": "For each Gait2392 muscle, the signed tendon-excursion moment arm about the knee is\n$r_k(\\theta_k)=-\\partial l_{\\mathrm{MT}}/\\partial\\theta_k$, in meters, with the knee angle in radians and the other independent coordinates fixed.",
+    "after": "The effective moment arm about the knee is the generalized knee torque per unit tendon tension, in meters. Under workless path constraints, it also equals the signed tendon-excursion derivative $r_k(\\theta_k)=-\\partial l_{\\mathrm{MT}}/\\partial\\theta_k$, with the knee angle in radians and other independent coordinates fixed \\citep{sherman_what_2013}. Prescribed moving path points need not satisfy that condition.",
+    "old_lines": [
+      158,
+      159
+    ],
+    "new_lines": [
+      158,
+      158
+    ]
+  },
+  {
+    "file": "Final/chapters/93-AppendixB.tex",
+    "line": 45,
+    "before": "        \\frac{V_{\\text{pre}} - V_{\\text{th}}}{V_{\\text{sat}} - V_{\\text{th}}},",
+    "after": "        \\frac{V_{\\text{pre}} - V_{\\text{on}}}{V_{\\text{sat}} - V_{\\text{on}}},",
+    "old_lines": [
+      45,
+      45
+    ],
+    "new_lines": [
+      45,
+      45
+    ]
+  },
+  {
+    "file": "Final/chapters/93-AppendixB.tex",
+    "line": 51,
+    "before": "Here inward current is positive, consistently with Equation~\\eqref{eq:app_membrane}; an excitatory reversal potential above the postsynaptic voltage therefore produces depolarization. The quantities $V_{\\text{th}}$ and $V_{\\text{sat}}$ are the synaptic threshold and saturation potentials and $E_{\\text{syn}}$ the reversal potential. The walker model instantiates three nonspiking synapse types:",
+    "after": "Here inward current is positive, consistently with Equation~\\eqref{eq:app_membrane}; an excitatory reversal potential above the postsynaptic voltage therefore produces depolarization. The quantities $V_{\\text{on}}$ and $V_{\\text{sat}}$ are the presynaptic conductance-onset and saturation potentials and $E_{\\text{syn}}$ the reversal potential. $V_{\\text{on}}$ is the presynaptic voltage at which conductance begins to increase, distinct from the neuronal firing threshold in Table~\\ref{tab:app_neuron}. The walker model instantiates three nonspiking synapse types:",
+    "old_lines": [
+      51,
+      51
+    ],
+    "new_lines": [
+      51,
+      51
+    ]
+  },
+  {
+    "file": "Final/chapters/93-AppendixB.tex",
+    "line": 57,
+    "before": "          $V_{\\text{th}} \\to V_{\\text{sat}} = \\qty{-65}{\\mV} \\to \\qty{-20}{\\mV}$.",
+    "after": "          $V_{\\text{on}} \\to V_{\\text{sat}} = \\qty{-65}{\\mV} \\to \\qty{-20}{\\mV}$.",
+    "old_lines": [
+      57,
+      57
+    ],
+    "new_lines": [
+      57,
+      57
+    ]
+  },
+  {
+    "file": "Final/chapters/93-AppendixB.tex",
+    "line": 60,
+    "before": "          $V_{\\text{th}} \\to V_{\\text{sat}} = \\qty{-55}{\\mV} \\to \\qty{-40}{\\mV}$.",
+    "after": "          $V_{\\text{on}} \\to V_{\\text{sat}} = \\qty{-55}{\\mV} \\to \\qty{-40}{\\mV}$.",
+    "old_lines": [
+      60,
+      60
+    ],
+    "new_lines": [
+      60,
+      60
+    ]
+  },
+  {
+    "file": "Final/chapters/93-AppendixB.tex",
+    "line": 63,
+    "before": "          $V_{\\text{th}} \\to V_{\\text{sat}} = \\qty{-60}{\\mV} \\to \\qty{-40}{\\mV}$.",
+    "after": "          $V_{\\text{on}} \\to V_{\\text{sat}} = \\qty{-60}{\\mV} \\to \\qty{-40}{\\mV}$.",
+    "old_lines": [
+      63,
+      63
+    ],
+    "new_lines": [
+      63,
+      63
+    ]
+  },
+  {
+    "file": "Final/chapters/93-AppendixB.tex",
+    "line": 123,
+    "before": "\\textbf{Factor} & \\textbf{Value} & \\textbf{Calibrated against} & \\textbf{Residual} \\\\",
+    "after": "\\textbf{Factor} & \\textbf{Value} & \\textbf{Calibrated against} & \\textbf{Residual or check} \\\\",
+    "old_lines": [
+      123,
+      123
+    ],
+    "new_lines": [
+      123,
+      123
+    ]
+  },
+  {
+    "file": "Final/chapters/93-AppendixB.tex",
+    "line": 131,
+    "before": "Readout tap ($g_{inc}$) & 1.7093 & \\qty{50}{\\hertz} $\\to$ full scale & \\qty{5.00}{\\mV} check \\\\",
+    "after": "Readout tap ($g_{inc}$) & 1.7093 & \\qty{50}{\\hertz} $\\to$ full scale & \\qty{4.998}{\\mV} output (\\qty{5}{\\mV} target) \\\\",
+    "old_lines": [
+      131,
+      131
+    ],
+    "new_lines": [
+      131,
+      131
+    ]
+  },
+  {
+    "file": "Final/chapters/94-AppendixC.tex",
+    "line": 6,
+    "before": "\\section{Static BPA Pathway Data}",
+    "after": "\\section{Static BPA Pathway Data}\\label{sec:app_static_path_data}",
+    "old_lines": [
+      6,
+      6
+    ],
+    "new_lines": [
+      6,
+      6
+    ]
+  },
+  {
+    "file": "Final/chapters/94-AppendixC.tex",
+    "line": 19,
+    "before": "Table~\\ref{tab:app_extpin_tests} gives the constants for all nine pinned-knee extensor tests. The validation indices come from \\nolinkurl{minimizeExt10mmX3_results.mat}. The retrospective predictions in Table~\\ref{tab:app_gof_ext_all} use \\nolinkurl{Dig_crossPredict.m}, line 46.",
+    "after": "Table~\\ref{tab:app_extpin_tests} gives the constants for all nine pinned-knee extensor tests. The original training and validation trial assignments are given below. The retrospective predictions in Table~\\ref{tab:app_gof_ext_all} use \\nolinkurl{Dig_crossPredict.m}, line 46.",
+    "old_lines": [
+      19,
+      19
+    ],
+    "new_lines": [
+      19,
+      19
+    ]
+  },
+  {
+    "file": "Final/chapters/94-AppendixC.tex",
+    "line": 79,
+    "before": "Table~\\ref{tab:app_extpin_tests} lists pinned-knee extensor test BPA constants, read directly from \\nolinkurl{ExtPinBPASet.mat} (ke(1)--ke(9)). Labels are the laboratory shorthand used in the fitting logs (\\nolinkurl{Dig_resultsTable.m} line 32); $l_{0}$, tendon, and pressure are the values used by the model; the shorthand rounds several lengths (e.g.\\ ``\\qty{42}{\\cm}'' is $l_{0}=\\qty{0.415}{\\meter}$ and ``\\qty{43}{\\cm}-tendon'' is $l_{0}=\\qty{0.432}{\\meter}$). All tests use $\\diameter$\\qty{10}{\\mm} BPAs. The design factors of Section~\\ref{sec:improved_model} used tests \\{1, 2, 5, 6, 7, 8\\}: the adopted fit trained on \\{5, 6, 7\\} and used tests 1, 2, and 8 for validation; tests 3, 4, and 9 were not used in identification; their retrospective predictions are included in Table~\\ref{tab:app_gof_ext_all}.",
+    "after": "Table~\\ref{tab:app_extpin_tests} lists pinned-knee extensor trial BPA constants, read directly from \\nolinkurl{ExtPinBPASet.mat} (ke(1)--ke(9)). Labels are the laboratory shorthand used in the fitting logs (\\nolinkurl{Dig_resultsTable.m} line 32); $l_{0}$, tendon, and pressure are the values used by the model; the shorthand rounds several lengths (e.g.\\ ``\\qty{42}{\\cm}'' is $l_{0}=\\qty{0.415}{\\meter}$ and ``\\qty{43}{\\cm}-tendon'' is $l_{0}=\\qty{0.432}{\\meter}$). All trials use $\\diameter$\\qty{10}{\\mm} BPAs. The original extensor study used trials \\{1, 2, 5, 6, 7, 8\\}: training trials were \\{5, 6, 7\\}, and validation trials were \\{1, 2, 8\\}. Trials 3, 4, and 9 were not used in identification; their retrospective predictions are included in Table~\\ref{tab:app_gof_ext_all}.",
+    "old_lines": [
+      79,
+      79
+    ],
+    "new_lines": [
+      79,
+      79
+    ]
+  },
+  {
+    "file": "Final/chapters/94-AppendixC.tex",
+    "line": 101,
+    "before": "The single-BPA biomimetic flexor tests in Figure~\\ref{fig:FlxGrp}\\textbf{(A)} and Figure~\\ref{fig:FlxGrp}\\textbf{(B)} use the femur-frame origin $\\mathbf{p}_1=[-50.0,\\,35.0,\\,50.0]\\,\\unit{\\mm}$ and tibia $\\theta_1$ insertion $\\mathbf{p}_2=[-12.24,\\,-8.87,\\,27.87]\\,\\unit{\\mm}$. The insertion is mapped first from the tibia $\\theta_1$ frame into the knee-ICR frame and then into the femur frame at each knee angle. These endpoints also seed the later two-BPA redesign, with $l_0=\\qty{415}{\\mm}$ and a \\qty{25}{\\mm} design tendon parameter. The redesigned flexor route adds a moving tibial wrap point on a standoff surface of radius \\texttt{bpaRb}, with its $z$ coordinate on the projected origin--insertion line. The extensor seed route and contact-release schedule are given in Table~\\ref{tab:app_ext_seed}.",
+    "after": "The single-BPA biomimetic flexor tests in Figure~\\ref{fig:FlxGrp}\\textbf{(A)} and Figure~\\ref{fig:FlxGrp}\\textbf{(B)} use the femur-frame origin $\\mathbf{p}_1=[-50.0,\\,35.0,\\,50.0]\\,\\unit{\\mm}$ and tibia $\\theta_1$ insertion $\\mathbf{p}_2=[-12.24,\\,-8.87,\\,27.87]\\,\\unit{\\mm}$. The insertion is mapped first from the tibia $\\theta_1$ frame into the knee-ICR frame and then into the femur frame at each knee angle. These endpoints also seed the later two-BPA redesign, with $l_0=\\qty{415}{\\mm}$ and a \\qty{25}{\\mm} design tendon parameter. The redesigned flexor route adds a moving tibial wrap point on a standoff surface of radius \\texttt{bpaRb}, with its $z$ coordinate on the projected origin--insertion line. Table~\\ref{tab:app_ext_seed} gives the extensor seed route; the contact-release angles are listed in Section~\\ref{sec:app_static_path_data}.",
+    "old_lines": [
+      101,
+      101
+    ],
+    "new_lines": [
+      101,
+      101
+    ]
+  },
+  {
+    "file": "Final/chapters/94-AppendixC.tex",
+    "line": 151,
+    "before": "The prediction inputs are distinct from the per-actuator measurements in Table~\\ref{tab:final_test_dimensions}. The flexor predictions use a shared resting length of \\qty{561.49}{\\mm}. The saved route tendon parameter and the effective prediction input are related by",
+    "after": "The prediction inputs are distinct from the per-actuator measurements in Table~\\ref{tab:final_test_dimensions}. The flexor predictions use a shared resting length of \\qty{561.49}{\\mm} and maximum usable contraction of 0.235. The route optimization used 0.255; the final plotted prediction uses the measured contraction setting. The saved route tendon parameter and the effective prediction input are related by",
+    "old_lines": [
+      151,
+      151
+    ],
+    "new_lines": [
+      151,
+      151
+    ]
+  },
+  {
+    "file": "Final/chapters/94-AppendixC.tex",
+    "line": 160,
+    "before": "",
+    "after": "\n\\subsection{Final-Test Torque Reduction}\\label{sec:app_final_torque_reduction}\n\nThe load cell measures force at a point fixed to the tibial fixture. The torque reduction translates its wrench to the moving knee center at each measured knee angle. Let $\\mathbf r_{\\mathrm{LC}}$ locate the reaction point and $\\mathbf r_k(\\theta)$ the knee center in the same tibial frame. With load-cell force $\\mathbf f_{\\mathrm{LC}}$, the knee moment is\n\\begin{equation}\n\\mathbf m_k(\\theta)=\\left[\\mathbf r_{\\mathrm{LC}}-\\mathbf r_k(\\theta)\\right]\\times\\mathbf f_{\\mathrm{LC}},\\qquad\nM_k=\\hat{\\mathbf z}_k\\cdot\\mathbf m_k.\n\\label{eq:app_final_measured_torque}\n\\end{equation}\nThis is the moment component of the translated spatial wrench. The extensor calculation uses $\\mathbf r_{\\mathrm{LC}}=[-0.050,-0.255,0]^\\mathsf{T}\\,\\unit{\\meter}$; the flexor uses $[0.095,-0.325,0]^\\mathsf{T}\\,\\unit{\\meter}$. In the stored reduction, $\\mathbf f_{\\mathrm{LC}}=F[\\cos\\alpha,\\sin\\alpha,0]^\\mathsf{T}$, with $\\alpha=-\\beta$ for the extensor and $\\alpha=\\beta+\\pi$ for the flexor, where $\\beta$ is the positive angle recorded in each final-test worksheet, converted to radians. These mappings specify the force direction used for the reported measurements. The force direction and the migrating knee-center transform are both required; multiplying load by a fixed tibial lever arm alone does not reproduce the reported knee torque.",
+    "old_lines": [
+      160,
+      159
+    ],
+    "new_lines": [
+      160,
+      169
+    ]
+  },
+  {
+    "file": "Final/chapters/94-AppendixC.tex",
+    "line": 250,
+    "before": "The physical design factors $X_i$ used elsewhere in this appendix correspond to $\\chi_i$; the lowercase $x_i$ below are the optimizer coordinates. The initial flexor population in Table~\\ref{tab:app_opt_bounds} used $X_0\\in[\\num{5},\\num{15}]\\,\\unit{\\mm}$, $X_1\\in[\\num{5e4},\\num{5e5}]\\,\\unit{\\newton\\per\\meter}$, and $X_2\\in[\\num{7e3},\\num{1.5e4}]\\,\\unit{\\newton\\per\\meter}$.",
+    "after": "The physical design factors $X_i$ used elsewhere in this appendix correspond to $\\chi_i$; the lowercase $x_i$ below are the optimizer coordinates. The initial flexor population used $X_0\\in[\\num{5},\\num{15}]\\,\\unit{\\mm}$, $X_1\\in[\\num{5e4},\\num{5e5}]\\,\\unit{\\newton\\per\\meter}$, and $X_2\\in[\\num{7e3},\\num{1.5e4}]\\,\\unit{\\newton\\per\\meter}$.",
+    "old_lines": [
+      240,
+      240
+    ],
+    "new_lines": [
+      250,
+      250
+    ]
+  },
+  {
+    "file": "Final/chapters/94-AppendixC.tex",
+    "line": 277,
+    "before": "The adopted flexor identification uses tests 1 and 5 for training and tests 2 and 4 for validation. Test 3 (\\qty{47}{\\cm}) was not used in identification. The extensor identification uses tests 5, 6, and 7 for training and tests 1, 2, and 8 for validation. Tests 3, 4, and 9 (\\qty{42}{\\cm}, \\qty{42}{\\cm} with tendon, and \\qty{48}{\\cm}) were excluded from identification. Results for unused tests are retrospective predictions, not validation results.",
+    "after": "The adopted flexor identification uses trials 1 and 5 for training and trials 2 and 4 for validation. Test 3 (\\qty{47}{\\cm}) was not used in identification. The extensor identification uses trials 5, 6, and 7 for training and trials 1, 2, and 8 for validation. Tests 3, 4, and 9 (\\qty{42}{\\cm}, \\qty{42}{\\cm} with tendon, and \\qty{48}{\\cm}) were excluded from identification. Results for unused trials are retrospective predictions, not validation results.",
+    "old_lines": [
+      267,
+      267
+    ],
+    "new_lines": [
+      277,
+      277
+    ]
+  },
+  {
+    "file": "Final/chapters/94-AppendixC.tex",
+    "line": 327,
+    "before": "The direct redesigned extensor route is preserved in \\nolinkurl{Vas_Pam_20mm_Result_20260925.mat}; the cam-assisted route supersedes it as the design of record. Figure~\\ref{fig:app_route_geometry} shows the direct route at full flexion, immediately before each contact release, and at full extension. The plotted event pose precedes the first inactive grid pose used to report each release angle in Table~\\ref{tab:app_ext_seed}. All route points, including p8, are present in the saved geometry; plotting-title metadata do not define the route.",
+    "after": "Figure~\\ref{fig:app_bone_mesh} first locates the direct route on the lower-body skeleton and enlarges the knee at \\ang{0}. Figure~\\ref{fig:app_route_geometry} follows it as the knee extends. The superseded direct redesigned extensor route is preserved in \\nolinkurl{Vas_Pam_20mm_Result_20260925.mat}; the cam-assisted route supersedes it as the design of record. Figure~\\ref{fig:app_route_geometry} shows the direct route at full flexion, immediately before each contact release, and at full extension. The plotted event pose precedes the first inactive grid pose used to report each release angle listed in Section~\\ref{sec:app_static_path_data}. All route points, including p8, are present in the saved geometry; plotting-title metadata do not define the route.",
+    "old_lines": [
+      317,
+      317
+    ],
+    "new_lines": [
+      327,
+      327
+    ]
+  },
+  {
+    "file": "Final/chapters/94-AppendixC.tex",
+    "line": 329,
+    "before": "The optimized origin is $\\mathbf p_1=[40.0,137.0,0]\\,\\unit{\\mm}$ in the femur frame, and the insertion is $\\mathbf p_{\\mathrm{End}}=[34.4,-197.1,0]\\,\\unit{\\mm}$ in the tibia frame. Resting length is \\qty{827.7}{\\mm}, and tendon length is \\qty{36.8}{\\mm}. The displayed envelopes and bend-radius checks explain the route's geometric constraints.",
+    "after": "The optimized origin is $\\mathbf p_1=[40.0,137.0,0]\\,\\unit{\\mm}$ in the femur frame, and the insertion is $\\mathbf p_{\\mathrm{End}}=[34.4,-197.1,0]\\,\\unit{\\mm}$ in the tibia frame. Resting length is \\qty{827.7}{\\mm}, and tendon length is \\qty{36.8}{\\mm} for this direct route. The cam-route prediction uses the separate \\qty{92.49}{\\mm} tendon parameter described in Section~\\ref{sec:app_static_path_data}. The displayed envelopes and bend-radius checks explain the route's geometric constraints.",
+    "old_lines": [
+      319,
+      319
+    ],
+    "new_lines": [
+      329,
+      329
+    ]
+  },
+  {
+    "file": "Final/chapters/94-AppendixC.tex",
+    "line": 345,
+    "before": "\\caption[Extensor route at contact-release poses]{Saved extensor route at eight contact-release poses, enlarged in the femur frame. Titles identify the next released contact. The proximal origin lies outside this close-up; Figure~\\ref{fig:app_bone_mesh} supplies anatomical context.}",
+    "after": "\\caption[Extensor route and contact releases]{\\textbf{(A)} Direct extensor route at full flexion. \\textbf{(B--G)} Poses immediately before each of six contacts releases. \\textbf{(H)} Full extension. All views are enlarged in the femur frame. Titles identify the next released contact where applicable. The proximal origin lies outside this close-up; Figure~\\ref{fig:app_bone_mesh} supplies anatomical context.}",
+    "old_lines": [
+      335,
+      335
+    ],
+    "new_lines": [
+      345,
+      345
+    ]
+  },
+  {
+    "file": "Final/chapters/94-AppendixC.tex",
+    "line": 387,
+    "before": "where $\\mathbf{e}(\\vartheta)$ traces the physical profile and $\\hat{\\mathbf{n}}(\\vartheta)$ is its outward normal; the offset curve shares the tangent of the physical profile, its radius of curvature is $\\rho(\\vartheta) = \\rho_{\\mathrm{phys}}(\\vartheta) + R_{\\mathrm{BPA}}$, and the candidate contact positions themselves are seeded at tangent points of this curve. Because the envelopes are drawn at the fully inflated radius while the routed BPA is contracted at the release angles, each envelope radius may be relaxed by $\\delta_c = \\qty{3}{\\mm}$ inside the gate, floored at the bone profile plus \\qty{0.5}{\\mm}; a rotation-gate opening that still fails the relaxed collision gate indicates that the seed placement, not the gate, must move.",
+    "after": "where $\\mathbf{e}(\\vartheta)$ traces the physical profile and $\\hat{\\mathbf{n}}(\\vartheta)$ is its outward normal; the offset curve shares the tangent of the physical profile, its radius of curvature is $\\rho(\\vartheta) = \\rho_{\\mathrm{phys}}(\\vartheta) + R_{\\mathrm{BPA}}$, and the candidate contact positions themselves are seeded at tangent points of this curve. For the numerical release calculation, each envelope radius may be relaxed by $\\delta_c = \\qty{3}{\\mm}$ inside the gate, floored at the bone profile plus \\qty{0.5}{\\mm}. This relaxation is a numerical clearance tolerance, not a measured reduction in BPA radius. A rotation-gate opening that still fails the relaxed collision gate indicates that the seed placement, not the gate, must move.",
+    "old_lines": [
+      377,
+      377
+    ],
+    "new_lines": [
+      387,
+      387
+    ]
+  },
+  {
+    "file": "Final/chapters/94-AppendixC.tex",
+    "line": 413,
+    "before": "Figure~\\ref{fig:PulleySurfaces} compares predicted insertion-torque magnitudes at five constant pressures with the maximum-isometric OpenSim reference. The model uses two BPAs and a two-part tackle (force gain 1, travel gain 2) with actuator sizes re-solved. The five muscles retain their original test conditions, including zero ankle angle for medial gastrocnemius and evaluation at the hip for rectus femoris.",
+    "after": "Figure~\\ref{fig:PulleySurfaces} compares predicted insertion-torque magnitudes at five constant pressures with the pose-dependent maximum-isometric OpenSim reference. The model uses two BPAs and a two-part tackle (output tension equal to one BPA\\textquotesingle s force, half the pair\\textquotesingle s combined input; output travel twice the common actuator stroke; Equations~\\eqref{eq:reverse_pulley_ideal} and~\\eqref{eq:reverse_pulley_travel}) with actuator sizes re-solved. The five muscles retain their original test conditions, including zero ankle angle for medial gastrocnemius and evaluation at the hip for rectus femoris.",
+    "old_lines": [
+      403,
+      403
+    ],
+    "new_lines": [
+      413,
+      413
+    ]
+  },
+  {
+    "file": "Final/chapters/94-AppendixC.tex",
+    "line": 418,
+    "before": "\\caption{Predicted torque at five saved pressure levels for two BPAs through a two-part tackle, with sizes re-solved. The human reference gives maximum isometric torque.}",
+    "after": "\\caption{Predicted insertion-torque magnitudes at five saved pressure levels for two BPAs through a two-part tackle, with sizes re-solved: \\textbf{(A)} soleus, \\textbf{(B)} tibialis anterior, \\textbf{(C)} biceps femoris short head, \\textbf{(D)} medial gastrocnemius, and \\textbf{(E)} rectus femoris. The human reference gives maximum isometric torque.}",
+    "old_lines": [
+      408,
+      408
+    ],
+    "new_lines": [
+      418,
+      418
+    ]
+  },
+  {
+    "file": "Final/chapters/95-AppendixD.tex",
+    "line": 149,
+    "before": "\\caption[Matched-input W2L rhythm-core comparison]{Corresponding rhythm signals in the full NumPy W2L network and its Simulink core under a common drive and prescribed heel inputs. Best-lag correlation aligns the signals by \\qty{2}{\\milli\\second}. Each implementation received the same external input sequence.}",
+    "after": "\\caption[Matched-input W2L rhythm-core comparison]{Corresponding rhythm signals in the full NumPy W2L network and its Simulink core: \\textbf{(A)} left rhythm generator and \\textbf{(B)} right rhythm generator. Each implementation received the same drive and prescribed heel-input sequence. Best-lag correlation aligns the signals by \\qty{2}{\\milli\\second}.}",
+    "old_lines": [
+      149,
+      149
+    ],
+    "new_lines": [
+      149,
+      149
+    ]
+  },
+  {
+    "file": "Final/chapters/95-AppendixD.tex",
+    "line": 265,
+    "before": "\\caption[Active-phase interventions in the coupled BiW2Lvar+ model]{Applied current and right-side neural responses to separate RG-F, hip-flexor PF, and iliacus MN pulses in BiW2Lvar+ with the feet held off the ground by a pelvic spring and ground contact disabled. Pulses act from \\qty{7.65}{\\second} to \\qty{7.75}{\\second}, during the active phase; the silent-phase control is described separately in the text. All raw samples in the common \\qtyrange{7.50}{11.05}{\\second} display window are retained. Each condition uses the same learned parameters and mechanics.}",
+    "after": "\\caption[Active-phase interventions in the coupled BiW2Lvar+ model]{\\textbf{(A)} Applied current, \\textbf{(B)} right RG-F voltage, \\textbf{(C)} right hip-flexor PF voltage, and \\textbf{(D)} right iliacus MN voltage during separate RG-F, hip-flexor PF, and iliacus MN pulses in BiW2Lvar+. A pelvic spring holds the feet off the ground, and ground contact is disabled. Pulses act from \\qty{7.65}{\\second} to \\qty{7.75}{\\second}, during the active phase; the silent-phase control is described separately in the text. All raw samples in the common \\qtyrange{7.50}{11.05}{\\second} display window are retained. Each condition uses the same learned parameters and mechanics.}",
+    "old_lines": [
+      265,
+      265
+    ],
+    "new_lines": [
+      265,
+      265
+    ]
+  },
+  {
+    "file": "Final/chapters/95-AppendixD.tex",
+    "line": 273,
+    "before": "\\caption[]{Right hip, knee, and ankle responses in the same active-phase trials with the feet off the ground, on the common time axis. Knee coordinates retain native negative flexion. Shading marks the \\qty{100}{\\milli\\second} stimulus, while the reported maximum differences use the longer \\qty{3.4}{\\second} response window.}",
+    "after": "\\caption[]{Continued. \\textbf{(E)} Right hip, \\textbf{(F)} knee, and \\textbf{(G)} ankle responses in the same active-phase trials with the feet off the ground, on the common time axis. Knee coordinates retain native negative flexion. Shading marks the \\qty{100}{\\milli\\second} stimulus, while the reported maximum differences use the longer \\qty{3.4}{\\second} response window.}",
+    "old_lines": [
+      273,
+      273
+    ],
+    "new_lines": [
+      273,
+      273
+    ]
+  },
+  {
+    "file": "Final/chapters/95-AppendixD.tex",
+    "line": 285,
+    "before": "\\caption[Implemented syn6 PF transmission versus intended primitives]{Raw right-side syn6 S1, S2, and S5 transmission over two calibration cycles, \\qtyrange{2.466}{4.932}{\\second}. The dotted lines mark the 0.2 activity threshold. All stored samples are retained, without channel-specific phase shifts. S1 and S2 have displaced timing, while S5 remains active. The zero-of-twelve verdict comes from the separate full nine-cycle averaged audit. This offline diagnostic is separate from the older-readout syn6 air candidate.}",
+    "after": "\\caption[Implemented syn6 PF transmission versus intended primitives]{Raw right-side syn6 transmission: \\textbf{(A)} S1, \\textbf{(B)} S2, and \\textbf{(C)} S5 over two calibration cycles, \\qtyrange{2.466}{4.932}{\\second}. The dotted lines mark the 0.2 activity threshold. All stored samples are retained, without channel-specific phase shifts. S1 and S2 have displaced timing, while S5 remains active. The zero-of-twelve verdict comes from the separate full nine-cycle averaged audit. This offline diagnostic is separate from the older-readout syn6 air candidate.}",
+    "old_lines": [
+      285,
+      285
+    ],
+    "new_lines": [
+      285,
+      285
+    ]
+  },
+  {
+    "file": "Final/chapters/95-AppendixD.tex",
+    "line": 316,
+    "before": "\\subsection{Slowing the W2L108 Walker Toward a Self-Supported Waddle}\\label{sec:app_w2l108_ground}",
+    "after": "\\subsection{Slowing the W2L108 Walker with Less Upward Support}\\label{sec:app_w2l108_ground}",
+    "old_lines": [
+      316,
+      316
+    ],
+    "new_lines": [
+      316,
+      316
+    ]
+  },
+  {
+    "file": "Final/chapters/95-AppendixD.tex",
+    "line": 381,
+    "before": "The W2L walker advanced with heel strikes roughly half a cycle apart under the virtual pelvic harness. After I corrected how the evaluator delivered the saved pathway gains, four independent \\qty{30}{\\second} replays produced identical trajectories. This W2L configuration has 96 neurons. The connection matrix in Figure~\\ref{fig:app_circuit_full} and the conductances in Figure~\\ref{fig:app_circuit_core} identify the pathways changed in the interventions below. For example, heel input reaches the opposite flexor RG, and commissural interneurons connect the left and right rhythm generators. During $4.5\\leq t<30$\\,s, 28 left and 21 right primary heel strikes gave a median left-strike phase of 0.496 between successive right strikes, and forward displacement was \\qty{2.246}{\\meter}. A separate speed fit used $8\\leq t<30$\\,s and gave \\qty{0.0918}{\\meter\\per\\second}. All twelve independent \\qty{1}{\\percent} parameter perturbations passed the heel-strike and progression criteria with the harness in place.",
+    "after": "The W2L walker advanced with median heel-strike phase near half a cycle under the virtual pelvic harness. This replay prescribed constant upward lift of \\qty{70}{\\percent} of body weight, in addition to the harness spring and damper, and included the \\qty{40}{\\newton} forward pulse at $8\\leq t<8.15$\\,s. After I corrected how the evaluator delivered the saved pathway gains, four independent \\qty{30}{\\second} replays produced identical trajectories. This W2L configuration has 96 neurons. The connection matrix in Figure~\\ref{fig:app_circuit_full} and the conductances in Figure~\\ref{fig:app_circuit_core} identify the pathways changed in the interventions below. For example, heel input reaches the opposite flexor RG, and commissural interneurons connect the left and right rhythm generators. During $4.5\\leq t<30$\\,s, 28 left and 21 right primary heel strikes gave a median left-strike phase of 0.496 between successive right strikes, and forward displacement was \\qty{2.246}{\\meter}. A separate speed fit used $8\\leq t<30$\\,s and gave \\qty{0.0918}{\\meter\\per\\second}. All twelve independent \\qty{1}{\\percent} parameter perturbations passed the heel-strike and progression criteria with the harness in place.",
+    "old_lines": [
+      381,
+      381
+    ],
+    "new_lines": [
+      381,
+      381
+    ]
+  },
+  {
+    "file": "Final/chapters/95-AppendixD.tex",
+    "line": 387,
+    "before": "With the virtual pelvic harness in place, the W2L walker retained alternating heel strikes when I removed pooled extensor-force feedback through group Ib. When I also removed contact feedback and the other tested sensory projections, the legs continued moving and the walker advanced, but the heel strikes lost their half-cycle spacing. This experiment shows that the tools can switch a chosen set of connections off and distinguish a change in left--right coordination from a change in forward travel. Only the combined deletion disrupted the timing in these three conditions. Its effect cannot be assigned to one pathway. The intact and deletion runs had the same drive, constant upward harness force set to \\qty{25}{\\percent} of body weight, and remaining fitted parameters. The evaluator applies a common \\qty{40}{\\newton} forward push at $8\\leq t<8.15$\\,s, including in the intact condition. The separately named forward-push file reproduces all of the control's saved arrays and thus supplies no unforced comparison. Each new neural input is held for \\qty{2}{\\milli\\second}, spanning two \\qty{1}{\\milli\\second} physics steps.",
+    "after": "The pathway-intervention series prescribed \\qty{25}{\\percent} body-weight lift, compared with \\qty{70}{\\percent} in the preceding replay. Both included the same forward pulse. With this harness in place, removing pooled extensor-force feedback through group Ib preserved median heel-strike phase near half a cycle. When I also removed contact feedback and the other tested sensory projections, the legs continued moving and the walker advanced, but the heel strikes lost their half-cycle spacing. This experiment shows that the tools can switch a chosen set of connections off and distinguish a change in left--right coordination from a change in forward travel. Only the combined deletion disrupted the timing in these three conditions. Its effect cannot be assigned to one pathway. The intact and deletion runs had the same drive, constant upward harness force set to \\qty{25}{\\percent} of body weight, and remaining fitted parameters. The evaluator applies a common \\qty{40}{\\newton} forward push at $8\\leq t<8.15$\\,s, including in the intact condition. The separately named forward-push file reproduces all of the control's saved arrays and thus supplies no unforced comparison. Each new neural input is held for \\qty{2}{\\milli\\second}, spanning two \\qty{1}{\\milli\\second} physics steps.",
+    "old_lines": [
+      387,
+      387
+    ],
+    "new_lines": [
+      387,
+      387
+    ]
+  },
+  {
+    "file": "Final/chapters/95-AppendixD.tex",
+    "line": 393,
+    "before": "Half-cycle spacing separated the intact and Ib-only trials from the combined deletion even though the walker advanced in all three. I counted primary heel strikes over $4.5\\leq t<30$\\,s from rising crossings above \\qty{20}{\\newton}, accepting successive strikes on the same side only when they were more than \\qty{0.45}{\\second} apart. Median phase locates a left strike between two successive right strikes. The historical criterion required a finite trial without a fall, at least six strikes per side, phase in $[0.35,0.65]$, and forward displacement greater than \\qty{0.05}{\\meter}. The intact condition yielded 34 left and 22 right strikes, phase 0.498, and \\qty{2.239}{\\meter} progression. The combined deletion yielded 20 left and 31 right strikes and \\qty{1.996}{\\meter} progression, but its phase of 0.223 failed alternation. Ib-only deletion yielded 19 left and 20 right strikes, phase 0.494, and \\qty{2.302}{\\meter}. Repeat simulations reproduced the trajectories in each condition.",
+    "after": "Half-cycle spacing separated the intact and Ib-only trials from the combined deletion even though the walker advanced in all three. I counted primary heel strikes over $4.5\\leq t<30$\\,s from rising crossings above \\qty{20}{\\newton}, accepting successive strikes on the same side only when they were more than \\qty{0.45}{\\second} apart. Median phase locates a left strike between two successive right strikes. The historical criterion required a finite trial without a fall, at least six strikes per side, phase in $[0.35,0.65]$, and forward displacement greater than \\qty{0.05}{\\meter}. The intact condition yielded 34 left and 22 right strikes, phase 0.498, and \\qty{2.239}{\\meter} progression. The combined deletion yielded 20 left and 31 right strikes and \\qty{1.996}{\\meter} progression, but its phase of 0.223 failed the median-phase criterion. Ib-only deletion yielded 19 left and 20 right strikes, phase 0.494, and \\qty{2.302}{\\meter}. Repeat simulations reproduced the trajectories in each condition.",
+    "old_lines": [
+      393,
+      393
+    ],
+    "new_lines": [
+      393,
+      393
+    ]
+  },
+  {
+    "file": "Final/chapters/95-AppendixD.tex",
+    "line": 408,
+    "before": "\\caption[CAD foot loading and clearance under a virtual pelvic harness]{CAD signals during $16\\leq t<28$\\,s: RG flexor-minus-extensor voltage \\textbf{(A)}, native flexion-negative knees \\textbf{(B)}, foot normal loads \\textbf{(C)}, and whole-foot mesh heights \\textbf{(D)}. Reference lines mark the \\ang{-1} guard, \\qtylist{7.36;15}{\\newton} load criteria, and \\qty{5}{\\milli\\meter} clearance. Negative heights indicate soft-contact penetration. The controller allocates forces among ideal actuators while the virtual pelvic harness carries \\qty{77.5}{\\percent} of body weight.}",
+    "after": "\\caption[CAD foot loading and clearance under a virtual pelvic harness]{CAD signals during $16\\leq t<28$\\,s: \\textbf{(A)} RG flexor-minus-extensor voltage, \\textbf{(B)} native flexion-negative knees, \\textbf{(C)} foot normal loads, and \\textbf{(D)} whole-foot mesh heights. Reference lines mark the \\ang{-1} guard, \\qtylist{7.36;15}{\\newton} load criteria, and \\qty{5}{\\milli\\meter} clearance. Negative heights indicate soft-contact penetration. The controller allocates forces among ideal actuators while the virtual pelvic harness carries \\qty{77.5}{\\percent} of body weight.}",
+    "old_lines": [
+      408,
+      408
+    ],
+    "new_lines": [
+      408,
+      408
+    ]
+  },
+  {
+    "file": "Final/chapters/95-AppendixD.tex",
+    "line": 438,
+    "before": "\\subsection{MuJoCo Neural Timing and Gait2392 Behavior with a Pelvic Harness}",
+    "after": "\\subsection[MuJoCo Timing and Harness-Assisted Gait2392]{MuJoCo Neural Timing and Gait2392 Behavior with a Pelvic Harness}",
+    "old_lines": [
+      438,
+      438
+    ],
+    "new_lines": [
+      438,
+      438
+    ]
+  },
+  {
+    "file": "Final/chapters/95-AppendixD.tex",
+    "line": 473,
+    "before": "\\subsection{Sensitivity of the AnimatLab Rhythm to Spiking Synapse Parameters}",
+    "after": "\\subsection[AnimatLab Rhythm Sensitivity]{Sensitivity of the AnimatLab Rhythm to Spiking Synapse Parameters}",
+    "old_lines": [
+      473,
+      473
+    ],
+    "new_lines": [
+      473,
+      473
+    ]
+  }
+]
