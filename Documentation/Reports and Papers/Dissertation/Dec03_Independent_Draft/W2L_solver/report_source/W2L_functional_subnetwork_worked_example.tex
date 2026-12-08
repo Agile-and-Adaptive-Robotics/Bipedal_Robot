@@ -1,0 +1,44 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.78in,top=.77in,bottom=.75in]{geometry}
+\usepackage{tikz}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,array,graphicx,xcolor,fancyhdr}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={From membrane voltage to knee torque}]{hyperref}
+\definecolor{ink}{HTML}{173847}\definecolor{accent}{HTML}{246677}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\textsf{BIPEDAL ROBOT \quad / \quad SYNTHETIC NERVOUS SYSTEMS}}\fancyhead[R]{\small\textsf{Functional subnetwork analysis}}\fancyfoot[R]{\small\thepage}
+\setlength{\headheight}{15pt}\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcounter{topsection}
+\newcommand{\pagehead}[2]{\stepcounter{topsection}\pdfbookmark[1]{#2}{sec.\thetopsection}{\small\sffamily\bfseries\color{accent}#1\par}\vspace{2pt}{\Large\sffamily\bfseries\color{ink}#2\par}\vspace{4pt}}
+\newcommand{\subh}[1]{\par\vspace{4pt}{\sffamily\bfseries\color{ink}#1}\par}
+\newcommand{\src}[2]{\href{https://github.com/Agile-and-Adaptive-Robotics/Bipedal_Robot/blob/e8bf7bdd8717bbfe2577f642bf8bfae2771f51b9/Code/MuJoCo_SNS/spinal/#1}{#2}}
+\newcommand{\local}[2]{\href{run:W2L_solver/#1}{#2}}
+\newcommand{\us}{\ensuremath{\mu\mathrm S}}
+\newcommand{\E}{\mathrm e}
+\begin{document}
+\input{introduction}
+\input{passive}
+\input{moment}
+\input{equivalent}
+\input{neural}
+\input{bilateral}
+\input{patterns}
+\input{transfer}
+\input{native}
+\input{renshaw}
+\input{fullnative}
+\input{feedback}
+\input{muscle}
+\input{return}
+\input{advance}
+\input{families}
+\input{comparative}
+\input{familyequiv}
+\input{timing}
+\input{fitted}
+\input{ground}
+\input{inverse}
+\input{groundfit}
+\input{sources}
+\end{document}
+
+

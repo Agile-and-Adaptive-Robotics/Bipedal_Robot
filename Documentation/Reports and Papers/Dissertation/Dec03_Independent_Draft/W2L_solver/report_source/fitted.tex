@@ -1,0 +1,22 @@
+\newpage\pagehead{NEURAL TIMING}{Solve the period and phase objectives in the full neural networks}
+\phantomsection\label{reader:timing}
+The RG slow inactivation obeys $\dot h=(h_\infty(V)-h)/\tau_h$ in these Gait2392 builds. Vary the same $\tau_h$ in all four RG cells. The saved values are 0.504927 s (W2Lvar), 0.842083 s (s3k), and 0.352551 s (syn6). Evaluate the period error $\varepsilon_T(\tau)=T_{\rm RG}(\tau)-T_o$ in seconds at the lower and upper tested values of the gate time constant $\tau=\tau_h$. $T_{\rm RG}$ is the measured free-running period and $T_o$ is the target period. When eligible responses change sign, try
+\[
+ \tau_{\rm next}=\tau_a-\varepsilon_T(\tau_a)\frac{\tau_b-\tau_a}{\varepsilon_T(\tau_b)-\varepsilon_T(\tau_a)} .
+\]
+Simulate at the proposed value, retain the two parameter bounds with opposite-signed period errors, and stop at $|T/T_o-1|\leq0.01$. A missing rhythm leaves the objective undefined. At $\tau_h=0.15$ s, W2Lvar and syn6 yielded 1.46413 and 2.25651 s. Each tested interval from 0.15 s to the saved value encloses 2.4668 s. Neither encloses 1.2334 s.
+
+For s3k, adjusting $\tau_h$ alone at the saved 2.07732 nA drive failed the rhythm gate. At $\tau_h=0.30$ s, drives 1.2 and 2.6 nA also failed. A drive of 4.0 nA restored a 0.95295 s period. At that drive, the periods at the bounds of $[0.30,0.90]$ s lay on opposite sides of each target. A separate fit at $\tau_h=0.392692$ s gave $T=1.23608$ s for the single-stride objective, with an exact fresh repeat.
+
+\subh{Keep the period while moving the PF onset}
+With $\tau_h$ fixed, perturb the capacitance of the selected PF on both sides (factor range 0.25--4) and the matching flexor RG-to-PF weights (0.5--2). Each factor is one parameter shared bilaterally. Accept $|\phi-0.10|\leq0.005$ cycle and retain the 1\% period gate. The PF capacitance alone gave phases 0.07473 (W2Lvar at $4\times$), 0.07808 (s3k at $4\times$), and 0.12291 (syn6 at $0.25\times$). All missed the phase target. The following settings passed:
+\begin{center}\small\begin{tabular}{@{}lrrrrrr@{}}\toprule
+Family & Drive, nA & $\tau_h$, s & PF $C$ factor & RG--PF $g$ factor & $T$, s & $\phi$, cycles\\\midrule
+W2Lvar & 3.81957 & 0.294637 & 4 & 0.50000 & 2.48288 & 0.10064\\
+s3k    & 4.00000 & 0.869767 & 4 & 0.50000 & 2.47154 & 0.10404\\
+syn6   & 2.78641 & 0.171382 & 1 & 1.30657 & 2.46847 & 0.10120\\\bottomrule
+\end{tabular}\end{center}
+The period errors are +0.652\%, +0.192\%, and +0.068\%, respectively. Each final trace had eight complete RG intervals and eight paired PF onsets. Every sample of the three saved voltages and time vector repeated exactly in a fresh process. The final changes comprise \textbf{three} free scalars for W2Lvar, \textbf{four} for s3k (including drive), and \textbf{two} for syn6. Other conductances and the equations stayed at their respective recipe values.
+
+These are isolated neural timing solutions. For example, the W2Lvar multiplier of 0.5 applies to the compiled $2.4$ \us\ edge, giving $1.2$ \us. In syn6 the final edge was chosen by interpolating between two gains with opposite-signed phase errors; in W2Lvar and s3k the combination of two tested boundary factors met the phase criterion. The ground tests below measure whether the sensory and mechanical coupling brings the limb period toward one reference stride. The ground experiments at the end apply these timing settings with live sensory returns. \local{fit_timing.py}{Period search.} \local{fit_phase.py}{PF phase search.} \local{results/s3k_phase_final.json}{s3k final check.}
+

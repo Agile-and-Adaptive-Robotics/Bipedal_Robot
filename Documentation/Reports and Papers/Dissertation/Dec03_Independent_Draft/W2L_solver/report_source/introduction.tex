@@ -1,0 +1,33 @@
+\pagehead{RESEARCH TUTORIAL}{From membrane voltage to knee torque}
+How does a change in right flexor RG voltage become knee torque? The first calculation predicts motor-neuron voltage with the RG clamped. The second releases the RG and fits a rhythm. The final experiment attaches the moving legs and compares the time between foot-loading events with a reference stride.
+
+In the Walker Two-Layer (W2L) controller, a \textbf{rhythm generator (RG)} organizes alternating flexor and extensor bursts. \textbf{Pattern formation (PF)} distributes those bursts to groups of muscles. A \textbf{motor neuron (MN)} receives PF and reflex inputs and supplies the command to a muscle. The modeled neurons use \textbf{graded potentials}: their membrane voltage varies continuously and controls synaptic conductance. Each is a \textbf{nonspiking neuron}. Some of these cells also have active ion channels that change the shape and timing of a burst.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,every node/.style={font=\small\sffamily},blk/.style={draw=accent,rounded corners=2pt,align=center,minimum height=.80cm,fill=accent!5}]
+\node[blk] (rg) at (0,0) {RG\\timing}; \node[blk] (pf) at (2.6,0) {PF\\distribution}; \node[blk] (mn) at (5.4,0) {MN\\recruitment}; \node[blk] (mu) at (8.2,0) {muscle\\tension}; \node[blk] (leg) at (11.0,0) {limb and\\ground};
+\draw[->](rg)--(pf);\draw[->](pf)--(mn);\draw[->](mn)--(mu);\draw[->](mu)--(leg);
+\node[blk,minimum height=.55cm] (sens) at (8.2,-1.55) {sensory signals};
+\draw[->](leg.south)|-(sens.east);\draw[->](mu.south)--(sens.north);
+\draw[->](sens.west)-|(rg.south);
+\foreach \name/\x in {pf/2.6,mn/5.4}{\fill (\x,-1.55) circle (1.5pt);\draw[->](\x,-1.55)--(\name.south);}
+\end{tikzpicture}
+\end{center}
+{\small\textbf{Figure 1.} Functional connections in one leg of the bilateral controller. The arrows across the top carry commands toward the body. The return arrows represent different routes to RG, PF, and MN populations. The presence and sign of a particular return depend on the source network. The opposite leg and the support apparatus are omitted here.}
+
+\subh{Three experiments on the same signal path}
+\textbf{Clamp a voltage.} Hold the RG near a chosen voltage and add a small step. The transfer function predicts the resulting change in MN voltage. Its poles describe how a disturbance near that operating point evolves.
+
+\textbf{Release the RG.} Supply a constant descending current and allow the neural network to evolve. Consecutive rising crossings measure period. A PF crossing measured relative to the RG crossing gives phase. No mechanical system is attached in the three Gait2392 timing fits.
+
+\textbf{Attach the model.} Drive a muscle with the MN voltage, apply its tension along the tendon route, advance the multibody dynamics, and return the sensor signals. Knee peaks, foot loading, and unloaded swings now have separate, measurable definitions.
+
+The derivation begins with a two-node electrical network. It then replaces a resistor with a directional chemical synapse, introduces the active W2L PF cell, and follows its motor output through one recorded simulation sample. The three Gait2392 variants use the same analysis with their own connections.
+
+\smallskip
+{\small\textbf{Where to start}\quad
+\hyperref[reader:circuit]{Circuit and delay, p.~\pageref*{reader:circuit}}\quad
+\hyperref[reader:fullnative]{Full W2L equivalent, p.~\pageref*{reader:fullnative}}\quad
+\hyperref[reader:mechanics]{Mechanical coupling, p.~\pageref*{reader:mechanics}}\quad
+\hyperref[reader:timing]{Timing fits, p.~\pageref*{reader:timing}}\quad
+\hyperref[reader:sources]{Scripts and source, p.~\pageref*{reader:sources}}}

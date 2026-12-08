@@ -1,0 +1,32 @@
+\newpage\pagehead{COUPLING THE MECHANICAL SYSTEM}{Close the mechanical and sensory return}
+\subh{Joint angle per volt at the muscle input}
+Choose one muscle, a posture, and a support condition. Let $J$ be the effective inertia about the joint, $b_\theta$ the joint damping, and $k_\theta$ the effective joint torsional stiffness in N\,m/rad. A physical joint spring contributes its spring constant. Gravity and other applied loads contribute their local restoring torque slopes. Include the modeled muscle separately. Over a small rotation $\delta\theta$, approximate its signed moment arm $r$ as constant. Then $\delta\ell=-r\delta\theta$. With $D_\theta(s)=Js^2+b_\theta s+k_\theta$,
+\[
+ D_\theta\delta\theta=r\delta F,\qquad
+ \delta F=A_V\,\delta V_{\rm stim}-rA_\ell\,\delta\theta,\qquad
+ \boxed{\frac{\delta\theta}{\delta V_{\rm stim}}
+              =\frac{rA_V}{D_\theta+r^2A_\ell}} .
+\]
+The additional dynamic stiffness $r^2A_\ell$ follows from the changing length of this muscle. A multijoint calculation uses the full moment-arm matrix and the constraints of the support phase being analyzed.
+
+\subh{Which length or force drives each sensory pathway?}
+The W2L muscle and its stretch receptor can follow the same geometric route while using different element parameters. Within a receptor the series elastic element and the remaining parallel-element region occupy successive parts of the total routed length $\ell=\ell_s+\ell_p$.
+\begin{center}\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,every node/.style={font=\small\sffamily}]
+\draw[|-|] (0,.45)--node[above]{total receptor length $\ell$}(10,.45);
+\draw[|-|,thick,accent](0,-.05)--node[below]{series element $\ell_s$}(3.4,-.05);
+\draw[|-|,thick,orange!70!black](3.4,-.05)--node[below]{parallel-element region $\ell_p$}(10,-.05);
+\end{tikzpicture}\end{center}
+Let $\rho$ be the fraction of resting length assigned to the parallel region and $\rho_{\min}$ its minimum fraction of resting length. For the right knee flexor receptor, $\ell_0=0.34365$ m, $\rho=0.90$, and $\rho_{\min}=0.05$. At rest and zero tension the parallel region occupies 0.309285 m and the series element 0.034365 m. When loaded, compute
+\[
+ \ell_{s,\rm trial}=(1-\rho)\ell_0+F/k_s,\quad
+ \ell_p=\max(\rho_{\min}\ell_0,\,\ell-\ell_{s,\rm trial}),\qquad \ell_s=\ell-\ell_p .
+\]
+The minimum permitted parallel-element length is 0.01718 m. Sensory outputs in this implementation are $Y_{\rm Ia}=g_{\rm Ia}\ell_s$, $Y_{\rm II}=g_{\rm II}\ell_p$, and $Y_{\rm Ib}=g_{\rm Ib}F$. The corresponding source adapter scales the selected output, or tension itself, into neural input current. Heel and toe contacts have their own inputs.
+
+\subh{Close the loop and test stability}
+Let $y$ denote MN voltage deviations, $P(s)$ the map from those voltages through mechanics and sensors to sensory current, $N_{\rm sens}(s)$ the map back to MN voltage, and $N_{\rm cmd}(s)$ the open-return map from descending command $u_{\rm cmd}$ to MN voltage. Superposition gives
+\[
+ y=N_{\rm cmd}\,\delta u_{\rm cmd}+N_{\rm sens}P\,y,\qquad
+ y=[I-N_{\rm sens}P]^{-1}N_{\rm cmd}\,\delta u_{\rm cmd}.
+\]
+For a scalar inhibitory return write $L(s)=-N_{\rm sens}(s)P(s)$, the dimensionless, frequency-dependent loop transfer. The denominator becomes $1+L(s)$. At a fixed posture check the eigenvalues of the full closed-loop state matrix, including hidden internal modes. For a periodic stride compare states at successive same-side loading events on a transverse section. Local orbital decay requires all eigenvalues of that return-map derivative to lie inside the unit circle. The ground experiments below measure observed cycles; they do not estimate these eigenvalues.

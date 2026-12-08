@@ -1,0 +1,28 @@
+\newpage\pagehead{OPEN-LOOP VOLTAGE TRANSFER}{Drive the RG output and solve for the motor voltage}
+Number the right knee flexor pathway in signal order: $V_1$ is the RG voltage, $V_2$ the PF voltage, and $V_3$ the MN voltage. Impose a small change in $V_1$ with a voltage source. Leave $V_2$ and $V_3$ free to respond. Disconnect recurrent and sensory inputs for this first experiment. The quantity sought is output voltage divided by input voltage, $\delta V_3(s)/\delta V_1(s)$, in mV/mV.
+
+\subh{Balance the circuit before applying the perturbation}
+For cell $i$, $C_i$ is capacitance, $g_{Li}$ leak conductance, $E_{Li}$ leak reversal, and $I_i$ a constant external current. Write $g^*_{ij}=\bar g_{ij}S_{ij}(V_j^*)$. Set $V_1^*$ and choose $V_2^*$ on the sloping part of both successive synapses. Solve the PF current required to hold that baseline and the resulting MN voltage from zero net current:
+\[
+ I_2^*=g_{L2}(V_2^*-E_{L2})-g^*_{21}(E_{21}-V_2^*)-I_{\rm ion,2}^*,
+ \qquad V_3^*=\frac{g_{L3}E_{L3}+g^*_{32}E_{32}+I_3}{g_{L3}+g^*_{32}} .
+\]
+Keep the balancing current constant when changing $V_1$. Define $G_2=g_{L2}+g^*_{21}$ and $G_3=g_{L3}+g^*_{32}$. For passive cells, collecting the incremental voltage and leak terms on the left gives $(C_2s+G_2)\delta V_2=k_{21}\delta V_1$ and $(C_3s+G_3)\delta V_3=k_{32}\delta V_2$. Divide, then multiply the two stages:
+\[
+ \frac{\delta V_2}{\delta V_1}=\frac{k_{21}}{C_2s+G_2},\quad
+ \frac{\delta V_3}{\delta V_2}=\frac{k_{32}}{C_3s+G_3},\quad
+ \boxed{\frac{\delta V_3}{\delta V_1}=\frac{k_{32}k_{21}}{(C_3s+G_3)(C_2s+G_2)}} .
+\]
+Each stage has DC gain $k/G$ and time constant $C/G$. The cascade's Elmore delay is $C_2/G_2+C_3/G_3$. This is a response to a clamped voltage. A current applied to the RG would first have to be multiplied by the RG input impedance and any effect of returning connections included.
+
+\subh{Retain the calcium dynamics of the native W2L PF}
+For the W2L knee PF, $I_{\rm Ca}=\bar g_{\rm Ca}mh(E_{\rm Ca}-V_2)$, with activation $m$ and inactivation $h$. Write $G_x=G_2+\bar g_{\rm Ca}m^*h^*$, $J_m=\bar g_{\rm Ca}h^*(E_{\rm Ca}-V_2^*)$, and $J_h=\bar g_{\rm Ca}m^*(E_{\rm Ca}-V_2^*)$. For either gate $x$, the equation $\dot x=(x_\infty(V_2)-x)/\tau_x(V_2)$ gives
+\[
+ (1+s\tau_x^*)\delta x=x_\infty'(V_2^*)\,\delta V_2 .
+\]
+At equilibrium the numerator of $\dot x$ is zero, so the derivative of $\tau_x$ drops out. Substitution gives the PF's dynamic admittance (incremental current per incremental voltage):
+\[
+ D_2(s)=C_2s+G_x-\frac{J_m m_\infty'}{1+s\tau_m^*}-\frac{J_h h_\infty'}{1+s\tau_h^*},\qquad
+ H_{31}(s)=\frac{k_{32}k_{21}}{(C_3s+G_3)D_2(s)} .
+\]
+Primes denote voltage derivatives at the operating point. The two extra dynamic states produce a fourth-order denominator. At a frequency $f$ Hz, evaluate $H_{31}$ at $s=i2\pi f$ to obtain magnitude and phase.

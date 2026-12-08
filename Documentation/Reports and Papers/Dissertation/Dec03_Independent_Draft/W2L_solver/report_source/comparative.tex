@@ -1,0 +1,15 @@
+\newpage\pagehead{GAIT2392 AND NATIVE W2L}{What the isolated voltage-step experiment predicts}
+Inject a small step at the RG end of each selected right flexor pathway. Retain just its PF and MN stages at the stated operating point, including both native calcium gates in W2L. Which shapes of MN response follow from the transfer functions? Plot each MN change divided by its own predicted steady change. The reference value of one lets the reader compare settling and overshoot across different DC gains.
+
+\begin{center}\includegraphics[width=.96\linewidth]{response.pdf}\end{center}
+{\small\textbf{Figure 4.} Model predictions in continuous time, computed from the linearized matrices for the original parameters. The horizontal reference is the final MN change. The three Gait2392 routes approach it monotonically. W2L crosses above it and settles from above. The time axis measures milliseconds since a commanded voltage step; each curve starts from its own prescribed equilibrium.}
+
+\subh{An independent check on the timing adjustments}
+The next experiment adjusts RG and PF parameters to set period and phase in the complete neural networks. Once those values are selected, put each adjusted right pathway back into the same half-open clamp test. Recalculate its PF holding current so the opening slopes are still comparable. Writing $H(s)=b/[(s+p_1)(s+p_2)]$ yields:
+\begin{center}\small\begin{tabular}{@{}lrrrrr@{}}\toprule
+Final neural settings & $b$ (s$^{-2}$)&$p_1$ (s$^{-1}$)&$p_2$ (s$^{-1}$)& DC gain & $t_E$ (ms)\\\midrule
+W2Lvar &215.015&5.556&59.503&0.65043&196.81\\
+s3k &26.132&5.730&35.063&0.13008&203.05\\
+syn6 &155.125&23.229&35.087&0.19033&71.55\\\bottomrule
+\end{tabular}\end{center}
+For W2Lvar and s3k the selected PF capacitance increased fourfold and the incoming RG-to-PF conductance was halved. Both changes slow this PF voltage response. In syn6 the capacitance stayed at its saved value and the incoming conductance increased. The three controllers reach a similar specified PF phase in the full neural test despite different small-signal dynamics in the clamp test. \local{results/verified_solutions.json}{Fitted matrices, poles, and delays.}

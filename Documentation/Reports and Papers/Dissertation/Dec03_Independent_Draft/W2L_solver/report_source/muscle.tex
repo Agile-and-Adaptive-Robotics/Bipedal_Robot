@@ -1,0 +1,35 @@
+\newpage\pagehead{COUPLING THE MECHANICAL SYSTEM}{From motor voltage to force and generalized torque}
+\phantomsection\label{reader:mechanics}
+The motor adapter converts $V_3$ in mV to muscle stimulus voltage $V_{\rm stim}$ in volts. It evaluates a source polynomial on $10^{-3}V_3$; for the native right knee flexor the polynomial is the identity. If $\ell$ is routed muscle length, $\ell_0$ resting length, $d_\ell$ the width of the force--length curve, and $[z]_+=\max(z,0)$, its active force is
+\[
+ F_a(V_{\rm stim},\ell)=
+ \left[\frac{F_{\rm scale}}{1+\exp(\alpha_V(V_{50}-V_{\rm stim}))}+F_{\rm offset}\right]_+
+ \left[1-\left(\frac{\ell-\ell_0}{d_\ell}\right)^2\right]_+ .
+\]
+The source XML calls the four stimulation constants \texttt{A}, \texttt{B}, \texttt{C}, and \texttt{D}. In order, they are the half-response voltage $V_{50}=-0.05$ V, force scale $F_{\rm scale}=1000$ N, slope coefficient $\alpha_V=200$ V$^{-1}$, and force offset $F_{\rm offset}=0$ N. At resting length and half-response voltage, the active term is 500 N. The force subsequently delivered to the moving model depends on the spring and damper states.
+
+\subh{How much force follows a small change in motor voltage?}
+Let $k_s$ be series spring stiffness, $k_p$ parallel spring stiffness, and $b$ muscle damping. Write $F_{\rm int}$ for the internal tension state and $F$ for tensile force transmitted to the tendon. The kernel integrates
+\[
+ \dot F_{\rm int}=\frac{k_s}{b}\left[k_p(\ell-\ell_0)+b\dot\ell
+  -\left(1+\frac{k_p}{k_s}\right)F_{\rm int}+F_a\right],\qquad
+ F=\min(F_{\max},\max(0,F_{\rm int})) .
+\]
+For small changes within the force limits, define $D_F(s)=s+(k_s+k_p)/b$. Differentiating the force law gives
+\[
+ \delta F=A_V(s)\,\delta V_{\rm stim}+A_\ell(s)\,\delta\ell,\quad
+ A_V=\frac{(k_s/b)\,\partial F_a/\partial V_{\rm stim}}{D_F},\qquad
+ A_\ell=\frac{(k_s/b)(k_p+\partial F_a/\partial\ell+bs)}{D_F}.
+\]
+At fixed length the second term vanishes. In the moving model, length and lengthening rate change as the joints rotate.
+
+\subh{Turn a tensile pull into knee torque}
+At generalized position $q$, the route has length $\ell(q)$. For joint angle $\theta_i$, the signed moment arm is $r_i=-\partial\ell/\partial\theta_i$. Virtual work $\delta W=-F\,\delta\ell$ then gives torque $\tau_{m,i}=r_iF$. For several tendons the length Jacobian $J_\ell$ maps generalized velocity $\nu$ to $\dot{\boldsymbol\ell}$ and $\boldsymbol\tau_m=-J_\ell^{\mathsf T}\boldsymbol F$. The XML attribute \texttt{gear="-1"} sets this sign in the MuJoCo actuator transmission. Positive commanded force pulls the attachment points together along the route. MuJoCo's actuator moment already includes that sign.
+
+The body equation with mass matrix $M$, contact Jacobian $J_c$, and contact forces $\lambda_c$ is
+\[
+ M(q)\dot\nu+\boldsymbol\tau_{\rm bias}(q,\nu)
+ =\boldsymbol\tau_m+\boldsymbol\tau_{\rm passive}+\boldsymbol\tau_{\rm support}
+ +J_c^{\mathsf T}\lambda_c+\boldsymbol\tau_{\rm other}.
+\]
+$\boldsymbol\tau_{\rm bias}$ collects gravity and velocity-dependent terms. The solver advances position and velocity with joint and contact constraints. The resulting tendon lengths and foot loads provide the next sensory sample. \src{virtual_walker_20261031/import_virtual_walker.py}{Tendon actuator construction.} \href{https://mujoco.readthedocs.io/en/2.3.7/computation/}{MuJoCo equations.}

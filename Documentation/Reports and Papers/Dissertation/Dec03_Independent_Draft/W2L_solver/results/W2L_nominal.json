@@ -1,0 +1,242 @@
+{
+  "route": [
+    "R RG flx",
+    "R Knee PF flx",
+    "R Knee MN flx"
+  ],
+  "local": {
+    "source_edges": [
+      [
+        0.09999999999999999,
+        -60.0,
+        -40.0,
+        -40.0
+      ],
+      [
+        1.516,
+        -60.0,
+        -50.0,
+        -10.0
+      ]
+    ],
+    "cells": [
+      {
+        "rest": -60.0,
+        "C": 0.01,
+        "leak": 1.0,
+        "bias": 0.0
+      },
+      {
+        "rest": -100.0,
+        "C": 0.01,
+        "leak": 1.0,
+        "bias": 0.0
+      }
+    ],
+    "calcium": {
+      "g": 1.5,
+      "vm": -40.0,
+      "sm": 0.2,
+      "tm": 0.004,
+      "vh": -60.0,
+      "sh": -0.6,
+      "th": 0.7,
+      "E": 60.0
+    },
+    "upstream_mV": -50.0,
+    "state": [
+      -55.0,
+      -61.19453924914676,
+      0.04742587317756678,
+      0.09055700148725813
+    ],
+    "PF_holding_current": 3.509156510291488,
+    "A": [
+      [
+        -105.64421173018133,
+        0.0,
+        1562.1082756552028,
+        818.096312313027
+      ],
+      [
+        776.1092150170648,
+        -175.79999999999998,
+        0.0,
+        0.0
+      ],
+      [
+        10.627400873557011,
+        0.0,
+        -1176.2048076216238,
+        0.0
+      ],
+      [
+        -0.24598123019816023,
+        0.0,
+        0.0,
+        -4.977980616374385
+      ]
+    ],
+    "B": [
+      7.499999999999998,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "numerator": [
+      0.0,
+      0.0,
+      5820.819112628233,
+      6875451.349282958,
+      34081621.95398727
+    ],
+    "denominator": [
+      1.0,
+      1462.6269999681795,
+      340464.52138432843,
+      20856065.833362702,
+      135825713.00834367
+    ],
+    "poles": [
+      [
+        -175.79999999999998,
+        0.0
+      ],
+      [
+        -1191.491086595879,
+        0.0
+      ],
+      [
+        -87.96423840400523,
+        0.0
+      ],
+      [
+        -7.371674968296657,
+        0.0
+      ]
+    ],
+    "Hurwitz": true,
+    "dc_gain": 0.2509217231342189,
+    "first_moment_s": -0.048184660189939846,
+    "magnitude_1Hz": 0.30654015075205665,
+    "phase_1Hz_deg": 5.040309976448897,
+    "max_jacobian_error": 2.421037379463087e-07
+  },
+  "Ia": [
+    2.0,
+    -60.0,
+    -40.0,
+    -100.0
+  ],
+  "native_source_sha256": "01ece6edcbcf17c274410b23f1ce7603eab288aadb946d6b548c5102ed5c1154",
+  "timing": {
+    "rg": {
+      "swing_mV": 9.209271437321625,
+      "onsets_s": [
+        2.334273905576111,
+        3.405253630781098,
+        4.4761802497908745,
+        5.547273504565274,
+        6.6183237187011175,
+        7.689058530043729,
+        8.760158036262727,
+        9.831056249303167
+      ],
+      "period_s": 1.070979725204987,
+      "cv": 0.00011206646386055092
+    },
+    "pf": {
+      "swing_mV": 7.302402516489515,
+      "onsets_s": [
+        2.3860031393876153,
+        3.457007109452364,
+        4.52794118010617,
+        5.599031872935567,
+        6.670089168357958,
+        7.740827742132,
+        8.811883899583995,
+        9.882817568582235
+      ],
+      "period_s": 1.0710039700647487,
+      "cv": 0.00010400452400670673
+    },
+    "mn": {
+      "swing_mV": 31.13688628790139,
+      "onsets_s": [
+        2.3987885116330343,
+        3.4698162951463543,
+        4.540739272672244,
+        5.611850743962084,
+        6.682892623467624,
+        7.753652480506572,
+        8.82467461019306,
+        9.89563904652992
+      ],
+      "period_s": 1.0710221296864884,
+      "cv": 9.800360005101532e-05
+    },
+    "lock": {
+      "cycles": 7,
+      "paired": 7,
+      "phase": 0.04832240314039638,
+      "resultant": 0.9999999955316916
+    }
+  },
+  "archive": "D:\\GitHub\\Bipedal_Robot\\Code\\MuJoCo_SNS\\spinal\\virtual_walker_20261031\\runs\\W2L_VirtualWalker_Newer\\canonical108_ground_baseline_v1",
+  "assessment": {
+    "source": "D:\\GitHub\\Bipedal_Robot\\Code\\MuJoCo_SNS\\spinal\\virtual_walker_20261031\\runs\\W2L_VirtualWalker_Newer\\canonical108_ground_baseline_v1",
+    "evaluation_start_s": 1.0,
+    "criteria": "Whole-foot clearance>1mm for80ms, peak\u226510mm, load<.025BW; opposite foot bears>.05BW for\u2265half interval. \u22653 swings per leg and\u226580% alternating transitions. Knee peaks separately reported.",
+    "legs": {
+      "L": {
+        "knee_peak_count": 16,
+        "period_median_s": 0.3680000000000003,
+        "unloaded_clear_swings": 3,
+        "swing_intervals": [
+          {
+            "start_s": 1.304,
+            "end_s": 1.592,
+            "peak_clearance_m": 0.0238678337718955,
+            "other_stance_fraction": 0.6875
+          },
+          {
+            "start_s": 7.712,
+            "end_s": 8.16,
+            "peak_clearance_m": 0.05442584627397774,
+            "other_stance_fraction": 0.6785714285714286
+          },
+          {
+            "start_s": 9.852,
+            "end_s": 9.998,
+            "peak_clearance_m": 0.05231360167489784,
+            "other_stance_fraction": 0.5405405405405406
+          }
+        ],
+        "loaded_fraction": 0.44955555555555554,
+        "max_whole_foot_clearance_m": 0.05442584627397774,
+        "min_anatomical_knee_flexion_deg": 1.6144716879784689
+      },
+      "R": {
+        "knee_peak_count": 9,
+        "period_median_s": 1.061,
+        "unloaded_clear_swings": 1,
+        "swing_intervals": [
+          {
+            "start_s": 1.0,
+            "end_s": 1.27,
+            "peak_clearance_m": 0.05342853370512154,
+            "other_stance_fraction": 0.7037037037037037
+          }
+        ],
+        "loaded_fraction": 0.39866666666666667,
+        "max_whole_foot_clearance_m": 0.10240820723174128,
+        "min_anatomical_knee_flexion_deg": 1.5882496457803938
+      }
+    },
+    "alternating_swing_transitions": 1,
+    "alternating_transition_fraction": 0.3333333333333333,
+    "alternating_supported_stepping_gate": false,
+    "walking_claim": false,
+    "reason": "Passive support rails bear substantial weight; this gate does not establish independent walking."
+  }
+}

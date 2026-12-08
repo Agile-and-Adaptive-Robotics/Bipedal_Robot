@@ -1,0 +1,25 @@
+\newpage\pagehead{GAIT2392}{What changes when the other neural branches stay connected?}
+The isolated cascade above gives the response along two chosen synapses. For the full networks use the right flexor RG and the right short-head biceps femoris MN as the two terminals. Use the final timing and recruitment settings reported in the ground experiment. Keep every compiled neural connection. Each PF cell, interneuron, Renshaw cell where present, and other MN contributes through its own current-balance equation. Hold external sensory and command \emph{perturbations} at zero.
+
+For a comparable incremental test in all three families, choose $2.45$ mV at every cell, put the sodium inactivation gates at equilibrium, and compute the constant current required at each cell to balance its inputs. This voltage lies inside the standard 0--5 mV synaptic range. The fitted range and threshold on PF-to-MN connections take their selected values. The four dynamic sodium inactivation gates add four states to each census; sodium activation follows its instantaneous voltage curve.
+
+\subh{Obtain both parts of a driven equivalent}
+For an RG current command $I_a$, the motor terminal's open-circuit source voltage is $V_{\rm oc}=Z_{ba}(s) I_a$. Holding that command constant, a test current at the MN sees $Z_{\rm out}=Z_{bb}(s)$. If an external linear load draws current $Y_L(s)V_b$, substitution into the port equation gives
+\[
+ V_b=Z_{ba}I_a-Z_{bb}Y_LV_b,\qquad
+ \frac{V_b}{I_a}=\frac{Z_{ba}}{1+Z_{bb}Y_L}.
+\]
+This is the Thévenin description at the MN. Both the source transfer and the output impedance include the internal branches. The exact frequency-dependent quantities can be used directly. The low-frequency parallel RC values below summarize only $Z_{bb}$.
+
+\begin{center}\small\begin{tabular}{@{}lrrrrr@{}}\toprule
+Family & States & $R_{\rm eq}$ (M$\Omega$) & $C_{\rm eq}$ (nF) & $R_{\rm eq} C_{\rm eq}$ (ms) & $Z_{ba}(0)$ (mV/nA)\\\midrule
+W2Lvar &892&0.16056&4.513&0.725&$-0.00380$\\
+s3k &882&0.27490&17.256&4.744&$+0.00965$\\
+syn6 &798&0.16730&30.000&5.019&$-0.04710$\\\bottomrule
+\end{tabular}\end{center}
+For syn6 the selected MN sees a first-order output impedance to numerical precision at 1 Hz. Its source transfer still depends on the upstream network. For W2Lvar and s3k the complex output-impedance errors of the RC approximation at 1 Hz are 1.71\% and 1.24\%, respectively.
+
+\subh{Check internal stability before interpreting the reduction}
+The full linearizations at this deliberately balanced point have 23, 18, and 20 eigenvalues with positive real part, respectively. Their largest real parts are $+75.50$, $+75.50$, and $+89.21$ s$^{-1}$. Consequently these tables give algebraic coefficients of a local model at an unstable equilibrium. A released small step need not settle to the quotient evaluated at $s=0$. A positive $R_{\rm eq}$ and $C_{\rm eq}$ at one output can coexist with growing modes elsewhere. The 108-cell native example had a stable balanced point and permits the settling interpretation. Stability of a stride requires a separate return-map calculation along the actual periodic motion.
+
+The implementation differentiates the nonlinear currents in three independent directions. It also compares direct solution of the full system with elimination of every internal state at 1 Hz. \local{family_ports.py}{Compiled-network port solver.} \local{results/w2lvar_ports.json}{W2Lvar.} \local{results/s3k_ports.json}{s3k.} \local{results/syn6_ports.json}{Syn6.}

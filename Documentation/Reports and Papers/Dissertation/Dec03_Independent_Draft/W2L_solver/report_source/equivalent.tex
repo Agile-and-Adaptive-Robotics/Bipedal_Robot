@@ -1,0 +1,25 @@
+\newpage\pagehead{CIRCUIT REDUCTION}{Which resistance and capacitance does the output see?}
+Keep the output terminal of the two-node ladder and eliminate its internal voltage. To measure the impedance \emph{looking into} node 2, set the ideal input-voltage source to zero and inject a test current $I_{\rm test}$ at node 2. The first node then satisfies $(sC_1+g_1+g_2)V_1=g_2V_2$. Substitution into the second node gives the exact output admittance
+\[
+ Y_{\rm out}(s)=\frac{I_{\rm test}(s)}{V_2(s)}
+ =sC_2+g_2+g_L-\frac{g_2^2}{sC_1+g_1+g_2}.
+\]
+The last term is how the first node survives elimination. Its resistor and capacitor still affect the output even though $V_1$ has disappeared from the final equation. To obtain a single parallel RC equivalent near DC, match the constant and linear terms of $Y_{\rm out}(s)=1/R_{\rm eq}+sC_{\rm eq}+O(s^2)$:
+\[
+ \boxed{\frac{1}{R_{\rm eq}}=g_L+\frac{g_1g_2}{g_1+g_2}},\qquad
+ \boxed{C_{\rm eq}=C_2+\left(\frac{g_2}{g_1+g_2}\right)^2C_1}.
+\]
+With the unit components used on the preceding page, $R_{\rm eq}=2/3\,\Omega$, $C_{\rm eq}=1.25$ F, and $R_{\rm eq}C_{\rm eq}=5/6$ s. The voltage transfer from the input source to node 2 has Elmore delay $4/3$ s. These values answer two different terminal experiments. A driven equivalent needs its source transfer as well as its output impedance.
+
+\subh{Apply the same elimination to all the cells between two terminals}
+Retain a rhythm-generator terminal and a motor-neuron terminal, denoted collectively by $p$. Collect \emph{all} other voltage deviations and dynamic channel gates in $z$. These include PF, interneurons, other MNs, and Renshaw cells. Linearize their current and gate balances about a specified equilibrium and transform to the $s$ domain. With independent internal input perturbations set to zero,
+\[
+ \begin{bmatrix}I_p\\0\end{bmatrix}
+ =\begin{bmatrix}Y_{pp}&Y_{pz}\\Y_{zp}&Y_{zz}\end{bmatrix}
+   \begin{bmatrix}V_p\\z\end{bmatrix},\quad
+ z=-Y_{zz}^{-1}Y_{zp}V_p,\quad
+ \boxed{Y_{\rm port}=Y_{pp}-Y_{pz}Y_{zz}^{-1}Y_{zp}} .
+\]
+This elimination, called a Schur complement, is exact for the linearized circuit at frequencies where the inverse exists. The internal block carries each membrane capacitance, leak conductance, open synaptic load, and gate time constant. A controlled chemical synapse makes the matrix directional. A disconnected or locally insensitive route can contribute zero at a chosen port.
+
+Invert the reduced matrix to obtain $Z_{\rm port}$. Label its rows and columns $a$ (RG) and $b$ (MN). With no external incremental current at the MN, $Z_{ba}=\delta V_b/\delta I_a$ gives the \textbf{forward transimpedance}. With the RG current held constant, $Z_{bb}=\delta V_b/\delta I_b$ gives the \textbf{MN driving-point impedance}. Under an ideal RG voltage clamp and with $\delta I_b=0$, the voltage transfer is $Z_{ba}/Z_{aa}$. The following neural examples use these boundary conditions explicitly.

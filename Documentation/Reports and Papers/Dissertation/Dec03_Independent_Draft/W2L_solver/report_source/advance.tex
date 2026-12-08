@@ -1,0 +1,24 @@
+\newpage\pagehead{COUPLING THE MECHANICAL SYSTEM}{Advance one coupled step and check it against a recording}
+The native W2L runner couples ten 0.2 ms neural substeps to one 2 ms mechanical step. Initialize tendon lengths from the posed model and use the runner's initial receptor and contact values. In each interval of duration $\Delta t$, the order is:
+
+\begin{enumerate}\setlength{\itemsep}{2pt}
+\item Update MuJoCo's position-dependent quantities with \texttt{mj\_step1}. Read the tendon path lengths. Estimate $\dot\ell_k=(\ell_k-\ell_{k-1})/\Delta t$.
+\item Apply the previous receptor and contact samples through their source adapters. Advance the neural states for ten substeps, including any scheduled stimuli. Convert the resulting MN potential from mV to V and apply the motor adapter.
+\item Advance each muscle or receptor element's internal tension, $F_{{\rm int},k}=F_{{\rm int},k-1}+\Delta t\,\dot F_{\rm int}$, evaluating the right side with the old tension and current inputs. Apply the force limits. Pass positive tension to each muscle actuator. Update receptor outputs for the next interval.
+\item Apply the belt command and any enabled support forces. Advance the mechanics with \texttt{mj\_step2}; refresh derived quantities with \texttt{mj\_forward}. Read foot loads and the heel/toe sensor boxes relative to the belt. A binary contact signal and a measured foot reaction have different units.
+\end{enumerate}
+
+\subh{One sample from the right knee flexor}
+At the archived timestamp 3.950 s, reconstruct the pre-step tendon lengths from the two preceding saved configurations. This choice of indices matters because the runner saves position \emph{after} it advances physics. Both the preceding and current muscle tensions are inside the force limits. The native force law and independent finite difference of route length give:
+\begin{center}\small\begin{tabular}{@{}p{.32\linewidth}p{.59\linewidth}@{}}\toprule
+Quantity & Substitution at the saved sample\\\midrule
+Motor adapter & $-93.90105$ mV $\longrightarrow-0.09390105$ V (unit-slope adapter).\\
+Tendon kinematics & $(0.29408557-0.29292184)/0.002=0.58186$ m/s.\\
+Muscle tension & $k_s=62{,}500$ N/m, $k_p=3{,}770$ N/m, $b=600$ N\,s/m, $\ell_0=0.345$ m. The active term is $0.11387$ N. The update sends $11.23001$ N to $41.51669$ N.\\
+Knee torque & $r=-\partial\ell/\partial\theta_{\rm knee}=+0.084165$ m/rad. This muscle contributes $+3.49424$ N\,m in the model knee coordinate.\\
+Sensory return & Tension enters \texttt{R Knee flx Ib} at $5.062\times10^{-12}$ A/N. Its contribution to the next neural input is $0.21016$ nA.\\\bottomrule
+\end{tabular}\end{center}
+The reconstructed tension equals the archived $41.516687$ N. Most of the force increase at this instant comes from lengthening an already loaded muscle. A voltage-to-force curve evaluated at fixed length would miss it. The value is one muscle's force and one coordinate's torque contribution. \local{check_mechanical_frame.py}{Frame reconstruction.} \src{virtual_walker_20261031/run_virtual_walker.py}{Native coupling loop.}
+
+\subh{Gait2392 uses a different actuator interface}
+The Gait2392 runner encodes Ia from rectified lengthening velocity, II from length relative to a reference plus bias, and Ib from force magnitude normalized by muscle maximum, with recipe-specific phase gains. It advances SNS once per 2 ms, clips $V_{\rm MN}/5\ {\rm mV}$ to $[0,1]$, applies enabled command modifiers, and writes a dimensionless muscle control. The converted MuJoCo muscle supplies activation and force dynamics. The appropriate conversion for W2L is tension in newtons. \src{runner.py}{Gait2392 sensor and actuator loop.}

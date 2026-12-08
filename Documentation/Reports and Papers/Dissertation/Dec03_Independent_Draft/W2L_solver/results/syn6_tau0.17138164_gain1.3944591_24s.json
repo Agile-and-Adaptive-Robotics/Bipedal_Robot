@@ -1,0 +1,244 @@
+{
+  "route": [
+    "RG_F_r",
+    "PF_S4_r",
+    "MN_bifemsh_r"
+  ],
+  "local_nominal_parameters": true,
+  "local": {
+    "source_edges": [
+      [
+        2.024962521434292,
+        0.0,
+        5.0,
+        8.0
+      ],
+      [
+        0.10519718938306173,
+        0.0,
+        5.0,
+        8.0
+      ]
+    ],
+    "cells": [
+      {
+        "rest": 0.0,
+        "C": 0.1,
+        "leak": 1.0,
+        "bias": 0.0
+      },
+      {
+        "rest": 0.0,
+        "C": 0.03,
+        "leak": 1.0,
+        "bias": 0.0
+      }
+    ],
+    "calcium": null,
+    "upstream_mV": 2.5,
+    "state": [
+      2.5,
+      0.3997618462102936
+    ],
+    "PF_holding_current": -3.0686469339443034,
+    "A": [
+      [
+        -20.124812607171457,
+        0.0
+      ],
+      [
+        5.330157949470581,
+        -35.08661982305103
+      ]
+    ],
+    "B": [
+      22.274587735777214,
+      0.0
+    ],
+    "numerator": [
+      0.0,
+      0.0,
+      118.72707089103267
+    ],
+    "denominator": [
+      1.0,
+      55.21143243022249,
+      706.1116489579694
+    ],
+    "poles": [
+      [
+        -35.08661982305103,
+        0.0
+      ],
+      [
+        -20.124812607171457,
+        0.0
+      ]
+    ],
+    "Hurwitz": true,
+    "dc_gain": 0.16814206516241734,
+    "first_moment_s": 0.07819079675530023,
+    "magnitude_1Hz": 0.157988219203156,
+    "phase_1Hz_deg": -27.491638879749207,
+    "max_jacobian_error": 3.2009239703256753e-10
+  },
+  "rg_pf_scale": 1.3944591,
+  "pf_scale": 1.0,
+  "trial": "nominal",
+  "rg_tau_s": 0.17138164,
+  "base_tau_s": 0.35255096658083446,
+  "settings": {
+    "drive": 2.7864122963006754,
+    "rg_nap_h": 0.35255096658083446,
+    "rg_to_pf": 2.024962521434292,
+    "desc_e": 1.4795548178307811,
+    "desc_f": 1.4494480217825445
+  },
+  "census": [
+    794,
+    3037
+  ],
+  "direct_central": {
+    "Ia": {
+      "edges": 0,
+      "unique_g_uS": []
+    },
+    "II": {
+      "edges": 0,
+      "unique_g_uS": []
+    },
+    "Ib": {
+      "edges": 0,
+      "unique_g_uS": []
+    }
+  },
+  "historical": {
+    "contact_frac_r": 0.955,
+    "contact_frac_l": 1.0,
+    "n_cycles_r": 4,
+    "duty_r": 0.7445714285714286,
+    "duty_r_ref": 0.61,
+    "knee_min_r": -49.748622735367185,
+    "knee_min_r_ref": -69.68811020650568,
+    "rmse_hip_r": 21.452271195959053,
+    "range_hip_r": 24.24042039471493,
+    "range_hip_r_ref": 43.29319243218895,
+    "mean_hip_r": 38.839487917159325,
+    "mean_hip_r_ref": 4.340491323383044,
+    "rmse_knee_r": 33.576040486711435,
+    "range_knee_r": 44.37518445091419,
+    "range_knee_r_ref": 70.4553257620587,
+    "mean_knee_r": -22.47487340171539,
+    "mean_knee_r_ref": -25.052680635143876,
+    "rmse_ankle_r": 8.360510389517229,
+    "range_ankle_r": 13.636776427302848,
+    "range_ankle_r_ref": 23.106608540532818,
+    "mean_ankle_r": -50.782243326625846,
+    "mean_ankle_r_ref": 4.204590041315454,
+    "T_r": 1.8775,
+    "T_r_ref": 1.2334,
+    "period_cv_r": 0.23629432364053662,
+    "n_cycles_l": 0,
+    "frozen_l": true,
+    "lag_rl": 0.39474631162288576,
+    "lag_rl_ref": 0.5081076698556833,
+    "ds": 0.7445714285714286,
+    "ds_ref": 0.23243243243243245,
+    "bilateral": false,
+    "kine_score": -200.37955834081458,
+    "n_cycles": 4,
+    "duty": 0.7445714285714286,
+    "duty_ref": 0.61,
+    "knee_min": -49.748622735367185,
+    "knee_min_ref": -69.68811020650568,
+    "rmse_hip": 21.452271195959053,
+    "range_hip": 24.24042039471493,
+    "range_hip_ref": 43.29319243218895,
+    "rmse_knee": 33.576040486711435,
+    "range_knee": 44.37518445091419,
+    "range_knee_ref": 70.4553257620587,
+    "rmse_ankle": 8.360510389517229,
+    "range_ankle": 13.636776427302848,
+    "range_ankle_ref": 23.106608540532818
+  },
+  "source_sha256": {
+    "D:\\GitHub\\Bipedal_Robot\\Code\\MuJoCo_SNS\\spinal\\fsa_design_20261101\\gait_dissertation_topology_audit.py": "6d379918d8961b314b947412424171435aa6bf75171e97badf8fbb2c1b1ae100",
+    "D:\\GitHub\\Bipedal_Robot\\Code\\MuJoCo_SNS\\spinal\\prune_matrix.py": "dbc5534d3b0bd138f9d79158473ec654386f232089dbf16a3ff678494d07c98f",
+    "D:\\GitHub\\Bipedal_Robot\\Code\\MuJoCo_SNS\\spinal\\prune_combo.py": "ed8572fb235c19cc19ac7fe307d6433cb887732c75a8da8d044e25310ad7fa16",
+    "D:\\GitHub\\Bipedal_Robot\\Code\\MuJoCo_SNS\\spinal\\_curriculum_pruned.py": "74a180e4e2f4e838e23b128073c8c225d7a2f462ded257240aa2916b30961b9f",
+    "D:\\GitHub\\Bipedal_Robot\\Code\\MuJoCo_SNS\\spinal\\_curriculum_syn6.py": "0e5a6d4424441c3f8f8930b082ad8fe8811df8152bec7a94a4fa26d600f05447",
+    "D:\\GitHub\\Bipedal_Robot\\Code\\MuJoCo_SNS\\spinal\\optuna_walk.py": "e7e18f268ca0e0dad260945450590e83cf8ca628f737b71e238d2bcd3ddf183e",
+    "D:\\GitHub\\Bipedal_Robot\\Code\\MuJoCo_SNS\\spinal\\fitted_walk_params.json": "41276c927d69dcc2a9247be4af6702dae4984cace8bddf2f0f095a5aa1855f06",
+    "D:\\GitHub\\Bipedal_Robot\\Code\\MuJoCo_SNS\\spinal\\best_walk_params_v10.json": "e9a338dea98fa4551d5a032fc7fd5158643ca510af2b659f4037f95c96f685a0",
+    "D:\\GitHub\\Bipedal_Robot\\Code\\MuJoCo_SNS\\spinal\\reports_20260923\\s3k_trial34_full_params.json": "052bd300d7c1db613b6ed42804b359f5ede8bea32f623a9c158ca9b71b631ca9",
+    "D:\\GitHub\\Bipedal_Robot\\Code\\MuJoCo_SNS\\spinal\\curriculum_syn6_stage5.json": "02c0aeb512b79d19adaf4200367ef340d550259870d01cdbe52cd94f81d7cbf0",
+    "D:\\GitHub\\Bipedal_Robot\\Code\\MuJoCo_SNS\\spinal\\prune_results_syn6.jsonl": "4c25039c9ba939c262539f2fb4967d4f85a677c32331029e4e6c208ff6dfba6e",
+    "D:\\GitHub\\Bipedal_Robot\\Code\\MuJoCo_SNS\\spinal\\runner.py": "b0272fbbf0d76a82ea633550396b3c780bfcff9d5744b5373e2ee2b5fc170d5d",
+    "D:\\GitHub\\Bipedal_Robot\\Code\\MuJoCo_SNS\\spinal\\params.py": "a78c8e14011100fb0195c00e22c131fdf77ed6310c1096d38ce9e066f371d142",
+    "D:\\GitHub\\Bipedal_Robot\\Code\\MuJoCo_SNS\\spinal\\build_network.py": "6e1dd353257aa68018a4b7d6904c4dd3ab4d18071df392d4f2bdb6aa288f7ed6",
+    "D:\\GitHub\\Bipedal_Robot\\Code\\MuJoCo_SNS\\spinal\\build_network_w2lvar.py": "2382e3cee11b876e658444d4d227e069fea3f1ea2597ab9adf5bee62759b79d5",
+    "D:\\GitHub\\Bipedal_Robot\\Code\\MuJoCo_SNS\\spinal\\build_network_syn6.py": "e6ce1184ed068b94c4bd50ac453e8ce7c9c31fd7ff8f0624cac0a115e302f285",
+    "D:\\GitHub\\Bipedal_Robot\\Code\\MuJoCo_SNS\\spinal\\muscle_map.py": "ad49ffb6b5e8c7b6e06a16d83f7f2c37128421f7a0e55d9e6af619bd0d629dc7",
+    "D:\\GitHub\\Bipedal_Robot\\Code\\MuJoCo_SNS\\spinal\\synergy_basis.npz": "63f79c8803b023c9e5ebd5c4c62d571f88d5334df0637058ddc73bfe76c07f6b",
+    "D:\\GitHub\\Bipedal_Robot\\Code\\MuJoCo_SNS\\spinal\\fsa_design_20261101\\graded_profile.py": "f3198f3d6fb9c724da15c28a232ab05585b58220328ac3e0cde4022ec8cc87c4",
+    "D:\\GitHub\\Bipedal_Robot\\Code\\MuJoCo_SNS\\spinal\\fsa_design_20261101\\central_afferent_budget.py": "1790f063dccadd9930310bb314e94a08a829885a7bd0c5e60a6543244c793a06",
+    "D:\\GitHub\\Bipedal_Robot\\Code\\MuJoCo_SNS\\spinal\\w2l_cpg\\sparse_pairwise_eval.py": "a1dbb7d06ce68ef064511a57ee75119d3c1cf2bb7a6f3c10d4fee107a30c1bc8",
+    "D:\\GitHub\\Bipedal_Robot\\Solid_Models\\OpenSim\\Gait2392_Robotbody\\mjc\\gait2392_simbody\\gait2392_simbody_cvt3.xml": "a21d3923332ac386775958e273d6938b1c99104bd09216db98213a253590c9ae"
+  },
+  "timing": {
+    "rg": {
+      "swing_mV": 6.421705939890781,
+      "onsets_s": [
+        3.3725701855176675,
+        5.841043945545014,
+        8.30951710376827,
+        10.777989896638772,
+        13.246424352698957,
+        15.71488830003218,
+        18.18336498601467,
+        20.651835938546334,
+        23.120281970593073
+      ],
+      "period_s": 2.468471872701083,
+      "cv": 5.838027600506377e-06
+    },
+    "pf": {
+      "swing_mV": 9.333607958026388,
+      "onsets_s": [
+        3.547206047558407,
+        6.015643847260932,
+        8.48417711265218,
+        10.952626027482474,
+        13.421059873906591,
+        15.889507724564563,
+        18.358011350707,
+        20.826482869772736,
+        23.29492143715737
+      ],
+      "period_s": 2.468448382744133,
+      "cv": 1.3703491663172271e-05
+    },
+    "mn": {
+      "swing_mV": 5.410627683065841,
+      "onsets_s": [
+        2.9515906822085163,
+        5.420062468331156,
+        7.88858146649113,
+        10.357034654560568,
+        12.825452433472014,
+        15.293898467836122,
+        17.762421337873345,
+        20.230892368352794,
+        22.699318876976058
+      ],
+      "period_s": 2.468462109274444,
+      "cv": 1.4710984793234547e-05
+    },
+    "lock": {
+      "cycles": 8,
+      "paired": 8,
+      "phase": 0.07074643181863145,
+      "resultant": 0.9999999990091021
+    }
+  }
+}

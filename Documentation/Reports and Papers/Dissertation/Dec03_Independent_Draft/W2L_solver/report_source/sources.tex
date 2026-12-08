@@ -1,0 +1,33 @@
+\newpage\pagehead{REPRODUCIBILITY}{Scripts, records, and verification}
+\phantomsection\label{reader:sources}
+\subh{Use the local solvers that generated this example}
+The companion \texttt{W2L\_solver} directory sits beside this PDF. Local links open its files in viewers that allow file access. The PDF attachment includes the solvers, numerical records, and editable \texttt{report\_source} directory. The large ground recordings are in the adjacent solver directory. The separate source ZIP compiles by itself. \local{CHECKPOINT.md}{Original timing walkthrough.} \local{report_source/BUILD.md}{Current PDF build.} \local{GROUND_CHECKPOINT.md}{New runs, scripts, and recording locations.}
+\begin{center}\small\begin{tabular}{@{}p{0.34\linewidth}p{0.60\linewidth}@{}}\toprule
+Calculation & Clickable scripts and evidence\\\midrule
+Local transfer and feedback & \local{solve_networks.py}{Source reader, Jacobian, DC gain, poles, and delay} $\cdot$ \local{feedback_example.py}{Native closed-loop discrete check}\\
+Timing and phase & \local{fit_timing.py}{Timing search} $\cdot$ \local{fit_phase.py}{PF phase search} $\cdot$ \local{joint_phase_check.py}{W2Lvar joint fit} $\cdot$ \local{fit_s3k.py}{s3k drive and period} $\cdot$ \local{s3k_phase_return.py}{s3k phase}\\
+Original numbers and plots & \local{results/W2L_nominal.json}{W2L matrices and events} $\cdot$ \local{results/w2lvar_joint_phase.json}{W2Lvar} $\cdot$ \local{results/s3k_phase_final.json}{s3k} $\cdot$ \local{results/syn6_phase_gain.json}{syn6} $\cdot$ \local{plot_worked_example.py}{Figure generator}\\ Mechanics and source & \local{check_mechanical_frame.py}{Saved mechanical frame} $\cdot$ \local{report_source/W2L_functional_subnetwork_worked_example.tex}{Main \LaTeX{} file} $\cdot$ \local{report_source/BUILD.md}{Build instructions}\\\bottomrule\end{tabular}\end{center}
+
+\subh{Open the repository implementations}
+\src{fsa_design_20261101/non_gait_contracts.py}{Single-edge FSA endpoint solver} $\cdot$
+\src{fsa_design_20261101/graded_profile.py}{Nonspiking pathway and fan-in solver} $\cdot$
+\src{bsolve_ik.py}{Bounded inverse activation solver} $\cdot$
+\src{fsa_backsolve.py}{Dynamic functional subnetwork solver} $\cdot$
+\src{fsa_design_20261101/table2_glif.py}{Separate GLIF firing-rate design solver}.
+
+\src{_curriculum.py}{s3k curriculum} $\cdot$ \src{_curriculum_w2lvar.py}{W2Lvar curriculum} $\cdot$
+\src{_curriculum_syn6.py}{syn6 curriculum} $\cdot$
+\src{virtual_walker_20261031/bounded_timing.py}{Historical native timing experiment}.
+The original curriculum sampled bounded parameters, including descending drive (1.2--4.0 nA), the RG slow time constant (0.15--0.90 s), and RG-to-PF gain. Later stages introduced feedback and evaluated mechanics. For example, the s3k ground objective used the kinematic score, root-height and tilt penalties, and separate outcomes for a nonfinite or cycle-free run.
+
+For comparison, an earlier native W2L experiment swept a shared neural clock multiplier across 1, 2, 3, and 4 in the \emph{older} source model. Right median knee periods were 0.444, 0.880, 1.315, and 1.752 s. Only the two lowest multipliers passed that trial's supported alternating-swing gate. The separate newer canonical profile specifies clock scale 2. The 108-neuron ground baseline and the two-parameter ground optimization in this tutorial both used scale 1. These settings identify distinct runs.
+
+\subh{Check the analytical claims}
+The new calculations compare analytical Jacobians with centered differences of the nonlinear currents, and compare the native feedback equilibrium with its 0.2 ms discrete implementation. Gait2392 neural integration uses 2 ms. Each selected timing fit was restarted in another Python process on easteregg2. Local pathway stability and sampled right-flexor timing are the verified results; the new ground experiments measure foot loading and period. Whole-gait orbital stability remains unmeasured.
+
+\subh{The corresponding quantity in a spiking network}
+A spiking neuron adds threshold crossings and resets. To compare with a graded potential, specify the rate estimator, its window or filter, and the operating current range. For a simple exponential synaptic kernel with jump $\Delta g$, decay $\tau_s$, and no saturation, stationary events at mean rate $f$ give mean conductance $f\,\Delta g\,\tau_s$. Sparse firing, finite populations, and nonlinear synapse saturation can all affect the comparison. The 2020 FSA paper tests rate-based compatibility on a stretch reflex. \href{https://doi.org/10.3389/fnbot.2020.577804}{Szczecinski, Quinn, and Hunt (2020).}
+
+\href{https://doi.org/10.1063/1.1697872}{Elmore (1948), transient delay.}\quad
+\href{https://doi.org/10.3389/fnbot.2017.00037}{Szczecinski, Hunt, and Quinn (2017), FSA.}\quad
+\href{https://doi.org/10.3389/fnbot.2017.00018}{Hunt et al. (2017), timing and entrainment.}

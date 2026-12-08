@@ -1,0 +1,14 @@
+\newpage\pagehead{NEURAL TIMING}{Set RG period first, then measure the PF phase}
+Two 2017 papers serve different purposes here. Szczecinski, Hunt, and Quinn derive subnetwork design rules for nonspiking neurons from an operating range and a desired gain. Hunt and colleagues describe the timing-first experiment on Puppy. They adjusted intrinsic CPG dynamics until the period was about twice the intended stepping period, used sensory input to entrain phase transitions, then fitted recruitment and refined it with feedback. Puppy's joint CPG used persistent sodium currents. Native W2L uses calcium currents; our three Gait2392 RGs use persistent sodium. \href{https://doi.org/10.3389/fnbot.2017.00037}{FSA design paper.} \href{https://doi.org/10.3389/fnbot.2017.00018}{Puppy, Methods 2.4.1--2.4.4.}
+
+The saved Gait2392 reference gives a right stride of 1.2334 s. Test two specifications: a free period of 1.2334 s, and the Puppy-inspired free period $T_o=2(1.2334)=2.4668$ s. For the second, specify a right PF onset at 0.10 cycle after the right flexor RG. The 0.10 choice is an illustrative engineering requirement. The reference supplies the stride period only. The native W2L ground measurement uses its own rhythm and is reported with the mechanical results.
+
+For each family, advance the full neural network at 2 ms for 24 s, using the saved drive and zero external posture, afferent, and contact currents. Keep intrinsic biases, interconnections, and initial conditions. Discard the first 2 s. A channel must span at least 0.25 mV. Arm the detector below 35\% of that channel's range, interpolate the rising 50\% crossing, and confirm it above 65\%. For RG onsets $r_k$ and one PF onset $p_k$ in $[r_k,r_{k+1})$, compute
+\[
+ T=\operatorname{median}_k(r_{k+1}-r_k),\qquad
+ \phi_k=(p_k-r_k)/(r_{k+1}-r_k),\qquad
+ \phi=\arg\!\left(\textstyle\sum_k\E^{2\pi i\phi_k}\right)/(2\pi)\pmod1 .
+\]
+Here CV is the standard deviation divided by the mean interval, and the circular resultant is $|\sum_k e^{2\pi i\phi_k}|/n$ over the $n$ paired intervals. Require at least three complete intervals, period CV below 0.10, one PF onset in at least 75\% of intervals, and circular resultant above 0.90. The first 12 s screens provided too few cycles for several settings.
+\begin{center}\includegraphics[width=.86\linewidth]{rhythms.pdf}\end{center}
+{\small\textbf{Figure 5.} Left, original voltages. W2Lvar and syn6 cycled at 3.9246 and 4.2486 s. The s3k RG spanned 0.0993 mV and its PF stayed constant. Right, one fitted cycle relative to right RG onset. Compare the measured PF crossing with the 0.10-cycle target.}

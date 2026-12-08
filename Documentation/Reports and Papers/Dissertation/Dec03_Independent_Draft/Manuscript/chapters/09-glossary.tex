@@ -1,0 +1,127 @@
+\chapter*{Abbreviations and Symbols}
+\addcontentsline{toc}{chapter}{Abbreviations and Symbols}
+\begingroup
+\singlespacing
+\small
+
+\noindent This list collects terms and notation used across chapters. Local definitions give the specific frame, configuration, normalization, and units for each equation.
+
+\Needspace{7\baselineskip}
+\section*{Abbreviations and Model Identifiers}
+\begin{longtable}{@{}p{0.19\textwidth}p{0.75\textwidth}@{}}
+\textbf{Term} & \textbf{Meaning} \\
+\endhead
+AARL & Agile and Adaptive Robotics Lab at Portland State University. \\
+BPA & Braided pneumatic actuator. \\
+PAM & Pneumatic artificial muscle, a broader actuator category that includes BPAs. \\
+DoF & Degree of freedom. \\
+CAD & Computer-aided design. \\
+CPG & Central pattern generator. \\
+SNS & Synthetic nervous system. \\
+SADb & Sensory Afferent Database. \\
+RG & Rhythm generator; the neural populations that establish rhythmic timing. \\
+PF & Pattern formation; pathways that distribute rhythmic activity to motor outputs. \\
+MN & Motor neuron. \\
+Ia & Group Ia muscle-spindle afferent. \\
+II & Group II muscle-spindle afferent. \\
+Ib & Group Ib tendon-organ afferent. \\
+ICR & Instantaneous center of rotation. \\
+RoM & Range of motion. \\
+RMSE & Root-mean-square error. \\
+FVU & Fraction of variance unexplained. \\
+$R^2$ & Coefficient of determination. \\
+W2L & Identifier for the legacy walker model and associated controller configurations; the specific configuration is stated with each experiment. \\
+W2L108 & The 108-neuron MuJoCo adaptation of the Li--Deng walker, tested on a moving treadmill. \\
+s3k & Identifier for the reference Gait2392 controller configuration. \\
+BiW2Lvar+ & Identifier for the W2L-derived bilateral controller variant tested with the Gait2392 human model. The suffix identifies a configuration, not a universal neuron count or support condition. \\
+syn6 & Identifier for the controller with six pattern-formation channels per leg. \\
+\end{longtable}
+
+\Needspace{7\baselineskip}
+\section*{Reading the Notation}
+\begin{longtable}{@{}p{0.25\textwidth}p{0.69\textwidth}@{}}
+\textbf{Form} & \textbf{How to read it} \\
+\endhead
+$F$, $l$, $P$ & Italic letters denote scalars. A scalar force magnitude is distinct from a force vector. \\
+$\mathbf{f}$, $\mathbf{p}$ & Bold lowercase letters denote vectors, such as force and position, respectively. Chapter 4 also uses $\mathbf{F}$ for the force vector. \\
+$\mathbf{R}$, $\mathbf{T}$, $\mathbf{K}$ & Bold uppercase letters denote rotation, rigid-body transformation, and stiffness matrices, respectively. The local definition distinguishes them from bold force notation. \\
+$\hat{\mathbf{u}}$ & A hat denotes a unit vector; here it gives a direction rather than a force magnitude. \\
+$\hat{\mathbf{u}}_{br,2}$ & Read as ``unit direction associated with bracket 2'' when the local equation defines $br$ and 2 that way. Frame and component indices must be distinguished using that equation's definitions. \\
+$br$, $k$, $f$, $t$ & Subscripts identifying a bracket, knee, femur, and tibia, respectively. \\
+$\mathbf{T}_{ft}$ & In Appendix C, maps tibia-frame coordinates into the femur frame. Other transform labels follow their stated mapping; an inverse reverses it. \\
+$(\cdot)^{\mathsf T}$, $(\cdot)^{-1}$ & Transpose and inverse, respectively. A rotation inverse equals its transpose; a rigid-body transform inverse must also account for translation. \\
+$\lVert\mathbf{v}\rVert$, $\cdot$, $\times$ & Vector magnitude, dot product, and cross product, respectively. \\
+$(\cdot)^*$ & In the BPA force model, a star denotes a normalized quantity. Its divisor is specified below; a star is not a general indication of an optimized value. \\
+Wrench & Combined moment and force acting on a body. In the Modern Robotics convention, the six components place moment before force. Changing the reference point changes the moment even when the applied force is unchanged. \\
+\end{longtable}
+
+\Needspace{7\baselineskip}
+\section*{Actuator and Mechanical Symbols}
+\begin{longtable}{@{}p{0.19\textwidth}p{0.75\textwidth}@{}}
+\textbf{Symbol} & \textbf{Meaning} \\
+\endhead
+$P$; $P_{620}$ & Actuator pressure and the reference pressure of $620\,\mathrm{kPa}$, respectively. \\
+$P^*$ & Normalized pressure, $P/P_{620}$. \\
+$l_0$ & Actuator resting length. \\
+$l_{620}$ & Actuator length measured at \qty{620}{\kPa}, free from external loads. \\
+$l_m$ & Current actuator length. \\
+$\epsilon$, $\varepsilon$ & Contraction fraction, $(l_0-l_m)/l_0$; both printed forms occur in the manuscript. \\
+$\epsilon_{620}$, $\varepsilon_{620}$ & Unloaded contraction fraction at 620 kPa, $(l_0-l_{620})/l_0$. \\
+$\epsilon^*$, $\varepsilon^*$ & Relative contraction, $\varepsilon/\varepsilon_{620}$. \\
+$F$ & Scalar actuator tensile force. \\
+$F_{\max}$ & Maximum-force function defined in Chapter 3; its pressure argument must be retained. \\
+$F_{620}$ & Resting-length-dependent maximum force at the 620 kPa reference pressure. Diameter-specific subscripts distinguish the 10 mm and 20 mm fits. \\
+$F^*$ & Dimensionless force factor of the normalized surface; $F=F^*F_{620}$. \\
+$\mathbf{F}$, $\mathbf{f}$ & Force vector. Chapter 4 writes $\mathbf{F}=\lVert\mathbf{F}\rVert\hat{\mathbf{u}}$. \\
+$\hat{\mathbf{u}}$ & Unit direction along the actuator or tendon force path. \\
+$\mathbf{p}$, $\mathbf{d}$ & Position and displacement vectors, respectively; the endpoints and expressing frame are defined locally. \\
+$\mathbf{m}$, $M_k$ & Moment vector and its scalar projection about the knee axis, respectively. \\
+$r$, $r_{\mathbf{k}}$ & Perpendicular moment-arm distance and signed axis-specific moment arm, respectively, as defined in the associated torque equation. \\
+$\mathbf{R}$ & Rotation matrix. \\
+$\mathbf{T}$ & Homogeneous rigid-body transformation combining rotation and translation. \\
+$\mathbf{K}_{br}$ & Bracket-frame stiffness matrix. \\
+$\delta$, $\boldsymbol{\eta}_{br}$ & Axial displacement contribution and bracket displacement vector, respectively. \\
+$\theta_k$ & Knee angle; flexion is negative. \\
+$\chi_0$ & Fitted zero-load actuator-path length offset. \\
+$\chi_1,\chi_2$ & Effective system-stiffness parameters representing the combined compliance of the attachments and loading path. \\
+$\chi_3$ & Fitted wrapping-loss factor. \\
+$F_{\mathrm{pair}}$ & Combined input force of the parallel BPA pair at the moving tackle block. \\
+$F_t$ & Output tendon tension. \\
+$\Delta\ell_{\mathrm{BPA}}$ & Common actuator stroke of the parallel pair. \\
+$\Delta s_t$ & Output tendon travel. \\
+$n$ & Number of taut supporting cable spans in the ideal tackle relation. \\
+\end{longtable}
+
+\Needspace{7\baselineskip}
+\section*{Neural Symbols}
+\begin{longtable}{@{}p{0.19\textwidth}p{0.75\textwidth}@{}}
+\textbf{Symbol} & \textbf{Meaning} \\
+\endhead
+$V$ & Membrane potential; the voltage reference depends on the neuron model. \\
+$I$ & Neural current, with the sign convention specified by the membrane equation. \\
+$C_m$ & Membrane capacitance. \\
+$g$, $g_{\max}$ & Conductance and its maximum value, respectively, in the specified synapse model. \\
+$E_{\mathrm{syn}}$ & Synaptic reversal potential. \\
+$\tau$ & A time constant when used in neural dynamics; the mechanical optimization uses the same letter for a separately defined torque scale. \\
+$V_{\mathrm{on}}$ & Presynaptic voltage at which graded synaptic conductance starts to increase. \\
+$V_{\mathrm{th}}$ & Neuronal firing threshold, distinct from graded-synapse onset. \\
+\end{longtable}
+
+\Needspace{7\baselineskip}
+\section*{Principal Software and Model Resources}
+\begin{longtable}{@{}p{0.25\textwidth}p{0.69\textwidth}@{}}
+\textbf{Name} & \textbf{Role in this dissertation} \\
+\endhead
+MATLAB & Numerical analysis and optimization. \\
+Simulink & Graphical construction and coupling of model components. \\
+OpenSim & Musculoskeletal modeling environment supplying human muscle paths, motion, and reference muscle calculations. \\
+MuJoCo & Mechanical simulation engine used for the converted human and robot models. \\
+MyoConverter & Tool used to convert OpenSim model definitions for MuJoCo. \\
+SNS-Toolbox & Software for constructing and simulating synthetic nervous systems. \\
+SNS-Simscape & The graphical neural and muscle block library developed in this work. \\
+SADb Explorer & Browser application for searching and exploring the Sensory Afferent Database (SADb), including its paper records, classifications, and citation links. \\
+SCONE & Software for simulating musculoskeletal motion and optimizing its control. \\
+AnimatLab & Graphical neuromechanical simulation environment used for the earlier controller-transfer work and controller comparisons. \\
+Gait2392 & Human musculoskeletal model used as a reference and conversion source; it is a model, not a software package. \\
+\end{longtable}
+\endgroup

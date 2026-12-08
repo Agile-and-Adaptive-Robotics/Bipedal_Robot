@@ -1,0 +1,24 @@
+\newpage\pagehead{NATIVE W2L}{Add spindle input and evaluate the return to PF}
+\subh{Set the MN target with an additional sensory input}
+The modeled extensor Ia pathway includes a neuron named \texttt{R Knee ext Ia}, which inhibits the right knee flexor MN. Let $p$ be PF excitation and $q$ be antagonist Ia inhibition at full opening. The Ia connection reverses at $-100$ mV and opens from $-60$ to $-40$ mV. For a leak $g_L$ with rest $L$, let $V_P$ be the PF-only target and $V_B$ the target with both inputs. Current balance first gives $p=g_L(V_P-L)/(E_p-V_P)$. The open PF synapse then contributes to the effective background conductance, giving $q=(g_L+p)(V_B-V_P)/(E_q-V_B)$. For the illustrative targets of $-55$ mV with PF alone and $-70$ mV with both inputs, solve the two current balances in order:
+\[
+ p=\frac{-55-(-100)}{-10-(-55)}=1,\qquad
+ q=\frac{(1+p)[-70-(-55)]}{-100-(-70)}=1\quad(\mu\mathrm S).
+\]
+For an excitatory target, its voltage must lie between the starting voltage and the reversal for a finite positive solution. Inhibition uses the same signed formula. The saved source has $p=1.516,\ q=2$. With both synapses at half activation it gives $V_3^*=-207.58/2.758=-75.26$ mV. Perturbing the two presynaptic voltages independently gives
+\[
+ \delta V_3(s)=\frac{1.516(-10-V_3^*)\,\delta V_2(s)/10+
+                   2(-100-V_3^*)\,\delta V_{\rm Ia}(s)/20}{0.010s+2.758}.
+\]
+The excitatory DC sensitivity is $+3.59$ and the inhibitory sensitivity is $-0.897$ mV/mV. The effective motor time constant is 3.63 ms. \src{fsa_design_20261101/non_gait_contracts.py}{Endpoint solver.}
+
+\subh{A return to the same muscle group changes the PF response}
+The corresponding flexor Ia neuron, \texttt{R Knee flx Ia}, receives PF excitation and sends excitation back to that same PF. This same-side, same-muscle connection is called homonymous. Trace the extensor branch from its physical input: the receptor \texttt{knee\_R\_ext\_rec} sends its Ia output to \texttt{R Knee ext Ia IN}, which projects to \texttt{R Knee ext Ia}. The latter neuron supplies the MN inhibition calculated above. The outgoing/return strengths are 0.5/0.01 \us, both reversing at $-40$ mV. The first opens between $-60$ and $-55$ mV and the second between $-60$ and $-40$ mV. Set PF to $-57.5$ mV and Ia to $-50$ mV so both slopes exist. Hold RG at $-50$ mV, retain the PF calcium gates and PF-to-MN edge, and balance PF/Ia with $-0.05662/+7.500$ nA.
+
+When differentiating PF current with respect to voltage, keep $m$ and $h$ at their equilibrium values for that derivative. Compute separate derivatives for both gates and let them evolve in the resulting system. Write $\delta\dot V_{\rm Ia}=-d\,\delta V_{\rm Ia}+c\,\delta V_2$ for the linear perturbation equation. Let $b$ denote the reverse coupling in the PF voltage-rate equation. Eliminating the Ia state subtracts $bc/(s+d)$ from the PF voltage-rate admittance. The linearized Ia-to-PF coefficient is $b=0.875$ s$^{-1}$, the PF-to-Ia coefficient is $c=100$ s$^{-1}$, and Ia has pole $-125$ s$^{-1}$. If $D_P(s)$ is the PF dynamic admittance expressed in voltage-rate units after eliminating $m,h$, then
+\[
+ D_P(s)\delta V_2=B_P\delta V_1+b\,\delta V_{\rm Ia},\qquad
+ (s+125)\delta V_{\rm Ia}=c\,\delta V_2,\qquad
+ \frac{\delta V_2}{\delta V_1}=\frac{B_P}{D_P(s)-bc/(s+125)} .
+\]
+Opening the return perturbation while preserving DC loading gives $H_{\rm RG,MN}(0)=0.441979$. Closing it gives \textbf{0.444168}. The five closed poles are $-1514.67$, $-137.90$, $-126.58$, $-69.73$, and $-6.06$ s$^{-1}$. Independently perturbing the native \textbf{0.2 ms} update gives a largest discrete pole magnitude of \textbf{0.998788} and the same DC gain within $2\times10^{-6}$. This establishes local decay at the stated equilibrium. \local{feedback_example.py}{Worked feedback solver.}

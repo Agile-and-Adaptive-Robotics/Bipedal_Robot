@@ -1,0 +1,30 @@
+\newpage\pagehead{GAIT2392}{Follow the same motor output through three architectures}
+W2Lvar implements joint-specific pattern formation on the Gait2392 human model. It is distinct from the 108-neuron native W2L implementation. The s3k and syn6 families use the same Gait2392 motor output with other PF architectures. To compare them, rebuild each dissertation unpruned Stage 5 ground-test recipe (archive label \texttt{full/WALK}), including its baseline, saved parameter overlay, stage loader, and variant constructor. Read the \emph{compiled} matrices indexed by destination, source. Here each right \texttt{RG\_F\_r} drives a different right PF on the way to \texttt{MN\_bifemsh\_r}. W2Lvar assigns joint-specific PF channels, s3k uses flexor/extensor timing groups, and syn6 uses synergy channels. The reconstructed full recipes contain 888 (W2Lvar), 878 (s3k), and 794 (syn6) cells. The 410-cell default is a separate configuration. \src{fsa_design_20261101/gait_dissertation_topology_audit.py}{Recipe loader.}
+
+At each edge $V_{\rm lo}=0$, $V_{\rm hi}=5$, $E=8$ mV. The PF and MN have unit leak, zero rest and bias, and no active ionic conductance. Clamp RG at $V_1^*=2.5$ mV; balance PF at $V_2^*=2.5$ mV. Here $p=\bar g_{21}$ and $q=\bar g_{32}$ are the maximum conductances. Subscripts $P,M$ refer to cells 2 and 3. At the half-open design point,
+\[
+ G_P=1+p/2,\quad G_M=1+q/2,\quad V_3^*=\frac{4q}{G_M},\quad
+ I_P=2.5-\frac{p}{2}(8-2.5).
+\]
+\[
+ H(s)=\frac{p(8-V_2^*)\,q(8-V_3^*)/25}{(C_Ps+G_P)(C_Ms+G_M)} .
+\]
+For W2Lvar, $p=2.4$, $q=1.57018$, $I_P=-4.10$ nA, and $V_3^*=3.51843$ mV. The code stores $C_P=0.072$, $C_M=0.030$ in conductance$\cdot$second units. The time constants are $0.072/2.2=32.73$ ms and $0.030/1.78509=16.81$ ms. Their sum gives the \textbf{49.53 ms} delay of this directional cascade. Applying the same algebra to the three routes gives:
+\begin{center}\small\begin{tabular}{@{}llrrrr@{}}\toprule
+Family & Right PF & $p$ (\us) & $q$ (\us) & $I_P$ (nA) & $V_3^*$ (mV)\\\midrule
+W2Lvar & \texttt{PF\_KNEE-F\_r} & 2.4000&1.57018&$-4.100$&3.518\\
+s3k & \texttt{PF\_F1\_r} & 2.6005&0.10378&$-4.651$&0.395\\
+syn6 & \texttt{PF\_S4\_r} & 2.0250&0.10520&$-3.069$&0.400\\\bottomrule
+\end{tabular}
+
+\smallskip
+\begin{tabular}{@{}lrrrr@{}}\toprule
+ & $H(s)$, $s$ in s$^{-1}$ & $H(0)$ & $t_E$ (ms) & Phase at 1 Hz\\\midrule
+W2Lvar & $1720.12/[(s+30.556)(s+59.503)]$ & .94609 &49.53&$-17.65^\circ$\\
+s3k & $209.058/[(s+31.948)(s+35.063)]$ & .18663 &59.82&$-21.29^\circ$\\
+syn6 & $118.727/[(s+20.125)(s+35.087)]$ & .16814 &78.19&$-27.49^\circ$\\\bottomrule
+\end{tabular}\end{center}
+The two passive poles in each row are strictly stable. These are continuous-equation transfers. At the 2 ms neural update the isolated forward-Euler system has $A_d=I+0.002A$, $B_d=0.002B$, and $H_d(z)=C_o(zI-A_d)^{-1}B_d$. All six discrete pole magnitudes are below one. Midrange clamps fix the input slopes for comparing routes; actual phase-dependent voltages and the other synaptic loads change them. The tables use the original parameters. A second comparison on the next page applies the same test to the final timing settings.
+
+The feedback wiring also differs. In the compiled recipes, the counts of direct Ia, II, and Ib connections to the audited central populations are respectively 152/152/216 in W2Lvar, 152/368/216 in s3k, and 0/0/0 in syn6. Indirect paths through relays and foot-contact routes are outside that count. The clamps above isolate the two named forward edges in every family.
+

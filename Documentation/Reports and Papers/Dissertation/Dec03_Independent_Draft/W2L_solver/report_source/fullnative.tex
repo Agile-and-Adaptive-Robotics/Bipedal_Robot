@@ -1,0 +1,25 @@
+\newpage\pagehead{COMPLETE NATIVE W2L CIRCUIT}{Reduce the 108-neuron network to RG and MN terminals}
+Apply the two-port reduction to the native \texttt{R RG flx} input and \texttt{R Knee MN flx} output. The 216 source connections, 108 membrane voltages, and 48 calcium gate variables give 156 dynamic states. The two retained voltages leave 154 internal states to eliminate. This incorporates the PF neurons, Renshaw interneurons, and other electrically connected paths in a single calculation.
+
+\phantomsection\label{reader:fullnative}
+\subh{Define a reproducible operating point}
+Set the baseline of each muscle-driving MN to $-61.25$ mV and every other cell to $-55.25$ mV. Put each gate at its steady value at that voltage. Compute a separate constant current at each cell to balance its leak, ionic, synaptic, and tonic currents. These are design voltages chosen to put all 216 synapses on their activation slopes. The resulting equilibrium is a bench test of the neural model. The perturbation experiment holds each balancing \emph{current} fixed, leaving every membrane and gate free to move.
+
+In a voltage row the diagonal contains $s C_i+g_{Li}+\sum_jg_{ij}^*$ plus the open ionic conductance. Each presynaptic voltage contributes $-k_{ij}$ in its column. Each gate has its own $1+s\tau_x$ diagonal and a term coupling it to voltage. With the native size normalization applied, assemble $Y(s)=K+sM$. Let $Q$ contain the two unit columns selecting the RG and MN voltage rows. Direct solution and elimination of all internal rows agree at every tested frequency:
+\[
+ Z(s)=Q^{\mathsf T}(K+sM)^{-1}Q,\qquad
+ Z'(0)=-Q^{\mathsf T}K^{-1}MK^{-1}Q .
+\]
+An independent centered difference of the nonlinear current and gate equations checked the matrix entries. The largest real part of any internal or port state eigenvalue was $-1.554$ s$^{-1}$, so small disturbances at this equilibrium decay.
+
+\subh{Read the equivalent at the motor terminal}
+With incremental RG current set to zero, the exact motor impedance has $Z_{bb}(0)=0.400745$ M$\Omega$. Match it and its first derivative to a single parallel RC:
+\[
+ Z_{bb}^{\rm RC}(s)=\frac{R_{\rm eq}}{1+s R_{\rm eq}C_{\rm eq}},\quad
+ R_{\rm eq}=Z_{bb}(0),\qquad C_{\rm eq}=-Z'_{bb}(0)/R_{\rm eq}^2
+ =18.253\ {\rm nF}.
+\]
+The equivalent time constant is \textbf{7.315 ms}. Relative complex-response error $|Z_{bb}^{\rm RC}-Z_{bb}|/|Z_{bb}|$ is 0.020\% at 0.1 Hz, 1.86\% at 1 Hz, and 13.60\% at 5 Hz. The single capacitor reproduces the output port progressively less closely as more internal dynamics become visible.
+
+\subh{Read the transfer from RG current to MN voltage}
+The same reduced circuit gives $Z_{ba}(0)=0.571968$ mV/nA. At DC the ideal RG-voltage-clamp gain is $0.519060$ mV/mV. At 1 Hz the current-input transfer has magnitude $2.28581$ mV/nA and phase $+38.24^\circ$. Its low-frequency delay $-Z'_{ba}(0)/Z_{ba}(0)$ is $-0.25361$ s. A passive single-pole RC with positive $R$ and $C$ cannot reproduce that forward response. The exact two-port above retains it. The two-neuron stages and the Renshaw derivation explain individual terms in this full-network solution. \local{whole_network_ports.py}{Complete reduction and frequency checks.} \local{results/whole_network_ports.json}{Terminal data and balancing currents.}

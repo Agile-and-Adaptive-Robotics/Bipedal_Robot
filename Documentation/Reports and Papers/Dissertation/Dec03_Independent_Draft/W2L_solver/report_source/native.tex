@@ -1,0 +1,30 @@
+\newpage\pagehead{NATIVE W2L}{Substitute the right knee pathway from the source model}
+The 108-neuron W2L model contains the sequence \texttt{R RG flx}, \texttt{R Knee PF flx}, and \texttt{R Knee MN flx}. The first two are active nonspiking neurons. In this calculation the RG is an imposed voltage source and the PF retains its calcium dynamics. Use the native source clock (scale 1). These are the two connections in the isolated measurement:
+\begin{center}\small\begin{tabular}{@{}lrrrr@{}}\toprule
+Connection & $\bar g$ (\us) & Opening threshold (mV) & Saturation (mV) & Reversal (mV)\\\midrule
+RG $\to$ PF & 0.100 & $-60$ & $-40$ & $-40$\\
+PF $\to$ MN & 1.516 & $-60$ & $-50$ & $-10$\\\bottomrule
+\end{tabular}\end{center}
+Set $V_1^*=-50$ mV and $V_2^*=-55$ mV, the midpoints of the respective opening ranges. Both cells have unit leak in the size-one normalization and a 10 ms unloaded membrane time constant. The PF rests at $-60$ mV and the MN at $-100$ mV. For calcium, $\bar g_{\rm Ca}=1.5$ and $E_{\rm Ca}=60$ mV. The source defines, with $V_2$ in mV and times in seconds,
+\[
+ z_m=e^{-0.2(V_2+40)},\quad z_h=0.5e^{0.6(V_2+60)},\quad
+ x_\infty=(1+z_x)^{-1},\quad\tau_x=t_xx_\infty\sqrt{z_x},
+ \qquad(t_m,t_h)=(0.004,0.700).
+\]
+At the chosen voltage $m^*=0.047426$ and $h^*=0.090557$. The PF holding current is $3.50916$ nA. The MN equilibrium follows directly from the second conductance balance:
+\[
+ V_3^*=\frac{-100+(1.516/2)(-10)}{1+1.516/2}=-61.19454\ {\rm mV}.
+\]
+Stack the internal deviations in the state vector $x=(\delta V_2,\delta V_3,\delta m,\delta h)^{\mathsf T}$. The imposed input is $u_{\rm in}=\delta V_1$ and the output is $y=\delta V_3$. The state equation is $\dot x=Ax+B u_{\rm in}$. The measurement equation is $y=C_o x$. Each $A_{ij}=\partial\dot x_i/\partial x_j$ tells how state $j$ affects the rate of state $i$. The input column $B$ gives the corresponding sensitivities to the RG voltage. In seconds and mV the matrices are
+\[
+ A=\begin{bmatrix}-105.644&0&1562.108&818.096\\776.109&-175.800&0&0\\
+ 10.6274&0&-1176.205&0\\-0.245981&0&0&-4.97798\end{bmatrix},\qquad
+ B=(7.5,0,0,0)^{\mathsf T} .
+\]
+For example, $A_{21}=k_{32}/C_3$ and $A_{31}=m_\infty'(V_2^*)/\tau_m^*$. Selecting the MN with $C_o=(0,1,0,0)$ gives $C_o(sI-A)^{-1}B$:
+\[
+ H_{\rm W2L}(s)=
+ \frac{5820.82(s+1176.205)(s+4.97798)}
+ {(s+175.800)(s+1191.491)(s+87.9642)(s+7.37167)} .
+\]
+All four poles are negative. At DC a small 0.1 mV RG increase predicts a 0.0251 mV MN increase to first order. At 1 Hz the gain is 0.30654 and the phase is $+5.04^\circ$. The low-frequency delay $-H'_{31}(0)/H_{31}(0)$ is $-48.18$ ms. The MN overshoots and settles from above. Its impulse response has both signs, so its time-weighted average can be negative even though the response starts after the input. \src{virtual_walker_20261031/native_kernel.py}{Source membrane and gate updates.} \local{solve_networks.py}{Jacobian and transfer calculation.}

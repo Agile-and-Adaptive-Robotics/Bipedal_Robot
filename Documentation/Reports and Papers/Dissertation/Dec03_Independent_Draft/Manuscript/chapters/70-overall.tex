@@ -1,0 +1,129 @@
+\chapter{Discussion}\label{ch:overall}\label{ch:futurework}
+\graphicspath{{../Figures/70-overall/}{figs/70-overall/}}
+
+\section{Overview}\label{sec:foundation}
+
+Designing a robot knee for human-scale torque sets two different tests. With the joint fixed, the actuator and its route must transmit the required moment to the shank. During a step, the controller must recruit that actuator while the leg is in a position to accept or release load. A knee can meet the first requirement and still fail the second. The same distinction matters when using a robot to study biology. A change in foot loading after a sensory pathway is disabled has an interpretable cause only when the actuator, route, and external support are known.
+
+I addressed these questions at four points in the design process. The actuator tests show how much force a BPA of a given resting length can produce at a specified pressure and contraction. At the knee, that force acts through a moment arm. The isometric tests showed how deflection under load changes the torque available from a proposed route. For controller design, I developed the Sensory Afferent Database (SADb) so that a researcher can find the experiment behind a proposed feedback connection. The neuromechanical tools then let the researcher change that connection in a model and measure its effect on movement. Figure~\ref{fig:design_workflow} shows the mechanical design process for a BPA-actuated joint, from a human torque target to the choice of actuator size and route. Figure~\ref{fig:discussion_neuromechanical_workflow} shows the neuromechanical modeling workflow. A trial with the original controller and actuator route provides the baseline. Each repeat changes one sensory pathway or one actuator route while keeping the initial pose, stimulus, and support the same.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{design_workflow.pdf}
+\caption[Design workflow for a BPA-actuated joint]{Human torque and range-of-motion targets guide actuator sizing and route selection. Testing the resulting mechanical model with a controller precedes a commitment to hardware.}
+\label{fig:design_workflow}
+\end{figure}
+
+\section{Research Contributions and Future Work}
+
+\subsection{BPA Actuator Characterization}
+
+Festo's sizing tool predicted that a shorter BPA would produce greater maximum force. On our isometric test jig, shorter actuators of the same diameter produced less maximum force at \qty{620}{\kPa} (Chapter~\ref{ch:muscles}, Figure~\ref{fig:Fmax_fit}). We used this measured dependence on resting length to scale a three-coefficient force surface fitted to normalized pressure and contraction. A designer can use the model to compare candidate actuator lengths at the pressure and contraction required by a joint, within the range we tested.
+
+\subsubsection{Future Work}\label{sec:fw_bpa}
+
+For a new actuator, free contraction at the reference pressure, $\varepsilon_{620}$, still has to be measured. The \qty{20}{\mm} specimens came from one batch. Testing several resting lengths within each batch and repeating the series across the \qtylist{10;20;40}{\mm} sizes would distinguish a length trend from manufacturing variation.
+
+One explanation for the resting-length effect concerns the shape of the pressurized tube. Near each end fitting the outer diameter remains close to its uninflated value. It increases through a transition region to the nominal inflated diameter in the central span (Figure~\ref{fig:bpa_construction}\textbf{(A)}). If the transition occupies a similar axial length at a given pressure, a shorter actuator has a smaller fraction of its wall operating as a uniform cylinder. The physical end cap raises a different question. Measuring relative displacement across Onyx and aluminum caps under matched tensile loads, with the actuator pressurized and unpressurized, would isolate the contribution of cap and attachment compliance. An axial profile of tube diameter is needed to test the transition-region explanation.
+
+Can deformation near the fittings account for the difference in isometric force between short and long actuators? Future researchers can test this explanation with a geometrically nonlinear finite-element model. Festo identifies the rubber wall as the pressure seal and the aramid fibers as the reinforcement in its DMSP actuators \citep[p.~2]{festo_2026}. A Festo patent describes two concentric fiber layers wound in opposite directions and identifies rubber as a material that can separate them \citep[Figs.~2--4]{bergemann_actuating_2002}. The exploded view in Figure~\ref{fig:bpa_exploded_wall}\textbf{(C)} illustrates how these layers can be represented in a finite-element model. In the proposed model, nearly incompressible hyperelastic rubber fills the space between the two helical aramid layers. Each layer is represented by tension-only truss elements embedded in the rubber at its measured winding angle. A curved membrane can represent the taut central span when bending is negligible. A thin shell adds bending where curvature varies over distances large compared with wall thickness. A thick shell can represent transverse shear in a shorter transition, while mixed displacement--pressure solids through the thickness are appropriate where the fitting compresses the rubber or produces local contact stress. A flat plate would discard the circumferential load path. Researchers can embed the fibers where they are bonded to the rubber and use measured frictional contact at a mechanically clamped interface that can slip. Sectioning a specimen and marking the wall relative to the fitting would distinguish bonded regions from sliding surfaces. Pressure would follow the deforming inner wall, with the closed-end pressure resultant included once, as the tube expands and the fiber angles change.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=14cm]{bpa_construction.pdf}\par\smallskip
+\includegraphics[width=14cm]{bpa_loading_conditions.pdf}
+\caption[BPA end deformation, proposed tests, and exploded wall model]{Proposed investigation of the end effect. \textbf{(A)} The fittings constrain the local diameter while the central span expands. The profiles show the geometric hypothesis. \textbf{(B)} An axial guide permits free or loaded shortening, while locking the guide gives an isometric force test. Diameter and fitting separation distinguish wall deformation from fitting motion.}
+\label{fig:bpa_construction}
+\end{figure}
+
+Future researchers can prescribe the same measured gauge-pressure ramp from zero to \qty{500}{\kPa} for two quasi-static tests, fixing the upper fitting in both. For free contraction the lower fitting would translate along the axis with its fixture weight counterbalanced. For loaded contraction it would lift a known suspended mass with axial load $mg$, including the moving fixture in $m$. At each pressure plateau they can measure fitting separation, the diameter profile along the tube, and axial force at the fixed support. A third test would hold fitting separation fixed and measure the change in reaction with pressure. Agreement in the axial profile and the held-length force across resting lengths would test the end-effect hypothesis directly. Dynamic loading would then address a separate question about pressure response and hysteresis \citep{elzein_pressure_2025}. Appendix~\ref{app:muscle_calcs} gives the biological-muscle formulations used for comparison \citep{thelen_adjustment_2003,millard_flexing_2013}.
+
+\begin{figure}[H]
+\ContinuedFloat
+\centering
+\makebox[\textwidth][l]{\textbf{(C)}}\par\smallskip
+\includegraphics[trim=0 0 0 20bp,clip,width=\textwidth]{bpa_exploded_cutaway.pdf}
+\caption[]{\textit{Continued.} \textbf{(C)} Exploded longitudinal half-section illustrating the proposed BPA wall model. The fixed fitting constrains the end. The separated surfaces identify the rubber wall and the two oppositely wound aramid fiber families.}
+\label{fig:bpa_exploded_wall}
+\end{figure}
+
+\subsection{Joint Design Factors}
+
+On the biomimetic knee, the original rigid-body model overpredicted the torque from the extensor route (Chapter~\ref{ch:torque}). I accounted for length offsets, compliance in the loaded force path, and the loss of usable BPA length where it wraps. The fitted stiffness pair includes the compliance of the fixtures and the loading connection. I used the torque model with these design factors to size two routes and tested them on the knee. At the sampled angles, the flexor met or exceeded the isometric torque magnitude of the Gait2392 biceps femoris short head, and the extensor met or exceeded that of the vastus medialis. These tests extend earlier work on geometric attachment placement \citep{bolen_bipedal_2019,bolen_determination_2019,morrow_optimization_2020} by checking the torque each route delivers under load.
+
+\subsubsection{Future Work}\label{sec:fw_routing}
+
+In a pulley-assisted BPA route, a fixed pulley redirects tendon tension. A multi-part tackle also changes the relation between actuator travel and insertion force and needs space for the moving pulleys (Appendix~\ref{sec:app_routing_extensions}). A cam or artificial patella can change the moment arm as the knee flexes. To test that design, researchers can measure knee-axis torque and tendon tension on both sides of the contact across a knee-angle sweep. Recording the angles at which the tendon engages and leaves the cam would show where any discrepancy from the predicted torque occurs.
+
+Isometric tests establish torque capacity at zero angular velocity. To determine when that capacity can do work, future researchers can measure knee torque $\tau$ and angular velocity $\omega$ on the same time base and about the same signed axis. Their product $P=\tau\omega$, in watts, is the instantaneous mechanical power delivered by the knee to the external load. Positive power indicates energy delivery and negative power indicates absorption. Its timing and magnitude distinguish a knee that supplies energy during extension from one that resists motion to absorb a landing load. A biomechanist can compare these phases with joint-power profiles, and a robot designer can size the actuator for both propulsion and controlled deceleration. A dynamometer on the test stand could drive flexion and extension at prescribed speeds or impose a resisting torque while the BPA moves the knee. An encoder and a joint-axis torque transducer would supply synchronized velocity and torque. Recording actuator pressure and calibrating fixture inertia, friction, and loading-connection compliance would help distinguish pneumatic delay and load--unload hysteresis from losses in the rig.
+
+\subsection{Sensory Afferent Database}
+
+The SADb links sensory pathways to the experiments in which they were observed. For example, the two pathway labels in the McCrea record lead to the same nerve stimulus producing opposite responses under different conditions (Section~\ref{sec:sadb_worked_rule}). A researcher choosing feedback for an extensor controller can recover the stimulus and locomotor state associated with each sign before assigning that connection in a model.
+
+\subsubsection{Future Work}\label{sec:fw_database}
+
+The monthly literature watch supplies candidates for curation (Section~\ref{sec:sadb_methods}). Linking each reported response directly to the stimulus, experimental conditions, and locomotor phase would make it easier to compare papers that use the same pathway name. The Bubble map already distinguishes citation communities by color. Grouping papers from each community spatially would give readers another way to find related studies.
+
+Future researchers can revisit large language models for classification as the tools improve. In our earlier evaluation, finding related papers was more successful than assigning them to the right categories \citep{bolen_using_2024}. A model could propose a pathway label and identify the passage that supports it. A researcher would read the experiment and approve, correct, or reject the label before it enters SADb. \citet{chomsky_false_promise_2023} distinguish predicting plausible text from explaining why a conclusion follows. In the McCrea example, the words \emph{Ib disynaptic excitation} alone do not tell a curator which fibers were stimulated. Comparing suggested labels with independently curated records, and measuring the time required to check them, would show whether newer models help with that work.
+
+\subsection{SNS Tools and Neuromechanical Experiments}
+
+For an earlier course project, I built a neuromechanical model in AnimatLab and worked with Morrow to couple the Deng neural model to the Li walker and tune it by hand. With the model held above the ground, its legs performed stepping-like movements. It fell when its feet met the ground and it was released. I developed the tools in Chapter~\ref{ch:sns} to trace the consequences of a controller or mechanical change from neural activity to muscle force and joint motion. In the graphical editor, a neural model that excited a biological knee extensor and inhibited its antagonist extended the knee. A second controller changed the pressure in two pneumatic actuators to resist a load at the elbow. In the W2L robot model, the feet contacted the ground while a virtual harness applied an upward force to the body. Removing contact and pooled extensor-force feedback together with their associated spinal connections disrupted heel-strike timing even though the body continued forward. Recording both contact and movement exposed the coordination deficit.
+
+The human-model drive experiment tested a different dependence. With virtual springs and dampers stabilizing its pelvis, the human model continued to step in place after the supplementary left and right hand-drive channels were set to zero. The shared descending drive remained active. A separate W2L robot model progressed with reduced supplementary drive under its harness (Section~\ref{sec:sns_controller_comparison}). These tests identify which command was removed and what mechanical support the remaining controller had to work against.
+
+In the human model, rectus femoris and the short head of biceps femoris each contributed to the height of the foot during swing. Changing the force equations for either pair reduced left-foot clearance. With both pairs changed, the toes reached only \qty{6.7}{\milli\meter} above the ground during left swing. Retuning the connections that recruit the leg muscles restored bilateral clearance with the same virtual harness settings (Appendix~\ref{sec:app_muscle_clearance}). This experiment shows why a controller tuned on one set of muscle equations needs to be retested when its mechanical model changes.
+
+\subsubsection{Future Work}\label{sec:fw_pipeline}\label{sec:fw_cpg}
+
+The suspended six-synergy trial provides a way to determine which sensory inputs contribute to the extra bursts in its third pattern-formation channel. The trial recorded joint motion at burst onset. Replaying that motion while varying one sensory pathway at a time would show whether the extra bursts persist at the same knee angles. The layer-specific stimuli already tested in a reduced model can then be applied to the six-synergy controller under load. Stimulating the rhythm generator, a pattern-formation channel, or a motor neuron in separate trials can distinguish a reset of the rhythm from a missing motor burst with preserved phase (Section~\ref{sec:app_layer_stimulus}). Published responses provide a reference for those interventions \citep{selionov_tonic_2009,rybak_modelling_2006,markin_afferent_2010,shevtsova_modeling_2016}.
+
+Two further tests would measure whether the retuned controller preserves foot clearance when harness lift and stepping cadence are varied separately. Changing tendon compliance and the active force--velocity relation separately would identify which feature of the muscle model changes swing clearance. Because the stance fractions changed with trial duration, future fits could score several intervals of sustained stepping before testing the selected settings against walking recordings from other people (Appendix~\ref{sec:app_ik_overlay}).
+
+In the Gait2392 robot counterpart the feet alternately accepted load, but the knees remained deeply flexed. The controller commanded little pressure at the right vastus even when its predicted force capacity was high. Increasing right-vastus recruitment during stance while holding harness lift fixed would show whether insufficient recruitment limits knee extension. On the physical robot, synchronized measurements of BPA pressure, actuator force, and knee angle during a step would test whether the simulated actuators supply the force required by the controller.
+
+A useful extension to the graphical connectome editor would let researchers rerun a saved experiment directly from an edited drawing. Changing the strength of one sensory connection could then reveal its effect on joint motion with the mechanical model, stimulus, and support held fixed.
+
+\paragraph{Sensory and Higher-Level Control}\label{sec:fw_senses}
+
+In earlier BPA balance-platform experiments, orientation feedback provided a hardware precedent for estimating body attitude \citep{hilts_dynamic_2019,bolen_balance_2024,bolen_selfbalancing_2024,bolen_selfbalancing_srs_2024}. For the biped, future researchers can first test whether an estimate of trunk orientation and angular velocity improves recovery from a repeatable disturbance at fixed harness assistance. Adding a visual reference in a second condition would test the effect of correcting inertial drift under the same disturbance. The expected contribution of each signal depends on the task \citep{akay_relative_2021}. Figure~\ref{fig:sensorium_hierarchy} places these proposed pathways above the implemented spinal network.
+
+Once spinal timing is repeatable, adaptive step length provides an observable task for a higher-level controller. Multilevel controllers for insect-like legs \citep{grummer_multilevel_2024} and a cortico-cerebellar-spinal model of step-length adaptation \citep{chen_corticocerebellar_2025} suggest mechanisms for coordinating or adapting successive steps. A useful first comparison would measure the size and persistence of the correction to a repeated perturbation with and without the proposed adaptive pathway.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.96\textwidth]{sensorium_hierarchy.pdf}
+\caption[Control stack with the planned supraspinal additions]{Control hierarchy connecting spinal pathways and the BPA-actuated model to proposed supraspinal and sensory extensions. Dashed elements indicate future work.}
+\label{fig:sensorium_hierarchy}
+\end{figure}
+
+\paragraph{Hardware Transfer}\label{sec:fw_hardware}
+
+Figure~\ref{fig:pipeline} shows how future researchers can test the embedded interface before connecting the biped's valves. A real-time leg simulation can supply measurements to the physical controller and receive its actuator commands. Recorded signals can first exercise the sensory encoder, the command interface, and the watchdog that detects stale commands. After the compiled neural controller is connected to the hardware inputs and outputs, replaying the same perturbation through the software and embedded controllers would expose sampling delays, missed updates, or scaling errors. Figure~\ref{fig:simulation_workflow} identifies the existing simulation interfaces, and Appendix~\ref{sec:app_embedded_interfaces} describes the hardware components.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{pipeline.pdf}
+\caption[Simulation-to-hardware workflow]{Model conversion, closed-loop simulation, and proposed hardware deployment. Simulation interfaces exchange actuator commands and afferent signals. The embedded valve-control and network-evaluation system and treadmill deployment are future work.}
+\label{fig:pipeline}
+\end{figure}
+
+In the proposed hardware implementation, Teensy-class microcontrollers would handle joint-level measurements and valve commands, and an NVIDIA Jetson Orin would evaluate the neural circuit. Researchers can reconstruct length and velocity from encoders and the calibrated path geometry, and use measured actuator force for feedback. Pressure transducers, foot contacts, and inertial measurements would complete the channels required by the selected controller. Recording time from each sensor sample to the resulting pressure response would test whether measured delays preserve the corrective response observed in simulation \citep{elzein_pressure_2025}.
+
+Physical PAM-biped control \citep{li_controller_2024} and transfer of Muscle Mutt's SNS controller from MuJoCo to hardware \citep{lutz_mechanical_2025} provide precedents for this experiment. The comparison for this biped would be the measured joint and contact response to the same input, with its own actuator routes and sensors.
+
+\paragraph{Dynamic Whole-Body Maneuvers}\label{sec:fw_kickflip}
+
+My longer-term goal is a robot that can perform a kickflip. The knee must deliver power during takeoff, the controller must estimate orientation in the air, and the legs must absorb energy when contact resumes. Those are three identifiable experiments on the way from a stationary torque measurement to a coordinated whole-body maneuver.
+
+\section{From Design Tools to Neuromechanical Experiments}
+
+Figure~\ref{fig:discussion_neuromechanical_workflow} shows how to locate the first change in coordination. To test a sensory pathway, repeat the stimulus with the body, drive, and support held fixed. To test an actuator route, keep the controller fixed. A force shortfall at a known pressure points to the actuator or its route. If force is adequate but the foot accepts load late, compare when the muscle was recruited and when the joint moved.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=5.5in]{neuromechanical_experiment_workflow.pdf}
+\caption[Comparing controller and mechanical changes in simulation]{Each repeat changes one sensory pathway or one actuator route. To measure contact latency, align trials at stimulus onset and compare first-loading times. To compare patterns around heel strike, align at heel strike while retaining the original event times. Appendix~\ref{sec:app_execution_provenance} identifies the tools used to prepare, run, and inspect each trial.}
+\label{fig:discussion_neuromechanical_workflow}
+\end{figure}

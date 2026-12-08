@@ -1,0 +1,269 @@
+{
+  "route": [
+    "RG_F_r",
+    "PF_KNEE-F_r",
+    "MN_bifemsh_r"
+  ],
+  "local_nominal_parameters": true,
+  "local": {
+    "source_edges": [
+      [
+        2.4,
+        0.0,
+        5.0,
+        8.0
+      ],
+      [
+        1.5701790443338268,
+        0.0,
+        5.0,
+        8.0
+      ]
+    ],
+    "cells": [
+      {
+        "rest": 0.0,
+        "C": 0.07200000000000001,
+        "leak": 1.0,
+        "bias": 0.0
+      },
+      {
+        "rest": 0.0,
+        "C": 0.03,
+        "leak": 1.0,
+        "bias": 0.0
+      }
+    ],
+    "calcium": null,
+    "upstream_mV": 2.5,
+    "state": [
+      2.5,
+      3.5184320446355932
+    ],
+    "PF_holding_current": -4.1,
+    "A": [
+      [
+        -30.555555555555554,
+        0.0
+      ],
+      [
+        46.912427261807906,
+        -59.50298407223045
+      ]
+    ],
+    "B": [
+      36.66666666666666,
+      0.0
+    ],
+    "numerator": [
+      0.0,
+      0.0,
+      1720.122332932956
+    ],
+    "denominator": [
+      1.0,
+      90.058539627786,
+      1818.1467355403747
+    ],
+    "poles": [
+      [
+        -59.50298407223045,
+        0.0
+      ],
+      [
+        -30.555555555555554,
+        0.0
+      ]
+    ],
+    "Hurwitz": true,
+    "dc_gain": 0.9460855382619683,
+    "first_moment_s": 0.04953315255988925,
+    "magnitude_1Hz": 0.9215724169919107,
+    "phase_1Hz_deg": -17.647625349235653,
+    "max_jacobian_error": 1.2801280036001117e-09
+  },
+  "rg_pf_scale": 0.5,
+  "pf_scale": 1.0,
+  "trial": "nominal",
+  "rg_tau_s": 0.2946374,
+  "base_tau_s": 0.5049267125112883,
+  "settings": {
+    "drive": 3.8195710471385453,
+    "rg_nap_h": 0.5049267125112883,
+    "rg_to_pf": 1.9303294829454298,
+    "desc_e": 0.8257287968121403,
+    "desc_f": 0.7043380009809592
+  },
+  "census": [
+    888,
+    7868
+  ],
+  "direct_central": {
+    "Ia": {
+      "edges": 152,
+      "unique_g_uS": [
+        0.027894736842105264
+      ]
+    },
+    "II": {
+      "edges": 152,
+      "unique_g_uS": [
+        0.027894736842105264
+      ]
+    },
+    "Ib": {
+      "edges": 216,
+      "unique_g_uS": [
+        0.018518518518518517
+      ]
+    }
+  },
+  "historical": {
+    "contact_frac_r": 0.5902857142857143,
+    "contact_frac_l": 0.843,
+    "n_cycles_r": 4,
+    "duty_r": 0.5887142857142857,
+    "duty_r_ref": 0.61,
+    "knee_min_r": -18.907172397315577,
+    "knee_min_r_ref": -69.68811020650568,
+    "rmse_hip_r": 13.049761229773056,
+    "range_hip_r": 12.547338722244294,
+    "range_hip_r_ref": 43.29319243218895,
+    "mean_hip_r": 2.510022737149814,
+    "mean_hip_r_ref": 4.340491323383044,
+    "rmse_knee_r": 21.526664839877206,
+    "range_knee_r": 22.11353214212995,
+    "range_knee_r_ref": 70.4553257620587,
+    "mean_knee_r": -12.829271295230928,
+    "mean_knee_r_ref": -25.052680635143876,
+    "rmse_ankle_r": 8.195881655339726,
+    "range_ankle_r": 23.388121767725586,
+    "range_ankle_r_ref": 23.106608540532818,
+    "mean_ankle_r": 1.7459586622157008,
+    "mean_ankle_r_ref": 4.204590041315454,
+    "T_r": 1.3510000000000004,
+    "T_r_ref": 1.2334,
+    "period_cv_r": 0.4828614117042558,
+    "n_cycles_l": 6,
+    "duty_l": 0.843,
+    "duty_l_ref": 0.61,
+    "knee_min_l": -17.549320515602513,
+    "knee_min_l_ref": -70.62509689835294,
+    "rmse_hip_l": 10.783446028898194,
+    "range_hip_l": 19.31385969293079,
+    "range_hip_l_ref": 44.137088674588234,
+    "mean_hip_l": 8.3808502295882,
+    "mean_hip_l_ref": 3.5293764623717765,
+    "rmse_knee_l": 22.805480111059314,
+    "range_knee_l": 21.289287330820947,
+    "range_knee_l_ref": 70.6955653195196,
+    "mean_knee_l": -11.720524268371546,
+    "mean_knee_l_ref": -23.557536144418,
+    "rmse_ankle_l": 6.262908744088686,
+    "range_ankle_l": 25.783644555710943,
+    "range_ankle_l_ref": 23.956803261189542,
+    "mean_ankle_l": 7.632141761232366,
+    "mean_ankle_l_ref": 2.5856699751157337,
+    "T_l": 1.4203333333333337,
+    "T_l_ref": 1.2133000000000003,
+    "period_cv_l": 0.5147351201629783,
+    "lag_rl": 0.46547938521590604,
+    "lag_rl_ref": 0.5081076698556833,
+    "ds": 0.4317142857142857,
+    "ds_ref": 0.23243243243243245,
+    "bilateral": true,
+    "kine_score": -144.46440311078322,
+    "n_cycles": 4,
+    "duty": 0.5887142857142857,
+    "duty_ref": 0.61,
+    "knee_min": -18.907172397315577,
+    "knee_min_ref": -69.68811020650568,
+    "rmse_hip": 13.049761229773056,
+    "range_hip": 12.547338722244294,
+    "range_hip_ref": 43.29319243218895,
+    "rmse_knee": 21.526664839877206,
+    "range_knee": 22.11353214212995,
+    "range_knee_ref": 70.4553257620587,
+    "rmse_ankle": 8.195881655339726,
+    "range_ankle": 23.388121767725586,
+    "range_ankle_ref": 23.106608540532818
+  },
+  "source_sha256": {
+    "D:\\GitHub\\Bipedal_Robot\\Code\\MuJoCo_SNS\\spinal\\fsa_design_20261101\\gait_dissertation_topology_audit.py": "6d379918d8961b314b947412424171435aa6bf75171e97badf8fbb2c1b1ae100",
+    "D:\\GitHub\\Bipedal_Robot\\Code\\MuJoCo_SNS\\spinal\\prune_matrix.py": "dbc5534d3b0bd138f9d79158473ec654386f232089dbf16a3ff678494d07c98f",
+    "D:\\GitHub\\Bipedal_Robot\\Code\\MuJoCo_SNS\\spinal\\prune_combo.py": "ed8572fb235c19cc19ac7fe307d6433cb887732c75a8da8d044e25310ad7fa16",
+    "D:\\GitHub\\Bipedal_Robot\\Code\\MuJoCo_SNS\\spinal\\_curriculum_pruned.py": "74a180e4e2f4e838e23b128073c8c225d7a2f462ded257240aa2916b30961b9f",
+    "D:\\GitHub\\Bipedal_Robot\\Code\\MuJoCo_SNS\\spinal\\_curriculum_w2lvar.py": "5059013034438f0e3beb354fb3001d1daf59bd1a4dc424de3ec4d16c54b369e3",
+    "D:\\GitHub\\Bipedal_Robot\\Code\\MuJoCo_SNS\\spinal\\optuna_walk.py": "e7e18f268ca0e0dad260945450590e83cf8ca628f737b71e238d2bcd3ddf183e",
+    "D:\\GitHub\\Bipedal_Robot\\Code\\MuJoCo_SNS\\spinal\\fitted_walk_params.json": "41276c927d69dcc2a9247be4af6702dae4984cace8bddf2f0f095a5aa1855f06",
+    "D:\\GitHub\\Bipedal_Robot\\Code\\MuJoCo_SNS\\spinal\\best_walk_params_v10.json": "e9a338dea98fa4551d5a032fc7fd5158643ca510af2b659f4037f95c96f685a0",
+    "D:\\GitHub\\Bipedal_Robot\\Code\\MuJoCo_SNS\\spinal\\reports_20260923\\s3k_trial34_full_params.json": "052bd300d7c1db613b6ed42804b359f5ede8bea32f623a9c158ca9b71b631ca9",
+    "D:\\GitHub\\Bipedal_Robot\\Code\\MuJoCo_SNS\\spinal\\curriculum_w2lvar_stage5.json": "13837ded2c91850c736db93ae914afbb7fbe03dd3d6ee5e4dc6f1ee03f6b544a",
+    "D:\\GitHub\\Bipedal_Robot\\Code\\MuJoCo_SNS\\spinal\\prune_results_w2lvar.jsonl": "9564dea550d4869d64f5bd357c13c871ba09182ba249d8140a40f1959782648a",
+    "D:\\GitHub\\Bipedal_Robot\\Code\\MuJoCo_SNS\\spinal\\runner.py": "b0272fbbf0d76a82ea633550396b3c780bfcff9d5744b5373e2ee2b5fc170d5d",
+    "D:\\GitHub\\Bipedal_Robot\\Code\\MuJoCo_SNS\\spinal\\params.py": "a78c8e14011100fb0195c00e22c131fdf77ed6310c1096d38ce9e066f371d142",
+    "D:\\GitHub\\Bipedal_Robot\\Code\\MuJoCo_SNS\\spinal\\build_network.py": "6e1dd353257aa68018a4b7d6904c4dd3ab4d18071df392d4f2bdb6aa288f7ed6",
+    "D:\\GitHub\\Bipedal_Robot\\Code\\MuJoCo_SNS\\spinal\\build_network_w2lvar.py": "2382e3cee11b876e658444d4d227e069fea3f1ea2597ab9adf5bee62759b79d5",
+    "D:\\GitHub\\Bipedal_Robot\\Code\\MuJoCo_SNS\\spinal\\build_network_syn6.py": "e6ce1184ed068b94c4bd50ac453e8ce7c9c31fd7ff8f0624cac0a115e302f285",
+    "D:\\GitHub\\Bipedal_Robot\\Code\\MuJoCo_SNS\\spinal\\muscle_map.py": "ad49ffb6b5e8c7b6e06a16d83f7f2c37128421f7a0e55d9e6af619bd0d629dc7",
+    "D:\\GitHub\\Bipedal_Robot\\Code\\MuJoCo_SNS\\spinal\\synergy_basis.npz": "63f79c8803b023c9e5ebd5c4c62d571f88d5334df0637058ddc73bfe76c07f6b",
+    "D:\\GitHub\\Bipedal_Robot\\Code\\MuJoCo_SNS\\spinal\\fsa_design_20261101\\graded_profile.py": "f3198f3d6fb9c724da15c28a232ab05585b58220328ac3e0cde4022ec8cc87c4",
+    "D:\\GitHub\\Bipedal_Robot\\Code\\MuJoCo_SNS\\spinal\\fsa_design_20261101\\central_afferent_budget.py": "1790f063dccadd9930310bb314e94a08a829885a7bd0c5e60a6543244c793a06",
+    "D:\\GitHub\\Bipedal_Robot\\Code\\MuJoCo_SNS\\spinal\\w2l_cpg\\sparse_pairwise_eval.py": "a1dbb7d06ce68ef064511a57ee75119d3c1cf2bb7a6f3c10d4fee107a30c1bc8",
+    "D:\\GitHub\\Bipedal_Robot\\Solid_Models\\OpenSim\\Gait2392_Robotbody\\mjc\\gait2392_simbody\\gait2392_simbody_cvt3.xml": "a21d3923332ac386775958e273d6938b1c99104bd09216db98213a253590c9ae"
+  },
+  "timing": {
+    "rg": {
+      "swing_mV": 6.944511201166603,
+      "onsets_s": [
+        4.114128204347744,
+        6.596983919409719,
+        9.079896319933288,
+        11.562738903916761,
+        14.045651328049706,
+        16.52850962778823,
+        19.011409731796565,
+        21.49428940542263,
+        23.977169283211747
+      ],
+      "period_s": 2.482879775707591,
+      "cv": 1.0034540891403794e-05
+    },
+    "pf": {
+      "swing_mV": 7.297726540025117,
+      "onsets_s": [
+        4.301933617161469,
+        6.784846744564987,
+        9.267709951119029,
+        11.75059901372008,
+        14.233487044520535,
+        16.71635061487549,
+        19.19926100127254,
+        21.682103665540897
+      ],
+      "period_s": 2.4828880308004546,
+      "cv": 9.746012673086253e-06
+    },
+    "mn": {
+      "swing_mV": 4.834230410599802,
+      "onsets_s": [
+        4.408413477837375,
+        6.8913378461146975,
+        9.374182856512016,
+        11.857089970175,
+        14.339958513814711,
+        16.82283908217536,
+        19.305743030251893,
+        21.788587567402494
+      ],
+      "period_s": 2.482880568360649,
+      "cv": 1.1655449466517795e-05
+    },
+    "lock": {
+      "cycles": 8,
+      "paired": 8,
+      "phase": 0.07565227323208777,
+      "resultant": 0.9999999988034493
+    }
+  }
+}

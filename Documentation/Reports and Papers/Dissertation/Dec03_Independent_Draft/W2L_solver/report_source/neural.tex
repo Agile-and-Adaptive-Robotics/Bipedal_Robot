@@ -1,0 +1,28 @@
+\newpage\pagehead{NONSPIKING NEURONS}{Graded chemical synapses}
+A nonspiking neuron communicates its membrane potential. For a connection from cell $j$ to cell $i$, write $V_j$ for the presynaptic voltage and $V_i$ for the postsynaptic voltage. Throughout the neural examples, the first subscript on a connection identifies the \emph{receiving} cell. The synaptic current entering it is
+\[
+ \boxed{I_{\rm syn,ij}=\bar g_{ij} S_{ij}(V_j)(E_{ij}-V_i)} .
+\]
+$\bar g_{ij}$ is the maximum conductance in $\mu$S. The dimensionless \emph{synaptic activation} $S_{ij}$ gives the fraction of that conductance engaged. $E_{ij}$ is the reversal potential. Conductance times the voltage difference in mV gives current in nA. An open synapse drives $V_i$ toward $E_{ij}$. For example, a synapse reversing at $-70$ mV draws hyperpolarizing current at $V_i=-60$ mV.
+
+A smooth model may use $S(V)=1/[1+\exp(-\beta(V-V_{1/2}))]$, where $V_{1/2}$ gives half activation and $\beta$ sets steepness. For the actual W2L and Gait2392 connections in this example, the source uses a linear ramp with limits. Write $V_{\rm lo}$ and $V_{\rm hi}$ for the presynaptic voltages at onset and saturation, respectively, and $\Delta V=V_{\rm hi}-V_{\rm lo}>0$. Each connection has its own limits. Then
+\[
+ S_{ij}(V_j)=
+ \begin{cases}
+ 0 & V_j\le V_{\rm lo},\\
+ (V_j-V_{\rm lo})/\Delta V & V_{\rm lo}<V_j<V_{\rm hi},\\
+ 1 & V_j\ge V_{\rm hi}.
+ \end{cases}
+\]
+The code calls this operation \emph{clipping}. It limits a value to a specified interval. As the presynaptic graded potential rises above $V_{\rm lo}$, conductance first increases continuously from zero. No action potential fires. In native W2L, for example, the right knee PF-to-MN synapse opens at $-60$ mV, reaches half of its maximum conductance at $-55$ mV, and saturates at $-50$ mV.
+
+\subh{What changes when either neuron changes voltage?}
+Choose an operating point, denoted by a star. A small deviation from it is denoted by $\delta$. Differentiating the current with respect to each voltage gives
+\[
+ \delta I_{\rm syn,ij}=k_{ij}\,\delta V_j-g_{ij}^*\,\delta V_i,\qquad
+ k_{ij}=\bar g_{ij}S'_{ij}(V_j^*)(E_{ij}-V_i^*),\quad
+ g_{ij}^*=\bar g_{ij}S_{ij}(V_j^*).
+\]
+$k_{ij}$ is the signed change in postsynaptic current per mV of presynaptic voltage change (nA/mV). Within the ramp $S'_{ij}=1/\Delta V$. Outside the ramp it is zero. The second term describes electrical loading: an open synapse adds conductance to the receiving membrane even when the presynaptic voltage stays constant. Moving through a corner of the ramp requires using the appropriate expression on each side.
+
+The next two diagrams follow this current first between legs and then between neural layers. Their time scales differ. The interval between successive bursts in the same RG measures a cycle. The PF-to-MN transfer measures the response to a small change \emph{within} a cycle.

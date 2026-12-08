@@ -1,0 +1,34 @@
+\newpage\pagehead{RHYTHM AND PATTERN FORMATION}{How half-cycle alternation allows double support}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,box/.style={draw=accent,rounded corners,fill=accent!5,minimum width=3.55cm,minimum height=.55cm,align=center,font=\small\sffamily},every node/.style={font=\small\sffamily}]
+\node[box](d) at (0,0){Descending drive};
+\foreach \x/\side/\tag in {-3.25/Left/L,3.25/Right/R}{
+\node[box](rg\tag) at (\x,-.95){\side\ RG: flexor / extensor};
+\node[box](pf\tag) at (\x,-1.95){Pattern-formation channels};
+\node[box](mn\tag) at (\x,-2.95){Motor-neuron pools};
+\node[box](leg\tag) at (\x,-3.95){Muscles, leg, and foot contact};
+\draw[->](d)--(rg\tag);\draw[->](rg\tag)--(pf\tag);\draw[->](pf\tag)--(mn\tag);\draw[->](mn\tag)--(leg\tag);}
+\draw[<->](rgL)--node[above,align=center,font=\scriptsize\sffamily]{crossed\\connections}(rgR);
+\draw[->,dashed](legL.west)--++(-.36,0)|-(rgL.west);
+\draw[->,dashed](legR.east)--++(.36,0)|-(pfR.east);
+\end{tikzpicture}
+\end{center}
+{\small\textbf{Figure 3. Bilateral circuit.} Each RG contains flexor and extensor populations with reciprocal inhibition, direct or mediated by interneurons. Crossed connections coordinate the two sides. Solid arrows group neural and motor routes. Dashed arrows illustrate sensory returns, whose destinations depend on the controller. The motor-pool detail below includes a recurrent Renshaw interneuron for native W2L.}
+
+Within each half-center, inward ionic current can sustain the active burst. As the slow inactivation gate $h$ changes, inward current declines and the inhibited partner can escape. This is voltage-dependent gating, analogous to gating in a potassium channel. The modeled inward current here is calcium in native W2L and persistent sodium in the Gait2392 RG. At approximately constant burst voltage $V_b$, integrating $\dot h=(h_\infty(V_b)-h)/\tau_h$ gives
+\[
+ t_{\rm switch}=\tau_h\log\frac{h_0-h_\infty(V_b)}{h_{\rm switch}-h_\infty(V_b)} .
+\]
+$h_0$ and $h_{\rm switch}$ are the fractions available at burst onset and at switching. This approximation explains the sensitivity to $\tau_h$. The full simulation determines when inhibition releases as the voltages change.
+
+\subh{Work one stride on a common clock}
+Let $T_{\rm stride}$ be the time from one right-foot loading onset to the next. A left onset $T_{\rm stride}/2$ later is $180^\circ$ out of phase. This specifies \emph{when stance starts}. Duration is a second design variable. Suppose each leg is loaded for 60\% of a symmetric stride:
+\begin{center}
+\begin{tikzpicture}[x=10cm,y=.5cm,every node/.style={font=\small\sffamily}]
+\foreach \y/\tag in {1/Right,0/Left}{\node[left] at (-.01,\y){\tag};\draw[gray!45] (0,\y)--(1,\y);}
+\draw[line width=5pt,accent] (0,1)--(.6,1);
+\draw[line width=5pt,orange!70!black] (0,0)--(.1,0) (.5,0)--(1,0);
+\foreach \x/\lab in {0/0,.1/10,.5/50,.6/60,1/100}{\draw[gray,dotted](\x,-.35)--(\x,1.35);\node[below] at (\x,-.32){\lab\%};}
+\end{tikzpicture}
+\end{center}
+Both feet bear load from 0--10\% and 50--60\%. In this symmetric case the double-support fraction is $2d-1$ for stance fraction $d\ge 1/2$. An extensor bias, slower burst termination, or load-sensitive excitation can extend the stance command. With mechanics attached, use binary indicators $c_R,c_L$ of measured foot load above a stated threshold and calculate $T_{\rm stride}^{-1}\int_0^{T_{\rm stride}}c_R(t)c_L(t)\,dt$. The diagram gives an illustrative target.

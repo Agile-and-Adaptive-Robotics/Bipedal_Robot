@@ -1,0 +1,41 @@
+\newpage\pagehead{SUPPORTED GAIT2392 EXPERIMENT}{What happens when the fitted networks drive the human model?}
+Apply the verified intrinsic timing parameters to the unpruned, contact-enabled Stage 5 configurations. Use the same Gait2392 XML, MuJoCo 2.3.7, 2 ms update, stage-specific start pose, and recorded descending-drive amplitude for each candidate within a family. The 16 s schedule holds the command steady from 2 to 13 s. Score only that interval. Observe vertical ground reaction under each foot, counting each physical contact once. The benchmark gives \textbf{1.2334 s right, 1.2133 s left}, 61\% stance on each foot, and 23.24\% double support.
+
+\subh{Which synaptic parameters were fitted?}
+Hold the intrinsic timing solution fixed. For every existing excitatory PF-to-MN connection in a family, apply three shared design variables: maximum conductance multiplier $a$, activation-range multiplier $b$, and onset shift $d$ (mV):
+\[
+ \bar g'=a\bar g,\quad V'_{\rm lo}=V_{\rm lo}+d,\quad
+ V'_{\rm hi}=V_{\rm lo}+d+b(V_{\rm hi}-V_{\rm lo}).
+\]
+First test the unmodified setting and change one factor at a time: $a=0.75$ or $1.25$, or $b=0.80$ or $1.20$. Around the best first-pass setting, change $a$ by $\pm10\%$ or move both voltage limits by $d=\pm0.5$ mV. That makes nine distinct settings per family, with weights tied across both sides. Each test changes the compiled synapses before the first step. All other synapses follow their saved recipe.
+
+Count consecutive upward crossings of 50 N on the same foot whose interval is 0.35--2.5 s. Use the median interval for that foot. Rank completed, finite trials first, then minimize the number of intervals missing from a minimum of three per side, the worse of the two relative period errors, and finally the summed errors in stance fractions and double support. This count can include brief unloading during stance. The knee trajectories on the next page test how closely it corresponds to the reference motion.
+
+\begin{center}\small\begin{tabular}{@{}lcrrrr@{}}\toprule
+ & Eligible intervals R/L & $T_R$ (s) & $T_L$ (s) & Stance R/L (\%) & Both loaded (\%)\\\midrule
+Measured reference & --- &1.2334&1.2133&61/61&23.24\\\midrule
+W2Lvar, timing only & incomplete & --- & --- & --- & ---\\
+s3k, timing only &7/0&1.384&---&74/100&74.33\\
+syn6, timing only &5/0&1.402&---&91/100&90.62\\\midrule
+W2Lvar, selected &6/6&1.701&1.602&74/74&47.51\\
+s3k, selected &7/7&1.440&1.426&72/95&67.49\\
+syn6, selected &7/3&1.346&1.474&91/99&90.18\\\bottomrule
+\end{tabular}\end{center}
+The W2Lvar timing-only simulation encountered nonfinite joint acceleration or velocity at 3.832 s. It fails the ground test. Dashes in the other period columns mean no eligible interval. All selected settings and the three timing-only conditions reproduced their saved arrays in a fresh process. \local{ground_test.py}{Ground search and selection.} \local{ground_tests/ground_summary.json}{Per-foot events and comparisons.}
+
+\newpage\pagehead{SUPPORTED GAIT2392 EXPERIMENT}{Compare the knee trajectories with the measured stride}
+The chosen $(a,b,d)$ values were $(1,0.8,-0.5)$ for W2Lvar, $(0.75,1,-0.5)$ for s3k, and $(1.25,1,0)$ for syn6. The common factors acted on 106, 340, and 311 excitatory connections, respectively. In W2Lvar, a connection originally active from 0 to 5 mV now starts at $-0.5$ mV and saturates at $3.5$ mV. In s3k it starts at $-0.5$ mV and saturates at $4.5$ mV, with 75\% of its former maximum. Syn6 retained its original voltage limits and increased the conductances by 25\%.
+
+\begin{center}\includegraphics[width=.94\linewidth]{ground_knees.pdf}\end{center}
+{\small\textbf{Knee motion during the held command.} Each trace starts at the foot's own upward load crossing. Resample each eligible interval on 100 stride-phase points and average within each leg. Negative angles denote knee flexion. Dashed curves show the same-side OpenSim inverse-kinematics reference. Solid curves show the coupled simulation with the selected recruitment.}
+
+\begin{center}\small\begin{tabular}{@{}lrrr@{}}\toprule
+ & Period error R/L & Knee waveform RMSE R/L & Isolated RG period / PF onset\\\midrule
+W2Lvar & $+37.9/+32.0$\% &30.7/26.1$^\circ$&2.48288 s / 10.064\%\\
+s3k &$+16.8/+17.5$\%&47.0/36.7$^\circ$&2.47154 s / 10.404\%\\
+syn6 &$+9.1/+21.5$\%&36.7/28.5$^\circ$&2.46847 s / 10.120\%\\\bottomrule
+\end{tabular}\end{center}
+On the ground, all three selected controllers produce bilateral loading intervals. Their knee waveforms and support durations miss the benchmark. Syn6's left foot, for example, stays above 50 N for 99\% of the held command. Calling its three intervals three normal swings would overstate the result. This search ranked period ahead of waveform shape. Its gains are the best on this finite search, with that objective.
+
+With the mechanics disconnected again, the selected recruitment settings retain the prior free RG period and PF onset in all three families. The three saved neural signals and time vector repeated exactly between fresh processes for each final setting. \local{check_final_rhythm.py}{Final isolated neural check.} \local{ground_report.py}{Knee waveform comparison.}
+

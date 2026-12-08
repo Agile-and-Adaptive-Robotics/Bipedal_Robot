@@ -1,0 +1,23 @@
+\newpage\pagehead{PARAMETER ESTIMATION}{Estimate parameters from motion and supported trials}
+\subh{1. Estimate muscle recruitment from measured motion}
+The inverse-kinematics solver maps reference angles and measured ground reactions into the converted model. It uses inverse dynamics to obtain $\tau_{\rm ID}$, evaluates passive force $f_0$, and forms a muscle moment-arm matrix $M$ and per-muscle unit active force. For each frame, $B=M\,\mathrm{diag}(f_{\rm unit})$ and $\tau_{\rm req}=\tau_{\rm ID}-M f_0$. The implemented bounded problem is
+\[
+ \hat a=\arg\min_{0\le a_j\le1}\|Ba-\tau_{\rm req}\|_2^2+\lambda^2\|a\|_2^2,\quad
+ \lambda=0.05\,\operatorname{median}_{\|B_j\|>10^{-9}}\|B_j\| .
+\]
+The script stacks $B$ over $\lambda I$ and calls bounded least squares. The exercise uses a quasi-static active-force estimate. \src{bsolve_ik.py}{Inverse dynamics and bounded activation solver.}
+
+\subh{2. Estimate conductances from the activation target}
+Set $v_j^*(t)=5a_j(t)$ mV. Factor the activation matrix into six nonnegative synergy traces per side, $S_k(t)$, and muscle weights. For each MN choose one bias $b_j\ge0$ and six excitatory weights $\bar g_{jk}\ge0$. Stack frames in this current-balance regression:
+\[
+ C_j\dot v_j^*+g_{Lj}v_j^*=b_j+\sum_{k=1}^6\bar g_{jk} S_k(t)(E_e-v_j^*) .
+\]
+The solver differences $v_j^*$ in time, augments the system with $\lambda I$ where $\lambda=10^{-5}\|X\|_F$ for design matrix $X$, solves bounded least squares, and forward-integrates the membrane. Variance accounted for (VAF) compares the residual variance with the centered target variance. Root-mean-square error (RMSE) is on the 0--1 activation scale. The saved 121 frames span 0.5--2.5 s. Right/left centered variance accounted for was 92.61/91.26\% for the synergy factorization, and 86.26/83.50\% after the dynamic MN fit. Activation RMSE was 0.1251/0.1332. One measured stride per side supported this fit. The result is an exploratory direct synergy-to-MN mapping. Identifying the recurrent RG/PF circuit that generates those waveforms requires a separate forward test. \src{fsa_backsolve.py}{Synapse solver.} \src{fsa_results/fsa_backsolve_report.md}{Fit record.}
+
+\subh{3. Fit the supported W2L model in simulation}
+The 24-candidate native W2L experiment adjusted two shared synaptic parameters across homologous routes: PF-to-MN recruitment scale in $[0.8,1.5]$ and toe-to-MN conductance in $[0,0.05]$ \us. It fixed a near-flat home pose and four crossed PF-to-ankle edges. A candidate first had to complete the run, meet bilateral swing and alternation criteria, keep both knee minima positive, and maintain root height above 0.90 m. For passing candidates the minimized cost was
+\[
+ J=F_{\rm up}+0.02F_{95}+0.002F_{\rm peak}
+      +0.05\max(0,(0.03-v_{\rm belt,rel})/0.03),
+\]
+with support and foot forces in body weights and speed in m/s. Of 24 evaluated candidates, trial 7 gave \textbf{1.30586} and \textbf{0.031840 \us}, $J=0.39148$. A fresh process reproduced every recorded numeric array. It yielded eight right and nine left unloaded swings, with median knee periods of 1.086 and 1.098 s. This optimizer targeted supported stepping, assistance, impact, and belt-relative progress. The intrinsic timing fits used the RG period and PF onset objectives defined earlier. \src{virtual_walker_20261031/w2l_ground_optimization.py}{Ground objective.} \src{virtual_walker_20261031/verify_rustuna_winner.py}{Repeat verifier.}

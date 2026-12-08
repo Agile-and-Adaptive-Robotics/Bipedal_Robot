@@ -1,0 +1,28 @@
+\newpage\pagehead{RHYTHM AND PATTERN FORMATION}{Build PF timing before choosing muscle strengths}
+One pair of RG populations can establish a common clock while many muscles require different onsets and durations. A designer can organize the PF layer by stride sub-phase, by joint, or by shared muscle recruitment. These choices determine which timing adjustments can be made independently.
+
+\begin{center}\small\begin{tabular}{@{}p{.21\linewidth}p{.72\linewidth}@{}}\toprule
+PF organization & Meaning for a motor command\\\midrule
+Sub-phase & Separate populations can shape loading response, midstance support, push-off, initial swing, and terminal-swing braking. The s3k groups E1, E2, F1, and F2 provide four extensor/flexor timing channels.\\
+Joint-specific & A hip or knee flexor/extensor PF pair can have its own conductance, capacitance, and sensory input. W2Lvar separates hip PF from a paired knee/ankle PF group. Its knee flexor channel also recruits ankle dorsiflexors. Native W2L uses identified joint pathways, including the right knee flexor worked below.\\
+Biarticular & A muscle spanning two joints can receive several PF inputs. A separate biarticular PF node is an option when its timing must vary independently. For example, semimembranosus can extend the hip and flex the knee. Its one muscle tension acts through two signed moment arms.\\
+Synergy & Syn6 has six PF populations per side. Each recruits a weighted combination of MNs. Several PF populations may contribute to one muscle.\\\bottomrule
+\end{tabular}\end{center}
+
+\subh{Three controls over onset and duration}
+For nearly constant input conductance $G$ and current during a burst, a passive PF voltage charges from $V_0$ toward $V_\infty$ with $\tau=C/G$. If $V_0<V_{\rm lo}<V_\infty$, solve for the time the PF begins to activate its output synapse:
+\[
+ V(t)=V_\infty+(V_0-V_\infty)e^{-t/\tau},\qquad
+ t_{\rm on}=\tau\log[(V_\infty-V_0)/(V_\infty-V_{\rm lo})].
+\]
+\textbf{Filtering.} Increasing $C$ lengthens the time to a given voltage. Moving the output threshold changes the crossing time on the same voltage trace. If the burst ends before that crossing, the output stays silent. \textbf{Sequencing.} A fast PF or interneuron can inhibit a slower PF early in a burst. Adaptation or the end of that inhibition releases the second channel. \textbf{Sensory gating.} Heel contact can recruit a loading channel and forefoot load can recruit a later channel if the corresponding routes are present. Those are design mechanisms whose timing can be tested individually.
+
+\subh{Read two actual rows of the PF-to-MN weight matrix}
+For MN $i$, $I_{{\rm PF},i}=\sum_{j\in{\rm PF}}\bar g_{ij} S_{ij}(V_j)(E_{ij}-V_i)$. The right syn6 matrix below gives $\bar g_{ij}$ in $\mu$S, with MNs in rows and PF populations in columns. It comes from the full compiled recipe before timing adjustment.
+\begin{center}\small\begin{tabular}{@{}lrrrrrr@{}}\toprule
+Right MN & S1 & S2 & S3 & S4 & S5 & S6\\\midrule
+Semimembranosus &2.0661&0&1.3413&0.3232&0.0114&0.8222\\
+Short head of biceps femoris &0.00011&0&2.1160&0.1052&0.0230&0.2397\\\bottomrule
+\end{tabular}\end{center}
+For the short head, S4 at half activation contributes $0.1052(0.5)(8-V_i)$ nA, or $0.3156$ nA at $V_i=2$ mV. With a common reversal for these excitatory connections, the matrix times the activation vector gives conductance. Multiplying each row's result by its driving voltage gives current. \src{build_network_syn6.py}{Syn6 builder.} \local{motor_transfer.py}{Read the compiled matrix.}
+

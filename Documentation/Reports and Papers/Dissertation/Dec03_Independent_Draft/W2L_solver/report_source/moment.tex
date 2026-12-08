@@ -1,0 +1,27 @@
+\newpage\pagehead{CIRCUIT FOUNDATIONS}{What Elmore delay measures}
+A transfer function gives several answers to a timing question. Its DC gain $H(0)$ predicts the final voltage per unit constant input. Its poles are the uncancelled roots of its denominator. A simple pole at $p$ contributes a term proportional to $e^{pt}$. A negative real part gives decay, a positive real part gives growth, and a nonzero imaginary part produces oscillation. Poles on the imaginary axis require separate analysis. The slowest observable pole governs late settling. The impulse response $h_{\rm imp}(t)$ describes how the output responds over time to a brief input of unit area.
+
+For a stable response with finite $\int_0^\infty |t h_{\rm imp}(t)|\,dt$ and $H(0)\ne0$, differentiate its Laplace transform under the integral. The impulse-response-weighted mean time is
+\[
+ H(s)=\int_0^\infty e^{-st}h_{\rm imp}(t)\,dt,\qquad
+ t_E=\frac{\int_0^\infty t h_{\rm imp}(t)\,dt}{\int_0^\infty h_{\rm imp}(t)\,dt}
+       =-\frac{H'(0)}{H(0)}=\frac{a_1}{a_0}.
+\]
+For this passive ladder $h_{\rm imp}(t)\ge0$, so the result is the temporal centroid of a positive response. In the unloaded limit $g_L\to0$, substitution gives
+\[
+ t_E=R_1(C_1+C_2)+R_2C_2.
+\]
+The first resistor carries charging current for both capacitors. The second carries charging current only for $C_2$. In an unloaded RC tree, the contribution of a capacitor $C_k$ to the delay at node $j$ is $C_k$ times the resistance shared by the source-to-$j$ and source-to-$k$ paths. A finite load changes both the DC gain and the delay. \href{https://doi.org/10.1063/1.1697872}{Elmore (1948).}
+
+\subh{Numerical check after the symbolic solution}
+Take $R_1=R_2=R_L=1\,\Omega$ and $C_1=C_2=1$ F. Then $H(s)=1/[(s+1)(s+3)]$, and $H(0)=1/3$, also obtained by opening the capacitors and applying the DC voltage divider. For a one-volt step,
+\[
+ \frac{H(s)}{s}=\frac{1}{3s}-\frac{1}{2(s+1)}+\frac{1}{6(s+3)},\qquad
+ v_2(t)=\tfrac13-\tfrac12 e^{-t}+\tfrac16e^{-3t}.
+\]
+The output starts at zero and ends at $1/3$ V. Its two poles are $-1$ and $-3$ s$^{-1}$. They yield a loaded delay of $1+1/3=4/3$ s. With the load removed the delay becomes 3 s. A 50\% step time would instead solve $v_2(t)=v_2(\infty)/2$.
+
+\subh{The passive membrane is functionally equivalent to a parallel RC circuit}
+Take voltage relative to $E_L$. A membrane capacitance in parallel with a leak resistance then obeys exactly the passive RC current balance. The capacitor stores charge. A leak conductance returns voltage to its reversal potential $E_L$. For one passive compartment, $C\dot V=g_L(E_L-V)+I$ gives an input resistance $1/g_L$ and time constant $C/g_L$. A small constant current $\Delta I$ produces $\Delta V(t)=(\Delta I/g_L)(1-e^{-t g_L/C})$ from equilibrium. Series axial resistances between passive compartments build the same ladder and attenuate spatially separated inputs.
+
+For the undriven grounded RC network, the stored energy $W=v^{\mathsf T}\mathsf Cv/2$ satisfies $\dot W=-v^{\mathsf T}\mathsf Gv<0$ away from equilibrium. With positive definite $\mathsf C$ and $\mathsf G$, the poles are real and negative because $\mathsf C^{-1/2}\mathsf G\mathsf C^{-1/2}$ is symmetric positive definite. A chemical synapse is directional, and the W2L PF has a voltage-dependent calcium conductance. These require their own stability calculation.

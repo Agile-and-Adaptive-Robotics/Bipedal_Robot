@@ -1,0 +1,29 @@
+\newpage\pagehead{NATIVE W2L}{Solve the motor output with its Renshaw return}
+In native W2L the right knee flexor MN excites the cell named \texttt{R Knee MN flx RE}. This Renshaw interneuron inhibits the same MN. It also has its own active calcium conductance, $1.9493$ $\mu$S. Denote its voltage by $V_4$. Keep these two connections and the PF-to-MN synapse. Hold other inputs constant. The body and sensory inputs are still disconnected.
+
+\begin{center}\begin{tikzpicture}[>=stealth,every node/.style={font=\small\sffamily},b/.style={draw=accent,fill=accent!5,rounded corners,inner sep=5pt}]
+\node[b](p) at (0,0){PF $V_2$};\node[b](m) at (3.8,0){MN $V_3$};\node[b](r) at (8,0){Renshaw $V_4$};
+\draw[->](p)--node[above]{$k_{32}>0$}(m);
+\draw[->](m.north east) to[bend left=18] node[above]{$k_{43}>0$}(r.north west);
+\draw[->](r.south west) to[bend left=18] node[below]{$k_{34}<0$}(m.south east);
+\end{tikzpicture}\end{center}
+Here $D_3=C_3s+G_3$ includes the open Renshaw conductance in $G_3$. $D_4(s)$ is the Renshaw admittance, obtained by the same two-gate elimination as $D_2$. Inject incremental current $\delta I_3$ into the MN if desired. The two current balances are
+\[
+ D_3\,\delta V_3=k_{32}\delta V_2+k_{34}\delta V_4+\delta I_3,\qquad
+ D_4\,\delta V_4=k_{43}\delta V_3 .
+\]
+Eliminate $\delta V_4$. With $\delta I_3=0$ the PF-to-MN voltage transfer follows; with $\delta V_2=0$ the same circuit yields its input impedance:
+\[
+ \boxed{H_{32}(s)=\frac{k_{32}D_4}{D_3D_4-k_{34}k_{43}}},\qquad
+ Z_{33}(s)=\frac{\delta V_3}{\delta I_3}=\frac{D_4}{D_3D_4-k_{34}k_{43}} .
+\]
+For the RG-to-MN transfer multiply $H_{32}$ by $k_{21}/D_2$. Equivalently, the MN sees admittance $D_3-k_{34}k_{43}/D_4(s)$. The Renshaw capacitance survives elimination inside $D_4(s)$. The inhibitory return has a negative product $k_{34}k_{43}$ at the stated voltages. Physically, an MN voltage rise recruits current through a route that opposes that rise.
+
+\subh{Substitute the right knee source values}
+The MN-to-Renshaw synapse has maximum conductance $0.5$ $\mu$S, onset/saturation $-100/-10$ mV, and reversal $-40$ mV. The return also has maximum $0.5$ $\mu$S, with limits $-60/-40$ mV and reversal $-70$ mV. Choose $V_2^*=-55$ and $V_4^*=-50$ mV so both return edges are active. The MN balance gives $V_3^*=-62.29084$ mV. A constant $-13.53601$ nA balances the Renshaw cell at this experimental operating point. In $\mu$S, $k_{32}=7.92729$, $k_{43}=0.055556$, and $k_{34}=-0.192729$. With $s$ in s$^{-1}$,
+\[
+ D_3=0.010s+2.008,\quad
+ D_4=0.010s+1.40441-\frac{0.87648}{1+0.00077239s}
+                         +\frac{0.48442}{1+0.248839s}.
+\]
+Opening the incremental return at the same DC loading gives $H_{32}(0)=3.94785$ mV/mV. Closing it gives \textbf{3.92717 mV/mV}. A 0.1 mV PF increase predicts a 0.393 mV steady MN increase to first order. The four poles of this PF-clamped motor subsystem are $-1385.79$, $-200.15$, $-45.60$, and $-8.41$ s$^{-1}$. The solver independently differentiates the nonlinear cell equations and checks the symbolic transfer at DC and three nonzero frequencies. \local{motor_transfer.py}{Renshaw transfer solver.} \local{results/motor_transfer.json}{Parameters and numerical checks.}

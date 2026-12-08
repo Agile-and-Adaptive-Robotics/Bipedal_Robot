@@ -1,0 +1,40 @@
+\newpage\pagehead{CIRCUIT FOUNDATIONS}{A two-node circuit, solved two ways}
+\phantomsection\label{reader:circuit}
+Consider an ideal voltage source $u$, two series resistors $R_1,R_2$, capacitors $C_1,C_2$ from the intervening nodes to ground, and a load $R_L$ across the output. The unknowns are the node voltages $v_1$ and $v_2$. The question is how much of a small change in $u$ reaches $v_2$, and how quickly. Assume positive components and initially uncharged capacitors. Define $g_i=1/R_i$ and $g_L=1/R_L$.
+
+\begin{center}
+\begin{tikzpicture}[>=stealth,x=1cm,y=1cm,every node/.style={font=\small}]
+\draw (0,0) node[left]{$u$} --(.45,0) --(.55,.10)--(.70,-.10)--(.85,.10)--(1,-.10)--(1.15,.10)--(1.25,0)--(2.05,0) node[above]{$v_1$} --(2.6,0)--(2.7,.10)--(2.85,-.10)--(3,.10)--(3.15,-.10)--(3.3,.10)--(3.4,0)--(4.25,0) node[above]{$v_2$}--(5.6,0);
+\node at (.85,.38){$R_1$};\node at (3,.38){$R_2$};
+\foreach \x/\c in {2.05/1,4.25/2}{\fill (\x,0) circle (1.5pt);\draw (\x,0)--(\x,-.37)++(-.22,0)--++(.44,0); \draw (\x,-.48)++(-.22,0)--++(.44,0); \draw (\x,-.48)--(\x,-1.05);\node at (\x+.51,-.42){$C_{\c}$};}
+\draw (5.6,0)--(5.6,-.2)--(5.69,-.28)--(5.51,-.40)--(5.69,-.52)--(5.51,-.64)--(5.6,-.72)--(5.6,-1.05)--(2.05,-1.05);
+\node[right] at (5.75,-.46){$R_L$};\draw (3.1,-1.05)--(3.1,-1.17)++(-.20,0)--++(.4,0);\draw (2.97,-1.23)--(3.23,-1.23);\draw (3.04,-1.29)--(3.16,-1.29);
+\end{tikzpicture}
+\end{center}
+{\small\textbf{Figure 2.} Both capacitors can store charge. The load draws current even after the voltages settle. Removing the load means setting $g_L=0$.}
+
+\subh{Time domain: write one current balance per node}
+Capacitor current is $C\dot v$. Current entering node 1 through $R_1$ is $g_1(u-v_1)$. Current leaving it through $R_2$ is $g_2(v_1-v_2)$. That same branch current enters node 2. Thus
+\[
+ C_1\dot v_1=g_1(u-v_1)-g_2(v_1-v_2),\qquad
+ C_2\dot v_2=g_2(v_1-v_2)-g_Lv_2 .
+\]
+The superscript $\mathsf T$ denotes transpose. The column $v=[v_1,v_2]^{\mathsf T}$ holds both voltages. With $e_2=[0,1]^{\mathsf T}$, the row $e_2^{\mathsf T}=[0,1]$ selects the output $y=e_2^{\mathsf T}v=v_2$. Collect the balances as $\mathsf C\dot v+\mathsf Gv=b u$, where
+\[
+ \mathsf C=\begin{bmatrix}C_1&0\\0&C_2\end{bmatrix},\quad
+ \mathsf G=\begin{bmatrix}g_1+g_2&-g_2\\-g_2&g_2+g_L\end{bmatrix},
+ \quad b=\begin{bmatrix}g_1\\0\end{bmatrix}.
+\]
+Each resistor between unknown nodes adds $+g$ to both diagonal entries of $\mathsf G$ and $-g$ to both cross entries. A grounded branch adds only to its diagonal.
+
+\subh{Laplace domain: eliminate the internal voltage}
+The Laplace transform is $X(s)=\int_0^\infty x(t)e^{-st}\,dt$. Here $s=\sigma+i\omega$ is the independent complex frequency in the Laplace ($s$) domain, in s$^{-1}$. Uppercase $U,V_1,V_2$ denote transformed signals. Zero initial charge gives $\mathcal L\{\dot v\}=sV(s)$ and capacitor impedance $1/(sC)$. Equivalently, transforming the two node equations replaces $\mathsf G$ with $\mathsf G+s\mathsf C$. The second row gives $V_1=(sC_2+g_2+g_L)V_2/g_2$. Insert this in the first row to obtain
+\[
+ H(s)=\frac{V_2}{U}=\frac{g_1g_2}{a_2s^2+a_1s+a_0},\qquad
+ \begin{aligned}
+ a_2&=C_1C_2,\\
+ a_1&=C_1(g_2+g_L)+C_2(g_1+g_2),\\
+ a_0&=g_1g_2+g_1g_L+g_2g_L .
+ \end{aligned}
+\]
+The same transfer follows from $e_2^{\mathsf T}(s\mathsf C+\mathsf G)^{-1}b$. With initial charge, add $\mathsf C v(0)$ to the right-hand side of the transformed equation.

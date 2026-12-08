@@ -1,0 +1,19 @@
+\newpage\pagehead{OBSERVATIONS WITH MECHANICS ATTACHED}{A neural burst, a knee peak, and an unloaded swing}
+The table below records historical controller baselines. The ground experiment on the following pages tests the newly fitted parameters. Return to the native W2L right flexor. The earlier step-response calculation clamped its RG. Here the entire supported model runs freely with sensory returns enabled. The source matches the archive by SHA-256. Plot the right RG, knee PF, and knee MN voltages on the same clock to ask whether each RG burst is followed by a PF and MN burst.
+\begin{center}\includegraphics[width=.94\linewidth]{native_trace.pdf}\end{center}
+{\small\textbf{Figure 6.} Excerpt from the 10 s native W2L ground baseline, with neural time scale 1. Dots mark rising midrange crossings. In the first displayed cycle the RG crosses at 2.33427 s and PF at 2.38600 s, a 51.73 ms lag. Thresholds are computed individually from the analysis window starting at 2 s.}
+
+Across seven complete RG intervals, median periods were 1.07098 s (RG), 1.07100 s (PF), and 1.07102 s (MN). The PF onset lag averaged 0.04832 cycle on the circular phase scale. The next question is whether the limb performs one unloaded swing for every motor burst. The mechanics record gives an independent answer.
+
+\begin{center}\small\begin{tabular}{@{}lrrrrl@{}}\toprule
+Original supported trial & Events R/L & $T_R$ (s)&$T_L$ (s)& Gait score& Counted event\\\midrule
+Native W2L, source baseline &9/16&1.061&0.368& --- & knee peaks\\
+W2Lvar, full/WALK &4/6&1.351&1.420&$-144.46$& evaluator cycles\\
+s3k, full/WALK &11/0&0.898&---&$-186.41$& evaluator cycles\\
+syn6, full/WALK &4/0&1.878&---&$-200.38$& evaluator cycles\\\bottomrule
+\end{tabular}\end{center}
+For native W2L, median knee-peak intervals use the archive's mechanical assessment starting at 1 s. Its stricter test requires foot clearance, unloading, and contralateral support; it counted only \textbf{one right and three left swings}. In the archive label full/WALK, full means the unpruned network and WALK selects the supported ground evaluation with the walking drive schedule. The three Gait2392 rows summarize the original 16 s trials using the gait evaluator's onset criteria and fallback. A dash means zero usable cycles on that side. The Gait2392 summaries omit historical model hashes. Their on-body results belong to the original saved parameters. \src{kine_ref.py}{Gait2392 scoring.} \src{virtual_walker_20261031/assess_trial.py}{Native swing criteria.}
+
+In another native W2L experiment with a near-flat starting pose and crossed ankle recruitment, the baseline and four contact-output ablations each produced eight right and nine left unloaded swings, with all transitions alternating. The ablations removed contact outputs to RG, PF, or MN, then all three together. Muscle afferents and support remained active. Those counts alone cannot distinguish the contributions of the removed contact paths.
+
+
