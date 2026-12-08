@@ -333,6 +333,7 @@ class W2LVarnet(BN.SpinalNetwork):
         self.idx[rg_e] = len(self.idx)
         n.add_neuron(nap, name=rg_f)
         self.idx[rg_f] = len(self.idx)
+        self.central_roles.update({rg_e: "rhythm", rg_f: "rhythm"})
         for name in (ine, inf):
             self._add(name, TAU["rg"], n)
 
@@ -395,6 +396,7 @@ class W2LVarnet(BN.SpinalNetwork):
             tau_m, _ = PF_SHAPE["E1" if hc.endswith("E") else "F1"]
             pf = f"PF_{hc}_{side}"
             self._add(pf, TAU["pf"] * tau_m, n)
+            self.central_roles[pf] = "pattern"
             n.add_connection(_syn(GAINS["w2l_rg_to_pf"], exc=True),
                              rg_of[hc], pf)
 
@@ -680,6 +682,7 @@ class W2LVarnet(BN.SpinalNetwork):
         # fixed-tau_h stepper for the RG persistent-Na h-gates (Deng
         # semantics — the parent patch, single source of truth)
         self.compiled.__class__ = SNS_NumpyFixedTau
+        self.compiled.central_roles = self.central_roles.copy()
         # alias-aware assert (idx carries runner-watch aliases; the true
         # neuron count was captured in __post_init__ before aliasing)
         assert self.compiled.V.shape[0] == self._n_true, \

@@ -433,6 +433,7 @@ class Syn6Network(SNSpinal.SpinalNetwork):
         self.idx[rg_e] = len(self.idx)
         n.add_neuron(nap, name=rg_f)
         self.idx[rg_f] = len(self.idx)
+        self.central_roles.update({rg_e: "rhythm", rg_f: "rhythm"})
         for name in (ine, inf):
             self._add(name, TAU["rg"], n)
         n.add_connection(_syn(G["rg_mutual_inh"], exc=True), rg_e, ine)
@@ -483,6 +484,7 @@ class Syn6Network(SNSpinal.SpinalNetwork):
         for k in range(N_SYN):
             pf = f"PF_S{k + 1}_{side}"
             self._add(pf, TAU["pf"] * float(tau_mult[k]), n)
+            self.central_roles[pf] = "pattern"
             cells.append(pf)
         self.pf_cells[side] = cells
         self.syn_families[side] = list(fam)

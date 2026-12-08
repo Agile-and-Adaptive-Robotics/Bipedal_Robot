@@ -36,7 +36,7 @@ class MeanFieldCentral(C.CentralForward):
         if not self.enabled:return self.inner.forward(x)
         c=self.inner.c;c.V[self.indices]=self.proxy_voltage();self.inner.forward(x)
         if self.poison_shadow:c.V[self.indices]=1e6
-        self.actual_input[:]=self.inner.i_app[self.indices];self.counts[:]=0
+        self.capture_input(x);self.counts[:]=0
         gs=self.inner.sums[self.indices,0];ge=self.inner.sums[self.indices,1]
         for _ in range(10):meanfield_step(self.lv,self.h,self.ref,self.adapt,self.decoded,self.counts,self.params,gs,ge,self.actual_input,self.config,.0002)
         c.V[self.indices]=self.proxy_voltage();self.total_counts+=self.counts;self.steps+=1
@@ -51,10 +51,11 @@ class MeanFieldCentral(C.CentralForward):
 def replay(inner,names,inputs,configuration=None,fixture=False,policy='meanfield'):
     controller=(MeanFieldCentral if policy=='meanfield' else C.CentralForward)(inner,names,configuration)
     selected=np.r_[controller.indices,[names.index('MN_'+m+'_r') for m in ('iliacus','bifemlh','rect_fem','vas_int','soleus','tib_ant')]]
-    a=dict(trace=np.empty((len(inputs),len(selected))),events=np.empty((len(inputs),16),dtype=np.int64),somas=np.empty((len(inputs),16,2)),h_mean=np.empty((len(inputs),16)),selected=selected,peak_adapt_nA=0.,h_range=[1.,0.])
+    shape = (len(inputs), len(controller.indices))
+    a=dict(trace=np.empty((len(inputs),len(selected))),events=np.empty(shape,dtype=np.int64),somas=np.empty((*shape,2)),h_mean=np.empty(shape),selected=selected,peak_adapt_nA=0.,h_range=[1.,0.])
     for k,u in enumerate(inputs):
         if fixture:
-            bias=1. if 50<=k<100 else 0.;inner.c.i_b[names.index('RG_F_l')]=bias;controller.params[1,3]=bias
+            bias=1. if 50<=k<100 else 0.;inner.c.i_b[names.index('RG_F_l')]=bias;controller.params[:,3]=inner.c.i_b[controller.indices]
         controller.forward(u);a['trace'][k]=inner.c.V[selected];a['events'][k]=controller.counts;a['somas'][k]=controller.lv[:,:2];a['h_mean'][k]=controller.h.mean(axis=1)
         a['peak_adapt_nA']=max(a['peak_adapt_nA'],float(controller.adapt.max()));a['h_range'][0]=min(a['h_range'][0],float(controller.h.min()));a['h_range'][1]=max(a['h_range'][1],float(controller.h.max()))
     return a,controller

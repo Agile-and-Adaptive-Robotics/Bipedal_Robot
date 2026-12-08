@@ -1,0 +1,360 @@
+\chapter{Tools for Constructing and Testing Neuromechanical Models}\label{ch:sns}
+\graphicspath{{../Figures/60-sns/}{figs/60-sns/}}
+
+This chapter presents the tools I built for constructing and testing neuromechanical models, and the specific tests that show each one working. The overall goal of this work is to place neural controllers on a high-fidelity musculoskeletal model and on a model of the AARL robot, in preparation for physical testing. The problem the tools address comes from the robot itself: its joint geometry and artificial muscle routes determine how a neural controller moves the body and what sensory feedback it receives. Testing that interaction needs mechanical models of the robot and a human musculoskeletal model for comparison, and it needs trials that can be repeated after one part of the model changes. In the software used for the first such experiment, slow simulations and hand tuning made it impractical to compare controller settings. The tools described here let a researcher build neural models graphically, couple them to mechanical models, and tune controller settings automatically, so that changing a sensory connection or an actuator attachment and repeating a trial shows the effect on muscle force and joint motion.
+
+\section{The Limits of Hand Tuning in AnimatLab}\label{sec:prior_walker}\label{sec:animatlab_results}\label{sec:sns_gaps}
+
+In the ME610 Neuromechanical Modeling course, Connor Morrow and I combined two published models that had not been combined before: the neural model of \citet{deng_neuromechanical_2019} and the bipedal mechanical model of \citet{li_bipedal_2017}. The Deng model is a two-layer central pattern generator (CPG) for rat hindlimb walking. The Li model is a sagittal-plane biped with opposing muscles at the hip, knee, and ankle and a passive toe. In the combined model, a shared rhythm generator (RG) set the timing for both legs, and a pattern-formation (PF) layer distributed that rhythm to the motor neurons on each side. We built the combined model in AnimatLab, a graphical program that links neurons, muscles, and sensory feedback \citep{cofer_animatlab_2010}, and we tuned neural currents, synaptic weights, and muscle parameters by hand. The legs made stepping-like movements with the feet off the ground. However, the model fell over when we lowered it onto its feet and released it (Figure~\ref{fig:animatlab_model_architecture}). Hunt and I reported this experiment at the NIH BRAIN Initiative Investigators Meeting \citep{bolenTorqueValuesArtificialKnee2021June15-17}.
+
+\begin{figure}[htbp]
+\centering
+\begin{minipage}[c]{0.46\textwidth}\centering
+\textbf{(A)}\\[2pt]
+\includegraphics[trim=0bp 0bp 176.275bp 0bp,clip,width=\linewidth,height=0.19\textheight,keepaspectratio]{OurWalker.png}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.46\textwidth}\centering
+\textbf{(B)}\\[2pt]
+\includegraphics[width=\linewidth,height=0.19\textheight,keepaspectratio]{LI_DENG_FALL_FRAME.png}
+\end{minipage}
+\caption[Original controller-transfer experiment]{\textbf{(A)} The legs of the Li--Deng model made stepping-like movements while the body was held above the ground. \textbf{(B)} The model fell over when its feet contacted the ground and it was released.}
+\label{fig:animatlab_model_architecture}
+\end{figure}
+
+We did not determine which part of the model caused the fall. Mistimed muscle activation, insufficient muscle force, or a small moment arm could each have contributed, and moving a muscle attachment can change both the moment arm and the muscle stretch that the neural model senses. Separating these effects requires changing one part of the model, repeating the trial, and recording the neural commands, muscle forces, joint motion, and sensory feedback together. The tools described in this chapter were built for that kind of controlled comparison.
+
+\section{Rebuilding the Mechanical Models in MuJoCo}\label{sec:preliminary_sim_methods}\label{sec:sns_existing_tools}\label{sec:sns_gait_comparison_main}
+
+In this chapter I detail the development of seven neuromechanical models: four are whole-leg models, two are single-joint models, and one is a single-segment model. Table~\ref{tab:sns_model_configurations} groups them by mechanical model and lists the controller or implementation built on each, its actuators, the test that uses it, and the tools and methods I developed for it. Apart from the AnimatLab model, the mechanical models had to be rebuilt or converted for MuJoCo, because the earlier software did not export them.
+
+The change of software had three goals: simulations that run faster, muscle and contact physics that are more current than AnimatLab's, and controller settings that a script can tune instead of hand tuning. I coupled two programs to reach them. MuJoCo is a physics engine that calculates joint motion and contact forces \citep{todorov_mujoco_2012}. SNS-Toolbox is a Python simulator for the neurons and synapses of a synthetic nervous system (SNS) \citep{nourse_sns_2023}. The SNS controller sends motor commands to the mechanical model. The resulting muscle forces move the joints, and changes in muscle length, force, and foot contact return to the controller as sensory signals. A researcher can change a pathway and repeat the trial with the same body, neural drive, and mechanical restraints.
+
+A virtual harness applies simulated spring and damper forces to the pelvis. It can hold the feet off the ground or steady the body while the feet bear part of its weight. Measuring the forces at the pelvis and at each foot shows how the harness and legs share the load.
+
+I developed the Walker Two-Layer (W2L) controller from the Li--Deng walker to test how contact feedback contributes to alternation. Each leg has its own RG, connections between the two set their relative timing, and heel and toe contact signals return to the neural circuit (Appendix~\ref{sec:app_w2l_perturbations}).
+
+The Gait2392 human model, included with OpenSim (software for simulating muscles and skeletons) \citep{delp_opensim_2007}, served as the reference. It has 23 degrees of freedom and 92 musculotendon actuators (Chapter~\ref{ch:background}). I created a robot counterpart by relocating muscle paths for braided pneumatic actuators (BPAs), artificial muscles that shorten under pressure. Figure~\ref{fig:simulation_workflow} shows how the OpenSim model and the SOLIDWORKS assembly, a computer-aided design model of the robot, are prepared for controller tests.
+
+The SOLIDWORKS assembly provides the geometry of the AARL robot's joints, linkages, and inertias. To let a controller built in Simulink, MATLAB's block-diagram simulator, run a MuJoCo model, I adapted the MuJoCo--Simulink blockset published by MathWorks \citep{mathworks_mujoco_blockset}; Section~\ref{sec:sns_bridge_methods} describes its block and the adaptation.
+
+The new software made some steps easier and others harder. Trials run faster, and a script can change the model or the controller between trials. MuJoCo has no editor for neural circuits, however, and the mechanical models had to be rebuilt or converted, as the next two subsections describe.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{simulation_workflow_authoritative.pdf}
+\caption[OpenSim and CAD routes to a coupled model]{The upper route starts from muscle paths in the OpenSim human model or its rerouted robot counterpart. The lower route starts from the AARL robot assembly in SOLIDWORKS. The center column shows the repairs, import tools, and interfaces I contributed to couple each body to a neural controller in MuJoCo.}
+\label{fig:simulation_workflow}
+\end{figure}
+
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\caption[Models used to test the tools]{Mechanical models used in this chapter, grouped by body. Each row gives the controller or implementation built on the model, its actuators, the test that uses it, and the tools and methods I developed for that work.}
+\label{tab:sns_model_configurations}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.14\textwidth}>{\raggedright\arraybackslash}p{0.15\textwidth}>{\raggedright\arraybackslash}p{0.12\textwidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{0.27\textwidth}@{}}
+\toprule
+Mechanical model & Controller or implementation & Actuators & Test & Tools and methods I developed \\
+\midrule
+Li--Deng walker & AnimatLab model & Hill-type muscles & Stepping with the feet off the ground, then the fall on release & None; it motivates the tools \\
+ & W2L and W2L108 controllers & MuJoCo muscles & Heel-strike timing with sensory pathways removed; stepping on a treadmill & Contact-driven W2L controller; virtual harness; pathway-removal trials; conductance calculation; parameter search \\
+\midrule
+Gait2392 human model & W2Lvar & Biological muscles & Stepping with the feet off the ground, with sensory return disabled and enabled & Conversion to MuJoCo; frame alignment with OpenSim; four-stage parameter search \\
+ & s3k & Biological muscles & Stepping with a virtual pelvic harness, including with reduced supplementary drive & Conductance calculation by the functional subnetwork approach; staged parameter search \\
+ & syn6 & Biological muscles & Timing of the pattern-formation channels with the feet off the ground & Fit of six recruitment patterns per leg; timing test \\
+ & BiW2Lvar+ & Biological muscles & Bilateral coordination with the feet off the ground & Sparse neural update; trial recorder \\
+\midrule
+Gait2392 robot counterpart & MuJoCo model driven by pressure & BPAs & Alternating foot loading and clearance with a virtual harness & Relocated muscle routes; BPA force model in MuJoCo \\
+\midrule
+AARL robot (CAD) & MuJoCo and Simscape Multibody models & Ideal tensile actuators & One foot loaded while the other clears the ground & CAD import; alignment to the pelvis datum; moment arms from the actuator attachments \\
+\midrule
+Single-joint knee & SNS-Simscape model & Two biological muscles & Extensor Ia stimulation recruits the extensor and extends the knee & SNS-Simscape block library; \texttt{SNSGui} editor \\
+Single-joint arm & SNS-Simscape model & Two \qty{20}{\milli\meter} BPAs & Feedback reduces elbow sag under a filling cup & SNS-Simscape block library; \texttt{SNSGui} editor; BPA force block \\
+\midrule
+Inverted pendulum & Balance test (Appendix~\ref{sec:app_postural_pendulums}) & Two opposing ankle actuators & Recovery after a push, with sensory delay and noise & Parameter search \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Converting the Human Model and Comparing Muscle Force}
+
+The human model was rebuilt in MuJoCo with MyoConverter, a program that converts OpenSim joint geometry and muscle paths into MJCF, the XML format MuJoCo uses to describe a mechanical model \citep{caggiano_myosuite_2022,wang_myosim_2022}. Because the two programs implement different Hill-type muscle models, MyoConverter also samples each muscle's force from the OpenSim model across joint poses and fits MuJoCo's force curves to those samples (Appendix~\ref{sec:app_conversion_repairs}). The conversion reversed two hip actions and assigned eight muscles a maximum active force of only \qty{1}{\newton}. I corrected the hip axes and restored the force scales from OpenSim.
+
+At the knee, I replaced a misplaced rectus femoris path point with one from the vastus medialis so the muscle followed the patella during extension. The path sets the moment arm, which determines the torque a given muscle force produces. Figure~\ref{fig:gait2392_human_models} shows the Gait2392 human model in OpenSim and in MuJoCo.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.95\linewidth,height=0.43\textheight,keepaspectratio]{gait2392_human_models.pdf}
+\caption[Human muscle paths in OpenSim and MuJoCo]{\textbf{(A)} Gait2392 human model in the OpenSim Viewer at the initial pose. \textbf{(B)} Native MuJoCo rendering of the converted human model at its saved default pose. These views orient the reader to the models; they do not display the repaired patellar path in detail.}
+\label{fig:gait2392_human_models}
+\end{figure}
+
+OpenSim and MuJoCo implement different Hill-type muscle models. Gait2392 uses the Thelen model in OpenSim \citep{thelen_adjustment_2003}, whereas MuJoCo's native muscle has its own force--length and force--velocity curves. To measure how much those active-force equations alone change a muscle's force, both were evaluated with a rigid tendon on the same converted Gait2392 muscle paths: MuJoCo's native equations, and the Thelen active-force equation applied to the same muscle lengths and velocities. A script replayed the joint positions and speeds of a recorded reference walk (126 time points, \qtyrange{0.492}{2.492}{\second}) and gave both the same muscle activations. Those activations came from OpenSim's static optimization, which finds the smallest muscle activations that produce the joint torques of the recorded motion \citep{opensim_static_optimization_docs}. The reference is the active muscle force OpenSim computed for those inputs. Hip rotations were converted between the two programs' coordinate conventions before the forces were compared (Appendix~\ref{sec:muscle-models-compare}).
+
+With MuJoCo's native equations, the active force differed from OpenSim's by 9 to 58 percent of each muscle's mean force in the walk (root-mean-square error; Table~\ref{tab:force-r2}). The largest absolute error was \qty{154.7}{\newton} in soleus, and the largest relative error was in rectus femoris. Applying the OpenSim active-force equations to the same converted muscle paths lowered every error to between 0.2 and 10 percent: from \qty{27.8}{\newton} to \qty{3.6}{\newton} in rectus femoris and from \qty{39.4}{\newton} to \qty{1.9}{\newton} in the short head of biceps femoris, the two muscles with the largest gains in $R^2$. No parameter was fitted to the walking forces. The comparison lets a researcher tell an error in muscle geometry or force calculation from a change in neural recruitment (Appendix~\ref{sec:muscle-models-compare}).
+
+Matching joint motion and matching stance time posed separate tuning problems. A feedback search matched joint excursions more closely while increasing the error in ankle posture. Fitting the unshifted joint angles and each leg's stance time separately brought both stance fractions within three percentage points of the human recording over the \qtyrange{2}{16}{\second} interval, which included reduced walking drive and a return toward standing. During constant drive, the right and left feet were loaded for \qty{77.5}{\percent} and \qty{75.4}{\percent} of the interval. That fit increased mean joint-angle error, and the timing agreement did not persist in a longer trial. Appendix~\ref{sec:app_ik_overlay} compares model joint angles and stance timing with a human walking recording.
+
+\subsection{Relocating the Actuators on the Robot Counterpart}
+
+I developed an OpenSim model of the robot, \path{gait2392_robotbody.osim}, by moving the Gait2392 muscle attachments and intermediate path points to give the BPAs sufficient travel and clearance (Chapter~\ref{ch:torque}) \citep{bolen_bipedal_2019,morrow_optimization_2020}. The model has 27 muscle-actuator paths on the right side, and some paths represent more than one muscle. Because the paths moved, each muscle acts at a different length and moment arm at a given joint angle than it does in the human model. I mirrored the right-side paths onto the left and converted the bilateral OpenSim model to MuJoCo with MyoConverter, a program that translates OpenSim models into MuJoCo; the same conversion carried the human model into MuJoCo (Figure~\ref{fig:gait2392_robot_models}). The conversion translates the joints and muscle paths without changing them. The prescribed-motion comparison behind Table~\ref{tab:force-r2} checked that translation on the human model: with OpenSim's active-force equation, the converted paths reproduced OpenSim's muscle forces.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.95\linewidth,height=0.68\textheight,keepaspectratio]{gait2392_robot_models.pdf}
+\caption[Muscle routes of the Gait2392 robot counterpart]{\textbf{(A)} OpenSim model with the modified right-side muscle-actuator paths and the original human paths on the left for comparison. \textbf{(B)} MuJoCo model after the modified paths were mirrored onto the left side.}
+\label{fig:gait2392_robot_models}
+\end{figure}
+
+In the MuJoCo model of the Gait2392 robot counterpart, motor neurons command BPA pressure for 27 routes per leg. Each route represents the pull of the muscle or muscles it replaces. I calculated force from pressure, BPA resting length, and contraction. The number of BPAs in parallel and the transmission determine tendon force and travel. Tables~\ref{tab:survey_dofs_sizes} and~\ref{tab:capability_by_site} give the actuator designs and the fraction of the evaluated joint range over which they meet the human torque target. Appendix~\ref{sec:app_robotbody_pressure} gives the force models and actuator configurations.
+
+I implemented the Chapter~\ref{ch:muscles} BPA actuator force model in MuJoCo and in SNS-Simscape, a Simulink block library for neural models (Section~\ref{sec:sns_new_tools}). In the single-joint arm example below, a neural command raises actuator pressure to resist the weight of a filling cup. In a separate single-joint MuJoCo experiment, I varied the time for pressure to reach the command and the force during shortening and lengthening. The valve timing and the size of the force change were experimental assumptions (Appendix~\ref{sec:app_signal_contracts}).
+
+\section{Building the Mechanical Model from Robot CAD}\label{sec:sns_cad_methods}
+
+I imported the robot's CAD geometry into simulation to test a neural controller on the designed joints and actuator attachments before physical hardware trials. The SOLIDWORKS assembly of the AARL robot has proportions similar to Gait2392, with its own four-bar knees and actuator attachments (Sections~\ref{sec:bg_knee} and~\ref{sec:robot_model}). I imported that assembly into MuJoCo and Simscape Multibody. In MuJoCo, STL mesh files describe each part's surface, and MuJoCo's XML model format (MJCF) specifies their masses, inertias, joints, and actuator attachments. In Simscape Multibody, Simulink blocks represent the bodies and joints.
+
+The actuator attachments set the moment arm, and therefore the torque that a given actuator force produces (Equation~\ref{eq:momentarm_def}). The orientation of the model's reference frame matters for three reasons. Joint angles must use the same axes as the OpenSim reference model before the model's motion can be compared with the benchmark joint angles. Gravity must act along the same body axis as in that model. Left and right must be defined the same way so that the mirrored paths line up with it. The imported CAD assembly kept the orientation of its SOLIDWORKS drawing, which did not match. I therefore aligned the assembly to the pelvis datum with $x$ anterior, $y$ superior, and $z$ to the robot's right, and represented the knee closures as constraints in MuJoCo. As the knee flexes, each attachment moves with its rigid body, changing the line of action and moment arm. The controller must recruit the actuator through that changing geometry.
+
+The imported Simscape Multibody model can connect to neural and actuator blocks in Simulink. Alternatively, MuJoCo runs the physics simulation while Simulink runs the controller, through the interface described in Section~\ref{sec:sns_bridge_methods} \citep{mathworks_mujoco_blockset}.
+
+\section{SNS-Simscape Block Programming for Neural Controllers}\label{sec:sns_new_tools}\label{sec:w2l_matlab_attempt}
+
+SNS-Simscape is a Simulink block library that I developed so a researcher can build a neural model by connecting blocks in a block diagram, as in AnimatLab, and can also generate and test those blocks from scripts. I modeled its neuron and synapse blocks mathematically on SNS-Toolbox and drew them graphically like AnimatLab, and the same W2L pathways built in both programs produced matching rhythms under the same inputs (Appendix~\ref{sec:sns_ports}). I built it for block programming, because SNS-Toolbox has no graphical editor: a researcher specifies a network in code, and its network viewer becomes hard to read as the network grows.
+
+The need is clear in W2Lvar, which adapts W2L to the Gait2392 human model. One pair of PF channels coordinates hip muscles on each side and another coordinates the knee and ankle muscles, and the channels drive motor neurons (MNs), which recruit the muscles. With 888 neurons and 7,868 connected neuron pairs, even a change to one knee extensor requires locating its motor pool, tracing the inputs, and identifying each connection's sign and strength. Table~\ref{tab:sns_capability} lists the tools, what each takes in and produces, where each runs, and the test that checked it.
+
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\caption[Tools developed or adapted for controller experiments]{Tools I developed or adapted: what each takes in and produces, where it runs, and the test that checked it. Appendix~\ref{sec:app_execution_provenance} gives the repository location of each script.}
+\label{tab:sns_capability}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.21\textwidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{0.26\textwidth}@{}}
+\toprule
+Tool and where it runs & What the researcher does with it & How it was checked \\
+\midrule
+Model preparation scripts (Python) & Take an OpenSim model or a SOLIDWORKS assembly and produce a mechanical model in MuJoCo or Simscape Multibody: convert joints and muscle paths, mirror the robot's routes, align the reference frame, and calculate moment arms as attachments move. & The converted human model reproduced OpenSim's muscle forces under a prescribed walking motion (Table~\ref{tab:force-r2}; Appendix~\ref{sec:app_conversion_repairs}). \\
+\addlinespace
+\texttt{SNSGui} editor (MATLAB application) with the SNS-Simscape block library (Simulink) & Draw neurons and their connections, set each synapse's strength and reversal potential, and build the neural model as Simulink blocks. The library also supplies sensory, muscle, and actuator-force blocks. & The knee and arm models built with them produced the expected reflex responses (Section~\ref{sec:sns_simulink_demos}). \\
+\addlinespace
+MuJoCo--Simulink interface (adapted MathWorks blockset) & Connect a Simulink controller to a MuJoCo model. Actuator commands pass from the Simulink controller into the MuJoCo model, and joint and muscle measurements return from MuJoCo to the Simulink sensory blocks. & A constant command gave the same five knee and muscle measurements through the interface as in a direct Python run of the same MuJoCo model over 80 steps (Appendix~\ref{sec:app_signal_contracts}). \\
+\addlinespace
+Conductance calculation by the functional subnetwork approach (FSA; Python) & Take a connectome and a target response, such as the voltage a motor neuron should reach under a specified input, and calculate the synaptic conductances that produce it. & Each of three controllers met its steady-voltage targets for isolated sensory pathways (Appendix~\ref{sec:app_fsa_design}). \\
+\addlinespace
+Controller fitting and parameter search (Python; the Optuna and Rustuna search libraries) & Take a target for rhythm timing, muscle recruitment, or foot loading and the parameters allowed to vary, and return fitted controller settings with every trial's score saved. & Selected settings were rerun in a fresh process before an intervention (Section~\ref{sec:sns_repeatability_main}). \\
+\addlinespace
+Sparse neural update (Python) & Speed up the neural calculations of the MuJoCo and SNS-Toolbox implementation by storing only connected neuron pairs and reusing working arrays. & Produced the same trajectories as the reference calculation; a complete trial ran $6.82\times$ faster and its neural updates $18.31\times$ faster (Table~\ref{tab:sns_runtime}). \\
+\addlinespace
+Compliant-tendon muscle model (Python) & Calculate muscle force from activation, musculotendon length and velocity, and tendon stretch, in place of MuJoCo's native muscle equation. & Three sinusoidal length-change tests against OpenSim (Section~\ref{sec:sns_compliant_tendon}). \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Designing Neural Circuits in the SNS-Simscape Graphical Interface}
+
+SNS-Simscape represents neurons, synapses, sensory signals, activation, and actuator force as Simulink blocks (Figure~\ref{fig:simulink_sns_implementation}). I modeled the blocks mathematically on SNS-Toolbox and drew them graphically like AnimatLab. The library supports both nonspiking and spiking neurons, as does SNS-Toolbox. Both neuron models integrate input current, and a membrane leak draws voltage toward rest. In the nonspiking model, synaptic conductance varies continuously with the presynaptic voltage over its operating range. In the spiking model, reaching threshold triggers a spike and resets the voltage. Appendix~\ref{app:neuron_equations} gives the membrane, synapse, and spike equations (Equations~\ref{eq:app_membrane} to~\ref{eq:app_spk_syn}). Sensory blocks turn mechanical measurements into neural input: they represent group Ia fibers that respond to muscle stretch and group Ib fibers that signal muscle force. Appendix~\ref{sec:app_signal_contracts} gives the input and scaling of each sensory block.
+
+\texttt{SNSGui} is the graphical editor of SNS-Simscape. It is a separate MATLAB application rather than a Simulink window. The researcher draws neurons on a canvas, connects them, inspects each synapse's strength and reversal potential, and saves the neural model as a file. Choosing \emph{Build} turns the saved neural model into connected Simulink blocks, and in Simulink the researcher connects those blocks to the model's actuators and sensory inputs. I used the Sensory Afferent Database (SADb, Chapter~\ref{ch:database}) to choose the sign and destination of the sensory connections, from the recorded stimulus, response, and experimental conditions. I built two single-joint models, a knee and an arm, to show that the editor, the block library, and the muscle and actuator blocks work together; the next subsection describes them.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=14cm]{sns_library.pdf}
+\caption[Editable SNS-Simscape blocks]{The twelve SNS-Simscape library elements for constructing neural pathways, encoding sensory measurements, and calculating activation and actuator force. The Thelen-style biological-muscle block represents muscle force with a Hill-type model and a rigid tendon.}
+\label{fig:simulink_sns_implementation}
+\end{figure}
+
+\subsection{Sensory Feedback at a Single Joint}\label{sec:sns_simulink_demos}
+
+Two single-joint models show that SNS-Simscape works as a whole: a knee with two biological muscles and an arm with two pneumatic actuators. In each, a neural model drawn in \texttt{SNSGui} controls the actuators at one joint and receives sensory feedback from them. Each model below states what it contains, what was tested, and what happened.
+
+\subsubsection{Knee Model: Exciting the Extensor Ia Pathway}\label{sec:sns_knee_demo}
+
+The knee model pairs two Gait2392 muscles, the vastus medialis as extensor and the short head of biceps femoris as flexor. Its neural model has six neurons: for each muscle, a Ia sensory neuron that responds to muscle stretch and an Ib sensory neuron that responds to muscle force, and one motor neuron. Each Ia neuron excites the motor neuron of its own muscle and inhibits the motor neuron of the antagonist. Each Ib neuron inhibits the motor neuron of its own muscle (Appendix~\ref{sec:app_signal_contracts}).
+
+The test asks whether exciting the extensor Ia pathway recruits the extensor and inhibits the flexor. In humans, a patellar tendon tap recruits the quadriceps and extends the knee, and femoral nerve stimulation can suppress hamstring activity \citep{ghosh_spinal_2014,hamm_reciprocal_2010}. To supply the stretch signal, I applied a brief current pulse to the extensor Ia neuron and compared the response with an otherwise identical trial without the pulse. Because the current enters at the sensory neuron, the test shows the direction of the motor response downstream of sensory encoding. Appendix~\ref{sec:app_knee_transient} reports a separate test that stretched the muscles mechanically.
+
+Both muscles were active before the pulse because both motor neurons received constant drive, as in the textbook stretch-reflex diagram and in Cofer's arm model \citep{purves_neuroscience_2004,cofer_animatlab_2010}. Each muscle held \qty{12}{\percent} activation, and a constant external flexion moment of \qty{3.28}{\newton\meter} balanced their net extension moment, so the knee started at rest. With the flexor active, a fall in its drive can lower its force, so the pulse can act through both muscles.
+
+The pulse increased force in the vastus medialis, at first reduced force in the short head of biceps femoris, and extended the knee by \ang{0.94} relative to the unstimulated trial (Figure~\ref{fig:sns_reflex_current}). Disconnecting the sensory pathways abolished the response.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=14cm]{sns_knee_reflex_authoritative.pdf}
+\caption[Biological knee response to extensor Ia stimulation]{\textbf{(A)} Knee reflex circuit. \textbf{(B)} A \qty{30}{\milli\second} pulse stimulates the extensor Ia neuron. Changes in \textbf{(C)} motor-neuron voltage, \textbf{(D)} activation, \textbf{(E)} muscle force, and \textbf{(F)} knee angle are relative to the unstimulated trial. Time zero marks pulse onset in both views.}
+\label{fig:sns_reflex_current}\label{fig:simulink_reflex_topology}
+\end{figure}
+
+\subsubsection{Arm Model: Reducing Elbow Sag Under a Load}\label{sec:sns_arm_demo}
+
+The arm model holds a cup at the elbow. Two \qty{20}{\milli\meter} BPAs represent the biceps and triceps. It is the textbook example of the stretch reflex: liquid added to a glass lengthens the muscle that holds it, and the reflex acts as a negative feedback loop that returns the muscle toward the length set by descending commands \citep{purves_neuroscience_2004}.
+
+The test asks whether sensory feedback reduces the sag of the forearm as the cup fills. In the model, the mass in the cup increases throughout the trial, and the descending forearm stretches the biceps actuator. The neural model receives elbow displacement, angular velocity, and actuator force (Appendix~\ref{sec:app_signal_contracts}). Because the load grows slowly, the response depends on the combined feedback of displacement, velocity, and force rather than on stretch velocity alone. I compared elbow motion with the sensory pathways enabled and disabled.
+
+With feedback, the biceps Ia pathway excited the biceps motor neuron and inhibited the triceps motor neuron, so the biceps pressure command rose and the triceps command fell. With \qty{0.625}{\kilogram} in the cup, the arm had descended \ang{2.00} with feedback and \ang{7.85} with the same pathways disabled (Figure~\ref{fig:sns_beverage_current}).
+
+Together, the two models show how the same graphical tools can excite one muscle and inhibit its antagonist at the knee, or adjust pressure in opposing artificial muscles to resist a load at the elbow. Appendix~\ref{sec:spiking_results} compares the arm response with a spiking neural model.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=14cm]{sns_cup_reflex_authoritative.pdf}
+\caption[Pneumatic arm response to an increasing load]{\textbf{(A)} Sensory connections to the biceps and triceps motor neurons. \textbf{(B)} Two \qty{20}{\milli\meter} BPAs act about the elbow. \textbf{(C)} The mass added to the cup increases throughout the trial. \textbf{(D)} Elbow elevation with the feedback pathways enabled or disabled. \textbf{(E)} Normalized pressure commands to the two actuators with feedback enabled.}
+\label{fig:sns_beverage_current}
+\end{figure}
+
+\subsection{Connecting a Neural Model in Simulink to a MuJoCo Model}\label{sec:sns_bridge_methods}\label{sec:crossengine_results}
+
+Moving an actuator attachment changes its moment arm and the length sensed by the neural model. The controller and the mechanical model can be edited separately, so a trial can be repeated at the same neural drive and applied load after one of them changes. Figure~\ref{fig:sns_design_fit_workflow}\textbf{(A)} shows the intended sequence for repeating a controller test after a change to the CAD model.
+
+The MathWorks MuJoCo--Simulink blockset \citep{mathworks_mujoco_blockset} connects a controller in Simulink to a MuJoCo model through one block, named MuJoCo Plant in its library. The block loads a MuJoCo model from its model file, sets the actuator commands at each step, advances the model, and returns sensor readings to Simulink. I adapted the blockset so that a trial starts from the model's saved pose and so that joint and muscle measurements return to the SNS-Simscape sensory blocks. To check it, I compared two runs of the same MuJoCo model under a constant command to one muscle, one through the interface and one run directly from Python: the five returned measurements agreed over 80 steps. Appendix~\ref{sec:app_signal_contracts} gives the reset, readback, and timing details and describes the compared runs.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{controller_retest_and_optimization.pdf}
+\caption[Controller retesting and staged parameter optimization]{\textbf{(A)} Two left-leg pathways in the W2L Simulink circuit provide an example of what the graphical editor exposes. The CAD sequence at right proposes how to repeat a controller test with revised geometry; the reported verification tested the interface. \textbf{(B)} For each neural function or physical task, I specify the target, run bounded trials, and retest the selected settings.}
+\label{fig:sns_design_fit_workflow}
+\end{figure}
+
+\section{Optimizing Controller Parameters in Stages}\label{sec:sns_curriculum_main}\label{sec:sns_literature_methods}
+
+I optimized the stepping controllers in stages: first the rhythm period and its response to sensory input, then muscle recruitment at the intended phase, and last the response when the feet take load. For each target I searched the connection strengths and drive levels that influence it and retested the selected settings before moving to the next. Testing one function at a time helps locate where stepping breaks down and which parameters to adjust.
+
+\subsection{Methods for Choosing, Scoring, and Replaying Trials}\label{sec:sns_repeatability_main}\label{sec:sns_w2l_methods}
+
+With the neural model and body accessible from a script, a parameter search can run trials without hand tuning between them (Figure~\ref{fig:sns_design_fit_workflow}\textbf{(B)}). I organized the searches by function, from producing a rhythm to recruiting the muscles that transfer weight. In each stage, I name the function to be fitted and its target, run trials with the parameters that influence that target varied within their bounds, and rerun the selected settings from the same initial state.
+
+A connectome of hundreds of neurons specifies which cells connect, but leaves the strength of each connection to be determined. I implemented the functional subnetwork approach (FSA) of \citet{szczecinski_functional_2017} to give selected groups of connections a specified response. For example, a designer specifies how much a stretch signal should raise the voltage of its receiving motor neuron. The script calculates how much current the neuron needs at that voltage and sizes the synaptic conductances that supply it. When several connections participate in the same pathway, the calculation accounts for their combined current at the receiving neuron. The output is a set of connection strengths for the existing neural model. A separate fit uses joint motion and ground forces to estimate how much each muscle should be recruited and fits the connections from the pattern-formation channels to their motor neurons. The scripts \path{graded_profile.py}, \path{bsolve_ik.py}, and \path{fsa_backsolve.py} perform these calculations. These steps give the coupled simulations a starting set of parameters. Appendix~\ref{sec:app_fsa_design} works through both calculations and explains how prescribed firing rates are used to design spiking pathways.
+
+For a PF channel, the target specifies when it should drive its motor neurons, for how long, and how much its activity should overlap that of neighboring channels. The test measures the signal transmitted across its synapse. Voltage can vary below the synapse's operating range without changing motor recruitment. Appendix~\ref{app:neuron_equations} describes the nonspiking and spiking formulations.
+
+I adapted the four-stage neural training method of \citet{hunt_development_2017} to the human model. The first stage sets the intrinsic period to approximately twice the target locomotor period. The second synchronizes it with sensory input. The third fits feedforward motor recruitment to muscle activations estimated from reference motion, and the fourth refines recruitment with sensory feedback.
+
+The Gait2392 stepping search uses Optuna, an open-source library for automated parameter search \citep{akiba_optuna_2019}. The rhythm and sensory-timing searches use Rustuna, its Rust implementation \citep{optuna_rustuna_2026}. Both favor parameter settings typical of the best-scoring trials through a tree-structured Parzen estimator \citep{bergstra_algorithms_2011}. A separate bounded least-squares fit adjusts synapses from PF channels to MNs to reproduce the reference muscle recruitment. The reference controller (s3k) has four such channels per leg, and the synergy-based controller (syn6) has six. Symmetric fits share corresponding weights across sides. The script records each part of the score and why the trial ended, then replays selected settings in a fresh process before an intervention.
+
+The four neural training targets determine which neural-model parameters to adjust. The five physical tests in Table~\ref{tab:sns_curriculum} determine what the controller can do as the demands on the body change. The first two hold the feet off the ground, first with sensory return disabled (\emph{deafferented}) and then with it enabled (\emph{afferented}). Subsequent tests place the feet on the ground so the legs must stabilize the body and transfer load as the virtual harness steadies the pelvis.
+
+\begin{table}[htbp]
+\centering\small
+\caption[Physical tasks for evaluating a controller]{The five mechanical conditions used to evaluate controllers. Each experiment identifies the conditions it tested.}
+\label{tab:sns_curriculum}
+\begin{tabularx}{\textwidth}{@{}c>{\raggedright\arraybackslash}p{0.29\textwidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Stage & Physical condition & Principal observations \\
+\midrule
+1 & Feet off the ground, feedback disabled & Observe whether the driven neural model moves the legs rhythmically. \\
+2 & Feet off the ground, feedback enabled & Measure rhythm and bilateral timing as movement generates sensory input. \\
+3 & Standing & Measure posture and recovery after a mechanical disturbance. \\
+4 & Stepping with a pelvic harness & Measure alternating load, swing-foot clearance, knee angles, and harness forces. \\
+5 & Ground contact with less upward lift & Measure step timing and motion as the feet bear more weight. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+A fixed-base inverted pendulum isolated the balance problem. After a push, two opposing ankle actuators had to restore upright posture despite sensory delay and noise. The tuned controller recovered in all 18 held-out tests. Its slowest recovery took \qty{2.37}{\second} against a \qty{3}{\second} criterion. This test isolates sensory delay from foot placement and weight transfer (Appendix~\ref{sec:app_postural_pendulums}).
+
+A knee can flex while the opposite foot carries little weight, and a fitted motor pattern can conceal a mistimed input. The trials therefore record foot loading alongside joint motion, and PF transmission alongside motor recruitment.
+
+Each trial must finish with finite states and joints within their prescribed bounds. With the feet off the ground, the test measures joint excursion, cadence, and bilateral phase. W2L108 is the 108-neuron MuJoCo adaptation of the Li--Deng walker, tested on a moving treadmill. For this model and the CAD robot, a ground step requires an unloaded foot to clear the ground while the opposite foot carries load for a minimum interval. The separate W2L pathway-removal trials assess heel-strike phase and forward displacement (Section~\ref{sec:app_w2l_perturbations}). The thresholds differ for W2L108 and the CAD robot (Sections~\ref{sec:app_w2l108_ground} and~\ref{sec:app_cad_supported_stance}). Recorded forces quantify assistance over the scoring interval. Vertical lift, horizontal guidance, and rotational restraint enter separately because each affects what the feet must do.
+
+In a pathway-removal experiment, the unaffected controller parameters, drive, harness or guide settings, and applied perturbation stay fixed. For a stimulation experiment, the driver changes the injected current at one location and repeats the trial from the same state. For the Gait2392 trials, I developed a recorder that saves the timing of neural inputs and updates alongside joint states, muscle commands, foot loads, and harness forces. To measure contact latency, a researcher aligns trials at stimulus onset and compares first-loading times. Aligning at heel strike instead compares the signal patterns around that gait event while retaining the original event times. The saved joint states also allow the movement to be viewed again without running the controller a second time.
+
+\subsection{Testing Bilateral Coordination with the Feet Off the Ground}\label{sec:preliminary_sim_results}\label{sec:sns_biw2l_results}
+
+I extended W2Lvar to coordinate muscles that span the hip and knee. The resulting nonspiking controller, BiW2Lvar+, used the four-stage neural training method. Holding the Gait2392 model above the ground let its joint motion reveal whether the legs alternated before either had to bear weight.
+
+Both legs made repeated stepping-like movements with the same fitted weights (Figure~\ref{fig:sns_biw2l_air}). The period shortened from \qty{2.466}{\second} to \qty{1.305}{\second} when sensory return was enabled and sustained neural drive also changed. The comparison therefore leaves their individual effects undetermined. Appendix~\ref{sec:app_biw2l_air} reports the drive settings, pelvic spring force, and joint angles.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=14cm]{biw2lvar_air_aligned_authoritative.pdf}
+\caption[BiW2Lvar+ coordination in air]{\textbf{(A)} Bilateral flexor RG voltage, \textbf{(B)} right knee-extensor and knee-flexor MN voltages, \textbf{(C)} knee angles, and \textbf{(D)} forces from the pelvic spring and separate lift channel share the same \qtyrange{7}{11}{\second} interval. Flexion is negative, and voltages are relative to rest. The spring supported the body, frontal guidance remained active, and the lift channel and both feet recorded zero force. Ground contact was disabled.}
+\label{fig:sns_biw2l_air}
+\end{figure}
+
+The same recording tools also show whether a change in one neuron's voltage reaches the next neuron. A pulse delivered while the hip-flexor PF pathway was inactive changed its voltage without recruiting the iliacus motor neuron. The same pulse during its active phase reached the motor neuron. Appendix~\ref{sec:app_current_noise} gives the phase-specific stimuli and repeat trials under neural noise.
+\subsection{Tracing a Timing Error in the Six-Synergy Controller}\label{sec:sns_literature_results}\label{sec:layer_stimulus_main}
+
+The syn6 controller distributes muscle recruitment through six PF channels per leg. Each channel should excite groups of motor neurons during a particular part of the stride, as estimated from reference motion and ground forces (Appendix~\ref{sec:app_fsa_design}). The fitting procedure could improve the combined motor output even when an individual channel was mistimed. I developed a timing test that aligns each channel's outgoing synaptic signal with the rhythm and compares its active interval with the target. The fifth channel continued to excite its motor neurons throughout the cycle on both sides, including when it should have been silent. Refitting the motor connections left this error in place.
+
+The redesigned timing layer used RG events to start and stop the bursts. They reproduced the intended windows when given sensory inputs from prescribed motion. With the feet off the ground and the moving legs supplying feedback, the second channel sometimes reopened within the same cycle. A shutoff relay held it silent until the next extensor RG burst on that side, restoring one onset per cycle with the motor weights fixed. The third channel still produced three or four onsets. The model stayed within its knee-extension limit but missed the rhythm criteria. The seven-cycle mean knee curves spanned \ang{23} on the left and \ang{42} on the right, compared with about \qtyrange{70}{72}{\degree} in the walking references (Figure~\ref{fig:sns_syn6_overlay}). The recordings locate a remaining error in neural timing. Its contribution to the joint-angle differences remains unresolved (Appendix~\ref{sec:app_pf_timing}).
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{syn6_suspended_kinematics.pdf}
+\caption[Joint motion of syn6 with the feet off the ground]{Hip, knee, and ankle angles over seven cycles and their mean. The walking references are recorded OpenSim Subject01 kinematics and walking at \qty{1.25}{\meter\per\second} simulated by \citet{ong_predicting_2019}. Both legs share phase zero at maximum right-knee flexion. Dark gray and orange bar segments mark reference stance; pale gray segments mark swing. Pale blue traces show individual model cycles, and the blue curve is their mean. The model's feet carried no load. Knee flexion is negative.}
+\label{fig:sns_syn6_overlay}
+\end{figure}
+
+\subsection{Contact Feedback and Locomotion}\label{sec:sns_feedback_test}\label{sec:sns_ground_results}
+
+On level ground with a virtual pelvic harness, W2L heel strikes occurred about halfway through the opposite foot's cycle. Removing Ib force feedback alone preserved median heel-strike phase near half a cycle. Removing heel and toe contact feedback together with pooled extensor-force inputs and their associated spinal connections shifted that median phase to 0.223 cycles, although the walker still moved forward (Figure~\ref{fig:sns_ablation_pair}). The drive, harness settings, and forward push stayed the same, isolating the effect of the removed group. Forward distance alone would have missed it. Further deletions could distinguish the individual pathways (Appendix~\ref{sec:app_w2l_perturbations}).
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth,height=0.74\textheight,keepaspectratio]{w2l_feedback_short.pdf}
+\caption[W2L sensory-pathway removal]{RG voltages, joint angles, and heel normal forces over \qtyrange{12}{15}{\second} with sensory pathways intact (left column) and after their specified combined removal (right), with the same neural drive, virtual-harness settings, and forward push. The joints continued to flex and extend in both conditions. Over the scoring interval $4.5\leq t<30$\,s, median left-strike phase within a right cycle was 0.498 intact, 0.494 after Ib-only removal (not plotted), and 0.223 after the combined removal. The illustrated interval is a short excerpt.}
+\label{fig:sns_ablation_pair}
+\end{figure}
+
+On a moving treadmill, the W2L108 walker alternately unloaded and cleared each foot while passive rails and guides carried part of its weight. Tuning for a waddle with more weight carried by the legs slowed the leg cycle to about \qty{2.1}{\second} and preserved alternation. Each foot carried weight for more of the trial while the apparatus supplied less lift. The swings remained too long and the time with both feet loaded fell short of the target. Shorter swings and continued extensor recruitment until the leading foot accepts weight are the next targets (Appendix~\ref{sec:app_w2l108_ground}).
+
+On the Gait2392 robot counterpart, the neural circuit drove all 54 pneumatic actuator routes during a \qty{16}{\second} ground trial. With the virtual pelvic harness carrying \qty{50.5}{\percent} of body weight, each foot accepted load while the opposite foot cleared the ground. The right foot cleared five times and the left six times. Those counts held when the initial posture, integration time step, and foot contact stiffness were each changed. The knees remained deeply flexed, at about \qtyrange{100}{118}{\degree}, and the fore--aft position of the center of mass changed by only about \qty{1.1}{\centi\meter}. These pressure-driven trials demonstrate alternating load transfer in a crouched posture with pelvic assistance (Appendix~\ref{sec:app_robotbody_pressure}).
+
+This trial used the separate MuJoCo implementation rather than the Simulink interface. The CAD robot uses a different approach to calculate the required actuator forces. A neural rhythm generator sets when each leg should swing. An engineering controller uses posture, stance-foot load, and swing-foot height to request joint torques. Each route contributes torque according to its moment arm and available force.
+
+The CAD model alternately cleared and loaded each foot while its harness carried a mean of \qty{77.5}{\percent} of body weight (Figure~\ref{fig:ah001_supported_control}). This trial used ideal tensile actuators. Their required forces can be compared with the force a proposed BPA delivers at its pressure and length, as Appendix~\ref{sec:app_cad_supported_stance} shows for a knee extensor.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth,height=0.48\textheight,keepaspectratio]{cad_supported.pdf}
+\caption[CAD robot stepping with a virtual pelvic harness]{CAD robot at \qty{22.9}{\second}: \textbf{(A)} sagittal view and \textbf{(B)} oblique view. Neural timing and torque-based recruitment drove 54 tensile actuators. During \qtyrange{16}{28}{\second}, the virtual harness carried \qty{77.5}{\percent} of body weight and restrained lateral displacement and rotation.}
+\label{fig:ah001_supported_control}
+\end{figure}
+
+\subsection{Speeding Up Repeated Controller Trials}\label{sec:sns_execution}
+
+Every candidate in a tuning study requires another simulation of the same mechanical model. Following a suggestion from Stu McNeal, I implemented a neural update that stores only connected neuron pairs and reuses its working arrays. The source and sparse implementations produced the same trajectories in the benchmark, so the timing comparison measures the cost of running the same experiment.
+
+\begin{table}[htbp]
+\centering\small
+\caption[Elapsed time for a matched Gait2392 trial]{Time to run the same \qty{16}{\second} Gait2392 experiment with the original MuJoCo muscle equations and the 1,025-cell BiW2Lvar+ controller. The feet were off the ground, sensory return was disabled, and the first \qty{0.6}{\second} held the initial pose. The neural updates in the second row are included in the complete trial above them.}
+\label{tab:sns_runtime}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}Xrrr@{}}
+\toprule
+Timed operation & SNS-Toolbox (s) & Sparse update (s) & Speedup \\
+\midrule
+Complete trial from program start to exit & 199.624 & 29.284 & $6.82\times$ \\
+Neural updates within that trial & 179.079 & 9.780 & $18.31\times$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The neural updates ran $18.31\times$ faster. Including initialization, mechanics, and recording, the complete trial ran $6.82\times$ faster (Table~\ref{tab:sns_runtime}). At these measured times, 100 trials run in sequence would save about \qty{4.7}{\hour}. Appendix~\ref{sec:app_execution_provenance} reports a separate timing test on a larger controller in which further neural acceleration saved little time in the coupled simulation.
+
+\subsection{Adding Compliant-Tendon Muscles}\label{sec:sns_compliant_tendon}
+
+I implemented the compliant-tendon Thelen muscle model in the Python code that couples SNS-Toolbox to MuJoCo, so that muscle force also depends on tendon stretch \citep{thelen_adjustment_2003,opensim_muscle_curves_44}. Three tests checked the implementation against OpenSim. Each test moved one end of a single muscle along a sinusoidal length change of \qty{2}{\milli\meter} amplitude for one cycle at a fixed activation, and the three tests differed in activation and pennation angle. A smooth length change of known size exercises the fiber--tendon force balance during both lengthening and shortening, with OpenSim as the reference. The root-mean-square errors in force were \qtylist{0.044;0.182;0.168}{\newton} at a \qty{2}{\milli\second} time step and about halved at half the step (Appendix~\ref{sec:muscle-models-compare}).
+
+A second test showed that a researcher can set a requirement and then retune motor recruitment to meet it: with a foot-clearance criterion of \qty{10}{\milli\meter} chosen for the simulation, substituting the compliant-tendon equations for the rectus femoris and the short head of biceps femoris on both legs lowered the left foot's peak swing height from \qty{30.5}{\milli\meter} to \qty{6.7}{\milli\meter} during stepping with a virtual pelvic harness, so that no swing met the criterion, and retuning motor recruitment then restored clearance on both sides under the same harness settings (Appendix~\ref{sec:app_muscle_clearance}).
+
+\section{Discussion}\label{sec:sns_discussion}
+
+The experiments establish what can be transferred between models and which movement results still depend on the actuator equations, sensory encoding, or force supplied by the apparatus.
+
+\subsection{Transferring Neural Controllers Between Mechanical Models}
+
+Reproducing a neural circuit under prescribed inputs is a first test of transfer. When the neural model drives a new body, its movement must generate the inputs that trigger the next step. The controller of \citet{dirusso_investigating_2023} reproduced stepping with its original OpenSim model in SCONE, software for simulating and optimizing movement. The Gait2392 implementation reproduced the neural equations under prescribed inputs, yet the new body fell when it generated its own feedback. A record of foot contact exposed one important interface choice. Heel strike must be signaled when the foot first takes load. Repeating that signal while the foot remains planted restarts the step cycle (Appendix~\ref{sec:app_dirusso_attempt}).
+
+A transfer test therefore needs measurements on both sides of a connection. All three W2L conditions produced forward motion, yet only the combined sensory deletion disrupted heel-strike phase. In syn6, acceptable motor recruitment concealed a PF channel that stayed active throughout the cycle. Measuring contact in W2L and transmitted synaptic activity in syn6 revealed which behavior the combined output concealed.
+
+Transferring a controller also changes how recruitment produces joint torque when the new body uses a different actuator model. In the biological knee, an increase in extensor drive and a decrease in flexor drive change muscle force through contracting fibers and elastic tendons. In the pneumatic arm, the measured relation between pressure, length, and force determines how far the elbow yields under the growing load. On the CAD robot, ideal tensile actuators quantify the force each route must transmit for foot clearance and load transfer. A pneumatic design must supply that force at the lengths and pressures reached during movement.
+
+\subsection{Distinguishing Neural Drive from Mechanical Support}
+
+The Gait2392 model continued stepping in place when its supplementary left and right drive reached zero. Its shared descending input and pelvic harness remained active. In a separate W2L experiment, the robot model progressed with reduced supplementary drive while its harness still supported it (Appendix~\ref{sec:sns_controller_comparison}). Lowering neural drive and reducing mechanical assistance test different requirements for stepping.
+
+The support determines what coordination a trial can establish. With the feet held clear, the model can alternate its legs without supporting its weight. The W2L pathway trials tested contact timing under pelvic support. On the treadmill, passive rails carried part of the W2L108 model's weight. The CAD model transferred load between its feet while the harness supplied lift and steadied the pelvis. Unaided walking remains unestablished across these models.
+
+\subsection{What the Tools and Models Allow}\label{sec:sns_uses}
+
+The tools let a researcher build a neural controller, couple it to a mechanical model, and repeat the same test after changing one part of either. \texttt{SNSGui} turns a drawn neural model into Simulink blocks, with synaptic strengths calculated by the functional subnetwork approach or fitted by the parameter searches (Appendix~\ref{sec:app_fsa_design}). The Simulink--MuJoCo interface runs the same controller on a MuJoCo model, and the recording and replay scripts rerun a selected trial from its saved settings (Appendix~\ref{sec:app_execution_provenance}). The single-joint models show the pieces working at the smallest scale: an Ia pathway that excites the extensor and inhibits the flexor at the knee, and feedback that reduces elbow sag as a cup fills (Figures~\ref{fig:sns_reflex_current} and~\ref{fig:sns_beverage_current}).
+
+Each whole-leg model serves a different purpose for the robot design. The Gait2392 human model is the reference for muscle force and joint motion. Its robot counterpart tests pressure-driven BPAs on the proposed routes, and the model of the AARL robot estimates the tendon forces that its own joints and linkages require. In preliminary trials with a virtual pelvic harness, both models transferred load between their feet: the harness carried \qty{50.5}{\percent} of body weight in the robot counterpart and \qty{77.5}{\percent} in the AARL model (Appendices~\ref{sec:app_robotbody_pressure} and~\ref{sec:app_cad_supported_stance}). A researcher can then compare the tendon force required during a simulated movement with the force a proposed BPA can produce at its modeled pressure and length (Chapters~\ref{ch:muscles} and~\ref{ch:torque}), and so test whether changing a sensory connection, choosing a different actuator, or moving its attachment gives the leg the torque it needs when the foot takes weight. Chapter~\ref{ch:overall} considers these choices.

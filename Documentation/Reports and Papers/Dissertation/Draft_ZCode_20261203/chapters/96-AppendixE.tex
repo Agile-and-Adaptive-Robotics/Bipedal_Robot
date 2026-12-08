@@ -1,0 +1,77 @@
+\chapter{Appendix E: Supporting SADb Records}\label{app:sadb_records}
+\graphicspath{{../Figures/96-AppendixE/}{figs/96-AppendixE/}}
+
+Chapter~\ref{ch:database} follows a researcher from one pathway search to a candidate rule. This appendix explains which records each view counts, why two labels can apply to the same paper, and which sources support the named pathways.
+
+\section{Record Sets and Coverage}
+
+A search in the SADb Explorer app can retrieve papers that no longer fit in the Airtable working base. The full app contains 1,393 records across five tables. These comprise 943 Papers, 247 Models, 157 Review Papers, 42 Feedback pathways, and 4 Recorders. At the time of curation the Airtable working base had a 1,000-record limit. I retained 957 records there, comprising 561 Papers, 244 Models, 109 Review Papers, 39 Feedback pathways, and 4 Recorders. The app marks the other 436 records as archived. The archived records comprise 382 Papers and 54 records from the other tables whose paper links had been removed. The Table view includes all five record types. The Pivot and citation views use the Papers category.
+
+Table~\ref{tab:sadb_field_coverage} compares the searchable fields in the full app with those retained in Airtable. One paper can contribute to several rows. An empty field means that the curator did not record that classification.
+
+\begin{table}[htbp]
+\centering
+\caption{Paper records with an entry in each field of the full SADb Explorer app and the Airtable working collection.}
+\label{tab:sadb_field_coverage}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+\textbf{Field} & \textbf{Full app (943)} & \textbf{Airtable (561)} \\
+\midrule
+Curation note & 833 & 523 \\
+Animal or human study tag & 606 & 426 \\
+Assessment of a possible animal study & 316 & 240 \\
+Link to a named feedback pathway & 119 & 118 \\
+Afferent class & 95 & 86 \\
+Proposed robot or simulation application & 363 & 258 \\
+Digital object identifier & 892 & 550 \\
+PDF attachment recorded in Airtable & 318 & 231 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For a single paper, use Table to check the record type and archive status. For a group of papers, start in Pivot and open a cell to read the underlying records. Tagged groups overlap. For example, a Paper tagged with both Ia and Ib can appear in both afferent rows for the same animal. Adding those rows would count that Paper twice. The citation neighborhood in Figure~\ref{fig:sadb_clusters} answers a separate question about which papers cite one another.
+
+The \emph{Ib disynaptic excitation} pathway links six papers. The collection also links 12 papers to fictive locomotion without sensory feedback and one paper apiece to the somatosensory, vestibular, and visual contributions to postural control.
+
+Citation links can connect papers with different pathway tags. In the citation map, 730 papers cite another paper in the collection. Counting the papers they cite brings the connected set to 816. The 18 named citation communities group papers by their citation links. For the review by \citet{grillner_neurobiological_1985} in Figure~\ref{fig:sadb_clusters}, the app links to 13 of its references and to 57 papers that cite it. Following the references and citing papers of those immediate neighbors expands the map to 555 distinct papers in total.
+
+\section{Afferent Classes and Linked Pathways}
+
+Table~\ref{tab:sadb_afferents} relates each receptor to a candidate model input, and Table~\ref{tab:sadb_pathways} gives the searchable pathway names. The two pathway links in the McCrea record illustrate why the experimental conditions belong alongside the label (Section~\ref{sec:sadb_worked_rule}). In cats given clonidine after acute spinal transection, the inhibition seen at rest diminished during fictive locomotion, but the short-latency excitation seen with midbrain stimulation did not appear \citep{mccrea_disynaptic_1995}. A model of the experiment after transection would therefore need a different test from the one drawn in Figure~\ref{fig:sadb_group_i_rule}. The Ib pathway label is a way to retrieve this paper. Its Ia and Ib afferent tags preserve the broader identity of the stimulated group~I fibers.
+
+\begin{table}[htbp]
+\caption{Afferent classes, encoded signals, and pathway roles represented in the Sensory Afferent Database. The cited studies give examples of these pathways. Ia, II, and Ib signal summaries follow \citet{prochazka_ensemble_1998}.}
+\label{tab:sadb_afferents}
+\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.14\textwidth}>{\raggedright\arraybackslash}p{0.16\textwidth}>{\raggedright\arraybackslash}p{0.16\textwidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Class} & \textbf{Receptor} & \textbf{Signal carried} & \textbf{Examples of pathway roles} \\
+\midrule
+Ia & muscle spindle primary & muscle length and velocity & homonymous stretch excitation \citep{eccles_integrative_1958}; reciprocal inhibition of the antagonist pool \citep{jankowska_effect_1967} \\
+II & muscle spindle secondary & static muscle length & midlumbar relay to motor nuclei in the cat \citep{edgley_interneuronal_1987} and evidence for a contribution to soleus activity during human stance \citep{mazzaro_afferent_2006} \\
+Ib & Golgi tendon organ & whole-muscle force & extensor load feedback contributes to support during stance and to the timing of swing onset \citep{dietz_significance_2000, dominguez_candidate_2020} \\
+III/IV & free nerve endings & metabolic and nociceptive signals & convergence with cutaneous and group II--III flexor-reflex afferents and phase-dependent resetting of the locomotor rhythm \citep{schomburg_flexor_1998} \\
+Cutaneous & skin and foot-pad receptors & contact and perturbation events & flexor excitation and phase-modulated stance correction \citep{sherrington_flexion_1910, forssberg_stumbling_1979} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{sidewaystable}[p]
+\caption{Selected SADb pathway records, their reported actions, and the number of Papers linked to each. Each pathway has the same count in the 943-paper export and the 561-paper retained subset.}
+\label{tab:sadb_pathways}
+\fontsize{10pt}{12pt}\selectfont
+\setlength{\tabcolsep}{4pt}\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.18\linewidth}>{\raggedright\arraybackslash}p{0.085\linewidth}>{\raggedright\arraybackslash}X>{\centering\arraybackslash}p{0.065\linewidth}>{\raggedright\arraybackslash}p{0.23\linewidth}@{}}
+\toprule
+\textbf{Pathway record} & \textbf{Afferents studied} & \textbf{Reported action} & \textbf{Papers} & \textbf{Selected references} \\
+\midrule
+Ia monosynaptic excitation & Ia & stretch excitation of the homonymous motor pool, with the pathway gain modulated over the step cycle & 7 & \citep{eccles_integrative_1958, capaday_amplitude_1986} \\
+Ia reciprocal inhibition & Ia & inhibition of the antagonist motor pool through the Ia inhibitory interneurons, rhythmically active in fictive locomotion & 6 & \citep{jankowska_effect_1967, pratt_ia_1987} \\
+Ib disynaptic inhibition & I (Ia, Ib) & ankle extensor Ia and Ib afferents converge on spinal interneurons in cats. In humans, conditioning the soleus reflex from the medial gastrocnemius nerve produced less inhibition during walking than during quiet sitting & 5 & \citep{jankowska_common_1981, stephens_short_1996} \\
+Ib disynaptic excitation & I (Ia, Ib) & plantaris group I input excited medial gastrocnemius motoneurons during the extensor phase of midbrain-evoked fictive locomotion in cats & 6 & \citep{mccrea_disynaptic_1995, pearson_enhancement_1998} \\
+Ib stance to swing & I (includes Ib) & extensor load feedback can delay swing onset. During fictive locomotion in cats, stimulation of extensor group I afferents can prolong extension or reset the rhythm to extension & 17 & \citep{dietz_significance_2000, dominguez_candidate_2020} \\
+Ia or II stance to swing & Ia, II & flexor-length gate on stance termination: lengthening of flexor muscles in late stance ends extension and resets the cycle & 10 & \citep{hiebert_contribution_1996, akay_degradation_2014} \\
+type II excitatory & II & a midlumbar relay projects to motor nuclei in cats. Human ankle perturbations suggest a group II contribution to soleus activity during stance & 5 & \citep{edgley_interneuronal_1987, mazzaro_afferent_2006} \\
+Cutaneous flexor excitation & Cutaneous & flexion withdrawal and the stumbling corrective reaction, phase-modulated over the cycle & 16 & \citep{sherrington_flexion_1910, forssberg_stumbling_1979} \\
+\bottomrule
+\end{tabularx}
+\end{sidewaystable}

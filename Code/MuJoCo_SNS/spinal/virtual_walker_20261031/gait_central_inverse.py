@@ -154,7 +154,7 @@ class InverseCentral(M.MeanFieldCentral):
         if not self.enabled:return self.inner.forward(x)
         c=self.inner.c;c.V[self.indices]=self.proxy_voltage();self.inner.forward(x)
         if self.poison_shadow:c.V[self.indices]=1e6
-        self.actual_input[:]=self.inner.i_app[self.indices];self.counts[:]=0
+        self.capture_input(x);self.counts[:]=0
         gs=self.inner.sums[self.indices,0];ge=self.inner.sums[self.indices,1]
         for _ in range(10):inverse_population_step(self.lv,self.h,self.ref,self.adapt,self.decoded,self.counts,self.params,gs,ge,self.actual_input,self.config,.0002)
         c.V[self.indices]=self.proxy_voltage();self.total_counts+=self.counts;self.steps+=1

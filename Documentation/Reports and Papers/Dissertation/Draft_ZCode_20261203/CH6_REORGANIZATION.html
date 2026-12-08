@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Chapter 6: two outlines with topic sentences</title>
+<style>
+  body { font-family: Arial, Helvetica, sans-serif; font-size: 15px; line-height: 1.45; color: #1c2733; max-width: 1080px; margin: 24px auto; padding: 0 16px; }
+  h1 { font-size: 24px; } h2 { font-size: 20px; margin-top: 36px; border-top: 2px solid #9fb3c8; padding-top: 10px; }
+  h3 { font-size: 17px; margin-top: 22px; } h4 { font-size: 15px; margin-top: 18px; margin-bottom: 4px; }
+  table { border-collapse: collapse; width: 100%; margin: 10px 0 16px; font-size: 14px; }
+  th, td { border: 1px solid #b9c6d3; padding: 6px 8px; vertical-align: top; text-align: left; }
+  th { background: #e9eef4; }
+  .ts { margin: 2px 0 6px 0; } .has { color: #4a5a6a; font-size: 13.5px; margin: 0 0 10px 0; }
+  .lvl1 { margin-left: 0; } .lvl2 { margin-left: 22px; } .lvl3 { margin-left: 44px; }
+  .done { background: #eaf5ea; border-left: 4px solid #3d8b3d; padding: 8px 12px; margin: 12px 0; }
+  img { max-width: 100%; border: 1px solid #b9c6d3; }
+  code { font-family: Consolas, monospace; font-size: 13px; background: #f1f3f6; padding: 1px 3px; }
+  a { color: #14549c; }
+  .small { font-size: 13px; color: #4a5a6a; }
+</style>
+</head>
+<body>
+
+<h1>Chapter 6: two outlines with topic sentences</h1>
+
+<p>This page answers your rulings of December 7 on #64 to #78. Two outlines follow. Outline A follows the narrative you typed. Outline B uses your section skeleton (6.1 The Controller-Transfer Problem, 6.2 Methods with Tools, Models, and Tests, 6.3 Results, 6.4 Discussion). Every heading has one topic sentence. The staged-optimization section stays in the chapter under both outlines (#76).</p>
+
+<div class="done">
+<b>Already in the draft, whichever outline you pick</b> (build 10: 365 pages, 0 errors, 0 undefined references):
+<ul>
+<li>Table 6.1 grouped by mechanical model, with the last column "Tools and methods I developed" (#64).</li>
+<li>The tools table rebuilt: what each tool takes in and produces, where it runs (Python, MATLAB application, or Simulink), and how it was checked (#66).</li>
+<li>Every tool described where it is first named (#65): SNS-Simscape, SNSGui, SOLIDWORKS, MyoConverter, STL, Optuna, and the MuJoCo block.</li>
+<li>The knee and arm demonstrations rewritten as two subsubsections, each with what the model contains, what was tested, and what happened (#69, #70).</li>
+<li>The interface subsection reduced to the agreed statement; reset, readback, and timing details and the compared runs moved to Appendix D.1.3 (#71 to #73). The NumPy paragraphs left Chapter 6 and are explained in Appendix D.2.1 (#74).</li>
+<li>New opening for the optimization section (#77); the chapter's Conclusion folded into the Discussion as "What the Tools and Models Allow" (#79 to #81).</li>
+<li>Appendix D.5 now leads with the matched spiking copy from the other session's saved results, and reports the earlier copies as not matching.</li>
+</ul>
+</div>
+
+<h2>Answers to your questions</h2>
+
+<table>
+<tr><th style="width:22%">You asked</th><th>Answer</th></tr>
+<tr><td>How to give me access to Zotero</td><td>Nothing more is needed on this machine. Zotero is running and its local API answers at <code>http://localhost:23119/api/</code>, and the library files are in <code>D:\Zotero</code>. I can search items and open the attached PDFs from there. The one thing I have not used yet is reading a paper's full text for a citation check; I will do that the next time a citation needs verifying.</td></tr>
+<tr><td>What SNSGui is</td><td>It is a separate MATLAB application, not part of Simulink and not the connectome editor. The file is <code>Code/Matlab/SNS_Simscape/gui/SNSGui.m</code>, first committed 2026-10-21. It draws a neural model on a canvas and its <i>Build</i> command creates the Simulink blocks. The connectome editor (<code>Code/MuJoCo_SNS/spinal/connectome_block_editor.html</code>, first committed 2026-09-22) is a different program: an HTML page for drawing SNS-Toolbox networks. The draft now says "a separate MATLAB application rather than a Simulink window."</td></tr>
+<tr><td>Are the left-column rows of Table 6.1 grouped?</td><td>Yes, exactly along the lines you listed: Li–Deng walker (AnimatLab; W2L and W2L108 in MuJoCo), Gait2392 human model (W2Lvar, s3k, syn6, BiW2Lvar+), robot counterpart, AARL robot (MuJoCo and Simscape Multibody), single-joint knee, single-joint arm, and the inverted pendulum. It is rendered below.</td></tr>
+<tr><td>Baseline coactivation in the knee</td><td>In the model the baseline is set by constant drive to both motor neurons, which holds both muscles at 12 % activation. It is not an OpenSim default. The OpenSim skill has no coactivation entry, and I did not find a citation, so the text explains the drive and cites no paper. If you want a literature value quoted, tell me and I will verify a source in Zotero first.</td></tr>
+<tr><td>Is #73 related to #71 and #72?</td><td>Yes. It is the third paragraph of the same interface subsection and reports the compared runs, so it moved to Appendix D with them. The five measurements are now named there.</td></tr>
+</table>
+
+<h2>Piece 1: Table 6.1 as it now stands in the draft</h2>
+<p>Caption: "Mechanical models used in this chapter, grouped by body. Each row gives the controller or implementation built on the model, its actuators, the test that uses it, and the tools and methods I developed for that work." Draft page 138.</p>
+<img src="preview/table_models.png" alt="Table 6.1 grouped by mechanical model">
+<p class="small">Check these cells, which I filled from the chapter text and could not tie to one saved run: the test named for W2Lvar (stepping with the feet off the ground), for s3k (stepping with a virtual pelvic harness, including with reduced supplementary drive), and for BiW2Lvar+ (bilateral coordination with the feet off the ground). The old table counted five whole-leg models and two single-joint models; grouping W2L under the Li–Deng walker makes it four whole-leg, two single-joint, and one single-segment model. The number seven is unchanged.</p>
+
+<h2 id="pros-cons">Piece 2: pros and cons of the existing programs (your suggestion under #64)</h2>
+<p>This is a proposal for a new table near the start of the chapter. It is not in the draft yet. Items with a star are statements from your narrative that need a source or your confirmation before they go into the dissertation.</p>
+<table>
+<tr><th style="width:13%">Program</th><th style="width:30%">What it provides</th><th style="width:30%">Where it falls short for this work</th><th>What this chapter built for that gap</th></tr>
+<tr><td>AnimatLab</td><td>Graphical block programming of neurons, synapses, muscles, and sensory feedback.</td><td>No way to copy a neural model from one body into another.* Building the mechanical model is difficult.* Simulation too slow for live control.* No optimization, so synapses are tuned by hand. Not updated in about ten years.*</td><td>Controller scripts that run on every MuJoCo model; the functional subnetwork approach for conductances; staged parameter search with Optuna and Rustuna.</td></tr>
+<tr><td>MuJoCo</td><td>Faster trials, with the physics computed faster than real time (Todorov, Erez, and Tassa, 2012); muscle and contact physics more current than AnimatLab's; actively maintained*; models and scripts can be reused across bodies.</td><td>Muscle and damping models less faithful than OpenSim's. No editor for neural models.</td><td>Conversion from OpenSim; frame aligned with OpenSim and the ISB standard; compliant-tendon muscle model checked against OpenSim.</td></tr>
+<tr><td>SNS-Toolbox</td><td>Scriptable simulator for nonspiking and spiking neurons; the equations used throughout this dissertation.</td><td>No graphical editor. Its network viewer becomes hard to read as the network grows.*</td><td>SNS-Simscape block library and the SNSGui editor, which program by block like AnimatLab.</td></tr>
+</table>
+<p class="small">Your rulings of December 8 on three statements from your narrative. (1) "Runs faster than real time": kept, with a source, and scoped to the physics engine. Todorov, Erez, and Tassa (2012) built MuJoCo for model-based control, and the engine's own overview says that such control "calls for faster than real-time simulation". The MuJoCo row above now carries the claim that way, and the bibliography already holds the entry (todorov_mujoco_2012). Proposed sentence for the chapter: "MuJoCo computes the dynamics of a model faster than real time (Todorov, Erez, and Tassa, 2012)." A figure of about 5,000 times real time appears in the paper's abstract according to two search summaries; I could not open the PDF from this machine, so check that number against the PDF before using it. Where the 29.3 s came from: the runtime table in the section "Speeding Up Repeated Controller Trials" (label tab:sns_runtime), which times one complete program run of a 16 s trial with the 1,025-cell controller. It took 199.624 s with SNS-Toolbox and 29.284 s with the sparse update, and the neural updates alone took 179.079 s and 9.780 s of those times. The rest is start-up, mechanics, and recording. The slow part is the neural update of a 1,025-cell network and the program around it, not the physics engine, so the table does not contradict the literature claim. (2) "The physics engine is better": dropped as a claim, by your ruling. (3) "The Li walker had the same degrees of freedom and number of actuators as the Deng walker" still needs a source.</p>
+
+<h2>Piece 3: the tools table as it now stands in the draft</h2>
+<p>Draft page 147. Columns: tool and where it runs; what the researcher does with it; how it was checked. The word "calibration" is gone, "nonspiking" is gone from the editor row, the interface row says what it connects and in which direction, the sparse row says plainly that it speeds up the neural calculations, and each row says Python, MATLAB application, or Simulink.</p>
+<img src="preview/table_tools.png" alt="Tools table">
+
+<h2>Piece 4: the conductance calculation, worked on W2L</h2>
+<ul>
+<li>Separate PDF, 27 pages: <a href="FSA_WORKED_EXAMPLE.pdf">FSA_WORKED_EXAMPLE.pdf</a>. It covers, in order: the neuron equation as implemented and its reading as an RC network; the one-synapse design equation (Szczecinski and colleagues' Eq. 18), several synapses on one neuron, excitation with inhibition, and one W2L Ia pathway computed by hand with the default conductances (0.4, 0.6, and 0.4 &micro;S); how each parameter is bounded; timing from the transfer function, the Elmore delay, and the 2 ms update rule, then the transfer function from the rhythm generator to the muscle; stability of the numerical update and of the Renshaw loop; how feedback is added stage by stage; how the simulation search optimizes the parameter values; the solutions for s3k, W2Lvar, and syn6; and two tables that check each of the 18 statements of the Gemini conversation against this code. A script generates the tables of computed values from the saved files.</li>
+<li>Solver scripts (click to open): <a href="file:///D:/GitHub/Bipedal_Robot/Code/MuJoCo_SNS/spinal/fsa_design_20261101/graded_profile.py">graded_profile.py</a> (steady targets, several synapses grouped), <a href="file:///D:/GitHub/Bipedal_Robot/Code/MuJoCo_SNS/spinal/bsolve_ik.py">bsolve_ik.py</a> (muscle activations a stride requires), <a href="file:///D:/GitHub/Bipedal_Robot/Code/MuJoCo_SNS/spinal/fsa_backsolve.py">fsa_backsolve.py</a> (gain form and time-varying fit).</li>
+<li>In the dissertation the three script names are now given in Chapter 6 where the calculation is described, and Appendix D.1.4 already carries the calculation.</li>
+</ul>
+
+<h2 id="outline-a">Outline A: your narrative order</h2>
+<p class="small">Tools and the tests that show them working stay together, in the order you typed. The chapter keeps one Discussion at the end. It has no separate Results section; Outline B does.</p>
+
+<h3>Chapter opening (no heading)</h3>
+<p class="ts"><b>Topic sentence.</b> This chapter presents the tools I built for constructing and testing neuromechanical models, and the specific tests that show each one working.</p>
+
+<h3 class="lvl1">6.1 The Limits of Hand Tuning in AnimatLab</h3>
+<p class="ts"><b>Topic sentence.</b> The first controller-transfer experiment, a course project that combined the neural model of Deng and colleagues with the bipedal model of Li and colleagues in AnimatLab, showed what the existing programs could and could not do.</p>
+<h4 class="lvl2">6.1.1 The Combined Model and the Fall</h4>
+<p class="ts"><b>Topic sentence.</b> We built the combined model in AnimatLab and tuned it by hand; the legs made stepping-like movements with the feet off the ground, and the model fell when released on its feet.</p>
+<p class="has">Contains: the existing two paragraphs and the figure of the original controller-transfer experiment. Your point that the Li walker and the Deng walker differ in strengths, lengths, attachments, masses, and inertias belongs here once it has a source.</p>
+<h4 class="lvl2">6.1.2 What the Existing Programs Provide and Lack</h4>
+<p class="ts"><b>Topic sentence.</b> AnimatLab, MuJoCo, and SNS-Toolbox each cover part of the work, and each leaves a gap that the tools of this chapter fill.</p>
+<p class="has">Contains: the pros and cons table (Piece 2), if you approve it.</p>
+<h4 class="lvl2">6.1.3 Why the Fall Went Unexplained</h4>
+<p class="ts"><b>Topic sentence.</b> We did not determine which part of the model caused the fall, and separating the possible causes requires changing one part of the model, repeating the trial, and recording the neural commands, muscle forces, joint motion, and sensory feedback together.</p>
+
+<h3 class="lvl1">6.2 Rebuilding the Walker in MuJoCo and SNS-Toolbox</h3>
+<p class="ts"><b>Topic sentence.</b> I rebuilt the Li–Deng walker in MuJoCo and SNS-Toolbox as W2L, so that trials run faster and controller settings can be tuned by script.</p>
+<h4 class="lvl2">6.2.1 The MuJoCo Walker and the Virtual Harness</h4>
+<p class="ts"><b>Topic sentence.</b> MuJoCo calculates joint motion and contact forces, SNS-Toolbox simulates the neurons and synapses, and a virtual harness applies spring and damper forces to the pelvis so the feet can be held off the ground or allowed to bear part of the body's weight.</p>
+<h4 class="lvl2">6.2.2 The W2L Controller</h4>
+<p class="ts"><b>Topic sentence.</b> I developed W2L from the Li–Deng walker to test how contact feedback contributes to alternation: each leg has its own rhythm generator, connections between the two set their relative timing, and heel and toe contact signals return to the neural model.</p>
+<h4 class="lvl2">6.2.3 Calculating Conductances with the Functional Subnetwork Approach</h4>
+<p class="ts"><b>Topic sentence.</b> A connectome of hundreds of neurons specifies which cells connect but leaves the strength of each connection to be determined, and the functional subnetwork approach calculates those strengths from a wanted response.</p>
+<h4 class="lvl2">6.2.4 Searching Controller Parameters in Stages</h4>
+<p class="ts"><b>Topic sentence.</b> With the neural model and body accessible from a script, a parameter search runs trials without hand tuning between them, and I organized the searches by function, from producing a rhythm to recruiting the muscles that transfer weight.</p>
+<h4 class="lvl2">6.2.5 What W2L Showed</h4>
+<p class="ts"><b>Topic sentence.</b> On level ground with a virtual pelvic harness, removing heel and toe contact feedback together with pooled extensor-force inputs shifted heel-strike timing while the walker still moved forward, which forward distance alone would have missed.</p>
+<p class="has">Contains: the pathway-removal result and figure; the W2L108 treadmill result; the table of five physical conditions.</p>
+
+<h3 class="lvl1">6.3 Importing and Correcting the Gait2392 Human Model</h3>
+<p class="ts"><b>Topic sentence.</b> The Gait2392 human model served as the high-fidelity reference body, and it had to be converted to MuJoCo, checked against OpenSim, and aligned with the reference frame of OpenSim and the ISB standard before a controller could use it.</p>
+<h4 class="lvl2">6.3.1 Converting the Model and Comparing Muscle Force</h4>
+<p class="ts"><b>Topic sentence.</b> MuJoCo and OpenSim use different muscle force equations, so I compared the two on a prescribed walking motion and use OpenSim's equation where the converted paths must reproduce OpenSim's forces.</p>
+<p class="has">Contains: the force comparison table and the muscle force comparison figure.</p>
+<h4 class="lvl2">6.3.2 Aligning the Coordinate Frame</h4>
+<p class="ts"><b>Topic sentence.</b> Joint angles, gravity, and the left and right sides must use the same conventions as the OpenSim reference model before the model's motion can be compared with benchmark joint angles.</p>
+
+<h3 class="lvl1">6.4 Larger Controllers on the Human Model</h3>
+<p class="ts"><b>Topic sentence.</b> On the converted human model I built three larger controllers, W2Lvar, s3k, and syn6, whose size made them hard to connect and inspect in SNS-Toolbox.</p>
+<h4 class="lvl2">6.4.1 W2Lvar: Adapting W2L to the Human Model</h4>
+<p class="ts"><b>Topic sentence.</b> In W2Lvar one pair of pattern-formation channels coordinates hip muscles on each side and another coordinates the knee and ankle muscles, and with 888 neurons and 7,868 connected neuron pairs even one change requires tracing many connections.</p>
+<h4 class="lvl2">6.4.2 s3k: Four Pattern-Formation Channels per Leg</h4>
+<p class="ts"><b>Topic sentence.</b> The reference controller s3k drives each leg's muscles through four pattern-formation channels whose connections to the motor neurons were fitted to reference recruitment.</p>
+<h4 class="lvl2">6.4.3 syn6: Six Recruitment Patterns and a Timing Error</h4>
+<p class="ts"><b>Topic sentence.</b> The syn6 controller distributes recruitment through six channels per leg, and a timing test showed that its fifth channel stayed active throughout the cycle even after refitting the motor connections.</p>
+<h4 class="lvl2">6.4.4 BiW2Lvar+: Coordination Across Hip and Knee with the Feet Off the Ground</h4>
+<p class="ts"><b>Topic sentence.</b> BiW2Lvar+ extends W2Lvar to muscles that span the hip and knee, and with the model held above the ground both legs made repeated stepping-like movements with the same fitted weights.</p>
+
+<h3 class="lvl1">6.5 The Robot Counterpart and Its Pneumatic Actuators</h3>
+<p class="ts"><b>Topic sentence.</b> I created a robot counterpart of Gait2392 by relocating the muscle routes for braided pneumatic actuators (BPAs), modeled the BPAs in MuJoCo, Python, and SNS-Toolbox, and added a neural model to it.</p>
+<h4 class="lvl2">6.5.1 Relocating the Actuators</h4>
+<p class="ts"><b>Topic sentence.</b> I developed an OpenSim model of the robot by moving the Gait2392 muscle attachments and intermediate path points to give the BPAs sufficient travel and clearance.</p>
+<h4 class="lvl2">6.5.2 Pressure-Driven Actuator Models</h4>
+<p class="ts"><b>Topic sentence.</b> In the MuJoCo model of the robot counterpart, motor neurons command BPA pressure for 27 routes per leg, and force follows from pressure, BPA resting length, and contraction.</p>
+<h4 class="lvl2">6.5.3 Alternating Foot Loading under a Virtual Harness</h4>
+<p class="ts"><b>Topic sentence.</b> The neural model drove all 54 routes during a 16 s ground trial in which each foot accepted load while the opposite foot cleared the ground.</p>
+
+<h3 class="lvl1">6.6 The AARL Robot from CAD and the SNS-Simscape Block Library</h3>
+<p class="ts"><b>Topic sentence.</b> Because the AARL robot exists as SOLIDWORKS files and SNS-Toolbox has no graphical editor, I built two tools: an import of the robot's CAD geometry into MuJoCo and Simscape Multibody, and SNS-Simscape, a Simulink block library for neural models with the graphical editor SNSGui.</p>
+<h4 class="lvl2">6.6.1 Building the Mechanical Model from Robot CAD</h4>
+<p class="ts"><b>Topic sentence.</b> I imported the robot's CAD geometry into simulation to test a neural controller on the designed joints and actuator attachments before physical hardware trials.</p>
+<h4 class="lvl2">6.6.2 SNS-Simscape and SNSGui: Block Programming for Neural Models</h4>
+<p class="ts"><b>Topic sentence.</b> SNS-Simscape is a Simulink block library that I developed so a researcher can build a neural model by connecting blocks in a block diagram; I modeled its blocks mathematically on SNS-Toolbox and drew them graphically like AnimatLab.</p>
+<h4 class="lvl2">6.6.3 Two Demonstrations That SNS-Simscape Works</h4>
+<p class="ts"><b>Topic sentence.</b> Two single-joint models show that SNS-Simscape works as a whole: a knee with two biological muscles and an arm with two pneumatic actuators.</p>
+<h4 class="lvl3">6.6.3.1 Knee Model: Exciting the Extensor Ia Pathway</h4>
+<p class="ts"><b>Topic sentence.</b> The knee model pairs two Gait2392 muscles, the vastus medialis as extensor and the short head of biceps femoris as flexor, and its neural model has six neurons.</p>
+<h4 class="lvl3">6.6.3.2 Arm Model: Reducing Elbow Sag Under a Load</h4>
+<p class="ts"><b>Topic sentence.</b> The arm model holds a cup at the elbow with two 20 mm BPAs as biceps and triceps.</p>
+<h4 class="lvl2">6.6.4 One Foot Loaded while the Other Clears: the CAD Robot</h4>
+<p class="ts"><b>Topic sentence.</b> The CAD model alternately cleared and loaded each foot while its harness carried a mean of 77.5 % of body weight.</p>
+
+<h3 class="lvl1">6.7 The Simulink–MuJoCo Interface</h3>
+<p class="ts"><b>Topic sentence.</b> The MathWorks MuJoCo–Simulink blockset connects a controller in Simulink to a MuJoCo model through one block, and I adapted it so that a neural model built with SNS-Simscape can run on a MuJoCo model.</p>
+<h4 class="lvl2">6.7.1 The Block and Its Adaptation</h4>
+<p class="ts"><b>Topic sentence.</b> The block loads a MuJoCo model from its model file, sets the actuator commands at each step, advances the model, and returns sensor readings to Simulink; my adaptation makes a trial start from the saved pose and returns joint and muscle measurements to the SNS-Simscape sensory blocks.</p>
+<h4 class="lvl2">6.7.2 Checking the Interface against a Direct Run</h4>
+<p class="ts"><b>Topic sentence.</b> Under a constant command to one muscle, the interface returned the same five knee and muscle measurements as a direct Python run of the same MuJoCo model over 80 steps.</p>
+
+<h3 class="lvl1">6.8 Faster Trials and More Faithful Actuators</h3>
+<p class="ts"><b>Topic sentence.</b> Three further tools widen what the pipeline can test: a faster neural update, a compliant-tendon muscle model, and the staged search applied to balance.</p>
+<h4 class="lvl2">6.8.1 Speeding Up Repeated Controller Trials</h4>
+<p class="ts"><b>Topic sentence.</b> Every candidate in a tuning study requires another simulation of the same mechanical model, so I implemented a neural update that stores only connected neuron pairs and reuses its working arrays.</p>
+<h4 class="lvl2">6.8.2 Adding Compliant-Tendon Muscles</h4>
+<p class="ts"><b>Topic sentence.</b> I implemented the compliant-tendon Thelen muscle model in the coupling code so that muscle force also depends on tendon stretch.</p>
+<h4 class="lvl2">6.8.3 Balance on a Fixed-Base Inverted Pendulum</h4>
+<p class="ts"><b>Topic sentence.</b> A fixed-base inverted pendulum isolated the balance problem: after a push, two opposing ankle actuators had to restore upright posture despite sensory delay and noise.</p>
+
+<h3 class="lvl1">6.9 Discussion</h3>
+<p class="ts"><b>Topic sentence.</b> The experiments establish what can be transferred between models and which movement results still depend on the actuator equations, sensory encoding, or force supplied by the apparatus.</p>
+<h4 class="lvl2">6.9.1 Transferring Neural Controllers Between Mechanical Models</h4>
+<p class="ts"><b>Topic sentence.</b> When a neural model drives a new body, its movement must generate the inputs that trigger the next step.</p>
+<h4 class="lvl2">6.9.2 Distinguishing Neural Drive from Mechanical Support</h4>
+<p class="ts"><b>Topic sentence.</b> Lowering neural drive and reducing mechanical assistance test different requirements for stepping, and the two tests separate what the controller supplies from what the support supplies.</p>
+<h4 class="lvl2">6.9.3 What the Tools and Models Allow</h4>
+<p class="ts"><b>Topic sentence.</b> The tools let a researcher build a neural controller, couple it to a mechanical model, and repeat the same test after changing one part of either.</p>
+
+<h2 id="outline-b">Outline B: 6.1 Problem, 6.2 Methods (Tools, Models, Tests), 6.3 Results, 6.4 Discussion</h2>
+<p class="small">The advisor's comments at the chapter's lines 102, 193, 309, and 327 ask for tools up front and for a single Discussion. This outline does both and keeps every result in the chapter.</p>
+
+<h3>Chapter opening (no heading)</h3>
+<p class="ts"><b>Topic sentence.</b> This chapter presents the tools I built for constructing and testing neuromechanical models, and the specific tests that show each one working.</p>
+
+<h3 class="lvl1">6.1 The Controller-Transfer Problem</h3>
+<p class="ts"><b>Topic sentence.</b> The overall goal of this work is to place neural controllers on a high-fidelity musculoskeletal model and on a model of the AARL robot, in preparation for physical testing.</p>
+<h4 class="lvl2">6.1.1 The First Experiment and Its Unexplained Fall</h4>
+<p class="ts"><b>Topic sentence.</b> In the first such experiment, the Li–Deng model made stepping-like movements with the feet off the ground but fell when released on its feet, and we did not determine which part of the model caused the fall.</p>
+<h4 class="lvl2">6.1.2 What the Existing Programs Provide and Lack</h4>
+<p class="ts"><b>Topic sentence.</b> AnimatLab, MuJoCo, and SNS-Toolbox each cover part of the work, and each leaves a gap that the tools of this chapter fill.</p>
+<h4 class="lvl2">6.1.3 The Tools This Chapter Contributes</h4>
+<p class="ts"><b>Topic sentence.</b> The tools described here let a researcher build neural models graphically, couple them to mechanical models, and tune controller settings automatically; Section 6.2.1 describes each one.</p>
+
+<h3 class="lvl1">6.2 Methods</h3>
+<p class="ts"><b>Topic sentence.</b> The methods fall into three groups: the tools, the mechanical and neural models they act on, and the tests that show each combination working.</p>
+
+<h4 class="lvl2">6.2.1 Tools</h4>
+<p class="ts"><b>Topic sentence.</b> Each tool is described here in turn, with where it runs and the test that checked it; Table 6.2 summarizes them.</p>
+<h4 class="lvl3">6.2.1.1 Preparing Mechanical Models</h4>
+<p class="ts"><b>Topic sentence.</b> The model preparation scripts take an OpenSim model or a SOLIDWORKS assembly and produce a mechanical model in MuJoCo or Simscape Multibody.</p>
+<h4 class="lvl3">6.2.1.2 Calculating Synaptic Conductances with the Functional Subnetwork Approach</h4>
+<p class="ts"><b>Topic sentence.</b> A connectome of hundreds of neurons specifies which cells connect but leaves the strength of each connection to be determined, and the functional subnetwork approach calculates those strengths from a wanted response.</p>
+<h4 class="lvl3">6.2.1.3 Fitting and Searching Controller Parameters in Stages</h4>
+<p class="ts"><b>Topic sentence.</b> A parameter search runs trials without hand tuning between them, and I organized the searches by function and retested the selected settings at each stage.</p>
+<h4 class="lvl3">6.2.1.4 SNS-Simscape and SNSGui: Block Programming for Neural Models</h4>
+<p class="ts"><b>Topic sentence.</b> SNS-Simscape is a Simulink block library that I developed so a researcher can build a neural model by connecting blocks in a block diagram; I modeled its blocks mathematically on SNS-Toolbox and drew them graphically like AnimatLab.</p>
+<h4 class="lvl3">6.2.1.5 The Simulink–MuJoCo Interface</h4>
+<p class="ts"><b>Topic sentence.</b> The MathWorks MuJoCo–Simulink blockset connects a controller in Simulink to a MuJoCo model through one block, which I adapted so that a trial starts from the saved pose and joint and muscle measurements reach the SNS-Simscape sensory blocks.</p>
+<h4 class="lvl3">6.2.1.6 A Faster Neural Update</h4>
+<p class="ts"><b>Topic sentence.</b> I implemented a neural update that stores only connected neuron pairs and reuses its working arrays, so that tuning studies run more trials.</p>
+<h4 class="lvl3">6.2.1.7 Actuator Models: BPA Force and Compliant-Tendon Muscle</h4>
+<p class="ts"><b>Topic sentence.</b> Two actuator models extend what MuJoCo can move: the Chapter 3 BPA force model, which takes pressure and contraction, and a compliant-tendon version of the Thelen muscle model.</p>
+
+<h4 class="lvl2">6.2.2 Models</h4>
+<p class="ts"><b>Topic sentence.</b> Table 6.1 groups the seven mechanical models by body and lists the controller built on each, its actuators, and the test that uses it.</p>
+<h4 class="lvl3">6.2.2.1 The Li–Deng Walker in AnimatLab and in MuJoCo</h4>
+<p class="ts"><b>Topic sentence.</b> The Li–Deng walker was built first in AnimatLab and then rebuilt in MuJoCo with the W2L and W2L108 controllers.</p>
+<h4 class="lvl3">6.2.2.2 The Gait2392 Human Model and Its Four Controllers</h4>
+<p class="ts"><b>Topic sentence.</b> The Gait2392 human model is the reference body, converted to MuJoCo and aligned with the OpenSim reference frame, and it carries the W2Lvar, s3k, syn6, and BiW2Lvar+ controllers.</p>
+<h4 class="lvl3">6.2.2.3 The Robot Counterpart with Pressure-Driven BPAs</h4>
+<p class="ts"><b>Topic sentence.</b> The robot counterpart relocates 27 muscle-actuator routes per side for BPAs, and motor neurons command BPA pressure on each route.</p>
+<h4 class="lvl3">6.2.2.4 The AARL Robot from CAD</h4>
+<p class="ts"><b>Topic sentence.</b> The AARL robot's SOLIDWORKS assembly was imported into MuJoCo and Simscape Multibody and aligned to the pelvis datum, with ideal tensile actuators on its routes.</p>
+<h4 class="lvl3">6.2.2.5 Single-Joint Knee and Arm Models</h4>
+<p class="ts"><b>Topic sentence.</b> The knee model pairs two Gait2392 muscles and the arm model pairs two 20 mm BPAs, and each is controlled by a six-neuron model drawn in SNSGui.</p>
+<h4 class="lvl3">6.2.2.6 Fixed-Base Inverted Pendulum</h4>
+<p class="ts"><b>Topic sentence.</b> A fixed-base inverted pendulum with two opposing ankle actuators isolates the balance problem from foot placement and weight transfer.</p>
+
+<h4 class="lvl2">6.2.3 Tests</h4>
+<p class="ts"><b>Topic sentence.</b> Each test below states its question, its stimulus or comparison, and the measurements recorded.</p>
+<h4 class="lvl3">6.2.3.1 Test Conditions and the Virtual Harness</h4>
+<p class="ts"><b>Topic sentence.</b> A virtual harness applies spring and damper forces to the pelvis, and five physical conditions take the controller from the feet off the ground to ground contact with less upward lift.</p>
+<h4 class="lvl3">6.2.3.2 Sensory Pathway Removal in W2L</h4>
+<p class="ts"><b>Topic sentence.</b> In a pathway-removal experiment, the controller parameters, drive, harness settings, and applied perturbation stay fixed while one group of sensory pathways is removed.</p>
+<h4 class="lvl3">6.2.3.3 Coordination with the Feet Off the Ground</h4>
+<p class="ts"><b>Topic sentence.</b> Holding the model above the ground lets its joint motion show whether the legs alternate before either has to bear weight.</p>
+<h4 class="lvl3">6.2.3.4 Timing Test for the Pattern-Formation Channels</h4>
+<p class="ts"><b>Topic sentence.</b> The timing test aligns each channel's outgoing synaptic signal with the rhythm and compares its active interval with the target.</p>
+<h4 class="lvl3">6.2.3.5 Stepping with a Virtual Pelvic Harness and Reduced Drive</h4>
+<p class="ts"><b>Topic sentence.</b> With the feet on the ground, the legs must stabilize the body and transfer load as the harness steadies the pelvis, and reducing the supplementary drive tests how much extra neural input the controller requires.</p>
+<h4 class="lvl3">6.2.3.6 Foot Loading and Clearance on the Robot Counterpart and the CAD Robot</h4>
+<p class="ts"><b>Topic sentence.</b> For the pressure-driven counterpart and the CAD robot, a ground step requires an unloaded foot to clear the ground while the opposite foot carries load for a minimum interval.</p>
+<h4 class="lvl3">6.2.3.7 Knee: Extensor Ia Stimulation</h4>
+<p class="ts"><b>Topic sentence.</b> The test asks whether exciting the extensor Ia pathway recruits the extensor and inhibits the flexor, by comparing a brief current pulse in the extensor Ia neuron with an otherwise identical trial without it.</p>
+<h4 class="lvl3">6.2.3.8 Arm: Load on the Elbow</h4>
+<p class="ts"><b>Topic sentence.</b> The test asks whether sensory feedback reduces the sag of the forearm as the cup fills, by comparing elbow motion with the sensory pathways enabled and disabled.</p>
+<h4 class="lvl3">6.2.3.9 Checking the Simulink–MuJoCo Interface</h4>
+<p class="ts"><b>Topic sentence.</b> A constant command to one muscle was sent through the interface and in a direct Python run of the same MuJoCo model, and five returned measurements were compared over 80 steps.</p>
+<h4 class="lvl3">6.2.3.10 Recovery after a Push on the Inverted Pendulum</h4>
+<p class="ts"><b>Topic sentence.</b> After a push, the opposing ankle actuators had to restore upright posture despite sensory delay and noise.</p>
+
+<h3 class="lvl1">6.3 Results</h3>
+<p class="ts"><b>Topic sentence.</b> Results appear in the order of the tests in Section 6.2.3, and each states what was measured under which support condition.</p>
+<h4 class="lvl2">6.3.1 W2L: Contact Feedback and Locomotion</h4>
+<p class="ts"><b>Topic sentence.</b> Removing heel and toe contact feedback together with pooled extensor-force inputs shifted heel-strike timing while the walker still moved forward.</p>
+<h4 class="lvl2">6.3.2 Coordination with the Feet Off the Ground and the syn6 Timing Error</h4>
+<p class="ts"><b>Topic sentence.</b> Both legs made repeated stepping-like movements with the same fitted weights, and in syn6 one channel stayed active throughout the cycle.</p>
+<h4 class="lvl2">6.3.3 Stepping with a Virtual Pelvic Harness and Reduced Drive</h4>
+<p class="ts"><b>Topic sentence.</b> On the treadmill the W2L108 walker alternately unloaded and cleared each foot, and on the robot counterpart and the CAD robot each foot accepted load while the opposite foot cleared the ground.</p>
+<h4 class="lvl2">6.3.4 Knee Demonstration</h4>
+<p class="ts"><b>Topic sentence.</b> The pulse increased force in the vastus medialis, at first reduced force in the short head of biceps femoris, and extended the knee by 0.94&deg; relative to the unstimulated trial.</p>
+<h4 class="lvl2">6.3.5 Arm Demonstration</h4>
+<p class="ts"><b>Topic sentence.</b> With 0.625 kg in the cup, the arm had descended 2.00&deg; with feedback and 7.85&deg; with the same pathways disabled.</p>
+<h4 class="lvl2">6.3.6 Interface Check</h4>
+<p class="ts"><b>Topic sentence.</b> The five returned measurements agreed over 80 steps.</p>
+<h4 class="lvl2">6.3.7 Recovery after a Push</h4>
+<p class="ts"><b>Topic sentence.</b> The tuned controller recovered in all 18 tests not used in tuning, and its slowest recovery took 2.37 s against a 3 s criterion.</p>
+<h4 class="lvl2">6.3.8 Time to Run a Trial and the Effect of Compliant Tendons</h4>
+<p class="ts"><b>Topic sentence.</b> The neural updates ran 18.31 times faster and the complete trial 6.82 times faster, and substituting compliant-tendon equations lowered swing clearance until recruitment was retuned.</p>
+
+<h3 class="lvl1">6.4 Discussion</h3>
+<p class="ts"><b>Topic sentence.</b> The experiments establish what can be transferred between models and which movement results still depend on the actuator equations, sensory encoding, or force supplied by the apparatus.</p>
+<h4 class="lvl2">6.4.1 What Transfers Between Mechanical Models</h4>
+<p class="ts"><b>Topic sentence.</b> A transfer test needs measurements on both sides of a connection, because a combined output can conceal a mistimed input.</p>
+<h4 class="lvl2">6.4.2 Neural Drive against Mechanical Support</h4>
+<p class="ts"><b>Topic sentence.</b> The support determines what coordination a trial can establish, and lowering it tests which part of that coordination the controller supplies on its own.</p>
+<h4 class="lvl2">6.4.3 What the Tools and Models Allow</h4>
+<p class="ts"><b>Topic sentence.</b> The tools let a researcher build a neural controller, couple it to a mechanical model, and repeat the same test after changing one part of either.</p>
+<h4 class="lvl2">6.4.4 Limits of the Present Tests</h4>
+<p class="ts"><b>Topic sentence.</b> The stepping results were obtained with a virtual pelvic harness, the CAD robot used ideal tensile actuators, and the matched spiking copy was verified at one controller and two spike-timing settings.</p>
+
+<h2>Where the current pieces go</h2>
+<table>
+<tr><th style="width:34%">Current piece</th><th style="width:28%">Outline A</th><th>Outline B</th></tr>
+<tr><td>Chapter opening and "Limits of Hand Tuning in AnimatLab"</td><td>6.1</td><td>6.1</td></tr>
+<tr><td>"Rebuilding the Mechanical Models in MuJoCo" overview, workflow figure, Table 6.1</td><td>6.2.1 and 6.5.1</td><td>6.2.2 (Table 6.1)</td></tr>
+<tr><td>W2L controller, virtual harness, pathway removal, W2L108 treadmill</td><td>6.2</td><td>Tests 6.2.3.1, 6.2.3.2, 6.2.3.5; Results 6.3.1, 6.3.3</td></tr>
+<tr><td>Converting the human model and comparing muscle force</td><td>6.3.1</td><td>Tools 6.2.1.1; Models 6.2.2.2</td></tr>
+<tr><td>Robot counterpart (routes, pressure, ground trial)</td><td>6.5</td><td>Models 6.2.2.3; Tests 6.2.3.6; Results 6.3.3</td></tr>
+<tr><td>CAD robot (import, frame, ground trial)</td><td>6.6.1, 6.6.4</td><td>Tools 6.2.1.1; Models 6.2.2.4; Results 6.3.3</td></tr>
+<tr><td>SNS-Simscape opening, neuron and editor paragraphs, tools table</td><td>6.6.2 (tools table here)</td><td>6.2.1 (Table 6.2)</td></tr>
+<tr><td>Knee and arm demonstrations (two subsubsections, two figures)</td><td>6.6.3</td><td>Models 6.2.2.5; Tests 6.2.3.7, 6.2.3.8; Results 6.3.4, 6.3.5</td></tr>
+<tr><td>Simulink–MuJoCo interface and workflow figure</td><td>6.7</td><td>Tools 6.2.1.5; Tests 6.2.3.9; Results 6.3.6</td></tr>
+<tr><td>Conductance calculation, staged search, scoring, replay</td><td>6.2.3, 6.2.4</td><td>Tools 6.2.1.2, 6.2.1.3; Tests 6.2.3.1</td></tr>
+<tr><td>BiW2Lvar+, syn6 timing trace, contact feedback and locomotion</td><td>6.4, 6.2.5</td><td>Results 6.3.1 to 6.3.3</td></tr>
+<tr><td>Faster neural update, runtime table, compliant-tendon muscles, pendulum</td><td>6.8</td><td>Tools 6.2.1.6, 6.2.1.7; Results 6.3.7, 6.3.8</td></tr>
+<tr><td>Discussion and the former Conclusion</td><td>6.9</td><td>6.4</td></tr>
+</table>
+
+<h2 id="decisions">Decisions for you</h2>
+<ol>
+<li>Outline A or Outline B. I have not reordered the chapter's sections yet; the restructure follows your choice and can be done by moving whole paragraphs with the map above.</li>
+<li>Pros and cons table: add it to the chapter, or leave it out?</li>
+<li>Six starred statements in that table need a source or your confirmation (AnimatLab copy and paste, AnimatLab model building, AnimatLab speed, AnimatLab update history, MuJoCo maintenance, SNS-Toolbox viewer).</li>
+<li>Where the inverted pendulum belongs: with the demonstrations (as in Table 6.1), or with the staged search.</li>
+<li>The unmatched October spiking copy still has its table and figure in Appendix D.5 and its test table in Appendix B.4. Under your match-or-cut ruling they can come out; say the word and I remove them.</li>
+<li>A figure for the matched spiking copy does not exist yet. The other session saved animations and recordings but no dissertation figure.</li>
+<li>Workflow figure (entry #75): panel (A)'s CAD-retest sequence describes a procedure that was not run. I explained the three search steps in words in the text. Removing or redrawing panel (A) needs the figure's generator, which lives in the shared Figures tree.</li>
+<li>Nonlinear damping in joints is in your narrative but not in the chapter: Chapter 6 has no passage on it. Tell me where it is documented and I will add a place for it in both outlines.</li>
+<li>The spiking subsection (Appendix D.5.1) is written from the other session's saved files as they stood today at 16:33. It is written in your voice as author, and it has no figure. Please read it before it stands.</li>
+</ol>
+
+</body>
+</html>

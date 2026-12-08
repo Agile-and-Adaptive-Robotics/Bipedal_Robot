@@ -1,0 +1,122 @@
+\chapter{The Sensory Afferent Database}\label{ch:database}
+\graphicspath{{../Figures/50-database/}{figs/50-database/}}
+
+Choosing a sensory connection for a locomotor controller requires more than the name of a receptor. A researcher needs to know which nerve was stimulated, which motor neurons responded, and whether the animal was at rest or moving. Those details are scattered across studies that used different species, experimental conditions, and tasks. I developed the Sensory Afferent Database (SADb) to keep a proposed feedback pathway linked to the experiment that supports it. The collection also links to computational models so that a researcher can compare an experimental finding with the assumptions used to represent it. This work forms part of the AARL's NeuroNex Communication, Coordination, and Control in Neuromechanical Systems (C3NS) effort.
+
+The first version of SADb used Airtable, a website for organizing records in linked tables. A Neuroscience 2023 abstract and poster introduced the collection \citep{bolen_sensory_2023}. A Neuroscience 2024 abstract and poster examined whether artificial intelligence (AI) tools could help expand it \citep{bolen_using_2024}. I later built the SADb Explorer application so researchers could search the collection and follow its sources outside Airtable. The app lets researchers compare the evidence for a pathway across species and tasks.
+
+\section{Curation Methods}\label{sec:sadb_methods}
+
+I began with papers we had collected at AARL on locomotion and postural balance. We kept the references in Zotero, a reference manager. I exported them to folders on our computers and used local scripts to match duplicate entries by title and digital object identifier (DOI). The starting collection also included records my advisor, Dr. Hunt, had already curated in Airtable. Keyword searches, references in relevant papers, and later papers citing them supplied further candidates. This approach produced a curated reading list. It was never intended as a registered systematic review or an exhaustive list of every potentially relevant publication.
+
+Before building the app, I screened the candidate list locally to prepare the records for Airtable (Figure~\ref{fig:sadb_curation_workflow}). I retained studies that measured sensory-afferent activity, investigated feedback in locomotion or posture, or modeled a relevant neural pathway. I set aside unrelated papers and records for which I could not locate the source text, including conference posters identified through ResearchRabbit, a website for finding related publications. For each source I could classify, I recorded the species and experimental conditions, the type of sensory fiber studied, and the pathway and response the authors described. Airtable linked those entries to their papers. Where available, a paper's record also held its PDF.
+
+To find later publications, I implemented a monthly search of OpenAlex, an index of scholarly publications and their citations, and Crossref, a registry of publication identifiers and metadata. The search follows selected authors and terms such as ``Ia afferent,'' ``Ib afferent,'' ``muscle spindle,'' ``proprioceptive feedback,'' and ``central pattern generator.'' A local script removes duplicate versions, checks each DOI against Crossref, and saves a shortlist with any source-access limitations for manual review.
+
+Manually curated models and reviews provided a benchmark for testing AI-assisted literature discovery, summarization, and classification. I checked the AI tools' summaries and classifications against my reading of a broader set of papers, assessing their accuracy and the time required for a usable entry \citep{bolen_using_2024}.
+
+\begin{figure}[htbp]
+\centering
+\usetikzlibrary{arrows.meta}
+\begin{tikzpicture}[every node/.style={font=\small},curationstep/.style={draw,rounded corners,align=center,text width=3.3cm,minimum height=0.9cm},flow/.style={-{Latex[length=3.4mm,width=2.6mm]},line width=1.1pt}]
+\node[curationstep] (a) at (0,0) {Collect references\\in local folders};
+\node[curationstep] (b) at (4.1,0) {Match duplicate\\titles and DOIs};
+\node[curationstep] (c) at (8.2,0) {Screen scope and source access};
+\node[curationstep] (d) at (8.2,-1.7) {\mbox{Read retained}\\sources};
+\node[curationstep] (e) at (4.1,-1.7) {Classify and link\\records in Airtable};
+\node[curationstep] (f) at (0,-1.7) {Export to the\\SADb Explorer app};
+\draw[flow] (a)--(b);\draw[flow] (b)--(c);\draw[flow] (c)--(d);\draw[flow] (d)--(e);\draw[flow] (e)--(f);
+\end{tikzpicture}
+\caption{How a paper entered SADb. The local literature search supplied candidates. Reading the source established which feedback pathway and experimental conditions to record in Airtable. The SADb Explorer app made the full collection searchable outside Airtable.}
+\label{fig:sadb_curation_workflow}
+\end{figure}
+
+The following example shows how I recorded two different motor responses to the same sensory input and preserved the experimental conditions that distinguished them.
+
+\subsection{Classifying a Feedback Experiment}\label{sec:sadb_classification_example}
+
+In an ankle-extensor study that I added to SADb, \citet{mccrea_disynaptic_1995} stimulated the plantaris nerve and recorded from motor neurons supplying another ankle extensor, the medial gastrocnemius. They compared the response at rest and during extension in immobilized cats. Midbrain stimulation evoked the neural rhythm of stepping without leg movement, a pattern of neural activity called fictive locomotion (Section~\ref{sec:bg_sensory}). The nerve stimulus recruited group~I afferents from muscle spindles (Ia) and tendon organs (Ib).
+
+I recorded the experimental conditions and response in the \emph{Curation note} and linked the paper to the applicable afferent and pathway records. A separate field, \emph{Robot / sim translation}, describes a test a modeler could run. For this paper, the proposed test applies the same brief input at rest and during extension, then repeats it with the controller's phase switch disabled. The comparison tests whether the switch accounts for the change in the motor pool's response.
+
+To follow this example, download \href{https://github.com/Agile-and-Adaptive-Robotics/Bipedal_Robot/blob/KneeTestSetup_BenBo_stw/SADb_audit/app/sadb_app.html}{the SADb Explorer app} and open the HTML file in a browser. In \emph{Table}, filter by the pathway \emph{Ib disynaptic excitation}. Select the McCrea record to read both notes and follow its DOI to the experiment (Figure~\ref{fig:sadb_explorer}).
+
+\section{Results}\label{sec:sadb_corpus}
+
+The SADb Explorer app lets researchers trace a proposed sensory connection back to its experimental source. The full curated collection is searchable in a browser, including records that no longer fit in the Airtable working base. The \emph{Table} view brings together the experimental conditions, the response, and its source. The \emph{Pivot} table groups papers by classifications such as afferent type and species. The \emph{Bubble map} connects a paper to the studies it cites and to later papers that cite it. A researcher can follow any of these comparisons back to an individual paper.
+
+All three views work offline. The \emph{Search (online)} tab retrieves publications and available abstracts from OpenAlex, flags DOIs already in SADb, and lets a researcher save a candidate. The curator reads the source and decides which findings to record.
+
+\subsection{Evidence for a Phase-Dependent Feedback Rule}\label{sec:sadb_worked_rule}
+
+The record curated in Section~\ref{sec:sadb_classification_example} illustrates how a researcher can use an experimental observation to choose the sign of a sensory connection in a controller. The study by \citet{mccrea_disynaptic_1995} appears under both \emph{Ib disynaptic inhibition} and \emph{Ib disynaptic excitation} in the app (Figure~\ref{fig:sadb_explorer}). Their Figure~3 shows why. The same plantaris nerve stimulus inhibited a medial gastrocnemius motor neuron at rest and excited it during extension in midbrain-evoked fictive locomotion.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{sadb_table_record_guide.pdf}
+
+\caption[Finding the experimental evidence for a pathway]{Finding \citet{mccrea_disynaptic_1995} in the SADb Explorer app. \textbf{(A)} Pathway filter. \textbf{(B)} Matching paper. \textbf{(C)} Source DOI and afferent and pathway classifications. \textbf{(D)} Summaries of the record's curation and translation notes show how a measured response informs a proposed controller test.}
+\label{fig:sadb_explorer}
+\end{figure}
+
+The response constrains what a controller must reproduce. The same input to the same motor pool must have opposite net effects at rest and during extension (Figure~\ref{fig:sadb_group_i_rule}). A separate tendon-stretch experiment isolated an excitatory contribution from Ia fibers (Figure~4 of \citet{mccrea_disynaptic_1995}). The authors included Ib input in their proposed circuit (their Figure~8), but did not stimulate Ib fibers alone. A modeler who wishes to implement this pathway must still choose the interneurons, gains, and delays in a circuit such as those in Figures~\ref{fig:rybak_cpg_circuit} and~\ref{fig:afferent_connectomes}. Appendix~\ref{app:sadb_records} compares these results with those from cats whose spinal cords had been transected.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{sadb_group_i_rule.pdf}
+\caption[An experimental constraint on a sensory feedback rule]{The plantaris nerve stimulus and recorded medial gastrocnemius motor pool were the same in both conditions. Stimulation inhibited the motor neurons at rest and excited them during the extensor phase of midbrain-evoked fictive locomotion \citep{mccrea_disynaptic_1995}. The two signed connections represent a candidate model's net response through spinal circuitry.}
+\label{fig:sadb_group_i_rule}
+\end{figure}
+
+\subsection{Comparing Groups of Papers}
+
+The \emph{Pivot} table identifies which papers support a comparison across afferents or species. For example, the intersection of Ib afferents and cats contains 21 papers (Figure~\ref{fig:sadb_pivot}). Opening that cell displays the individual studies, including \citet{mccrea_disynaptic_1995}. That study also appears in the Ia row because its nerve stimulus recruited both classes. The shared record shows why adding the two row counts would count some studies twice.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{sadb_pivot_guide.pdf}
+\caption[The SADb Explorer app pivot table]{\textbf{(A)} Select afferent type and animal. \textbf{(B)} The Ib row and Cat column intersect at 21; selecting the cell opens the matching papers in \emph{Table}. \textbf{(C)} The return control restores the pivot.}
+\label{fig:sadb_pivot}
+\end{figure}
+
+The same classification extends beyond mammalian ankle extensors. Paired pathway records distinguish excitation and inhibition from the chordotonal organs and trochanteral hair plates of insect legs. Another record covers load feedback from campaniform sensilla, sensory organs that detect strain in the insect cuticle. The collection also includes studies of group~III/IV afferents and fatigue, fictive locomotion without sensory feedback, and somatosensory, vestibular, and visual contributions to postural control.
+
+\subsection{Following Citations in the Bubble Map}
+
+To find evidence for how a leg controller should respond when the foot strikes an obstacle, a researcher can start with the review of vertebrate locomotion by \citet{grillner_neurobiological_1985} and follow its references to the original experiments (Figure~\ref{fig:sadb_clusters}). In the \emph{Year $\times$ citations} layout, publication year is on the horizontal axis and citation count is on a logarithmic vertical axis. The \emph{Topic landscape} instead places papers joined by citations near one another. Its spring layout balances attraction along citation links with repulsion between papers. The Louvain algorithm groups papers that cite one another relatively often. The color key names these groups to help readers identify related work.
+
+With the review selected, the tabs \textbf{(A)} and map controls \textbf{(B)} select the view, layout, and number of links to follow. The selected paper's record \textbf{(C)} and its curation and translation notes \textbf{(D)} stay visible beside the citation neighborhood \textbf{(E)}. The connection list \textbf{(F)} separates references from papers that cite Grillner. Selecting a title brings that paper and its notes into focus. The topic key \textbf{(G)} identifies its citation community.
+
+One of the references linked to the review is the stumbling experiment by \citet{forssberg_stumbling_1979}. Stimulating the top of a walking cat's paw during swing recruited flexor muscles and lifted the paw over the obstacle. During stance, the same stimulus briefly inhibited and then excited the extensor muscles. A controller that models this response must therefore account for the phase in which the paw encounters the obstacle. Appendix~\ref{app:sadb_records} gives the extent of the review's citation neighborhood.
+
+\begin{sidewaysfigure}[p]
+\centering
+\includegraphics[width=\linewidth]{sadb_bubble.pdf}
+\caption[Citation map in the SADb Explorer app]{Citation map of the 943 paper records in the SADb Explorer app, with the review by \citet{grillner_neurobiological_1985} selected. \textbf{(A)} Navigation tabs. \textbf{(B)} Map controls. \textbf{(C)} Selected paper. \textbf{(D)} Curation and translation notes. \textbf{(E)} Citation neighborhood. Red circles mark references, green triangles mark papers citing the review, and gray marks indicate more distant connections. \textbf{(F)} Citing and cited papers. \textbf{(G)} Topic-cluster color key.}
+\label{fig:sadb_clusters}
+\end{sidewaysfigure}
+
+\subsection{Coverage of the Curated Collection}\label{sec:sadb_coverage}
+
+The app preserves 1,393 records across five categories. \emph{Papers} identify publications. \emph{Models} and \emph{Review Papers} link a model or review to its sources. \emph{Feedback pathways} name connections reported in those sources, and \emph{Recorders} identify the people who entered pathway information. All five categories appear in \emph{Table}. The \emph{Pivot} and \emph{Bubble map} views use the 943 paper records.
+
+Coverage differs with the question. Of the 943 papers, 833 carry a curation note and 119 link to a named feedback pathway. A pathway search therefore retrieves the explicitly classified studies. A search of the notes can also recover relevant observations from papers without that tag. The citation map connects 816 papers through 11,130 citation pairs. Appendix~\ref{app:sadb_records} gives the field counts, explains archive status, and distinguishes the full collection from the subset retained in Airtable.
+
+\subsection{AI-Assisted Literature Triage}\label{sec:sadb_triage}
+
+ResearchRabbit, Litmaps, txyz, SciSpace, and MirrorThink were evaluated for their usefulness in building SADb. The tools helped identify related publications and reduced the time needed to summarize straightforward reviews or model descriptions. Summaries of complex models and physiological findings required substantial correction \citep{bolen_using_2024}. For classification, only txyz received an adequate rating. None received a good rating. The McCrea example illustrates the consequence. A summary that identified extensor excitation but omitted the resting condition would give a curator only one of the two pathway labels. A researcher checked each source and made the final inclusion and classification decisions.
+
+\section{Discussion}
+\subsection{Uses of the Database}\label{sec:sadb_use}
+
+The McCrea record shows why the conditions of the experiment matter when choosing a feedback connection. A controller with a single positive gain for this group~I input could reproduce excitation during extension and still miss the inhibition at rest.
+
+The receptor type alone also leaves the target open. Table~\ref{tab:sadb_afferents} in Appendix~\ref{app:sadb_records} relates each receptor to a possible model input. Table~\ref{tab:sadb_pathways} identifies the pathways and their sources. For example, \emph{Ia monosynaptic excitation} reaches the motor pool of the muscle containing the spindle. \emph{Ia reciprocal inhibition} reaches the antagonist motor pool through an inhibitory interneuron.
+
+The task and the quantity measured help a researcher choose among the linked papers. For postural forces, \citet{ting_limited_2005} related muscle-activation synergies to limb endpoint forces in cats responding to translations of the support surface. For locomotor timing, \citet{latash_organization_2020} compared cat stepping with a mathematical model under tied-belt and split-belt conditions.
+
+The model records offer several ways to implement neural feedback. \citet{geyer_musclereflex_2010} generated walking in a human musculoskeletal model using phase-dependent muscle reflexes. In a rat model, \citet{deng_biomechanical_2022} found that biomechanical entrainment and sensory feedback reduced behavioral differences between sets of central pattern generator parameters. A researcher can compare these approaches with the two-level circuit of \citet{rybak_modelling_2006} when choosing receptor dynamics, gains, and delays for a particular mechanical model.
+
+The same search can identify published balance and posture experiments for the visual and vestibular extensions proposed in Section~\ref{sec:fw_senses}. Reusing their observations for model-based tests supports the rationale for reducing further animal experiments developed in Section~\ref{sec:bg_ethics}.
+
+SADb supplies the source, experimental conditions, stimulus, and measured response behind a candidate rule. The rule can then be tested by holding the mechanical model fixed, changing the sensory connection, and repeating the same stimulus. Chapter~\ref{ch:sns} develops the tools for that comparison.

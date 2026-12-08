@@ -235,6 +235,7 @@ class SpinalNetwork:
     net: Network = field(init=False)
     compiled: object = field(init=False, default=None)
     idx: dict[str, int] = field(default_factory=dict)
+    central_roles: dict[str, str] = field(default_factory=dict, init=False)
     inputs: list[str] = field(default_factory=list)  # ordered input-port names
     mn_names: dict[str, str] = field(default_factory=dict)
     aff_names: dict[str, dict[str, str]] = field(default_factory=dict)
@@ -432,6 +433,7 @@ class SpinalNetwork:
         self.idx[rg_e] = len(self.idx)
         n.add_neuron(nap, name=rg_f)
         self.idx[rg_f] = len(self.idx)
+        self.central_roles.update({rg_e: "rhythm", rg_f: "rhythm"})
         for name in (ine, inf):
             self._add(name, TAU["rg"], n)
 
@@ -568,6 +570,7 @@ class SpinalNetwork:
             tau_m, _ = PF_SHAPE[phase]
             pf = f"PF_{phase}_{side}"
             self._add(pf, TAU["pf"] * tau_m, n)
+            self.central_roles[pf] = "pattern"
 
             n.add_connection(_syn(G["rg_to_pf"], exc=True), rg_of[phase], pf)
             # (DRIVE->PF weak tonic edge REMOVED 2026-09-16: audit #23
@@ -630,6 +633,7 @@ class SpinalNetwork:
             tau_m, _ = PF_SHAPE["E1" if hc.endswith("E") else "F1"]
             pf = f"PF_{hc}_{side}"
             self._add(pf, TAU["pf"] * tau_m, n)
+            self.central_roles[pf] = "pattern"
             n.add_connection(_syn(G["rg_to_pf"], exc=True),
                              f"RG_{'E' if hc.endswith('E') else 'F'}_{side}",
                              pf)
@@ -1117,6 +1121,7 @@ class SpinalNetwork:
         # swap in the FIXED-tau_h stepper for the RG persistent-Na
         # h-gates (Deng semantics; see SNS_NumpyFixedTau docstring)
         self.compiled.__class__ = SNS_NumpyFixedTau
+        self.compiled.central_roles = self.central_roles.copy()
         assert self.compiled.V.shape[0] == len(self.idx), \
             "neuron index bookkeeping mismatch"
         if graded_profile is not None:

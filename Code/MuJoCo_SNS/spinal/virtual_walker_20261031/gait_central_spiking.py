@@ -1,7 +1,9 @@
-"""Offline-gated syn6 RG/PF population prototype; native MN/reflex cells stay graded.
+"""Spike-driven central populations for graded Gait controllers.
 
-NaP gates are copied from actual syn6 RGs, not the W2L calcium law. Only the
-reset/refractory/adaptation + spike-filter population pattern is reused.
+install() uses the November event-history readout. The builder declares
+which populations supply rhythm and pattern formation. Its noncentral cells
+continue to use the graded backend. The historical syn6 fixture tools below
+use their original standing protocol and scoring columns.
 """
 import os
 for key in ('OPENBLAS_NUM_THREADS','MKL_NUM_THREADS','OMP_NUM_THREADS'):os.environ[key]='1'
@@ -35,20 +37,51 @@ def population_step(lv,h,ref,adapt,decoded,counts,params,gs,ge,applied,config,dt
                 if is_rg:adapt[p,cell]+=config[0]
         decoded[p]=decoded[p]*math.exp(-dt/.025)+spikes/(lv.shape[1]*.025)*(1./rate if is_rg else config[2]);counts[p]+=spikes
 
+def central_populations(compiled, names):
+    """Resolve builder-declared biological roles in physical neuron order."""
+    roles = getattr(compiled, 'central_roles', None)
+    if not roles or len(names) != len(compiled.V) or len(set(names)) != len(names):
+        raise ValueError("A compiled graded controller with central roles and canonical names is required")
+    if roles.keys() - set(names) or set(roles.values()) - {'rhythm', 'pattern'}:
+        raise ValueError("Central population metadata is inconsistent with the network")
+    indices = np.array([i for i, name in enumerate(names) if name in roles], dtype=np.int64)
+    rhythm = np.array([roles[names[i]] == 'rhythm' for i in indices])
+    return indices, rhythm
+
+
 class CentralForward:
-    def __init__(self,inner,names,configuration=None,enabled=True,poison_shadow=False):
+    def __init__(self,inner,names,configuration=None,enabled=True,poison_shadow=False,population_size=16):
         self.inner=inner;self.names=list(names);self.enabled=enabled;self.poison_shadow=poison_shadow
         self.configuration=dict(DEFAULT if configuration is None else configuration);assert set(self.configuration)==set(DEFAULT)
         self.config=np.array([self.configuration[k] for k in DEFAULT]);assert np.all(np.isfinite(self.config)) and np.all(self.config>0)
-        c=inner.c;self.indices=np.array([i for i,n in enumerate(names) if n.startswith(('RG_','PF_S'))],dtype=np.int64);assert len(self.indices)==16
-        self.is_rg=np.array([names[i].startswith('RG_') for i in self.indices]);assert self.is_rg.sum()==4
+        c=inner.c
+        self.indices, self.is_rg = central_populations(c, self.names)
+        n_pop = len(self.indices)
+        if c.spiking or c.electrical or c.electrical_rectified or c.dt != .002:
+            raise ValueError("Central readout requires a graded chemical network at 2 ms")
+        self.central_inputs = None if inner.input_onehot else c.input_connectivity[self.indices]
+        rg = self.indices[self.is_rg]
+        pf = self.indices[~self.is_rg]
+        if (not c.gated or c.g_ion.shape[0] != 1 or np.any(c.g_ion[:, pf] != 0)
+                or np.any(c.pow_a[0, rg] != 1) or np.any(c.pow_b[0, rg] != 1)
+                or np.any(c.pow_c[:, self.indices] != 0)):
+            raise ValueError("Expected one persistent sodium channel per rhythm cell and passive pattern cells")
         self.params=np.array([[c.c_m[i],c.g_m[i],c.V_rest[i],c.i_b[i],c.g_ion[0,i],c.k_a[0,i],c.slope_a[0,i],c.e_a[0,i],c.k_b[0,i],c.slope_b[0,i],c.e_b[0,i],c.tau_max_b[0,i],c.e_ion[0,i],self.is_rg[p]] for p,i in enumerate(self.indices)])
         assert np.all(c.pow_c[:,self.indices]==0);assert c.dt==.002
-        self.lv=np.repeat(c.V[self.indices,None],16,axis=1)+np.linspace(-.01,.01,16)[None,:]
-        self.h=np.repeat(c.b_gate[0,self.indices,None],16,axis=1);self.ref=np.zeros_like(self.lv);self.adapt=self.ref.copy()
-        self.decoded=np.where(self.is_rg,(c.V[self.indices]+4.)/9.,0.);self.counts=np.zeros(16,dtype=np.int64);self.total_counts=self.counts.copy();self.steps=0;self.actual_input=np.zeros(16)
-        population_step(self.lv.copy(),self.h.copy(),self.ref.copy(),self.adapt.copy(),self.decoded.copy(),self.counts.copy(),self.params,np.zeros(16),np.zeros(16),np.zeros(16),self.config,.0002)
+        if not isinstance(population_size, int) or population_size < 2:
+            raise ValueError("Threshold heterogeneity requires at least two somata per population")
+        self.lv=np.repeat(c.V[self.indices,None],population_size,axis=1)+np.linspace(-.01,.01,population_size)[None,:]
+        self.h=np.repeat(c.b_gate[0,self.indices,None],population_size,axis=1);self.ref=np.zeros_like(self.lv);self.adapt=self.ref.copy()
+        self.decoded=np.where(self.is_rg,(c.V[self.indices]+4.)/9.,0.);self.counts=np.zeros(n_pop,dtype=np.int64);self.total_counts=self.counts.copy();self.steps=0;self.actual_input=np.zeros(n_pop)
+        population_step(self.lv.copy(),self.h.copy(),self.ref.copy(),self.adapt.copy(),self.decoded.copy(),self.counts.copy(),self.params,np.zeros(n_pop),np.zeros(n_pop),np.zeros(n_pop),self.config,.0002)
     def __getattr__(self,name):return getattr(self.inner,name)
+    def capture_input(self, x):
+        if x is None:
+            self.actual_input.fill(0.)
+        elif self.central_inputs is None:
+            self.actual_input[:] = self.inner.i_app[self.indices]
+        else:
+            np.matmul(self.central_inputs, x, out=self.actual_input)
     def proxy_voltage(self):
         voltage=-4.+9.*self.decoded
         for p,i in enumerate(self.indices):
@@ -63,7 +96,7 @@ class CentralForward:
         c=self.inner.c;c.V[self.indices]=self.proxy_voltage()
         self.inner.forward(x) # All outgoing chemical gates used the spike-derived proxy, never this shadow update.
         if self.poison_shadow:c.V[self.indices]=1e6
-        self.actual_input[:]=self.inner.i_app[self.indices];self.counts[:]=0
+        self.capture_input(x);self.counts[:]=0
         gs=self.inner.sums[self.indices,0];ge=self.inner.sums[self.indices,1]
         for _ in range(10):population_step(self.lv,self.h,self.ref,self.adapt,self.decoded,self.counts,self.params,gs,ge,self.actual_input,self.config,.0002)
         c.V[self.indices]=self.proxy_voltage();self.total_counts+=self.counts;self.steps+=1
@@ -72,22 +105,77 @@ class CentralForward:
         return c.outputs
     def export_state(self):
         state=X.raw_snapshot(self.inner);state.update(central_version=np.array(1),central_config=np.array(json.dumps(self.configuration,sort_keys=True)),central_names=np.array(self.names),central_enabled=np.array(self.enabled),central_steps=np.array(self.steps))
+        state["central_indices"] = self.indices.copy()
+        state["central_is_rg"] = self.is_rg.copy()
         for key in ('lv','h','ref','adapt','decoded','counts','total_counts','actual_input'):state['central_'+key]=getattr(self,key).copy()
         return state
     def import_state(self,state):
         assert int(state['central_version'])==1 and str(state['central_config'])==json.dumps(self.configuration,sort_keys=True) and bool(state['central_enabled'])==self.enabled
+        if ("central_indices" in state and
+                (not np.array_equal(state["central_indices"], self.indices) or
+                 not np.array_equal(state["central_is_rg"], self.is_rg))):
+            raise ValueError("Saved central roles differ from this controller")
+        if state['central_lv'].shape != self.lv.shape:
+            raise ValueError("Saved spiking population dimensions differ")
         assert np.array_equal(state['central_names'],self.names);X.raw_restore(self.inner,state);self.steps=int(state['central_steps'])
         for key in ('lv','h','ref','adapt','decoded','counts','total_counts','actual_input'):np.copyto(getattr(self,key),state['central_'+key])
 
 STATE={}
+def install(net, configuration=None):
+    """Install spike-driven RG/PF output. The November model is the default."""
+    from summarize_gait_dynamic import TimingZeroSFA
+    from gait_spiking_axon import SpikingAxons
+
+    names = [p['name'] for p in net.net.populations]
+    # Some profiled builders already drive per-step weights through this
+    # engine. Keep their live edge arrays and the builder's runtime hooks.
+    inner = net.compiled
+    if isinstance(inner, (CentralForward, SpikingAxons)):
+        raise ValueError("A spiking central readout is already installed")
+    if not isinstance(inner, X.SparsePairwiseForward):
+        inner = X.SparsePairwiseForward(inner)
+    options = dict(configuration or {})
+    architecture = options.pop("architecture", "november")
+    if architecture == "ionic_dendrite_lif_axon":
+        population = options.pop("population_size")
+        filter_s = options.pop("rg_output_filter_s", 0.)
+        tau_s = options.pop("axon_membrane_tau_s", .05)
+        timestamp_us = options.pop("timestamp_us", 0.)
+        if options:
+            raise ValueError(f"Unknown axon options: {sorted(options)}")
+        net.compiled = SpikingAxons(inner, names, population, filter_s * 1000, tau_s, timestamp_us)
+        return net
+    if architecture != "november":
+        raise ValueError(f"Unknown central spiking architecture: {architecture}")
+    config = dict(DEFAULT, rg_adapt_jump_nA=0., rg_h_tau_scale=2.133/2.246)
+    config.update(options)
+    offset = config.pop("rg_offset_mV", 0.)
+    pf_offset = config.pop("pf_offset_mV", 0.)
+    population_size = config.pop("population_size", 16)
+    filter_s = config.pop("rg_output_filter_s", 0.)
+    if not np.all(np.isfinite([offset, pf_offset, filter_s])) or filter_s < 0:
+        raise ValueError("RG offset must be finite and filter time must be finite and nonnegative")
+    if filter_s:
+        from gait_threshold_readout import FilteredThresholdReadout
+        net.compiled = FilteredThresholdReadout(inner, names, config, offset, population_size, filter_s, pf_offset)
+    elif offset or pf_offset:
+        from gait_threshold_readout import ThresholdReadout
+        net.compiled = ThresholdReadout(inner, names, config, offset, population_size, pf_offset)
+    else:
+        net.compiled = TimingZeroSFA(inner, names, config, population_size=population_size)
+    return net
+
+
 def clone(inner):return X.SparsePairwiseForward(copy.deepcopy(inner.c))
 def run_replay(inner,names,inputs,config=None,graded=False,fixture=False):
-    controller=inner if graded else CentralForward(inner,names,config);ids=np.array([i for i,n in enumerate(names) if n.startswith(('RG_','PF_S'))]);mn=np.array([names.index('MN_'+m+'_r') for m in ('iliacus','bifemlh','rect_fem','vas_int','soleus','tib_ant')])
-    selected=np.r_[ids,mn];trace=np.empty((len(inputs),len(selected)));events=np.zeros((len(inputs),16),dtype=np.int64);somas=np.empty((len(inputs),16,2)) if not graded else np.empty((0,16,2))
+    controller=inner if graded else CentralForward(inner,names,config)
+    ids, _ = central_populations(inner.c, names)
+    mn=np.array([names.index('MN_'+m+'_r') for m in ('iliacus','bifemlh','rect_fem','vas_int','soleus','tib_ant')])
+    selected=np.r_[ids,mn];trace=np.empty((len(inputs),len(selected)));events=np.zeros((len(inputs),len(ids)),dtype=np.int64);somas=np.empty((0 if graded else len(inputs),len(ids),2))
     peak_adapt=0.;minimum_h=1.;maximum_h=0.
     for k,u in enumerate(inputs):
         if fixture:inner.c.i_b[names.index('RG_F_l')]=1. if 50<=k<100 else 0.
-        if not graded and fixture:controller.params[1,3]=inner.c.i_b[names.index('RG_F_l')]
+        if not graded and fixture:controller.params[:,3]=inner.c.i_b[ids]
         controller.forward(u);trace[k]=inner.c.V[selected]
         if not graded:
             events[k]=controller.counts;somas[k]=controller.lv[:,:2];peak_adapt=max(peak_adapt,float(controller.adapt.max()));minimum_h=min(minimum_h,float(controller.h.min()));maximum_h=max(maximum_h,float(controller.h.max()))

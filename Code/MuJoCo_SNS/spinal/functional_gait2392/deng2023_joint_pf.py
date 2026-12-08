@@ -47,6 +47,7 @@ class JointIntegrationNetwork(F.FunctionalNetwork):
             cell = 'PF_BI_JOINT_' + family + '_' + side
             self._add(cell, TAU['pf'], n)
             self.bi_integrators[family + '_' + side] = cell
+            self.central_roles[cell] = 'pattern'
             sources = JOINT_INPUTS[family]
             total = sum(weight for _, weight in sources)
             for template, weight in sources:

@@ -110,6 +110,7 @@ def attach(net, spec):
                 net.net.add_connection(BN._syn(5./(EXCITATORY-5.),True),pair[i],inhibition[i])
                 net.net.add_connection(BN._syn(.35,False),inhibition[i],pair[1-i])
         cells.extend(pair)
+        net.central_roles.update(dict.fromkeys(pair, 'pattern'))
         relays.extend(inhibition)
         for cell in pair:
             port = f"LUMBAR_COMMAND_{len(ports)}"

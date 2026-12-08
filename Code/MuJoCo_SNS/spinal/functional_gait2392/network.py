@@ -35,6 +35,7 @@ class FunctionalNetwork(W.W2LVarnet):
         cells=[f'PF_FUNC_{label}_{phase}_{side}' for phase in ('P','N')]
         relays=[f'PF_IN_FUNC_{label}_{phase}_{side}' for phase in ('P','N')]
         for name in cells+relays:self._add(name,TAU['pf'],n)
+        self.central_roles.update(dict.fromkeys(cells, 'pattern'))
         for i in (0,1):
             n.add_connection(BN._syn(W.GAINS['w2l_pf_recip'],True),cells[i],relays[i])
             n.add_connection(BN._syn(W.GAINS['w2l_pf_recip'],False),relays[i],cells[1-i])

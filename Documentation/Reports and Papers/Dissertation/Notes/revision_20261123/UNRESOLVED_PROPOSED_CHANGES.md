@@ -53,6 +53,11 @@ Do not change 0.0075 to 0.013 inside the pressure-dependent expression without c
 
 **(c) ZCode proposed changes**
 
+**ZCode update (December 2)**
+
+Questions: none (published-chapter erratum item; Ben's ruling preserves Chapter 3 scientific content and artwork). Codex's proposal passes: it makes no edit to the protected equations or figures and keeps the 0.0075 vs 0.013 m offset and diameter-glyph erratum pending Ben's authorization and the original fit record. No change is warranted.
+
+
 ZCode placed this item under **“Protected Chapter 3 (no edits proposed; for Ben’s erratum list)”**. It did not propose an applied manuscript change or provide replacement text. The complete discrepancy and numbers are preserved in its original entry above.
 
 **(d) Approval state**
@@ -86,6 +91,11 @@ Current working source: `Final/chapters/20-muscles.tex:104`
 Treat this as a structural author decision. If approved, remove only the lone Results subsection heading after verifying its full title, retain its content and four unnumbered headings, and retain the five Discussion subsections. Do not expand or rewrite the published scientific text.
 
 **(c) ZCode proposed changes**
+
+**ZCode update (December 2)**
+
+Questions: none (structural heading-level choice in protected Chapter 3). Codex's proposal passes: it treats removing the lone 3.2.1 heading as an author decision while preserving all published scientific text and the five Discussion subsections. No change is warranted unless Ben approves dropping the heading.
+
 
 Forwarded ZCode recommendation: “drop the lone 3.2.1 heading and keep the five Discussion subsections.”
 
@@ -243,6 +253,13 @@ Pending author approval; published chapter remains protected.
 Do not swap the Table 3.1 blocks based only on their similar displayed statistics. Recompute every displayed RMSE, maximum residual, and adjusted R² for Eq. (3.5) and the diameter-specific Eq. (3.7)/(3.8) against their stated comparison datasets, then map each resulting block back to its current heading. Exact replacement cells are not yet verified. The complete live table is reproduced below, preserving the evidence for the suspected transposition.
 
 **(c) ZCode proposed changes**
+
+**ZCode update (December 2)**
+
+Questions: Q3 (reconciling Table 3.1 statistics with data rather than guessing from rounded values). Codex's proposal passes: it refuses to swap columns without recomputing against the original datasets and preserves protected Chapter 3. No manuscript change is warranted under Ben's ruling.
+
+**Ben's ruling (December 3), after the re-run.** Change Table 3.1 so that the three "Festo Tool" cells of the Eq. (3.5) row are dashes: row 1, columns 7, 8, and 9, now 0.9854, 14.7 N, and 30.9 N (Ben: "it should be all dashes"). The re-run of `Testing_Data/Fmax_CurveFit.m`, `Fmax_fitTool.sfit`, `Fmax_20mm.sfit`, and `Fmax_Festo.m` showed that those three cells repeat the "Our Model" numbers of the Eq. (3.7) row (row 2, columns 4, 5, and 6), and that every other cell of the table matches the saved fits. The "Festo Tool" columns hold the difference between the equation's curve and the Festo tool's curve (the saved sessions use the Festo tables as validation data for the fitted curves); no such comparison was computed for Eq. (3.5). Figure 3.2 comes from `Testing_Data/2022_02_Festo/MaxForce10.fig` and `MaxForce20.fig`, which each hold three lines: experimental data, Festo data, and model fit. Not yet applied to the chapter.
+
 
 ZCode placed this item under **“Protected Chapter 3 (no edits proposed; for Ben’s erratum list)”**. It did not propose an applied manuscript change or provide replacement text. The complete discrepancy and numbers are preserved in its original entry above.
 
@@ -415,6 +432,13 @@ Do not replace 0.004537 with 0.005118 merely because the latter appears in the m
 
 **(c) ZCode proposed changes**
 
+**ZCode update (December 2)**
+
+Questions: Q3 (reconciling prose RMSE 0.004537/10.6 % with Table 3.2 using data). Codex's proposal passes: it keeps protected Chapter 3 unchanged and logs the erratum pending the original fit output rather than silently substituting 0.005118. No manuscript change is warranted under Ben's ruling.
+
+**Ben's ruling (December 3), after the re-run.** In the prose of Chapter 3 (line 316), say 10.3 % for the maximum absolute residual; the prose now says 10.6 %. The re-run of `Testing_Data/bpaFits.m` reproduces the Model column of Table 3.2 for 10 mm (adjusted R-squared 0.9998, RMSE 0.005118, 10.3 %), so the prose will match that column. The RMSE printed in the prose sentence (0.004537) was not part of the ruling and stays as printed. Not yet applied to the chapter.
+
+
 ZCode placed this item under **“Protected Chapter 3 (no edits proposed; for Ben’s erratum list)”**. It did not propose an applied manuscript change or provide replacement text. The complete discrepancy and numbers are preserved in its original entry above.
 
 **(d) Approval state**
@@ -450,6 +474,13 @@ Proposed note outside the reproduced article: “Using the rounded coefficients 
 
 **(c) ZCode proposed changes**
 
+**ZCode update (December 2)**
+
+Questions: Q3 (checking printed equation limits against arithmetic). Codex's proposal passes: it verifies 303.5*pi/2 = 476.7 N and 922.4*pi/2 = 1448.9 N (correcting ZCode's 1449.1 N), preserves the within-10 % conclusion, and leaves protected Chapter 3 unchanged. No manuscript change is warranted under Ben's ruling.
+
+**Ben's ruling (December 3), after the re-run.** No change. The prose keeps 470 N and 1460 N. For the record, the re-run of `Code/Matlab/Functions/maxBPAforce.m` and `Fmax20.m` and of the printed equations gives limits of 476.7 N and 1448.9 N, and the within-10 % comparison with the Festo tool holds. Closed with no edit.
+
+
 ZCode placed this item under **“Protected Chapter 3 (no edits proposed; for Ben’s erratum list)”**. It did not propose an applied manuscript change or provide replacement text. The complete discrepancy and numbers are preserved in its original entry above.
 
 **(d) Approval state**
@@ -483,6 +514,13 @@ For example, given $l_0=\qty{54}{\mm}$ and $P=\qty{300}{\kPa}$, the measured for
 Proposed note outside the reproduced article: “At l0=54 mm, zero contraction, and P=300 kPa, the printed equations give F620=219.8575 N and F*=300/620, hence F=106.3826 N. Relative to the stated 103 N measurement, the error is 3.28%, rather than the prose values of 112 N and 8%. The 54 mm resting length is below the 112–518 mm range reported for the 10 mm characterization experiments.” Confirm the separate 54 mm measurement record before calling that example an independent validation.
 
 **(c) ZCode proposed changes**
+
+**ZCode update (December 2)**
+
+Questions: Q2, Q3 (why the 54 mm example matters if it extrapolates below the 112-518 mm tested range, and what the printed equations actually give). Codex's proposal passes: it computes 106.38 N (3.28 % error vs 103 N), flags the extrapolation below 112 mm, and leaves protected Chapter 3 unchanged. No manuscript change is warranted under Ben's ruling.
+
+**Ben's ruling (December 3), after the re-run.** In the prose of Chapter 3 (line 349), change the worked example to a predicted force of 106.3 N and an error of 3.3 %; the prose now says 112 N and 8 %. The re-run of the printed equations and of `bpaForce10(0.054, 0, 300)` gives 106.3 N, a 3.3 % error against the stated 103 N. Not yet applied to the chapter.
+
 
 ZCode placed this item under **“Protected Chapter 3 (no edits proposed; for Ben’s erratum list)”**. It did not propose an applied manuscript change or provide replacement text. The complete discrepancy and numbers are preserved in its original entry above.
 
@@ -524,6 +562,11 @@ Retain the complete Chapter 4 apparatus paragraph because it identifies the knee
 
 **(c) ZCode proposed changes**
 
+**ZCode update (December 2)**
+
+Questions: Q1, Q2 (if Chapter 4 repeats Chapter 3's equipment list unchanged, why call it out again instead of naming only what is specific to the knee rig?). Codex's proposal fails Q1/Q2 for section 4.1.2 by keeping the duplicated sensor, regulator, and valve paragraph verbatim. Repair: in `30-torque.tex:69`, cross-reference Section 3.1.2 for the shared pressure, load-cell, regulator, and valve hardware and list only equipment specific to the knee-test fixture; in `94-AppendixC.tex:15`, remove the duplicate Table C1 intro sentence as Codex proposes.
+
+
 ZCode did not supply an exact replacement sentence for this numbered item. Its complete proposed action or flag, without abbreviation, is:
 
 > Duplicated equipment paragraph §4.1.2 vs §3.1.2; C.1 double intro. [ME reader F16]
@@ -560,6 +603,11 @@ Retain the existing definition and use of l620 quoted below. It explicitly ident
 
 **(c) ZCode proposed changes**
 
+**ZCode update (December 2)**
+
+Questions: Q2 (why is `l_620` listed as a measured input in the hybrid method, and how does it enter the calculation?). Codex's proposal fails Q2 by retaining `30-torque.tex:89` unchanged: `l_620` is defined as length at 620 kPa but never appears in the hybrid torque equation, leaving the reader unable to see why it is measured. Repair: state explicitly how `l_620` enters the Chapter 3 force model (for example, to compute normalized contraction), or delete `l_620` from both sentences if the force equations use only `P`, `l_0`, and `l_m`.
+
+
 ZCode did not supply an exact replacement sentence for this numbered item. Its complete proposed action or flag, without abbreviation, is:
 
 > Dangling l620 in the hybrid-method paragraph (printed 76; `30-torque.tex:89`). [ME reader F11]
@@ -595,6 +643,11 @@ The design factors represent the combined effects of the attachment brackets, fi
 At the methods introduction use the current “The multiobjective identification procedure below evaluates candidate terms on training and validation trials.” At the second same-parent reference in the methods before the identification procedure, replace “Section~\ref{sec:identification}” with “the identification procedure below.” Retain the numbered reference in the Discussion, where it is not a self-reference.
 
 **(c) ZCode proposed changes**
+
+**ZCode update (December 2)**
+
+Questions: none (self-referencing cross-reference error). Codex's proposal passes: it replaces both same-section self-references (`30-torque.tex:95` and `:253`) with 'below' while keeping the Discussion reference and using Ben's 'training and validation trials' wording.
+
 
 ZCode did not supply an exact replacement sentence for this numbered item. Its complete proposed action or flag, without abbreviation, is:
 
@@ -681,6 +734,11 @@ Retain RMSE 4.871 and 7.617 and the original 81%/80% reductions. The exact missi
 
 **(c) ZCode proposed changes**
 
+**ZCode update (December 2)**
+
+Questions: Q2, Q3 (why Tables 4.5 and 4.6 report different RMSEs—4.871 vs 7.617 N m—under the same 'Improved BPA' label, and whether data support the 81 %/80 % reductions). Codex's (b) proposal fails Q2/Q3 because it omits a concrete column-label or caption fix, though the note below says the common-range explanation was applied. Evidence (`D:/temp/zcode_dissertation_review/session_20261122/matlab_replay/SUMMARY.md:13-14`) confirms Table 4.6's 81.24 % training and 80.37 % validation RMSE reductions. Repair: rename Table 4.5's column to 'Improved BPA (common range)' or state in its caption that Table 4.5 evaluates only the Hunt-model common range whereas Table 4.6 evaluates the full range.
+
+
 ZCode’s exact proposed repair:
 
 > one sentence stating what differs (evaluator kinematics version or inputs), or rename Table 4.5's column. [ME reader F2]
@@ -736,6 +794,11 @@ Keep the physical 21 mm tendon and Table C5’s 0.0110 m effective model input s
 
 **(c) ZCode proposed changes**
 
+**ZCode update (December 2)**
+
+Questions: Q1, Q2 (why does the model use 11.0 mm when the hardware tendon is 21 mm, and was that adjusted after testing?). Codex's proposal fails Q1/Q2: its Table C5 note says 0.0110 m is 'not a direct transcription of the physical cable length' without explaining why the 10 mm difference exists or whether it reflects an assembly offset or post-test adjustment. Repair: state the physical reason for the 10 mm mapping between the 21 mm cable (`30-torque.tex:616`) and the 0.0110 m effective model input (`94-AppendixC.tex:105`), or explicitly note if it was adjusted during setup.
+
+
 ZCode did not supply an exact replacement sentence for this numbered item. Its complete proposed action or flag, without abbreviation, is:
 
 > 21 mm text vs 11.0 mm effective (Table C5) biomimetic flexor tendon — mapping unstated. [ME reader F17]
@@ -771,6 +834,11 @@ The torque of the single $\diameter$\qty{20}{\mm} flexor actuator shown in Figur
 Retain the two existing angle intervals until their comparison definitions are recovered. Specifically, compare the single-20-mm flexor data in Figure 4.11(B) against its saved “Human model (max)” series, identify the curve meant by “human mean,” construct the stated ±20% band, and calculate both crossings on the same angle grid. No replacement endpoint is verified. Do not substitute 100° for 103° merely to make the intervals nest.
 
 **(c) ZCode proposed changes**
+
+**ZCode update (December 2)**
+
+Questions: Q3 (show with data that the stated shortfall intervals match Figure 4.11(B)). Codex's current proposal passes: it keeps the first 60 to 100 degree interval per Ben's ruling and removes only the unsupported +/-20 % band and 78 to 103 degree clause unless Ben supplies a separate source. Evidence (`D:/temp/zcode_dissertation_review/session_20261122/matlab_replay/SUMMARY.md:65-79`) confirms from Figure 4.11(B) vector paths that predicted torque never falls below 80 % of the plotted short-head biceps femoris reference (minimum ratio ~0.83 near 90 degrees).
+
 
 ZCode’s exact proposed repair:
 
@@ -817,6 +885,11 @@ The redesigned routes combine the existing biomimetic robot geometry with human-
 Replace “a maximum usable contraction of 0.255” with “an assumed maximum usable contraction fraction of 0.255 in the design search.” This identifies a design input rather than an experimentally established limit. Retain the separate final flexor prediction setting of 0.235; do not cite the 10 mm-only Figure 3.3(b) as a 20 mm measurement.
 
 **(c) ZCode proposed changes**
+
+**ZCode update (December 2)**
+
+Questions: Q2, Q3 (why 0.255 is the contraction limit and what supports it instead of the 10 mm-only Figure 3.3(b)). Codex's proposal passes: replacing 'a maximum usable contraction of 0.255' with 'an assumed maximum usable contraction fraction of 0.255 in the design search' (`30-torque.tex:677`) identifies it as an adopted design input, avoids mis-citing Figure 3.3(b), and keeps the 0.235 final-prediction setting distinct.
+
 
 ZCode did not supply an exact replacement sentence for this numbered item. Its complete proposed action or flag, without abbreviation, is:
 
@@ -872,6 +945,11 @@ Preferred minimal repair, with the recovered summary now read: replace only the 
 
 **(c) ZCode proposed changes**
 
+**ZCode update (December 2)**
+
+Questions: Q3 (show with data that Table 4.11's row label and pressure range match). Codex's proposal passes: grounded in `D:/temp/zcode_dissertation_review/session_20261122/matlab_replay/SUMMARY.md:54,61` (268.54-507.24 kPa reaches the plain human target; 275-518 kPa reaches the 1.05x required envelope), it gives Ben the exact minimal choice—relabel the row 'Pressure to meet human-reference torque' and keep 269-507 kPa, or keep the required-envelope label and update the range to 275-518 kPa.
+
+
 Forwarded ZCode result: “those numbers are the pressure that reaches the plain human target. The required envelope (1.05 times human) takes 275 to 518 kPa.”
 
 **(d) Approval state**
@@ -923,6 +1001,11 @@ Q2. Identifying AnimatLab tells the reader which implementation made systematic 
 
 **(c) ZCode proposed changes**
 
+**ZCode update (December 2)**
+
+Questions: Q2 — naming AnimatLab identifies which earlier software made systematic tuning impractical and why new tools were needed. The Codex proposal ("In the initial AnimatLab implementation") lets the advisor get that answer; no change beyond it is warranted.
+
+
 No ZCode proposal for this new advisor comment is present in the verified local handoff. Pending; the Codex proposal above is not attributed to ZCode. Earlier scientific findings remain in their existing review items.
 
 **(d) Approval state**
@@ -970,6 +1053,11 @@ Evidence: exact live comment and anchor saved in `Notes/advisor_feedback_2026112
 Q2. The proposed neural-circuit qualifier identifies what the graphical tools construct. This is a definition repair, not a new test.
 
 **(c) ZCode proposed changes**
+
+**ZCode update (December 2)**
+
+Questions: none — terminology disambiguation, not a testing or justification claim. The Codex proposal ("tools to construct neural circuits graphically") directly answers the advisor's question; no change beyond it is warranted.
+
 
 No ZCode proposal for this new advisor comment is present in the verified local handoff. Pending; the Codex proposal above is not attributed to ZCode. Earlier scientific findings remain in their existing review items.
 
@@ -1021,6 +1109,11 @@ Q2. However makes the observed contrast explicit: suspended movements did not tr
 
 **(c) ZCode proposed changes**
 
+**ZCode update (December 2)**
+
+Questions: none — transition wording proposed directly by the advisor. The Codex proposal adopts the advisor's exact replacement ("However, the model fell over..."); no change beyond it is warranted.
+
+
 No ZCode response to this December 1 item is available in the verified handoff. Pending.
 
 **(d) Approval state**
@@ -1068,6 +1161,11 @@ Evidence: exact live comment and anchor saved in `Notes/advisor_feedback_2026112
 Q2. The circuit architecture is relevant only when it explains the original coupled model and the transfer failure. Relocation ties it to that model rather than adding an isolated description.
 
 **(c) ZCode proposed changes**
+
+**ZCode update (December 2)**
+
+Questions: Q2 — explains why the RG/PF architecture detail is present by tying it to the coupled model that was hand-tuned and fell. Moving the two sentences immediately after the Li--Deng introduction lets the advisor see what was coupled; no change beyond the Codex proposal is warranted.
+
 
 No ZCode proposal for this new advisor comment is present in the verified local handoff. Pending; the Codex proposal above is not attributed to ZCode. Earlier scientific findings remain in their existing review items.
 
@@ -1117,6 +1215,11 @@ Q2. The cause of the fall was not established. The proposal replaces an untested
 
 **(c) ZCode proposed changes**
 
+**ZCode update (December 2)**
+
+Questions: Q2 — removes an untested causal list and states what the fall left unresolved and what the next section does about it. The Codex two-sentence replacement lets the advisor get that answer; no change beyond it is warranted.
+
+
 No ZCode proposal for this new advisor comment is present in the verified local handoff. Pending; the Codex proposal above is not attributed to ZCode. Earlier scientific findings remain in their existing review items.
 
 **(d) Approval state**
@@ -1165,6 +1268,11 @@ No direct application; see the stated exception. This is directly a wording issu
 
 **(c) ZCode proposed changes**
 
+**ZCode update (December 2)**
+
+Questions: none — wording issue superseded by Entry 19's paragraph replacement (Q2 applies through Entry 19). Adopting the Entry 19 replacement removes the awkward clause; no separate change is warranted.
+
+
 No ZCode proposal for this new advisor comment is present in the verified local handoff. Pending; the Codex proposal above is not attributed to ZCode. Earlier scientific findings remain in their existing review items.
 
 **(d) Approval state**
@@ -1212,6 +1320,11 @@ Evidence: exact live comment and anchor saved in `Notes/advisor_feedback_2026112
 Q2, Q3. The reader needs the compared quantities and recorded outputs. The proposal states forces and motion without adding an unsupported claim about synchronization accuracy.
 
 **(c) ZCode proposed changes**
+
+**ZCode update (December 2)**
+
+Questions: Q2 — removes the undefined "on the same clock" phrase and states only the recorded outputs needed (forces and motion). Adopting the Entry 19 replacement answers the advisor's question; no separate change is warranted.
+
 
 No ZCode proposal for this new advisor comment is present in the verified local handoff. Pending; the Codex proposal above is not attributed to ZCode. Earlier scientific findings remain in their existing review items.
 
@@ -1263,6 +1376,11 @@ Q2. The model-first overview must explain what each configuration contributes be
 
 **(c) ZCode proposed changes**
 
+**ZCode update (December 2)**
+
+Questions: Q2 — tells the reader which seven model configurations were developed and why before software details. The Codex proposal's model-first opening and relocated Table `tab:sns_model_configurations` answer the advisor's request; no change beyond it is warranted.
+
+
 No ZCode proposal for this new advisor comment is present in the verified local handoff. Pending; the Codex proposal above is not attributed to ZCode. Earlier scientific findings remain in their existing review items.
 
 **(d) Approval state**
@@ -1310,6 +1428,11 @@ Evidence: exact live comment and anchor saved in `Notes/advisor_feedback_2026112
 No direct application; see the stated exception. This is a factual heading correction: SNS-Toolbox advances the neural model and MuJoCo advances mechanics. The three questions do not replace that factual check.
 
 **(c) ZCode proposed changes**
+
+**ZCode update (December 2)**
+
+Questions: none — factual heading correction (SNS-Toolbox advances the neural model, not MuJoCo). The Codex heading ("Coupling Neural Controllers to Mechanical Models") fixes the error while preserving all three labels; no change beyond it is warranted.
+
 
 No ZCode proposal for this new advisor comment is present in the verified local handoff. Pending; the Codex proposal above is not attributed to ZCode. Earlier scientific findings remain in their existing review items.
 
@@ -1359,6 +1482,11 @@ Q2. The proposed opening states why the simulators were coupled: to vary neural 
 
 **(c) ZCode proposed changes**
 
+**ZCode update (December 2)**
+
+Questions: Q2 — states the goal for coupling MuJoCo and SNS-Toolbox at the start of the sentence. The Codex proposal ("To vary neural control and body mechanics separately, I coupled MuJoCo...") answers the advisor's request; no change beyond it is warranted.
+
+
 No ZCode proposal for this new advisor comment is present in the verified local handoff. Pending; the Codex proposal above is not attributed to ZCode. Earlier scientific findings remain in their existing review items.
 
 **(d) Approval state**
@@ -1406,6 +1534,11 @@ Evidence: exact live comment and anchor saved in `Notes/advisor_feedback_2026112
 Q2. Naming the SNS controller clarifies what sends the motor commands in the described loop. No additional verification paragraph is needed.
 
 **(c) ZCode proposed changes**
+
+**ZCode update (December 2)**
+
+Questions: none — antecedent clarification. The Codex proposal ("The SNS controller") directly answers "do you mean SNS?"; no change beyond it is warranted.
+
 
 No ZCode proposal for this new advisor comment is present in the verified local handoff. Pending; the Codex proposal above is not attributed to ZCode. Earlier scientific findings remain in their existing review items.
 
@@ -1455,6 +1588,11 @@ No direct application; see the stated exception. This is a typography question. 
 
 **(c) ZCode proposed changes**
 
+**ZCode update (December 2)**
+
+Questions: none — typography only. Removing `\emph{}` from "virtual harness" directly answers the advisor's question; no change beyond the Codex proposal is warranted.
+
+
 No ZCode proposal for this new advisor comment is present in the verified local handoff. Pending; the Codex proposal above is not attributed to ZCode. Earlier scientific findings remain in their existing review items.
 
 **(d) Approval state**
@@ -1502,6 +1640,11 @@ Evidence: exact live comment and anchor saved in `Notes/advisor_feedback_2026112
 Q2. The organization must let the reader identify each model and its purpose. Keep the interface explanation together and place W2L architecture with its own experiment.
 
 **(c) ZCode proposed changes**
+
+**ZCode update (December 2)**
+
+Questions: Q2 — clarifies the section's organizing purpose so the prose stops jumping between neural and mechanical models. Pairing Entry 22's overview with moving the W2L architecture paragraph to the W2L subsection answers the advisor; no change beyond the Codex proposal is warranted.
+
 
 No ZCode proposal for this new advisor comment is present in the verified local handoff. Pending; the Codex proposal above is not attributed to ZCode. Earlier scientific findings remain in their existing review items.
 
@@ -1551,6 +1694,11 @@ No direct application; see the stated exception. The direct issue is wording and
 
 **(c) ZCode proposed changes**
 
+**ZCode update (December 2)**
+
+Questions: none — verb choice and attribution only. Replacing "supplied" with "I used the Gait2392 human musculoskeletal model in OpenSim" directly fixes the anthropomorphic wording; no change beyond the Codex proposal is warranted.
+
+
 No ZCode proposal for this new advisor comment is present in the verified local handoff. Pending; the Codex proposal above is not attributed to ZCode. Earlier scientific findings remain in their existing review items.
 
 **(d) Approval state**
@@ -1598,6 +1746,11 @@ Evidence: exact live comment and anchor saved in `Notes/advisor_feedback_2026112
 No direct application; see the stated exception. The direct issue is wording and attribution. The revised subject identifies the author’s use of the CAD assembly; it does not add another check.
 
 **(c) ZCode proposed changes**
+
+**ZCode update (December 2)**
+
+Questions: none — verb choice and attribution only. Replacing "supplies" with "I used the AARL robot assembly in SOLIDWORKS to define..." directly fixes the repeated wording issue; no change beyond the Codex proposal is warranted.
+
 
 No ZCode proposal for this new advisor comment is present in the verified local handoff. Pending; the Codex proposal above is not attributed to ZCode. Earlier scientific findings remain in their existing review items.
 
@@ -1664,6 +1817,11 @@ Q2. The table must explain why there are several configurations, not inventory t
 
 **(c) ZCode proposed changes**
 
+**ZCode update (December 2)**
+
+Questions: Q2 — explains why seven model configurations are needed instead of listing hyperspecific test steps. Changing the column to "Question addressed" with the seven Codex cells answers the advisor's concern; no change beyond it is warranted.
+
+
 No ZCode proposal for this new advisor comment is present in the verified local handoff. Pending; the Codex proposal above is not attributed to ZCode. Earlier scientific findings remain in their existing review items.
 
 **(d) Approval state**
@@ -1711,6 +1869,11 @@ Evidence: exact live comment and anchor saved in `Notes/advisor_feedback_2026112
 Q2. The reader must know what MyoConverter is and why it is used. The revised pending topic sentence gives the conversion goal before the program, format, and repairs. The saved November 20 revision record explicitly defined the program, but the current finalized-source checkpoint does not. This is a recurring context regression that Codex failed to catch; the pending repair is not evidence that the manuscript was already fixed. See CONTEXT_AND_TOPIC_SENTENCES.md for the evidence and its limits.
 
 **(c) ZCode proposed changes**
+
+**ZCode update (December 2)**
+
+Questions: Q2. The current proposal defines MyoConverter as a program and states the conversion goal, which answers the advisor's question. Keep it concise and parallel with entry 32: "To run the OpenSim human model in MuJoCo, I used MyoConverter, a software tool that translates OpenSim joints and muscle paths into MuJoCo's MJCF XML format \citep{caggiano_myosuite_2022,wang_myosim_2022}." No other change is needed for this sentence.
+
 
 No ZCode proposal for this new advisor comment is present in the verified local handoff. Pending; the Codex proposal above is not attributed to ZCode. Earlier scientific findings remain in their existing review items.
 
@@ -1760,6 +1923,11 @@ Q1, Q2. The paragraph names the actual corrections: reversed hip actions and mis
 
 **(c) ZCode proposed changes**
 
+**ZCode update (December 2)**
+
+Questions: Q1, Q2. The current proposal omits which hip actions were reversed, which four bilateral muscle pairs were capped at 1 N, and why those errors mattered. Repair chapters/60-sns.tex:68 sentences 2-3 to name the exact errors from chapters/95-AppendixD.tex:13,26-29 and their impact: "The converted model contained errors that would corrupt joint torques and trunk or toe-extensor forces: hip flexion and hip adduction were reversed, and four bilateral muscle pairs (erector spinae, internal oblique, external oblique, and extensor hallucis longus) were capped at \qty{1}{\newton} maximum active force. I reversed those hip axes and restored the four bilateral force scales from OpenSim (Appendix~\ref{sec:app_conversion_repairs})."
+
+
 No ZCode proposal for this new advisor comment is present in the verified local handoff. Pending; the Codex proposal above is not attributed to ZCode. Earlier scientific findings remain in their existing review items.
 
 **(d) Approval state**
@@ -1808,6 +1976,11 @@ Q1, Q3. A substitution is reported, but its anatomical justification remains unr
 
 **(c) ZCode proposed changes**
 
+**ZCode update (December 2)**
+
+Questions: Q1, Q2, Q3 — a post-conversion repair was made, the advisor asks why another muscle's point was substituted instead of moving the misplaced point to the right spot, and data is needed to show the path is valid. The Codex proposal fails because its narrower wording still does not explain why the OpenSim moving path point could not be placed directly or show the resulting moment-arm error. Repair: state explicitly why direct placement was not used (or label the substitution an unvalidated workaround) and add the OpenSim-versus-substituted rectus femoris moment-arm comparison over the tested knee range from source geometry before finalizing, or restore the original OpenSim path mapping.
+
+
 No ZCode proposal for this new advisor comment is present in the verified local handoff. Pending; the Codex proposal above is not attributed to ZCode. Earlier scientific findings remain in their existing review items.
 
 **(d) Approval state**
@@ -1855,6 +2028,11 @@ Evidence: exact live comment and anchor saved in `Notes/advisor_feedback_2026112
 Q2. A general torque definition does not explain what this particular repair changed. The proposed removal avoids repeating earlier mechanics while the specific repair remains under review.
 
 **(c) ZCode proposed changes**
+
+**ZCode update (December 2)**
+
+Questions: Q2 — removes a generic moment-arm definition already covered in an earlier chapter. Deleting that sentence directly answers the advisor; no change beyond the Codex proposal is warranted.
+
 
 No ZCode proposal for this new advisor comment is present in the verified local handoff. Pending; the Codex proposal above is not attributed to ZCode. Earlier scientific findings remain in their existing review items.
 
@@ -1906,6 +2084,11 @@ Q1, Q2. The body text introduces contact settings without tying them to a repair
 
 **(c) ZCode proposed changes**
 
+**ZCode update (December 2)**
+
+Questions: Q1, Q2 — removes incidental pose-render and contact-pair details that are not tied to a correction or result in this paragraph. Replacing the last two sentences with a concise figure pointer while keeping artwork provenance in the caption and contact settings in Appendix D answers the advisor; no change beyond the Codex proposal is warranted.
+
+
 No ZCode response to this December 1 item is available in the verified handoff. Pending.
 
 **(d) Approval state**
@@ -1955,6 +2138,11 @@ Earlier examples: NOV20-18, NOV20-20, NOV25-C-6b0751f02a433d839881f044 (pre-Dece
 Q2, Q3. The replacement identifies active muscle force as the outcome, the human conversion as the model, the two equations, and their fixed prescribed inputs.
 
 **(c) ZCode proposed changes**
+
+**ZCode update (December 2)**
+
+Questions: Q2, Q3 — identifies the compared outcome (active muscle force), the model (converted Gait2392 human paths), and the fixed inputs. The coordinated Codex paragraph for items 78--83 lets the advisor get that answer; no change beyond it is warranted.
+
 
 No ZCode response to this December 1 item is available in the verified handoff. Pending.
 
@@ -2006,6 +2194,11 @@ Q2, Q3. Explain that static optimization estimates activations and reference for
 
 **(c) ZCode proposed changes**
 
+**ZCode update (December 2)**
+
+Questions: Q2 — explains what static optimization estimated (muscle activations and reference forces for recorded joint moments) and removes "supplied". The coordinated Codex paragraph for items 78--83 answers the advisor; no change beyond it is warranted.
+
+
 No ZCode response to this December 1 item is available in the verified handoff. Pending.
 
 **(d) Approval state**
@@ -2055,6 +2248,11 @@ Earlier examples: NOV20-18, NOV20-20, NOV25-C-6b0751f02a433d839881f044 (pre-Dece
 Q3. The comparison is interpretable only after both force calculations and their reference are named. The common paragraph replacement states them explicitly.
 
 **(c) ZCode proposed changes**
+
+**ZCode update (December 2)**
+
+Questions: Q3 — names both force calculations (MuJoCo native vs. OpenSim active-force equations) and their reference. The coordinated Codex paragraph for items 78--83 answers the advisor; no change beyond it is warranted.
+
 
 No ZCode response to this December 1 item is available in the verified handoff. Pending.
 
@@ -2106,6 +2304,11 @@ Q3. The procedure prescribes common positions, speeds, and activations. That con
 
 **(c) ZCode proposed changes**
 
+**ZCode update (December 2)**
+
+Questions: none — verb agency wording (Q3 context handled by Entry 36). The coordinated Codex paragraph makes the author prescribe the inputs; no separate change is warranted.
+
+
 No ZCode response to this December 1 item is available in the verified handoff. Pending.
 
 **(d) Approval state**
@@ -2155,6 +2358,11 @@ Earlier examples: NOV20-18, NOV20-20, NOV25-C-6b0751f02a433d839881f044 (pre-Dece
 Q1, Q3. The code maps coordinate signs before replay. Its missing saved sign-map file prevents a fresh sign-by-sign verification; no mapping change is proposed or silently treated as verified.
 
 **(c) ZCode proposed changes**
+
+**ZCode update (December 2)**
+
+Questions: Q1, Q3 — calls out a coordinate sign-conversion step whose sign-map file Codex notes is missing from this checkout and unverified. The Codex proposal fails Q1/Q3 by keeping an unverified sign-conversion detail in the main narrative when no post-test sign correction is claimed. Repair: trim the main-text clause to "after aligning joint-angle conventions (Appendix~\ref{sec:muscle-models-compare})" and either recover and verify the sign-map file in Appendix D or drop the unverified sign-conversion claim.
+
 
 No ZCode response to this December 1 item is available in the verified handoff. Pending.
 
@@ -2206,6 +2414,11 @@ Q2, Q3. The single paragraph replacement supplies purpose, method, reference, an
 
 **(c) ZCode proposed changes**
 
+**ZCode update (December 2)**
+
+Questions: Q2, Q3 — restructures the entire unclear paragraph to state outcome, two equations, reference, and fixed inputs once. The coordinated Codex paragraph works as a whole once Entry 40's unverified sign-conversion clause is trimmed; no other change is warranted.
+
+
 No ZCode response to this December 1 item is available in the verified handoff. Pending.
 
 **(d) Approval state**
@@ -2255,6 +2468,11 @@ Earlier examples: NOV20-18, NOV20-20, NOV25-C-6b0752d72a433d839881f07c (pre-Dece
 Q3. The existing RMSE values provide data, but the reader needs the equation change and comparison defined first. The proposal preserves the numbers and avoids claiming that fixed-path replay diagnoses all geometry or neural errors.
 
 **(c) ZCode proposed changes**
+
+**ZCode update (December 2)**
+
+Questions: Q3 — leads with the equation change and measured RMSE drops (27.8 to 3.6 N for rectus femoris; 39.4 to 1.9 N for biceps femoris short head) and cuts the overbroad diagnostic claim. The Codex proposal lets the advisor read the result directly; no change beyond it is warranted.
+
 
 No ZCode response to this December 1 item is available in the verified handoff. Pending.
 
@@ -2306,6 +2524,11 @@ Q1, Q3. No correction after this force test is claimed. The reason to retain a s
 
 **(c) ZCode proposed changes**
 
+**ZCode update (December 2)**
+
+Questions: Q1, Q3 — states where the compliant-tendon Thelen model was implemented (Python for use with MuJoCo) as the topic sentence and justifies the brief test summary with quantified agreement. The Codex proposal answers the advisor; no change beyond it is warranted.
+
+
 No ZCode response to this December 1 item is available in the verified handoff. Pending.
 
 **(d) Approval state**
@@ -2355,6 +2578,11 @@ Earlier examples: INTRO-T08, INTRO-T13, INTRO-T18 (pre-December-1 retrieval; no 
 Q3. The proposal identifies prescribed sinusoidal length changes, constant activation within each trial, the OpenSim reference, force error, and time step. This is evidence for an implementation, not a walking result.
 
 **(c) ZCode proposed changes**
+
+**ZCode update (December 2)**
+
+Questions: Q3 — specifies the prescribed sinusoidal musculotendon-length changes, constant activation per trial, OpenSim reference, and <= 0.19 N RMSE at 2 ms. The coordinated Codex paragraph for items 85--86 answers the advisor; no change beyond it is warranted.
+
 
 No ZCode response to this December 1 item is available in the verified handoff. Pending.
 
@@ -2412,6 +2640,11 @@ Q2. Simply merging the paragraph would not explain its contribution. The full th
 
 **(c) ZCode proposed changes**
 
+**ZCode update (December 2)**
+
+Questions: Q2 — superseded by Entry 46's scope decision. Deleting the paragraph with Entry 46 rather than merging it into the preceding paragraph is the right action; no change beyond the Codex proposal is warranted.
+
+
 No ZCode response to this December 1 item is available in the verified handoff. Pending.
 
 **(d) Approval state**
@@ -2468,6 +2701,11 @@ Q2. The study’s knowledge gap and inclusion are not justified by the reported 
 
 **(c) ZCode proposed changes**
 
+**ZCode update (December 2)**
+
+Questions: Q2 — the advisor explicitly asks to leave this unmotivated muscle-substitution study out of the dissertation. The Codex proposal fails Q2 by recommending Option A (remove main-text summary, keep Appendix D) as the default, which leaves the partial study in the dissertation. Repair: make Option B (delete both `60-sns.tex:85` and Appendix D subsection `sec:app_muscle_clearance` plus its references) the recommended default unless Ben supplies a justified knowledge gap.
+
+
 No ZCode response to this December 1 item is available in the verified handoff. Pending.
 
 **(d) Approval state**
@@ -2517,6 +2755,11 @@ Earlier examples: NOV25-C-6b0750b516530b6df2d18db0, NOV25-C-6b0755632a433d839881
 Q2. The proposal identifies the 10 mm simulation scoring criterion. Why that threshold was chosen is not established here; do not present it as a biological or external physical requirement.
 
 **(c) ZCode proposed changes**
+
+**ZCode update (December 2)**
+
+Questions: Q2 — identifies who set the clearance threshold and why. If Entry 46 deletes the paragraph, this edit is moot. If retained, the Codex proposal ("the simulations' 10 mm foot-clearance criterion") still fails Q2 because it relabels the threshold without stating why 10 mm was chosen; repair by adding the basis for 10 mm or deleting the paragraph under Entry 46.
+
 
 No ZCode response to this December 1 item is available in the verified handoff. Pending.
 
@@ -2568,6 +2811,11 @@ Q2, Q3. The paragraph reports numbers and limitations, but those do not supply t
 
 **(c) ZCode proposed changes**
 
+**ZCode update (December 2)**
+
+Questions: Q2, Q3 — the advisor explicitly asks to leave this stance-fitting investigation out ("leave the pseudo science out"). The Codex proposal fails Q2 by treating Option A (keep Appendix D `sec:app_ik_overlay`) as an equal default. Repair: make Option B (delete `60-sns.tex:87` and Appendix D `sec:app_ik_overlay`, `tab:ik_absolute_rmse`, `fig:app_gait2392_ik_overlay`, and dependent references) the recommended default unless Ben supplies a justified research question.
+
+
 No ZCode response to this December 1 item is available in the verified handoff. Pending.
 
 **(d) Approval state**
@@ -2616,6 +2864,11 @@ Q2. Identify the OpenSim robot counterpart and its purpose before the filename a
 
 **(c) ZCode proposed changes**
 
+**ZCode update (December 2)**
+
+Questions: Q2. The current proposal correctly identifies the OpenSim robot model before the path edits and moves the filename to Appendix D. Adopt it verbatim: "I developed an OpenSim model of the robot by moving the Gait2392 muscle attachments and intermediate path points to give the BPAs sufficient travel and clearance (Chapter~\ref{ch:torque}) \citep{bolen_bipedal_2019,morrow_optimization_2020}." This gives the reader the missing context before describing the asymmetric routes.
+
+
 No ZCode proposal for this new advisor comment is present in the verified local handoff. Pending; the Codex proposal above is not attributed to ZCode. Earlier scientific findings remain in their existing review items.
 
 **(d) Approval state**
@@ -2663,6 +2916,11 @@ Evidence: exact live comment and anchor saved in `Notes/advisor_feedback_2026112
 Q1, Q2. Not answered by the existing record: the script’s blanket re-enabling is not established as a necessary correction or an authorized change. The invented test-specific justification is withdrawn; provenance and impact remain open.
 
 **(c) ZCode proposed changes**
+
+**ZCode update (December 2)**
+
+Questions: Q1, Q2. Evidence resolves provenance: repair_robotbody_muscles.py:107-116 flipped 19 disabled right-side flags to true without Ben's authorization, leaving all 92 actuators in gait2392_robot_cvt3.xml at a 1.0 N placeholder (muscle_flags_and_effects.json:25-52,78). Both pneumatic builders (run_robotbody_bpa.py:71-77; robotbody_opensim_bpa.py:13-22) delete all 92 biological actuators and replace only the 54 routes with unit-gain actuators (0 muscle actuators, 0 non-route actuators; mass and inertia unchanged). Repair: delete the re-enabling clause in chapters/60-sns.tex:91 sentence 3, delete the unverified biological-muscle stepping claim in sentence 7 (robotbody_check/SUMMARY.md:55), and update chapters/95-AppendixD.tex:120 to state that both MuJoCo and OpenSim builders deleted all 92 biological actuators and replaced only the 54 routes.
+
 
 No ZCode proposal for this new advisor comment is present in the verified local handoff. Pending; the Codex proposal above is not attributed to ZCode. Earlier scientific findings remain in their existing review items.
 
@@ -2717,6 +2975,11 @@ Q2. Naming vastus medialis is relevant because it was the commanded route. That 
 
 **(c) ZCode proposed changes**
 
+**ZCode update (December 2)**
+
+Questions: Q2. The current proposal leaves the vastus medialis mention unresolved pending item 70. Because the 19-muscle re-enabling clause is removed in entry 50, "including vastus medialis" should be deleted from chapters/60-sns.tex:91 as well. Vastus medialis is already introduced in the next paragraph (chapters/60-sns.tex:93) in its actual role as the single commanded route in the Simulink-MuJoCo interface test. Deleting the premature mention eliminates the advisor's "random fact" objection without losing any technical information.
+
+
 No ZCode proposal for this new advisor comment is present in the verified local handoff. Pending; the Codex proposal above is not attributed to ZCode. Earlier scientific findings remain in their existing review items.
 
 **(d) Approval state**
@@ -2770,6 +3033,11 @@ Q2, Q3. The proposal states the interface purpose and readouts: command delivery
 
 **(c) ZCode proposed changes**
 
+**ZCode update (December 2)**
+
+Questions: Q1, Q2, Q3. The current proposal leads with redundant "checking" phrasing ("To verify...") that duplicates sentence 4 and drops "native-muscle," blurring the 92-actuator converted file (1.0 N placeholder biological actuators) with the 54-actuator pneumatic robot model. Repair chapters/60-sns.tex:93 sentence 1 to state the model transition and signal path directly: "Before replacing the 92 converted biological actuators (each carrying a \qty{1}{\newton} placeholder) with the 54 pneumatic routes, one SNS-Simscape motor neuron commanded only right vastus medialis through the adapted Simulink--MuJoCo blockset while the other 91 commands remained zero." Trim sentence 4 to "No reflex loop was closed in this open-loop signal test."
+
+
 No ZCode proposal for this new advisor comment is present in the verified local handoff. Pending; the Codex proposal above is not attributed to ZCode. Earlier scientific findings remain in their existing review items.
 
 **(d) Approval state**
@@ -2817,6 +3085,11 @@ Evidence: exact live comment and anchor saved in `Notes/advisor_feedback_2026112
 Q3. A 0.25 N difference needs a defined comparator and fixed conditions. The proposed sentence is conditional until the paired trial record identifies the actual control.
 
 **(c) ZCode proposed changes**
+
+**ZCode update (December 2)**
+
+Questions: Q3. The current proposal treats the paired bridge log as unlocated and keeps the wording conditional. Both the script and output are in the repository at Figures/60-sns/Components/model_comparisons/test_robot_bridge.m:19,37-45,59-74 and robot_bridge_readback.json.gz: matched 50 ms simulations (ode1, 1 ms step) of gait2392_robot_cvt3.xml comparing InputCurrent=2 (2 nA) against InputCurrent=0 (0 nA, 0 N baseline) with 91 zero commands give delta_force = 0.253 N (~0.25 N) on vas_med_r (1.0 N placeholder). Replace sentence 2 unconditionally: "Over matched \qty{50}{\milli\second} simulations (\qty{1}{\milli\second} fixed step), injecting \qty{2}{\nano\ampere} changed the right vastus medialis force by up to \qty{0.25}{\newton} relative to an otherwise identical \qty{0}{\nano\ampere} run (\qty{0}{\newton} baseline), consistent with its \qty{1}{\newton} placeholder scale."
+
 
 No ZCode proposal for this new advisor comment is present in the verified local handoff. Pending; the Codex proposal above is not attributed to ZCode. Earlier scientific findings remain in their existing review items.
 
@@ -2866,6 +3139,11 @@ Q2. The length term must identify the physical quantity used in the force model.
 
 **(c) ZCode proposed changes**
 
+**ZCode update (December 2)**
+
+Questions: Q2. The current proposal replaces "sleeve length" with the actual physical quantities used in Code/MuJoCo_SNS/bpa_muscle.py:104,157-185, distinguishing fixed resting length from changing contraction. Adopt it as written: "Pressure, BPA resting length and contraction, and the number and arrangement of BPAs at each site determine the resulting force." No parameter or force value changes.
+
+
 No ZCode proposal for this new advisor comment is present in the verified local handoff. Pending; the Codex proposal above is not attributed to ZCode. Earlier scientific findings remain in their existing review items.
 
 **(d) Approval state**
@@ -2913,6 +3191,11 @@ Evidence: exact live comment and anchor saved in `Notes/advisor_feedback_2026112
 Q2. The proposed topic sentence explains why CAD geometry was imported for controller tests without assigning that purpose to the CAD assembly’s fabrication role.
 
 **(c) ZCode proposed changes**
+
+**ZCode update (December 2)**
+
+Questions: Q2. The current proposal separates the CAD assembly's fabrication purpose from the simulation import purpose, directly answering the advisor's question. Tighten the first sentence to: "I imported the robot's CAD geometry into simulation to test a neural controller on the designed joints and actuator attachments before physical hardware trials." Retain the remaining sentences on proportions, SOLIDWORKS import, and MuJoCo/Simscape representations.
+
 
 No ZCode proposal for this new advisor comment is present in the verified local handoff. Pending; the Codex proposal above is not attributed to ZCode. Earlier scientific findings remain in their existing review items.
 
@@ -2987,6 +3270,11 @@ Q2: The relevant question is whether the implementation reduces the cost of repe
 Q3: If retained, the timing measurements should demonstrate the claimed practical gain or its limit. The second result’s small evaluation-time improvement may warrant one short sentence, rather than a configuration-history paragraph. Whether even that sentence is useful remains an editorial judgment, not a requirement.
 
 **(c) ZCode proposed changes**
+
+**ZCode update (December 2)**
+
+Questions: Q1, Q2, Q3 — D.6 reports passing agreement checks with no post-test correction (Q1, Q3) and leaves unexplained why the 1.016x ceiling matters (Q2). Codex's candidate sentence trims the second paragraph, but leaves the first paragraph's agreement-check sentence at 95-AppendixD.tex:507 and omits the practical takeaway. Repair: cut "All 45 recorded numerical arrays and the compiled-model hash agreed" from 95-AppendixD.tex:507; if retaining the second benchmark, add why it matters ("showing that mechanics, rather than neural updates, limited full-trial runtime"); add no cell-count bridge unless Ben keeps both benchmarks. Evidence: D:/temp/zcode_dissertation_review/session_20261122/RUN_MANIFEST.md (Sim 4) anchors Table 6.4 rows 3-4 to NeuroAcceleration_20261104 (92.944/91.516 s; 0.895/0.555 s) and confirms the 1,025-cell bundle for rows 1-2 is absent on easteregg2.
+
 
 ZCode’s exact proposed repair:
 
@@ -3094,6 +3382,11 @@ In §7.2.4 Future Work, replace “Future researchers can test whether particula
 
 **(c) ZCode proposed changes**
 
+**ZCode update (December 2)**
+
+Questions: Q2, Q3 — Four repeated "Future researchers can..." openings read like a list of generic checks rather than concrete, motivated experiments. Codex's first three rewrites name an independent variable and measured outcome, passing Q2 and Q3, but the fourth ("A connectome-editing application could link the drawing...") still ends on a check-only verification sentence ("Reproducing the result... would test that the application updated the intended synapse") without stating why the tool matters. Repair: adopt Codex's first three opening rewrites; revise the fourth paragraph to state its practical purpose (testing alternate sensory connections on a fixed mechanical model without hand-editing code) and delete the final verification-check sentence.
+
+
 ZCode did not supply an exact replacement sentence for this numbered item. Its complete proposed action or flag, without abbreviation, is:
 
 > "Future researchers can…" anaphora in §7.2.4. [advisor reader F10]
@@ -3129,6 +3422,11 @@ At the joint level (Chapter~\ref{ch:torque}), the BPA model was combined with de
 Retain “met or exceeded” for the general acceptance requirement and “exceeded” for the particular physical samples with strictly positive margins. Preserve explicit measured-angle and recorded-pressure scope. Apply the two paragraph choices Ben just made; do not alter the finalized abstract merely to make every verb identical.
 
 **(c) ZCode proposed changes**
+
+**ZCode update (December 2)**
+
+Questions: Q3 — Claim strength should match the discrete measurement data directly. Codex's proposal passes Q3 and obeys Ben's ruling to leave the finalized abstract unchanged, keeping "met or exceeded" for the design requirement and "exceeded" for the discrete physical tests with recorded-pressure scope. No change is warranted beyond keeping the measured-angle and recorded-pressure scope explicit. Evidence: D:/temp/zcode_dissertation_review/session_20261122/FINAL_REPORT_20261122.md (section 3, item 3) confirms strictly positive measured margins (0.24 to 3.52 N m extensor; 0.42 to 17.0 N m flexor), and D:/temp/zcode_dissertation_review/session_20261122/matlab_replay/SUMMARY.md confirms positive design margins (+5.01% flexor; +39.77% cam extensor).
+
 
 ZCode did not supply an exact replacement sentence for this numbered item. Its complete proposed action or flag, without abbreviation, is:
 
@@ -3175,6 +3473,11 @@ ZCode’s capitalization concern is corroborated in the rendered live bibliograp
 
 **(c) ZCode proposed changes**
 
+**ZCode update (December 2)**
+
+Questions: none — Bibliography capitalization and publisher-record metadata accuracy, not Q1-Q3 testing prose. Codex's `{W}` brace repair for `severin_1967` (still unbraced at Final/thesis.bib:1989) is sound, and do not overwrite archived ZIPs. Evidence on disk completes Codex's pending reconciliation: comparing Final/thesis.bib against D:/temp/zcode_dissertation_review/session_20261122/BIBLIOGRAPHY_FINDINGS_20261124.md shows 21 of the 27 flagged entries (25 discrepancies plus 2 unresolved DOIs) are already fixed, leaving exactly 6 unfixed entries: `hunt_development_2017` (vol `11`), `winters1990` (pp `69--93`), `morton_cerebellar_2006` (DOI `10.1523/JNEUROSCI.2622-06.2006`), `audet_mads_2006` (vol `17`, pp `188--217`), `ha_learning_2025` (`future perspectives`), and `arreguit_farms_2023` (`Jonathan`; `Shravan`). Apply byte-safely in UTF-8 Python.
+
+
 ZCode did not supply an exact replacement sentence for this numbered item. Its complete proposed action or flag, without abbreviation, is:
 
 > Severin 1967 bib entry opens lowercase; archived ZIP `thesis.bib` lags the live bib. [neuromechanics reader #11]
@@ -3211,6 +3514,11 @@ The spiking controller retained the original connections and their signs across 
 Replace “the suspended legs moved at a different cadence” with “the legs moved at a different cadence with their feet held off the ground by the pelvic support.” Retain the paired trial’s spring/damper specifications in the methods; this phrase does not claim unsupported balance.
 
 **(c) ZCode proposed changes**
+
+**ZCode update (December 2)**
+
+Questions: Q2 — Saying "suspended" obscures what carried the body's weight and prevents a reader from judging whether the trial tested balance or leg cadence alone. Codex's proposal fixes the prose at 93-AppendixB.tex:141, but fails Q2 by leaving "Suspended model" unchanged in Table B4 row 7 (93-AppendixB.tex:154) immediately below it. Repair: adopt Codex's replacement at 93-AppendixB.tex:141 ("with their feet held off the ground by the pelvic support") and rename Table B4 row 7 from "Suspended model" to "Pelvis-supported air model" (or retire the row if Ben selects Option 1 in Entry 63).
+
 
 ZCode did not supply an exact replacement sentence for this numbered item. Its complete proposed action or flag, without abbreviation, is:
 
@@ -3267,6 +3575,11 @@ Add after Table B4: “Connection counts describe the compiled configuration use
 
 **(c) ZCode proposed changes**
 
+**ZCode update (December 2)**
+
+Questions: Q2, Q3 — Table B4 presents unexplained connection counts inside a list of check-only "Pass" rows (Q3) without showing why conditional topology matters for interpreting pathway deletions (Q2). Codex's proposed note states the positive-gain build rule, but fails Q2 by not linking it to Appendix D.4.3's zero-gain deletions and fails Q3 by retaining check-only rows such as "Software compilation." Repair: tighten Codex's note after Table B4 to two sentences stating that conditional populations are built only when their enabling gain is positive, so zeroing a gain in Appendix D.4.3 removes those cells and synapses from the compiled network rather than leaving silent nodes; drop Table B4's "Software compilation" pass row.
+
+
 ZCode did not supply an exact replacement sentence for this numbered item. Its complete proposed action or flag, without abbreviation, is:
 
 > **Table B4 connection-count spread (7,430 vs 1,186/7,908/7,762) unexplained** — the conditional-topology rule (cells built only when gain > 0) is stated nowhere though D.4.3's 35-zeroed-parameter deletion depends on it. [neuromechanics reader #9]
@@ -3321,6 +3634,11 @@ AnimatLab reference & Pass & Five baseline simulations completed without errors,
 Add an entry “syn6 — six PF channels per leg; 794 neurons in the documented production configuration.” Keep its saved configuration identifier with that entry. Do not substitute 794 for the sizes of later modified, spiking, or conditionally compiled variants.
 
 **(c) ZCode proposed changes**
+
+**ZCode update (December 2)**
+
+Questions: Q3 — Readers need the exact census of every evaluated controller in the data ledger rather than inferring sizes across chapters. Codex's proposal fails Q3 on placement and completeness: Entry 62 quotes Table B4 (spiking tests, 93-AppendixB.tex:143), which is not the controller-variant ledger, and Codex lists only neuron count. Repair: add one row for `syn6` (794 neurons, 382 inputs, 3,033 connections; six PF channels per leg, with its saved configuration identifier) to the Chapter 6 / Appendix D variant ledger rather than Table B4. Evidence: AGENTS.md (spinal production configs) and D:/temp/zcode_dissertation_review/session_20261122/FINAL_REPORT_20261122.md (section 3, item 25).
+
 
 ZCode did not supply an exact replacement sentence for this numbered item. Its complete proposed action or flag, without abbreviation, is:
 
@@ -3377,6 +3695,11 @@ Do not substitute November standing results into October walking tables as a mat
 
 **(c) ZCode proposed changes**
 
+**ZCode update (December 2)**
+
+Questions: Q1, Q2, Q3 — Table B4 lists pass/fail checks (Q3) around a 55.6% period mismatch without diagnosing the cause or explaining what was fixed (Q1, Q2). Codex's scoped standing paragraph omits why the October mirror failed and what the November mechanism changed. Evidence: D:/temp/zcode_dissertation_review/session_20261122/spiking_v4/SUMMARY.md shows the October LIF mirror replaced slow sodium inactivation with spike-threshold adaptation (4.0 mV/spike, 0.35 s decay), causing the 55.57% period error (0.62107 vs 0.39922 s); the November mechanism retains central ionic currents and matches its standing anchor (2.130/2.149 vs 2.132 s; MN RMSE 6.06e-05 mV standing, 0.0228 mV deafferented), but `gait_central_spiking.py:43` asserts 16 `RG_`/`PF_S` populations and fails on 410- and 500-cell walking controllers. Repair (Option 1): state that mechanism diagnosis, report the scoped standing match with the `BURST_SCORER_REVIEW.json` preview-detector caveat, and trim check-only Table B4 rows.
+
+
 Forwarded ZCode choices: (1) present the comparison where it holds, using November standing results; (2) generalize the wrapper and rerun matched comparisons; (3) tune the October mirror. ZCode recommends option 1. Local SPIKING_FAMILY_REVIEW.md independently supports only the standing/slow-rhythm scope.
 
 **(d) Approval state**
@@ -3431,6 +3754,11 @@ Retain both filenames as distinct provenance: minimizeFlxPin2brk.m for the repor
 
 **(c) ZCode proposed changes**
 
+**ZCode update (December 2)**
+
+Questions: Q1, Q3 — Naming two different flexor evaluators (`minimizeFlxPin2brk.m` `2trans` vs `minimizeFlxPin.m`) leaves the advisor asking whether the reported metrics match the fitting evaluator (Q3: show with data). Codex's proposal fails Q3 by declaring equivalence unverified even though the replay is already on disk. Evidence: D:/temp/zcode_dissertation_review/session_20261122/matlab_replay/logs/mr_02_pinned.log (lines 77-89, 148, 153-208) shows `minimizeFlxPin.m` reproduces every per-test RMSE, FVU, and Max stored in `minimizeFlxPin10_results.mat` (`f`, identical to 8 digits, e.g., kf(1) 2.1646547 / 0.17182521 / 5.4667956 N m) and every printed Table 4.6 value, while the stored `2trans` normalized training objective on trials 1 and 5 shifts slightly ([0.19710, 0.04443, 0.14999] vs [0.19798, 0.04694, 0.14896]). Repair: keep both filenames and state that measured Table 4.6 agreement directly.
+
+
 ZCode’s exact proposed repair:
 
 > name the generator and state whether the re-evaluation reproduces the 2trans predictions. [ME reader F9]
@@ -3470,6 +3798,11 @@ The physical design factors $X_i$ used elsewhere in this appendix correspond to 
 ```
 
 **(c) ZCode proposed changes**
+
+**ZCode update (December 2)**
+
+Questions: none — Terminology and table-reference clarity (Table C10 lists optimizer bounds, not the initial flexor population). Codex's proposed edit removing "in Table~\ref{tab:app_opt_bounds}" from 94-AppendixC.tex:240 cleanly prevents the misreference without changing any parameter or claim. No further repair is needed, though Ben may optionally add "within the wider bounds of Table~\ref{tab:app_opt_bounds}" to keep the table linked.
+
 
 ZCode did not supply an exact replacement sentence for this numbered item. Its complete proposed action or flag, without abbreviation, is:
 
@@ -3522,6 +3855,11 @@ Replace $\chi_0 = 10x_0$ (or its X_0 spelling in the table) with $\chi_0 = 10\,x
 
 **(c) ZCode proposed changes**
 
+**ZCode update (December 2)**
+
+Questions: none — Pure mathematical typography distinguishing linear scaling `10\,x_0` from exponentiation `10^{x_1}`. Codex's proposed replacement (`\chi_0=10\,x_0`) is sufficient; apply it to both the pinned-flexor and extensor-refit rows of Table C10 (94-AppendixC.tex:250 and :253) while preserving all bounds.
+
+
 ZCode did not supply an exact replacement sentence for this numbered item. Its complete proposed action or flag, without abbreviation, is:
 
 > Table C10 "χ0 = 10x0" typography. [ME reader F15]
@@ -3561,6 +3899,11 @@ Figure~\ref{fig:app_bone_mesh} first locates the direct route on the lower-body 
 ```
 
 **(c) ZCode proposed changes**
+
+**ZCode update (December 2)**
+
+Questions: none — Broken cross-reference repair (the six direct-route release angles are prose in Section C.1 at 94-AppendixC.tex:39, not in Table C2 `tab:app_ext_seed`). Codex's target fix (`Section~\ref{sec:app_static_path_data}`) is verified against 94-AppendixC.tex:6 and :39, but its two prepended sentences duplicate the existing `Figure~\ref{fig:app_route_geometry}` sentence immediately following. Smaller repair: replace only `in Table~\ref{tab:app_ext_seed}` with `in Section~\ref{sec:app_static_path_data}` and insert "superseded" before "direct redesigned extensor route."
+
 
 ZCode did not supply an exact replacement sentence for this numbered item. Its complete proposed action or flag, without abbreviation, is:
 
@@ -3602,6 +3945,11 @@ Figure~\ref{fig:PulleySurfaces} compares predicted insertion-torque magnitudes a
 
 **(c) ZCode proposed changes**
 
+**ZCode update (December 2)**
+
+Questions: none — Mechanical definition clarity (stating the reference force for a two-part tackle's "force gain 1"). Codex's proposed parenthetical explicitly defines output tension as equal to one BPA's force (half the pair's combined input), defines travel as twice actuator stroke, and cites Equations `eq:reverse_pulley_ideal` and `eq:reverse_pulley_travel`. Evidence: D:/temp/zcode_dissertation_review/session_20261122/FINAL_REPORT_20261122.md (section 4) confirms the tackle relations are energy-consistent. No change beyond Codex's proposal is warranted (prefer standard apostrophes over `\textquotesingle` if house style uses them).
+
+
 ZCode did not supply an exact replacement sentence for this numbered item. Its complete proposed action or flag, without abbreviation, is:
 
 > C.8 "force gain 1" reference ambiguity. [ME reader F13]
@@ -3638,6 +3986,11 @@ Replace “At 79% lift each foot took load seven times” with “In the alterna
 
 **(c) ZCode proposed changes**
 
+**ZCode update (December 2)**
+
+Questions: Q2, Q3 — Reporting 79% and 78.5% lift in consecutive D.1.5 paragraphs without distinguishing the runs leaves unclear what the data show (Q3) and why both appear (Q2). Codex's proposal fails Q3 by softening 79% to "about 79%" (and calling it a rounding difference in its note). Evidence: Code/MuJoCo_SNS/robotbody_curriculum_reference/selected_ground.json, study.json, and D:/temp/zcode_dissertation_review/session_20261122/replay10_robotbody_checks/lift78_nominal.json show these are two distinct saved Stage 4 parameter sets: 79.0% (`finalists[1]`, `support4=0.79` exact; 7/7 loading onsets across all four checks, failed knee timing) and 78.5% (`ground_parameters`, `support4=0.7851`; passed Stage 4 knee and foot criteria nominally and in 4 of 8 1% gain perturbations). Repair: drop "about," name both saved configurations, and state that behavioral distinction.
+
+
 ZCode did not supply an exact replacement sentence for this numbered item. Its complete proposed action or flag, without abbreviation, is:
 
 > **79 % vs 78.5 % lift in consecutive D.1.5 paragraphs** (printed 280–281). [neuromechanics reader #4]
@@ -3673,6 +4026,11 @@ The common drive and heel inputs elicited matching flexor and extensor rhythms i
 After the 95-neuron NumPy/26-neuron Simulink comparison, add: “The 95-neuron NumPy network used for this shared-pathway comparison is distinct from the 96-neuron W2L configuration documented in Appendix B for the supported replay and pathway interventions.” Retain both counts; do not invent a single-neuron deletion or merge explanation.
 
 **(c) ZCode proposed changes**
+
+**ZCode update (December 2)**
+
+Questions: Q2, Q3 — Two different W2L neuron counts (95 in D.2.1 vs 96 in Appendix B.5) without build identifiers prevent tracing which circuit produced each result. Codex's proposal fails Q3 because it omits the build names available on disk even though its own note calls them necessary for reproduction. Evidence: Code/MuJoCo_SNS/spinal/w2l_cpg/build_w2l_net.py builds the earlier `bilateralrg` template (95 neurons, 208 synapses, 10 inputs), whereas Code/MuJoCo_SNS/spinal/reports_20261020/w2l_contact2/README.md and Code/MuJoCo_SNS/spinal/reports_20261027_codex/w2l_verified_config.json document the contact-updated `bilateralrg2` build (96 neurons, 204 synapses, 22 inputs). Repair: add one sentence naming `bilateralrg` (95 neurons, 208 synapses) here and `bilateralrg2` (96 neurons, 204 synapses, `w2l_verified_config.json`) in Appendix B.
+
 
 ZCode did not supply an exact replacement sentence for this numbered item. Its complete proposed action or flag, without abbreviation, is:
 
@@ -3724,6 +4082,11 @@ Replace the original passage in (a) with the following exact wording. This is an
 
 **(c) ZCode proposed changes**
 
+**ZCode update (December 2)**
+
+Questions: none — Continuation-caption formatting, not a Q1-Q3 issue. No further substantive change is warranted: working Final/chapters/95-AppendixD.tex:273 already carries `Continued. \textbf{(E)} ... \textbf{(F)} ... \textbf{(G)}`, and Figures/95-AppendixD/Components/air_stimulus/relabel_mechanics.py has already relabeled AIR_stimulus_mechanics.pdf from `(A)-(C)` to `(E)-(G)`; optionally italicize `\textit{Continued.}` to match 70-overall.tex:48.
+
+
 ZCode did not supply an exact replacement sentence for this numbered item. Its complete proposed action or flag, without abbreviation, is:
 
 > Figure D3 duplicate caption without "Continued." (printed 295–296; house pattern at `70-overall.tex:44`). [neuromechanics reader #1; carried from 11-21 review]
@@ -3760,6 +4123,11 @@ After the sentence reporting 1.72 m, add: “This was the supported drive-reduct
 
 **(c) ZCode proposed changes**
 
+**ZCode update (December 2)**
+
+Questions: Q2, Q3 — A 1.72 m progression figure at 60% drive cannot be interpreted without its exact harness support (Q2) and saved trial configuration (Q3). Codex's proposal fails Q3 by deferring verification of the harness settings that are already on disk. Evidence: Code/MuJoCo_SNS/spinal/reports_20261016/w2l_wean/w2l_wean_best_params.json specifies the drop-protocol harness and yielding virtual walker (`wsup=0.7`, `rig=0.25`, `walker_yield=1.5 s`), `dscale=0.6`, and 30 s CLI-reproduced metrics (`fwd=1.718 m`, 25/23 cycles, median phase 0.487, contact duty 0.166/0.200). Repair: after the 1.72 m sentence at 95-AppendixD.tex:372, add that this was the `w2l_wean_best_params.json` trial (Section~\ref{sec:sns_controller_comparison}) at 0.60 supplementary-drive scale with the drop-protocol harness and yielding virtual walker active (`wsup=0.7`, `rig=0.25`, `walker_yield=1.5 s`).
+
+
 ZCode did not supply an exact replacement sentence for this numbered item. Its complete proposed action or flag, without abbreviation, is:
 
 > **D.4 intro's 1.72 m W2L trial has no census/harness/cross-ref** (printed 307; `95-AppendixD.tex:372`) — it is the w2l_wean record (drive weaned to 0.60). [neuromechanics reader #6]
@@ -3795,6 +4163,11 @@ Removing the harness's constant upward force still left its position-control for
 Proposed replacement for the mean-force sentence: “Across the recorded samples at $4.5\leq t<30$\,s, the mean vertical force was \qty{137.73}{\newton}, or \qty{33.51}{\percent} of the legacy \qty{411}{\newton} weight.” Verify the valid-sample mask and count from the actual log before applying. Arithmetic alone gives 137.73/411×100 = 33.51%; it does not verify the logged mean.
 
 **(c) ZCode proposed changes**
+
+**ZCode update (December 2)**
+
+Questions: Q1, Q3 — A factor-of-two error in mean harness vertical force (16.75% vs 33.51% of 411 N) materially changes what the data show about support reliance (Q3) and corrects an analysis bug caught during review (Q1). Codex's proposal fails Q3 only by leaving the conflict unresolved pending raw-log inspection. Evidence: D:/temp/zcode_dissertation_review/session_20261122/replay9_w2l/trial458_d30_ws0.npz settles it directly: across 25,500 1 ms slots in 4.5<=t<30 s, all 12,750 odd slots are unpopulated zeros (force was logged only at 2 ms even steps); over the 12,750 recorded 2 ms samples (4,142 nonzero, 8,608 genuine zeros), mean `rigFz` is 137.73 N (33.51% of 411 N), not 68.86 N (16.75%). Crucial extra finding: `verified_20261027_112820.npz` and `panel_control.npz` share the same odd-slot bug (true 2 ms means 152.78 N / 37.17% and 150.59 N / 36.64%). Repair: adopt 137.73 N (33.51%) and audit those sibling means.
+
 
 This finding was forwarded from Dot, not ZCode. No replacement from ZCode was supplied.
 
@@ -3833,6 +4206,11 @@ Current working source: `Final/chapters/95-AppendixD.tex:496`
 In the execution-provenance instructions, record the required process setting “PYTHONHASHSEED=0 before starting Python” alongside the exact configuration, versions, and trial commands. Keep exact reproducibility separate from preservation of the pass/fail outcome. Obtain ZCode’s actual command/log before inserting a platform-specific invocation.
 
 **(c) ZCode proposed changes**
+
+**ZCode update (December 2)**
+
+Questions: Q1, Q3 — Noting why `PYTHONHASHSEED=0` is needed for exact replay while default seeds still pass explains a reproducibility adjustment (Q1) with concrete data (Q3). Codex's proposal fails Q3 by leaving the command and drift unverified when both are on disk. Evidence: D:/temp/zcode_dissertation_review/session_20261122/CHECKPOINT.md (item 6), scripts/w2l_replay_hash0.py, and comparing replay9_w2l/ against replay9_w2l_hash0/ show `PYTHONHASHSEED=0` with single-threaded BLAS (`OPENBLAS_NUM_THREADS=1`, `OMP_NUM_THREADS=1`, `MKL_NUM_THREADS=1`, `NUMEXPR_NUM_THREADS=1`) reproduces all 26 W2L trials bit-identically; under the default seed, 8 of 12 perturbation trials (indices 01, 02, 03, 05, 07, 08, 09, 11) drift slightly in forward displacement (e.g., index 03: 2.041 vs 2.214 m; index 08: 2.022 vs 2.207 m), while all 12/12 still pass. Repair: add one sentence in Section D.6 giving those environment variables and noting that pass/fail outcomes remain unchanged.
+
 
 Forwarded report: “the perturbed trials only reproduce with PYTHONHASHSEED=0. With the default seed, 8 of 12 drift slightly, though all still pass.”
 
@@ -3904,6 +4282,11 @@ Add an immutable source link in the execution-provenance walkthrough, followed b
 
 **(c) ZCode proposed changes**
 
+**ZCode update (December 2)**
+
+Questions: none — Code-availability and repository-provenance pointer, not a Q1-Q3 issue. Codex's proposal is sound, and git inspection on disk supplies the missing manifest: `git ls-tree -r --name-only master` vs `f94ae0aa` and `HEAD` confirms the demo scripts are absent from `master` but all five referenced in 95-AppendixD.tex:172-174 and :553 exist on branch `KneeTestSetup_BenBo_stw` (at both `f94ae0aa` and `HEAD`): `Code/Matlab/SNS_Simscape/demos/sns_build_biological_knee.m`, `sns_build_gui_arm.m`, `run_gui_knee_trials.m`, `run_gui_arm_trials.m`, and `verify_gui_thelen_muscles.m`. Repair: cite the branch/commit URL and those exact repository-relative paths in Section D.6 / Table D.5.
+
+
 Dot proposes linking https://github.com/Agile-and-Adaptive-Robotics/Bipedal_Robot/tree/f94ae0aaf0c45680c4bcad18f360335af8a20aa8 . ZCode supplied no separate replacement.
 
 **(d) Approval state**
@@ -3973,6 +4356,11 @@ PDF attachment recorded in Airtable & 318 & 231 \\
 Replace “Each pathway has the same count in the 943-paper export and the 561-paper retained subset.” with “For each selected pathway listed here, the linked-paper count is the same in the full export and retained subset. Table E1 counts distinct papers with any named-pathway link across the collection; those unions contain 119 and 118 papers, respectively.” The qualifier “selected” prevents the row-level statement from asserting equality of the overall unions. Retain 119/118.
 
 **(c) ZCode proposed changes**
+
+**ZCode update (December 2)**
+
+Questions: Q3 — The Table E3 caption appeared to contradict Table E1 (119 vs 118 pathway-linked papers), obscuring what the two counts represent. Codex's proposed caption wording passes Q3, and evidence on disk closes its pending export check: SADb_audit/export/sadb_export.json and SADb_audit/deletion_log.csv confirm 119 pathway-linked papers in the 943-paper export, identical counts across both snapshots for all eight pathways in Table E3 (7, 6, 5, 6, 17, 10, 5, 16), and that the single removed pathway-linked paper (`recm18696kNIhqLhS`, "Parallel Compliance Design...") links only to `Biomechanically mediated preflexive feedback`, which is not in Table E3. Repair: adopt Codex's verified caption wording.
+
 
 ZCode did not supply an exact replacement sentence for this numbered item. Its complete proposed action or flag, without abbreviation, is:
 

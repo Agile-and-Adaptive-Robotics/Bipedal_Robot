@@ -717,7 +717,7 @@ def seed_pose(model, data, pose: dict[str, np.ndarray]):
             data.qpos[adr:adr + len(pose[name])] = pose[name]
 
 
-def main(argv):
+def main(argv, *, allow_premotor_reset=None):
     import mujoco  # noqa: F811 -- the later `import mujoco.viewer` makes mujoco function-local
     walk_drive = 4.0
     harness = 1500.0     # default ON (balance assist); 0 disables
@@ -1678,7 +1678,9 @@ def main(argv):
                 o = "l" if s == "r" else "r"
                 loaded = (heel_n[s] + toe_n[s]) > 20.0
                 other_load = heel_n[o] + toe_n[o]
-                if loaded and not pm_prev_loaded[s]:
+                if loaded and not pm_prev_loaded[s] and (
+                    allow_premotor_reset is None or allow_premotor_reset(s, t)
+                ):
                     pm_phase[s] = 0.0      # heel-strike phase reset
                 elif (G["pm_ws"] > 0.0
                       and 0.55 <= pm_phase[s] < 0.62

@@ -57,6 +57,7 @@ class HuntNetwork(D.JointIntegrationNetwork):
                 lumbar_bending=tuple(self.extra_pairs['LUM_X_mid']),lumbar_rotation=tuple(self.extra_pairs['LUM_Y_mid']))
             n.add_neuron(NonSpikingNeuron(membrane_capacitance=.05,membrane_conductance=1.,resting_potential=0.,bias=5.),name='PF_HUNT_TONIC')
             self.idx['PF_HUNT_TONIC']=len(self.idx)
+            self.central_roles['PF_HUNT_TONIC'] = 'pattern'
         # Unique excitatory and inhibitory relay populations allow both signed
         # temporal basis effects without duplicate synapses on the same endpoints.
         for k,bank in enumerate(banks):

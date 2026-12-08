@@ -8,19 +8,19 @@ C=Q.C;M=Q.M;ROOT=Path(r'D:\Users\Ben Bolen\NeuroCampaign_20261031\spiking\Gait_d
 TAU=.025;N=16
 
 @njit(cache=True)
-def support_weight(rate):
+def support_weight(rate, population_size=N):
     # Exponential rate-estimator variance gives an effective history of2*tau.
     # Poisson>=2 support is a declared uncertainty model, not fabricated spikes.
-    count=max(0.,rate)*N*(2*TAU)
+    count=max(0.,rate)*population_size*(2*TAU)
     if count>60:return 1.
     return max(0.,min(1.,-math.expm1(-count)-count*math.exp(-count)))
 
 @njit(cache=True)
-def decode(rate,g_mark,h_mark,g_current,h_current,cm,gna,ka,sa,ea,ena,mode):
+def decode(rate,g_mark,h_mark,g_current,h_current,cm,gna,ka,sa,ea,ena,mode,population_size=N):
     if rate<.1:return -4.
     g=g_mark/rate if mode in (1,3) else g_current;h=h_mark/rate if mode in (1,3) else h_current
     raw=Q.inverse_nap_rate(rate,cm,max(.01,g),gna,min(1.,max(0.,h)),ka,sa,ea,ena)
-    confidence=support_weight(rate) if mode in (2,3) else 1.
+    confidence=support_weight(rate,population_size) if mode in (2,3) else 1.
     return -4.+confidence*(raw+4.)
 
 @njit(cache=True)
@@ -80,7 +80,7 @@ def dynamic_population_step(lv,h,ref,adapt,decoded,counts,event_g,event_h,params
     decay=math.exp(-dt/TAU)
     for p in range(len(params)):
         cm,gm,rest,bias,gna,ka,sa,ea,kb,sb,eb,th,ena,is_rg=params[p];reset=2.5 if is_rg else 0.;norm=config[1]/cm;spikes=0;spike_h=0.
-        envelope=decode(decoded[p]*norm,event_g[p],event_h[p],gm+gs[p],np.mean(h[p]),cm,gna,ka,sa,ea,ena,3) if is_rg else 0.
+        envelope=decode(decoded[p]*norm,event_g[p],event_h[p],gm+gs[p],np.mean(h[p]),cm,gna,ka,sa,ea,ena,3,lv.shape[1]) if is_rg else 0.
         for cell in range(lv.shape[1]):
             old=lv[p,cell];adapt[p,cell]*=math.exp(-dt/.35)
             if is_rg:
@@ -96,27 +96,36 @@ def dynamic_population_step(lv,h,ref,adapt,decoded,counts,event_g,event_h,params
         if is_rg:event_g[p]=event_g[p]*decay+spikes*(gm+gs[p])/(lv.shape[1]*TAU);event_h[p]=event_h[p]*decay+spike_h/(lv.shape[1]*TAU)
 
 class DynamicCentral(Q.InverseCentral):
-    def __init__(self,*args,**kwargs):super().__init__(*args,**kwargs);self.event_g=np.zeros(16);self.event_h=np.zeros(16)
+    def __init__(self,*args,**kwargs):
+        super().__init__(*args,**kwargs)
+        self.event_g=np.zeros(len(self.indices))
+        self.event_h=np.zeros(len(self.indices))
+    def synaptic_drive(self, gs, ge):
+        return ge
+    def advance_proxy(self):
+        return self.proxy_voltage()
     def proxy_voltage(self):
         voltage=C.CentralForward.proxy_voltage(self)
         for p,i in enumerate(self.indices):
             if not self.is_rg[p]:continue
-            cm,gm,rest,bias,gna,ka,sa,ea,kb,sb,eb,th,ena,_=self.params[p];voltage[p]=decode(self.decoded[p]*self.config[1]/cm,self.event_g[p],self.event_h[p],gm+self.inner.sums[i,0],float(self.h[p].mean()),cm,gna,ka,sa,ea,ena,3)
+            cm,gm,rest,bias,gna,ka,sa,ea,kb,sb,eb,th,ena,_=self.params[p];voltage[p]=decode(self.decoded[p]*self.config[1]/cm,self.event_g[p],self.event_h[p],gm+self.inner.sums[i,0],float(self.h[p].mean()),cm,gna,ka,sa,ea,ena,3,self.lv.shape[1])
         return voltage
     def forward(self,x=None):
         if not self.enabled:return self.inner.forward(x)
         c=self.inner.c;c.V[self.indices]=self.proxy_voltage();self.inner.forward(x)
+        self.params[:,3] = c.i_b[self.indices]
         if self.poison_shadow:c.V[self.indices]=1e6
-        self.actual_input[:]=self.inner.i_app[self.indices];self.counts[:]=0;gs=self.inner.sums[self.indices,0];ge=self.inner.sums[self.indices,1]
+        self.capture_input(x);self.counts[:]=0;gs=self.inner.sums[self.indices,0];ge=self.inner.sums[self.indices,1]
+        ge = self.synaptic_drive(gs, ge)
         for _ in range(10):dynamic_population_step(self.lv,self.h,self.ref,self.adapt,self.decoded,self.counts,self.event_g,self.event_h,self.params,gs,ge,self.actual_input,self.config,.0002)
-        c.V[self.indices]=self.proxy_voltage();self.total_counts+=self.counts;self.steps+=1
+        c.V[self.indices]=self.advance_proxy();self.total_counts+=self.counts;self.steps+=1
         if self.inner.output_onehot:np.take(c.V,self.inner.oq,out=self.inner.output_values);c.outputs=self.inner.output_values
         else:c.outputs=c.output_voltage_connectivity@c.V
         return c.outputs
     def export_state(self):
-        state=C.CentralForward.export_state(self);state.update(inactivation_voltage_policy=np.array('event_marked_spike_history_support_v4'),observer_event_g=self.event_g.copy(),observer_event_h=self.event_h.copy(),observer_constants=np.array([N,TAU,2]),source_population_params=self.params.copy(),source_bias=self.inner.c.i_b.copy());return state
+        state=C.CentralForward.export_state(self);state.update(inactivation_voltage_policy=np.array('event_marked_spike_history_support_v4'),observer_event_g=self.event_g.copy(),observer_event_h=self.event_h.copy(),observer_constants=np.array([self.lv.shape[1],TAU,2]),source_population_params=self.params.copy(),source_bias=self.inner.c.i_b.copy());return state
     def import_state(self,state):
-        assert str(state['inactivation_voltage_policy'])=='event_marked_spike_history_support_v4' and np.array_equal(state['observer_constants'],[N,TAU,2]);C.CentralForward.import_state(self,state)
+        assert str(state['inactivation_voltage_policy'])=='event_marked_spike_history_support_v4' and np.array_equal(state['observer_constants'],[self.lv.shape[1],TAU,2]);C.CentralForward.import_state(self,state)
         for attr,key in ((self.params,'source_population_params'),(self.inner.c.i_b,'source_bias'),(self.event_g,'observer_event_g'),(self.event_h,'observer_event_h')):np.copyto(attr,state[key])
 
 def prepare_network():

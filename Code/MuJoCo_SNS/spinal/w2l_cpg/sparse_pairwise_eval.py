@@ -59,14 +59,15 @@ class SparsePairwiseForward(PreallocatedExactForward):
         n=len(self.c.V);self.acc=np.zeros((n,len(leaves),16,2));self.values=np.zeros((n,len(leaves)+len(self.joins),2));self.sums=np.zeros((n,2))
         assert np.all(np.isfinite(self.gmax)) and np.all(np.isfinite(self.reversal))
 
-    def forward(self,x=None):
+    def forward(self,x=None,*,presynaptic=None):
         c=self.c
         np.copyto(self.last_voltage,c.V);c.V_last=self.last_voltage
         if x is None:i_app=0
         elif self.input_onehot:
             np.take(x,self.iq,out=self.input_values);self.i_app[self.ip]=self.input_values;i_app=self.i_app
         else:i_app=np.matmul(c.input_connectivity,x)
-        sparse_sums(c.V_last,self.post,self.pre,self.gmax,self.elo,self.erange,self.reversal,self.leaf,self.lane,self.tail,
+        source_voltage = c.V_last if presynaptic is None else presynaptic
+        sparse_sums(source_voltage,self.post,self.pre,self.gmax,self.elo,self.erange,self.reversal,self.leaf,self.lane,self.tail,
                     self.counts,self.joins,self.root,self.acc,self.values,self.sums)
         i_syn=self.sums[:,1]-c.V_last*self.sums[:,0]
         if c.gated:
