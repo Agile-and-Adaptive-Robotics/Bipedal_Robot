@@ -1,3 +1,9 @@
+# Current KompareXXVII results
+
+The two route CSVs and the configuration table in this folder contain the 27 baseline and 27 optimized designs. See [the optimization report](Optimization20mm/SUMMARY.md) for the eight new 20 mm designs and the signed torque checks. The figures, manifest hashes, and report below describe the historical comparison. Its numerical inputs are preserved in [Sources/Table412](Sources/Table412), with the new side label.
+
+---
+
 Current dissertation update: Table 4.12 and Appendix C now use angular-domain trapezoidal quadrature, with torque means **37.35 / 65.81%** and active-force means **93.00 / 99.31%**. Reproducible postprocessing and input hashes: Sources/area_coverage_20261031.py, .json, and .csv. No design or mechanical model was rerun. The original report and frozen point-count aggregates below are retained as history and do not describe the current table metric.
 
 # REPORT — Geometry and configurations behind dissertation Table 4.12
@@ -8,14 +14,14 @@ aggregate percentages of Table 4.12 (37.28 / 65.19 % torque coverage,
 92.44 / 98.81 % active-force coverage) are quoted from
 `verification.json` and were not recalculated.
 
-## What changed vs what was inherited (27 sites, baseline vs selected)
+## What changed vs what was inherited (27 sites, baseline vs optimized)
 
 - **Attachment/via routing: inherited at 27/27.** `spec.points`, `spec.frames`,
   `spec.cross`, grading ranges, hinge pivots, and hinge axes are bit-identical
-  between the baseline and selected MAT of every site
+  between the baseline and optimized MAT of every site
   (`route_configurations.csv`, column `points_identical_to_baseline`).
 - **Transmission configuration: changed at 27/27** (`pulley_identical_to_baseline`
-  false everywhere). Selected combos (nBPA x G): nB3_G1 x10, nB3_G2 x6,
+  false everywhere). Optimized combos (nBPA x G): nB3_G1 x10, nB3_G2 x6,
   nB2_G1 x4, nB1_G1 x3, nB2_G2 x2, nB3_G3 x2. Tackle line parts are applied on
   the primary crossing only (`tackleLineParts` per crossing: 17 sites 1/1,
   8 sites 2/1, 2 sites 3/1; the secondary crossing is always 1). Routing mode is
@@ -24,7 +30,7 @@ aggregate percentages of Table 4.12 (37.28 / 65.19 % torque coverage,
 - **Diameters: 19 sites unchanged; 8 sites are diameter substitutions.** At
   ercspn_r, semimem_r, vas_int_r, soleus_r, med_gas_r, tib_post_r, glut_max_r,
   add_mag_r the baseline saved design is four parallel 20 mm actuators
-  (`survey3_orig_*_nB4_G1` mats); the selected side retains the inherited
+  (`survey3_orig_*_nB4_G1` mats); the optimized side retains the inherited
   40 mm specification (`diameter_identical_to_baseline` false exactly there).
 - **Sizes re-solved at 25/27 sites** (`rest_delta_m`/`tendon_delta_m` nonzero);
   two sites carry identical saved sizes (see CSV).
@@ -79,7 +85,7 @@ Package of record (Ben, 2026-10-31: keep MATLAB work under Mesh_Optimization/Res
 
 ## Deliverables in this folder
 
-- `route_configurations.csv` (54 rows: 27 sites x baseline/selected),
+- `route_configurations.csv` (54 rows: 27 sites x baseline/optimized),
   `route_points.csv` (256 rows: ordered route points, body-local frames,
   roles, sources).
 - `table412_configurations.tex` + `table412_configurations_review.pdf`
@@ -96,7 +102,7 @@ Package of record (Ben, 2026-10-31: keep MATLAB work under Mesh_Optimization/Res
 
 1. All 27 Table 4.12 sites represented (26 overview + psoas closeup; 27/27 in
    both CSVs). PASS
-2. Exact selected-MAT provenance per row (paths + fields in CSVs, hashes in
+2. Exact optimized-MAT provenance per row (paths + fields in CSVs, hashes in
    manifest). PASS
 3. No invented configuration or attachment update: routing inherited 27/27,
    flags recorded per site. PASS

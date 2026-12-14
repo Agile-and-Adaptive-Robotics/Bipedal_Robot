@@ -1,0 +1,78 @@
+==============================================================================================================
+configuration : D:\temp\biw2l_lumbar_campaign_dec10\neural\config_stage4.json
+option set    : physical_eval | stage 4 | extra options none
+options       : {"axis_feedback": 0.0, "balance": {"kp": 5.0, "ka": 0.0, "kd": 2.0, "max_current": 3.0, "bilateral_recruitment": true, "delay_s": 0.1, "replace_inherited": true}, "biarticular_pair_gain": 0.3, "bilateral_midline_drive": false, "central_afferent": {"ia": 0.53, "ii": 0.53, "ib": 0.5, "to_rg": 0.1, "to_interneurons": 0.1, "to_pf": 0.1}, "commissural_e_gain": 0.0, "commissural_gain": 0.0, "cross_contact_gain": 6.0, "ipsilateral_heel_reset_gain": 0.0, "learn_reciprocal": true, "reciprocal_gain": 0.0, "timing_scale": 0.01, "use_timing_afferents": true, "weights_directory": "D:\\GitHub\\Bipedal_Robot\\Code\\MuJoCo_SNS\\spinal\\hunt_training\\runs\\symmetric_bothcadence_20261030_s1_v2\\tonic_0p02_exact\\aligned_support_ladder_v1\\weights_snapshot"}
+recipe gap    : keys the recipe does not forward from the configuration, here forwarded as physical_eval.py does: {"central_afferent": {"ia": 0.53, "ii": 0.53, "ib": 0.5, "to_rg": 0.1, "to_interneurons": 0.1, "to_pf": 0.1}}
+
+stage 4: synapses out of heel, toe, and load cells (right leg or trunk): 184 synapses
+  HEEL                       -> RG_F                         +  n   2  conductance 6 to 6 uS
+  Ib_(any muscle)            -> IBEXC_ankle_pf               +  n   9  conductance 0.05556 to 0.05556 uS
+  Ib_(any muscle)            -> IBEXC_hip_abd                +  n   6  conductance 0.08333 to 0.08333 uS
+  Ib_(any muscle)            -> IBEXC_hip_ext                +  n   7  conductance 0.07143 to 0.07143 uS
+  Ib_(any muscle)            -> IBEXC_knee_ext               +  n   4  conductance 0.125 to 0.125 uS
+  Ib_(any muscle)            -> IBEXC_trunk_ext              +  n   1  conductance 0.5 to 0.5 uS
+  Ib_(any muscle)            -> IBIN_add_brev                +  n   1  conductance 1 to 1 uS
+  Ib_(any muscle)            -> IBIN_add_long                +  n   1  conductance 1 to 1 uS
+  Ib_(any muscle)            -> IBIN_add_mag1                +  n   1  conductance 1 to 1 uS
+  Ib_(any muscle)            -> IBIN_add_mag2                +  n   1  conductance 1 to 1 uS
+  Ib_(any muscle)            -> IBIN_add_mag3                +  n   1  conductance 1 to 1 uS
+  Ib_(any muscle)            -> IBIN_bifemlh                 +  n   1  conductance 1 to 1 uS
+  Ib_(any muscle)            -> IBIN_bifemsh                 +  n   1  conductance 1 to 1 uS
+  Ib_(any muscle)            -> IBIN_ercspn                  +  n   1  conductance 1 to 1 uS
+  Ib_(any muscle)            -> IBIN_ext_dig                 +  n   1  conductance 1 to 1 uS
+  Ib_(any muscle)            -> IBIN_ext_hal                 +  n   1  conductance 1 to 1 uS
+  Ib_(any muscle)            -> IBIN_extobl                  +  n   1  conductance 1 to 1 uS
+  Ib_(any muscle)            -> IBIN_flex_dig                +  n   1  conductance 1 to 1 uS
+  Ib_(any muscle)            -> IBIN_flex_hal                +  n   1  conductance 1 to 1 uS
+  Ib_(any muscle)            -> IBIN_gem                     +  n   1  conductance 1 to 1 uS
+  Ib_(any muscle)            -> IBIN_glut_max1               +  n   1  conductance 1 to 1 uS
+  Ib_(any muscle)            -> IBIN_glut_max2               +  n   1  conductance 1 to 1 uS
+  Ib_(any muscle)            -> IBIN_glut_max3               +  n   1  conductance 1 to 1 uS
+  Ib_(any muscle)            -> IBIN_glut_med1               +  n   1  conductance 1 to 1 uS
+  Ib_(any muscle)            -> IBIN_glut_med2               +  n   1  conductance 1 to 1 uS
+  Ib_(any muscle)            -> IBIN_glut_med3               +  n   1  conductance 1 to 1 uS
+  Ib_(any muscle)            -> IBIN_glut_min1               +  n   1  conductance 1 to 1 uS
+  Ib_(any muscle)            -> IBIN_glut_min2               +  n   1  conductance 1 to 1 uS
+  Ib_(any muscle)            -> IBIN_glut_min3               +  n   1  conductance 1 to 1 uS
+  Ib_(any muscle)            -> IBIN_grac                    +  n   1  conductance 1 to 1 uS
+  Ib_(any muscle)            -> IBIN_iliacus                 +  n   1  conductance 1 to 1 uS
+  Ib_(any muscle)            -> IBIN_intobl                  +  n   1  conductance 1 to 1 uS
+  Ib_(any muscle)            -> IBIN_lat_gas                 +  n   1  conductance 1 to 1 uS
+  Ib_(any muscle)            -> IBIN_med_gas                 +  n   1  conductance 1 to 1 uS
+  Ib_(any muscle)            -> IBIN_pect                    +  n   1  conductance 1 to 1 uS
+  Ib_(any muscle)            -> IBIN_per_brev                +  n   1  conductance 1 to 1 uS
+  Ib_(any muscle)            -> IBIN_per_long                +  n   1  conductance 1 to 1 uS
+  Ib_(any muscle)            -> IBIN_per_tert                +  n   1  conductance 1 to 1 uS
+  Ib_(any muscle)            -> IBIN_peri                    +  n   1  conductance 1 to 1 uS
+  Ib_(any muscle)            -> IBIN_psoas                   +  n   1  conductance 1 to 1 uS
+  Ib_(any muscle)            -> IBIN_quad_fem                +  n   1  conductance 1 to 1 uS
+  Ib_(any muscle)            -> IBIN_rect_fem                +  n   1  conductance 1 to 1 uS
+  Ib_(any muscle)            -> IBIN_sar                     +  n   1  conductance 1 to 1 uS
+  Ib_(any muscle)            -> IBIN_semimem                 +  n   1  conductance 1 to 1 uS
+  Ib_(any muscle)            -> IBIN_semiten                 +  n   1  conductance 1 to 1 uS
+  Ib_(any muscle)            -> IBIN_soleus                  +  n   1  conductance 1 to 1 uS
+  Ib_(any muscle)            -> IBIN_tfl                     +  n   1  conductance 1 to 1 uS
+  Ib_(any muscle)            -> IBIN_tib_ant                 +  n   1  conductance 1 to 1 uS
+  Ib_(any muscle)            -> IBIN_tib_post                +  n   1  conductance 1 to 1 uS
+  Ib_(any muscle)            -> IBIN_vas_int                 +  n   1  conductance 1 to 1 uS
+  Ib_(any muscle)            -> IBIN_vas_lat                 +  n   1  conductance 1 to 1 uS
+  Ib_(any muscle)            -> IBIN_vas_med                 +  n   1  conductance 1 to 1 uS
+  Ib_(any muscle)            -> InE                          +  n  27  conductance 0.001852 to 0.001852 uS
+  Ib_(any muscle)            -> PF_HIP-E                     +  n  27  conductance 0.001852 to 0.001852 uS
+  Ib_(any muscle)            -> PF_KNEE-E                    +  n  27  conductance 0.001852 to 0.001852 uS
+  Ib_(any muscle)            -> RG_E                         +  n  27  conductance 0.001852 to 0.001852 uS
+  TOE                        -> TOEDF                        +  n   1  conductance 5 to 5 uS
+
+into RG_E_r: InF_r -6, HUNT_AF_3_r +0.09066, Ib_glut_med1_r +0.001852, Ib_glut_med2_r +0.001852, Ib_glut_med3_r +0.001852, Ib_glut_min1_r +0.001852, Ib_glut_min2_r +0.001852, Ib_glut_min3_r +0.001852, Ib_add_mag3_r +0.001852, Ib_glut_max1_r +0.001852, Ib_glut_max2_r +0.001852, Ib_glut_max3_r +0.001852, Ib_quad_fem_r +0.001852, Ib_gem_r +0.001852, Ib_peri_r +0.001852, Ib_rect_fem_r +0.001852, Ib_vas_med_r +0.001852, Ib_vas_int_r +0.001852, Ib_vas_lat_r +0.001852, Ib_med_gas_r +0.001852, Ib_lat_gas_r +0.001852, Ib_soleus_r +0.001852, Ib_tib_post_r +0.001852, Ib_flex_dig_r +0.001852, Ib_flex_hal_r +0.001852, Ib_per_brev_r +0.001852, Ib_per_long_r +0.001852, Ib_per_tert_r +0.001852, Ib_ercspn_r +0.001852, HUNT_AF_4_r +0.0003538, HUNT_AF_1_r +4.223e-05, HUNT_AF_5_r +3.453e-05
+
+into RG_F_r: HEEL_l +6, InE_r -6, HUNT_AF_0_r +0.008591, Ia_semimem_r +0.002789, II_semimem_r +0.002789, Ia_semiten_r +0.002789, II_semiten_r +0.002789, Ia_bifemlh_r +0.002789, II_bifemlh_r +0.002789, Ia_bifemsh_r +0.002789, II_bifemsh_r +0.002789, Ia_sar_r +0.002789, II_sar_r +0.002789, Ia_add_long_r +0.002789, II_add_long_r +0.002789, Ia_add_brev_r +0.002789, II_add_brev_r +0.002789, Ia_add_mag1_r +0.002789, II_add_mag1_r +0.002789, Ia_add_mag2_r +0.002789, II_add_mag2_r +0.002789, Ia_tfl_r +0.002789, II_tfl_r +0.002789, Ia_pect_r +0.002789, II_pect_r +0.002789, Ia_grac_r +0.002789, II_grac_r +0.002789, Ia_iliacus_r +0.002789, II_iliacus_r +0.002789, Ia_psoas_r +0.002789, II_psoas_r +0.002789, Ia_tib_ant_r +0.002789, II_tib_ant_r +0.002789, Ia_ext_dig_r +0.002789, II_ext_dig_r +0.002789, Ia_ext_hal_r +0.002789, II_ext_hal_r +0.002789, Ia_intobl_r +0.002789, II_intobl_r +0.002789, Ia_extobl_r +0.002789, II_extobl_r +0.002789, HUNT_AF_2_r +0.0008294
+
+into MN_vas_int_r: PT_BAL_XP +0.3273, PF_KNEE-E_r +0.3034, PT_BAL_YN +0.1303, PT_BAL_YP +0.08629, Ia_vas_int_r +0.07277, IBIN_vas_int_r -0.04252, PT_IN_XN -0.04092, RC_vas_int_r -0.02604, IaIN_semimem_r -0.02234, IaIN_semiten_r -0.02234, IaIN_bifemlh_r -0.02234, IaIN_bifemsh_r -0.02234, PT_IN_YP -0.01628, PT_IN_YN -0.01079, PF_HUNT_TONIC +0.006267, IIX_vas_int_r +0.005659, IBEXC_knee_ext_r +0.0008337
+
+into MN_soleus_r: PT_BAL_XN +0.09025, Ia_soleus_r +0.07277, IBIN_soleus_r -0.04252, PF_FUNC_ANKLE_Z_P_r +0.03606, IaIN_tib_ant_r -0.02978, IaIN_ext_dig_r -0.02978, IaIN_ext_hal_r -0.02978, RC_soleus_r -0.02604, PT_IN_XP -0.01128, IIX_soleus_r +0.005659, PF_HUNT_TONIC +0.002575, IBEXC_ankle_pf_r +0.0009079
+
+IBIN_vas_int_r: in [Ib_vas_int_r +1, IBIN_semimem_r -0.5, IBIN_semiten_r -0.5, IBIN_bifemlh_r -0.5, IBIN_bifemsh_r -0.5]  out [MN_vas_int_r -0.04252, IBIN_semimem_r -0.5, IBIN_semiten_r -0.5, IBIN_bifemlh_r -0.5, IBIN_bifemsh_r -0.5]
+
+IBIN_soleus_r: in [Ib_soleus_r +1, IBIN_tib_ant_r -0.5, IBIN_ext_dig_r -0.5, IBIN_ext_hal_r -0.5]  out [MN_soleus_r -0.04252, IBIN_tib_ant_r -0.5, IBIN_ext_dig_r -0.5, IBIN_ext_hal_r -0.5]
+
+Ib-related cell names: ['IBEXC_ankle_pf_r', 'IBEXC_hip_abd_r', 'IBEXC_hip_ext_r', 'IBEXC_knee_ext_r', 'IBEXC_trunk_ext_r', 'IBIN_add_brev_r', 'IBIN_add_long_r', 'IBIN_add_mag1_r', 'IBIN_add_mag2_r', 'IBIN_add_mag3_r', 'IBIN_bifemlh_r', 'IBIN_bifemsh_r', 'IBIN_ercspn_r', 'IBIN_ext_dig_r', 'IBIN_ext_hal_r', 'IBIN_extobl_r', 'IBIN_flex_dig_r', 'IBIN_flex_hal_r', 'IBIN_gem_r', 'IBIN_glut_max1_r', 'IBIN_glut_max2_r', 'IBIN_glut_max3_r', 'IBIN_glut_med1_r', 'IBIN_glut_med2_r', 'IBIN_glut_med3_r', 'IBIN_glut_min1_r', 'IBIN_glut_min2_r', 'IBIN_glut_min3_r', 'IBIN_grac_r', 'IBIN_iliacus_r', 'IBIN_intobl_r', 'IBIN_lat_gas_r', 'IBIN_med_gas_r', 'IBIN_pect_r', 'IBIN_per_brev_r', 'IBIN_per_long_r', 'IBIN_per_tert_r', 'IBIN_peri_r', 'IBIN_psoas_r', 'IBIN_quad_fem_r', 'IBIN_rect_fem_r', 'IBIN_sar_r', 'IBIN_semimem_r', 'IBIN_semiten_r', 'IBIN_soleus_r', 'IBIN_tfl_r', 'IBIN_tib_ant_r', 'IBIN_tib_post_r', 'IBIN_vas_int_r', 'IBIN_vas_lat_r', 'IBIN_vas_med_r', 'Ib_add_brev_r', 'Ib_add_long_r', 'Ib_add_mag1_r', 'Ib_add_mag2_r', 'Ib_add_mag3_r', 'Ib_bifemlh_r', 'Ib_bifemsh_r', 'Ib_ercspn_r', 'Ib_ext_dig_r', 'Ib_ext_hal_r', 'Ib_extobl_r', 'Ib_flex_dig_r', 'Ib_flex_hal_r', 'Ib_gem_r', 'Ib_glut_max1_r', 'Ib_glut_max2_r', 'Ib_glut_max3_r', 'Ib_glut_med1_r', 'Ib_glut_med2_r', 'Ib_glut_med3_r', 'Ib_glut_min1_r', 'Ib_glut_min2_r', 'Ib_glut_min3_r', 'Ib_grac_r', 'Ib_iliacus_r', 'Ib_intobl_r', 'Ib_lat_gas_r', 'Ib_med_gas_r', 'Ib_pect_r']

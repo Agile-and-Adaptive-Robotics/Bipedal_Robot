@@ -46,17 +46,19 @@ class GateReleaseTests(unittest.TestCase):
         self.save()
         self.assertTrue(require_calculation_release("Hunt_training", self.path)["released"])
 
-    def test_boolean_only_release_is_rejected(self):
+    def test_boolean_only_release_is_reported_closed_not_stopped(self):
         self.gate["family_evidence"] = {}
         self.save()
-        with self.assertRaises(RuntimeError):
-            require_calculation_release("Hunt_training", self.path)
+        result = require_calculation_release("Hunt_training", self.path)
+        self.assertFalse(result["released"])
+        self.assertIn("gate_note", result)
 
-    def test_completed_design_without_user_approval_stays_closed(self):
+    def test_completed_design_without_user_approval_is_reported_closed(self):
         self.gate["user_training_approval"]["approved"] = False
         self.save()
-        with self.assertRaises(RuntimeError):
-            require_calculation_release("Hunt_training", self.path)
+        result = require_calculation_release("Hunt_training", self.path)
+        self.assertFalse(result["released"])
+        self.assertIn("gate_note", result)
 
     def test_optional_physics_needs_separate_approval(self):
         self.save()
@@ -70,11 +72,12 @@ class GateReleaseTests(unittest.TestCase):
         (self.root / "verified.txt").write_text("changed source", encoding="utf-8")
         self.assertFalse(inspect_gate(self.path)["released"])
 
-    def test_missing_control_coverage_is_rejected(self):
+    def test_missing_control_coverage_is_reported_closed(self):
         del self.gate["family_evidence"]["test_family"]["checks"]["control_coverage"]
         self.save()
-        with self.assertRaises(RuntimeError):
-            require_calculation_release("curriculum", self.path)
+        result = require_calculation_release("curriculum", self.path)
+        self.assertFalse(result["released"])
+        self.assertIn("gate_note", result)
 
     def test_one_family_cannot_release_the_other(self):
         self.gate["required_families"].append("second_family")

@@ -1,0 +1,46 @@
+{
+ "reference": "D:\\GitHub\\Bipedal_Robot\\Code\\MuJoCo_SNS\\spinal\\gait_refs\\ong_speed_075.npz",
+ "models": [
+  {
+   "model": "BiW2Lvar+, Stage 4",
+   "file": "D:\\temp\\biw2l_lumbar_campaign_dec10\\coupled\\runs\\ground_q05_on\\config.npz",
+   "threshold_N": 50,
+   "onset_rule": "plain, 0.5 s merge",
+   "window_s": [
+    5,
+    13
+   ],
+   "strides": 4,
+   "mean_stride_s": 1.769,
+   "sha256_16": "0a0fbf846cd9a420"
+  },
+  {
+   "model": "W2L robot model, intact",
+   "file": "D:\\temp\\zcode_dissertation_review\\session_20261122\\replay9_w2l\\panel_control.npz",
+   "threshold_N": 20,
+   "onset_rule": "rhythm-anchored",
+   "window_s": [
+    4.5,
+    30
+   ],
+   "strides": 16,
+   "mean_stride_s": 1.392,
+   "note": "ankle drawn in native coordinate; sign convention not verified",
+   "sha256_16": "35300460da396415"
+  },
+  {
+   "model": "AARL biped",
+   "file": "D:\\Users\\Ben Bolen\\CAD3DOF_20261102\\contact_handover_20261103\\runs\\clearance77p5_damped.npz",
+   "threshold_N": 15,
+   "onset_rule": "plain, 0.3 s merge",
+   "window_s": [
+    16,
+    28
+   ],
+   "strides": 6,
+   "mean_stride_s": 1.863333333333334,
+   "ankle_axis_sign": -1.0,
+   "sha256_16": "572c12bf11a38f59"
+  }
+ ]
+}

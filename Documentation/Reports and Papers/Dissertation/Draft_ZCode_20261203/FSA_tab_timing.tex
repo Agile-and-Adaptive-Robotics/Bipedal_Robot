@@ -1,0 +1,32 @@
+\begin{table}[!ht]
+\centering
+\setlength{\tabcolsep}{4pt}
+\caption{Timing solution of \texttt{apply\_profile}, applied to every sensory encoder of the three families. The simulation rows repeat the check that \texttt{probe\_encoder} performs (1500 updates of 2 ms, sine fitted to the last 2 s).}
+\label{tab:timing}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Quantity & Value & Where \\
+\midrule
+Design clock: one fast stride, $T$ & 0.559 s & profile input \\
+Stride fundamental, $f_1=1/T$ & 1.788909 Hz & profile input \\
+Fourth harmonic, $f_d=4/T$ & 7.155635 Hz & profile input \\
+Phase budget per encoder, $\phi$ & 10$^\circ$ & profile input \\
+One update at $f_d$: $\theta=2\pi f_d\Delta t$ & 5.152057$^\circ$ & Eq.~\ref{eq:theta} \\
+Continuous bound, $\tan\phi/\omega_d$ & 3.9218 ms & Eq.~\ref{eq:contbound} \\
+Euler pole, $a$ & 0.486683128 & Eq.~\ref{eq:pole_solve} \\
+Solved time constant, $\Delta t/(1-a)$ & 3.896229 ms & Eq.~\ref{eq:tau_solve} \\
+Time constant of the discrete pole, $-\Delta t/\ln a$ & 2.777230 ms & Eq.~\ref{eq:discrete_h} \\
+Ratio $\Delta t/\tau$ (must be $\le 1$) & 0.513317 & Eq.~\ref{eq:pole} \\
+Encoder capacitance, $\tau G_m$ & 3.8962 nF & Eq.~\ref{eq:cap} \\
+Solved encoder at $f_1$: lag (gain) & 2.50862$^\circ$ (0.999534 mV/nA) & Eq.~\ref{eq:discrete_h} \\
+Solved encoder at $f_d$: lag (gain) & 10.00000$^\circ$ (0.992620 mV/nA) & Eq.~\ref{eq:discrete_h} \\
+At $f_d$, if the continuous bound were used & 10.06493$^\circ$ (0.992473 mV/nA) & Eq.~\ref{eq:discrete_h} \\
+Original 20 ms encoder at $f_1$: lag (gain) & 12.69954$^\circ$ (0.978007 mV/nA) & Eq.~\ref{eq:discrete_h} \\
+Original 20 ms encoder at $f_d$: lag (gain) & 43.10050$^\circ$ (0.760897 mV/nA) & Eq.~\ref{eq:discrete_h} \\
+Solved encoder at $f_1$, Euler simulation & 2.50862$^\circ$ (0.99953 mV/nA) & \texttt{probe\_encoder} \\
+Solved encoder at $f_d$, Euler simulation & 10.00000$^\circ$ (0.99262 mV/nA) & \texttt{probe\_encoder} \\
+Sensor sample 0 to $\Delta t$ old adds, at $f_d$ / $f_1$ & 0 to 5.152057$^\circ$ / 0 to 1.288014$^\circ$ & outside the budget \\
+\bottomrule
+\end{tabular}
+\end{table}
+

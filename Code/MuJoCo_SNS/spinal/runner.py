@@ -247,6 +247,66 @@ def solve_standing_activations(model, data, Fmax: np.ndarray,
     return np.clip(x, 0.0, 1.0)
 
 
+def hip_frame(model, data=None):
+    """Measure the hip coordinate directions of a compiled model.
+
+    Returns {joint: +1 or -1}. +1 means a positive angle already moves the
+    knee toward the toes (flexion) or toward the midline (adduction), which
+    are the ISB/OpenSim directions; -1 means it moves the other way. The
+    directions come from the model itself: forward is heel to toes, right is
+    left hip to right hip, up is opposite to gravity.
+    """
+    import copy
+    probe = mujoco.MjData(model) if data is None else copy.deepcopy(data)
+    # Measure in a standing pose. The converted model's zero pose has the knee
+    # folded onto the hip, where the knee cannot show which way the thigh turns.
+    if model.nkey:
+        mujoco.mj_resetDataKeyframe(model, probe, 0)
+    else:
+        mujoco.mj_resetData(model, probe)
+        for side in ("r", "l"):
+            probe.qpos[model.joint("knee_angle_" + side).qposadr[0]] = -0.5
+    mujoco.mj_forward(model, probe)
+
+    def jid(name):
+        return mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_JOINT, name)
+
+    def bid(name):
+        return mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_BODY, name)
+
+    def unit(vector):
+        vector = np.asarray(vector, dtype=float)
+        return vector / np.linalg.norm(vector)
+
+    up = unit(-model.opt.gravity)
+    forward = np.mean([unit(probe.xpos[bid("toes_" + s)] - probe.xpos[bid("calcn_" + s)])
+                       for s in ("r", "l")], axis=0)
+    forward -= (forward @ up) * up
+    right = probe.xanchor[jid("hip_flexion_r")] - probe.xanchor[jid("hip_flexion_l")]
+    right -= (right @ up) * up
+    right = unit(right)
+    result = {}
+    for side in ("r", "l"):
+        toward_midline = -right if side == "r" else right
+        for kind, wanted in (("flexion", forward), ("adduction", toward_midline)):
+            joint = jid(f"hip_{kind}_{side}")
+            address = model.jnt_qposadr[joint]
+            knee = jid(f"knee_angle_{side}")
+            before = probe.xanchor[knee].copy()
+            probe.qpos[address] += 0.1
+            mujoco.mj_kinematics(model, probe)
+            moves = probe.xanchor[knee] - before
+            probe.qpos[address] -= 0.1
+            mujoco.mj_kinematics(model, probe)
+            result[f"hip_{kind}_{side}"] = 1 if moves @ wanted > 0. else -1
+    return result
+
+
+# Directions of the last compiled model's hip coordinates, for trial records:
+# +1 = the repaired model's positive hip angle is flexion / adduction.
+HIP_FRAME = {}
+
+
 def patch_xml(xml_text: str, model, data, kxy=2.0e5, kz=2.0e5, ky=5.0e5,
               dxy=2000.0, dy=3000.0, no_ground=False, leg_damping=None,
               boundmass=0.1, pp_contact=False, pin_rot=False, rig_scale=1.0):
@@ -276,17 +336,30 @@ def patch_xml(xml_text: str, model, data, kxy=2.0e5, kz=2.0e5, ky=5.0e5,
         f'<compiler angle="radian" autolimits="true" balanceinertia="true" '
         f'boundmass="{boundmass}" boundinertia="1e-6"/>')
 
-    # ---- repair 1: hip joint axes are flipped vs the OpenSim conventions
-    # (audit_signs.py: glut_max pulls flexion, iliacus/psoas pull extension;
-    # same for adduction). Negate the hinge axes so + = flexion / adduction
-    # as the muscle_map tables assume. Ranges are symmetric (+-2.094).
-    for jn, old, new in (
-            ("hip_flexion_r",  'axis="0 0 1"',  'axis="0 0 -1"'),
-            ("hip_flexion_l",  'axis="0 0 1"',  'axis="0 0 -1"'),
-            ("hip_adduction_r", 'axis="1 0 0"', 'axis="-1 0 0"'),
-            ("hip_adduction_l", 'axis="-1 0 0"', 'axis="1 0 0"')):
-        pat = rf'(<joint name="{jn}"[^/]*?){re.escape(old)}'
-        xml_text, n = re.subn(pat, rf'\1{new}', xml_text, count=1)
+    # ---- repair 1: orient the hip to the ISB/OpenSim directions (+ = flexion,
+    # + = adduction). The input model is measured (hip_frame) and an axis is
+    # negated only where the measurement fails. The first conversion carried
+    # hip extension as positive and needed all four negated; the converted
+    # file in the repository already carries the OpenSim axes, so for it
+    # nothing is negated. Before 2026-12-09 the four negations were applied
+    # unconditionally and this file's hip came out with extension positive.
+    global HIP_FRAME
+    HIP_FRAME = hip_frame(model, data)
+
+    def _number(value):
+        value = float(value)
+        return str(int(value)) if value.is_integer() else repr(value)
+
+    for jn, sign in HIP_FRAME.items():
+        if sign > 0:
+            continue
+        pat = rf'(<joint name="{jn}"[^/]*?)axis="([^"]+)"'
+
+        def _negate(match):
+            vector = " ".join(_number(-float(v)) for v in match.group(2).split())
+            return match.group(1) + f'axis="{vector}"'
+
+        xml_text, n = re.subn(pat, _negate, xml_text, count=1)
         assert n == 1, f"axis flip failed for {jn}"
 
     # ---- repair 2: prune the tiny short-rotator muscles that are
@@ -591,23 +664,27 @@ def capture_pose(model, data=None) -> dict[str, np.ndarray]:
 
 # ---- Ben (2026-09-14): START POSE = the model's own "normal"
 # experimental pose (gait2392_simbody Coordinates panel / normal.mot;
-# values in DEGREES, OpenSim conventions). Our repair-1 hip axis flips
-# make OpenSim +flexion/+adduction == MuJoCo +qpos, so these map
-# directly. Slight forward tilt, knees slightly flexed, right leg
-# forward (hip +24.6), left leg back (hip -16.6, ankle +9.8 dorsi).
+# values in DEGREES, OpenSim conventions, hip flexion and adduction
+# positive). Slight forward tilt, knees slightly flexed.
+# The four hip flexion/adduction values below are the negatives of the
+# normal.mot numbers. Until 2026-12-09 repair 1 flipped the hip axes of a
+# file that already carried the OpenSim axes, so "+24.6" put the RIGHT leg
+# back and the left leg forward in every trial; these signs keep that pose
+# so those trials reproduce. START_POSE_DEG_NORMAL_MOT is the pose as
+# OpenSim lists it (right leg forward, hip +24.6; left leg back, -16.6).
 START_POSE_DEG = {
     "pelvis_tilt": -1.870,
     "pelvis_list": -0.470,
     "pelvis_rotation": 2.430,
-    "hip_flexion_r": 24.610,
-    "hip_adduction_r": 1.090,
+    "hip_flexion_r": -24.610,
+    "hip_adduction_r": -1.090,
     "hip_rotation_r": -1.350,
     "knee_angle_r": -3.940,
     "ankle_angle_r": -1.700,
     "subtalar_angle_r": 0.000,
     "mtp_angle_r": 0.000,
-    "hip_flexion_l": -16.560,
-    "hip_adduction_l": 2.680,
+    "hip_flexion_l": 16.560,
+    "hip_adduction_l": -2.680,
     "hip_rotation_l": 1.280,
     "knee_angle_l": -8.200,
     "ankle_angle_l": 9.810,
@@ -617,6 +694,10 @@ START_POSE_DEG = {
     "lumbar_bending": 0.470,
     "lumbar_rotation": -2.430,
 }
+START_POSE_DEG_NORMAL_MOT = {**START_POSE_DEG, "hip_flexion_r": 24.610,
+                             "hip_adduction_r": 1.090,
+                             "hip_flexion_l": -16.560,
+                             "hip_adduction_l": 2.680}
 START_PELVIS_HEIGHT = 0.92   # m. NOT the OpenSim 0.96: measured with
 # mesh-vertex foot bottoms (_foot_flat_check.py), our converted foot
 # geometry leaves the soles 3-6 cm ABOVE ground at 0.96 (rig-locked ->
@@ -659,12 +740,16 @@ def apply_start_pose(model, data) -> None:
     (normal.mot values, degrees; drivers + lumbar + pelvis orientation,
     then re-project the equality followers). Applied AS GIVEN - no sign
     auto-correction: these are the OpenSim model's own values, and the
-    IMU-lean heuristic's sign convention is not the coordinate's."""
+    IMU-lean heuristic's sign convention is not the coordinate's.
+    AARL_POSE=symmetric selects the symmetric stance, AARL_POSE=normal_mot
+    the pose as OpenSim lists it (right leg forward); the default is the
+    pose every trial before 2026-12-09 actually used (right leg back)."""
     jadr = {jn: model.joint(jn).qposadr[0] for jn in START_POSE_DEG
             if model.joint(jn).id >= 0}
     import os as _os
     _pose = _os.environ.get("AARL_POSE", "normal")
     pose_src = (START_POSE_DEG_SYMMETRIC if _pose == "symmetric"
+                else START_POSE_DEG_NORMAL_MOT if _pose == "normal_mot"
                 else START_POSE_DEG)
     mujoco.mj_resetDataKeyframe(model, data, 0)
     for jn, deg in pose_src.items():

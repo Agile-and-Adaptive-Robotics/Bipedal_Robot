@@ -119,11 +119,11 @@ def braid(L, L0, D0):
 # ---------------- routes + configs (modular inputs) ----------------
 cfg = {}
 for row in csv.DictReader(open(CONFIG_CSV)):
-    if row["side"] == "selected":
+    if row["side"] == "optimized":
         cfg[row["site"]] = row
 by_site = defaultdict(list)
 for row in csv.DictReader(open(ROUTE_CSV)):
-    if row["side"] != "selected": continue
+    if row["side"] != "optimized": continue
     by_site[row["site"]].append(row)
 for s in by_site:
     by_site[s].sort(key=lambda r: int(r["point_index"]))

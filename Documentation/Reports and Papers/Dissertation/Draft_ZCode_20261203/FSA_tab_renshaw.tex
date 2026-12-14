@@ -1,0 +1,35 @@
+\begin{table}[!ht]
+\centering
+\caption{One feedback loop of W2L solved two ways: the Jacobian linearized at the operating point, and the full Euler simulation with the synapse fractions clipped at 0 and 1. The motor neuron starts 0.5 mV above its operating voltage and receives no other input.}
+\label{tab:renshaw}\footnotesize
+\begin{tabular}{@{}p{7.6cm}p{7.6cm}@{}}
+\toprule
+Quantity & Value \\
+\midrule
+Motor neuron voltage at the operating point & 2.5000 mV \\
+Renshaw cell voltage at the operating point & 2.666667 mV \\
+Bias current that holds the motor neuron there & 4.50000 nA \\
+Jacobian $A$, first row (s$^{-1}$) & $[-42.2222,\ -25.0000]$ \\
+Jacobian $A$, second row (s$^{-1}$) & $[35.5556,\ -50.0000]$ \\
+Eigenvalues of $A$ (s$^{-1}$) & $-46.1111 \pm 29.5595\,j$ \\
+Trace (s$^{-1}$) and determinant (s$^{-2}$) of $A$ & $-92.2222$ and $3000.0$ \\
+Loop gain $A_{12}A_{21}/(A_{11}A_{22})$ & $-0.42105$ \\
+Time constant of the decay & 21.687 ms \\
+Frequency of the damped ringing & 4.7045 Hz \\
+Frequency at which the lag of the two neurons sums to $90^\circ$ & 7.3127 Hz \\
+Loop gain at that frequency & 0.2098 \\
+Lag of the continuous loop at higher frequencies & approaches $180^\circ$ only as the frequency grows without bound, so no increase of the two conductances can make this loop oscillate \\
+Frequency at which the lag reaches $180^\circ$ in the 2 ms Euler update & 34.4450 Hz \\
+Loop gain there, and the gain margin to oscillation & 0.0202; 49.5$\times$ \\
+Steady response to a 1 nA bias step, no Renshaw synapses & 1.00000 mV/nA \\
+Same, Renshaw conductance present and Renshaw voltage fixed & 0.78947 mV/nA \\
+Same, loop closed (linear prediction) & 0.55556 mV/nA \\
+Simulated: first return to the operating voltage & 57.880 ms \\
+Linear prediction: first return & 57.565 ms \\
+Simulated: largest undershoot & $-7.60$ $\mu$V at 77.140 ms \\
+Linear prediction: largest undershoot & $-7.87$ $\mu$V at 76.850 ms \\
+Simulated: offset remaining after 0.15 s & $-0.199$ $\mu$V \\
+\bottomrule
+\end{tabular}
+\end{table}
+

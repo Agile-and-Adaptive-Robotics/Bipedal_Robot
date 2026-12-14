@@ -1,0 +1,16 @@
+\begin{table}[!ht]
+\centering
+\setlength{\tabcolsep}{4pt}
+\caption{Step response of one motor neuron pool (Ia synapse of $0.5\,\mu$S at one fifth of its maximum, pool held at 2.5 mV by a 2.5 nA bias, source stepping from 0 to 1 mV), integrated with explicit Euler at three update intervals. The rise times are the first sample at or past the level. The analytic values are a final voltage of 3.0 mV, $\tau_{\mathrm{eff}}=27.2727$ ms, the 50\% point at $\tau\ln 2=18.9040$ ms, and the 63.2\% point at 27.2727 ms.}
+\label{tab:poolstep}\footnotesize
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+Update $\Delta t$ (ms) & Voltage after 0.2 s (mV) & 50\% rise (ms) & 63.2\% rise (ms) \\
+\midrule
+2 & 2.999754 & 20.0000 & 28.0000 \\
+0.05 & 2.999675 & 18.9000 & 27.2500 \\
+0.01 & 2.999674 & 18.9100 & 27.2600 \\
+\bottomrule
+\end{tabular}
+\end{table}
+

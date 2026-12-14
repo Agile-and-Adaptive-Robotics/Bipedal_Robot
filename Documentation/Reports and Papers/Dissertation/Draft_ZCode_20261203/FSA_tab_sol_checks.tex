@@ -1,0 +1,24 @@
+\begin{table}[!ht]
+\centering
+\caption{Checks recorded for each saved design by \texttt{verify\_profile}, \texttt{probe\_pools}, \texttt{probe\_encoder}, and \texttt{probe\_ranges\_and\_fanin}, functions of \texttt{graded\_profile.py}. The census is the builder's identification of the compiled network. Pool error is the largest departure from the wanted voltage in the isolated-pathway runs. Local linearity error is the largest departure from a linearly scaled target when the pools are re-evaluated at other operating voltages and input amplitudes. Non-additivity is the largest departure when all four pools act on one motor neuron at once.}
+\label{tab:sol_checks}\footnotesize
+\begin{tabular}{@{}p{6.4cm}rrr@{}}
+\toprule
+Quantity & s3k & W2Lvar & syn6 \\
+\midrule
+Census of the compiled network & 410/376/1186 & 888/382/7866 & 794/382/3033 \\
+Sensory encoders & 276 & 276 & 276 \\
+Pools & 368 & 368 & 368 \\
+Synapses changed & 712 & 712 & 712 \\
+Left/right pairs & 356 & 356 & 356 \\
+Encoder time constant (ms) & 3.8962 & 3.8962 & 3.8962 \\
+Pool time constant (ms) & 27.2727 and 28.0000 & 27.2727 and 28.0000 & 27.2727 and 28.0000 \\
+Encoder lag at $f_1$ / $f_d$ ($^\circ$) & 2.5086 / 10.0 & 2.5086 / 10.0 & 2.5086 / 10.0 \\
+Pool error (mV) & $<10^{-14}$ & $<10^{-14}$ & $<10^{-14}$ \\
+Local linearity error (mV) & 8.6842 & 9.1176 & 9.1176 \\
+Non-additivity (mV) & 0.0833 & 0.0833 & 0.0833 \\
+Default build when the profile is off & yes & yes & yes \\
+\bottomrule
+\end{tabular}
+\end{table}
+

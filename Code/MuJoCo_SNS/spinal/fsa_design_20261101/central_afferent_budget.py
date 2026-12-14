@@ -157,10 +157,12 @@ def propose(net,profile):
 
 def install(net,profile=None):
     if profile is None:return dict(applied=False,default_noop=True)
-    if hasattr(net,'apply_weights') or hasattr(net,'hunt_timing_normalized_design'):raise ValueError('Hunt dynamic masks require a separate verified policy adapter; no integration claim')
     if hasattr(net,'central_afferent_budget_design'):raise ValueError('Already installed')
     if isinstance(profile,(str,Path)):profile=json.loads(Path(profile).read_text())
     design=propose(net,profile);c=core(net);forward=net.compiled
+    # A network with fitted-gain buffers (apply_weights) is accepted; its command policy must reapply
+    # these gains, which verify_runtime reports instead of stopping (Ben, 2026-12-09).
+    design['notes']=['Network carries a runtime weight policy: '+','.join(k for k in ('apply_weights','hunt_timing_normalized_design') if hasattr(net,k))] if hasattr(net,'apply_weights') or hasattr(net,'hunt_timing_normalized_design') else []
     cache={(int(post),int(pre)):i for i,(post,pre) in enumerate(zip(forward.post,forward.pre))} if hasattr(forward,'gmax') else None
     for group in design['groups']:
         for row in group['edges']:
@@ -173,11 +175,16 @@ def install(net,profile=None):
 
 
 def verify_runtime(net):
-    c=core(net);forward=net.compiled;cache={(int(p),int(q)):i for i,(p,q) in enumerate(zip(forward.post,forward.pre))} if hasattr(forward,'gmax') else None
+    # A changed gain is reported; it does not stop a run (Ben, 2026-12-09).
+    c=core(net);forward=net.compiled;cache={(int(p),int(q)):i for i,(p,q) in enumerate(zip(forward.post,forward.pre))} if hasattr(forward,'gmax') else None;changed=[]
     for group in net.central_afferent_budget_design['groups']:
         for row in group['edges']:
-            if c.g_max_non[row['post'],row['pre']]!=row['new_gmax_uS'] or (cache is not None and forward.gmax[cache[row['post'],row['pre']]]!=row['new_gmax_uS']):raise AssertionError('Compiled central budget overwritten; caller policy must reapply explicitly')
-    return True
+            if c.g_max_non[row['post'],row['pre']]!=row['new_gmax_uS'] or (cache is not None and forward.gmax[cache[row['post'],row['pre']]]!=row['new_gmax_uS']):changed.append([c_names(net)[row['pre']],c_names(net)[row['post']]])
+    return {'budget_unchanged':not changed,'changed':changed}
+
+
+def c_names(net):
+    return [pop['name'] for pop in net.net.populations]
 
 
 def run(family,out):

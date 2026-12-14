@@ -19,11 +19,10 @@ clear; clc;
 R = 'D:/GitHub/Bipedal_Robot';
 addpath(fullfile(R, 'Code', 'Matlab', 'Mesh_Optimization'));  % class on path for MAT load only
 addpath(fullfile(R, 'Code', 'Matlab', 'Functions', 'ModernRobotics'));  % RowVecTrans
-selfDir = fullfile(R, 'Documentation', 'Reports and Papers', 'Dissertation', ...
-    'Results', 'KompareXXVII');
+selfDir = fullfile(R, 'Code', 'Matlab', 'Mesh_Optimization', 'Results', 'KompareXXVII');
 csvIn = fullfile(selfDir, 'Sources', 'goal_table_torque_active_corrected_20261028.csv');
-outDir = selfDir;
-cmpDir = fullfile(outDir, 'Components');
+outDir = fullfile(selfDir, 'Sources', 'Table412');
+cmpDir = fullfile(selfDir, 'Components');
 if ~isfolder(outDir), mkdir(outDir); end
 if ~isfolder(cmpDir), mkdir(cmpDir); end
 
@@ -43,7 +42,7 @@ for i = 1:nS
         if side == 1
             matPath = char(T.original_mat(i)); tag = 'baseline';
         else
-            matPath = char(T.updated_mat(i));  tag = 'selected';
+            matPath = char(T.updated_mat(i));  tag = 'optimized';
         end
         matPath = strrep(matPath, 'D:\Github\', 'D:\GitHub\');
         matPath = strrep(matPath, 'D:/Github/', 'D:/GitHub/');
@@ -175,7 +174,7 @@ for i = 1:nS
         pivW = [sp.kin.pivots(1, :); RowVecTrans(T1, sp.kin.pivots(2, :))];
         f = struct();
         f.site = site; f.actuator_id = fid; f.muscle = muscle;
-        f.selected = (side == 2);
+        f.optimized = (side == 2);
         f.frames = string(sp.frames);
         f.Pw = Pw; f.pivW = pivW;
         f.ii = ii; f.iii = iii;

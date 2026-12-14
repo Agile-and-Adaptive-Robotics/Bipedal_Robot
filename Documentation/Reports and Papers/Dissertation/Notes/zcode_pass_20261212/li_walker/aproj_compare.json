@@ -1,0 +1,1664 @@
+{
+ "li": {
+  "aproj": "D:/GitHub/Bipedal_Robot/Neuromechanical_Models/Li Model/walk tester rearranged.aproj",
+  "timestep": 0.001,
+  "gravity": -9.8,
+  "boxes": {
+   "toe_L_contact": {
+    "mass_kg": 0.0024,
+    "lwh_al": [
+     0.015,
+     0.08,
+     0.002
+    ],
+    "pos_world_al": [
+     -3.21449,
+     0.08222,
+     0.06
+    ],
+    "R_world": [
+     [
+      0.96793,
+      0.25123,
+      -7e-05
+     ],
+     [
+      0.25123,
+      -0.96793,
+      0.0004
+     ],
+     [
+      3e-05,
+      -0.00041,
+      -1.0
+     ]
+    ],
+    "freeze": "False",
+    "collision": "True"
+   },
+   "toe_L": {
+    "mass_kg": 0.064,
+    "lwh_al": [
+     0.04,
+     0.08,
+     0.02
+    ],
+    "pos_world_al": [
+     -3.22538,
+     0.09037,
+     0.06
+    ],
+    "R_world": [
+     [
+      0.96793,
+      0.25123,
+      -7e-05
+     ],
+     [
+      0.25123,
+      -0.96793,
+      0.0004
+     ],
+     [
+      3e-05,
+      -0.00041,
+      -1.0
+     ]
+    ],
+    "freeze": "False",
+    "collision": "True"
+   },
+   "foot_L_contact": {
+    "mass_kg": 0.0096,
+    "lwh_al": [
+     0.06,
+     0.002,
+     0.08
+    ],
+    "pos_world_al": [
+     -3.31928,
+     0.05513,
+     0.06
+    ],
+    "R_world": [
+     [
+      0.97611,
+      3e-05,
+      0.21729
+     ],
+     [
+      0.21729,
+      -0.0002,
+      -0.97611
+     ],
+     [
+      2e-05,
+      1.0,
+      -0.0002
+     ]
+    ],
+    "freeze": "False",
+    "collision": "True"
+   },
+   "foot_L": {
+    "mass_kg": 0.4,
+    "lwh_al": [
+     0.12,
+     0.02,
+     0.08
+    ],
+    "pos_world_al": [
+     -3.30765,
+     0.07244,
+     0.06
+    ],
+    "R_world": [
+     [
+      0.97611,
+      3e-05,
+      0.21729
+     ],
+     [
+      0.21729,
+      -0.0002,
+      -0.97611
+     ],
+     [
+      2e-05,
+      1.0,
+      -0.0002
+     ]
+    ],
+    "freeze": "False",
+    "collision": "True"
+   },
+   "tibia_L": {
+    "mass_kg": 1.5,
+    "lwh_al": [
+     0.05,
+     0.42,
+     0.05
+    ],
+    "pos_world_al": [
+     -3.34807,
+     0.32829,
+     0.06
+    ],
+    "R_world": [
+     [
+      0.99685,
+      3e-05,
+      0.07933
+     ],
+     [
+      0.07933,
+      -0.0002,
+      -0.99685
+     ],
+     [
+      -1e-05,
+      1.0,
+      -0.0002
+     ]
+    ],
+    "freeze": "False",
+    "collision": "True"
+   },
+   "femur_L": {
+    "mass_kg": 3.5,
+    "lwh_al": [
+     0.05,
+     0.05,
+     0.42
+    ],
+    "pos_world_al": [
+     -3.40457,
+     0.75456,
+     0.06
+    ],
+    "R_world": [
+     [
+      0.99133,
+      -0.13139,
+      0.0
+     ],
+     [
+      0.13139,
+      0.99133,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "freeze": "False",
+    "collision": "True"
+   },
+   "toe_R_contact": {
+    "mass_kg": 0.0024,
+    "lwh_al": [
+     0.015,
+     0.08,
+     0.002
+    ],
+    "pos_world_al": [
+     -3.21459,
+     0.08284,
+     -0.06
+    ],
+    "R_world": [
+     [
+      0.96793,
+      -0.25123,
+      -2e-05
+     ],
+     [
+      0.25123,
+      0.96793,
+      -0.0
+     ],
+     [
+      2e-05,
+      -0.0,
+      1.0
+     ]
+    ],
+    "freeze": "False",
+    "collision": "True"
+   },
+   "toe_R": {
+    "mass_kg": 0.064,
+    "lwh_al": [
+     0.04,
+     0.08,
+     0.02
+    ],
+    "pos_world_al": [
+     -3.22538,
+     0.09037,
+     -0.06
+    ],
+    "R_world": [
+     [
+      0.96793,
+      -0.25123,
+      -2e-05
+     ],
+     [
+      0.25123,
+      0.96793,
+      -0.0
+     ],
+     [
+      2e-05,
+      -0.0,
+      1.0
+     ]
+    ],
+    "freeze": "False",
+    "collision": "True"
+   },
+   "foot_R_contact": {
+    "mass_kg": 0.0096,
+    "lwh_al": [
+     0.06,
+     0.002,
+     0.08
+    ],
+    "pos_world_al": [
+     -3.318,
+     0.057,
+     -0.06
+    ],
+    "R_world": [
+     [
+      0.97611,
+      3e-05,
+      0.21729
+     ],
+     [
+      0.21729,
+      -0.0002,
+      -0.97611
+     ],
+     [
+      2e-05,
+      1.0,
+      -0.0002
+     ]
+    ],
+    "freeze": "False",
+    "collision": "True"
+   },
+   "foot_R": {
+    "mass_kg": 0.4,
+    "lwh_al": [
+     0.12,
+     0.02,
+     0.08
+    ],
+    "pos_world_al": [
+     -3.30765,
+     0.07244,
+     -0.06
+    ],
+    "R_world": [
+     [
+      0.97611,
+      3e-05,
+      0.21729
+     ],
+     [
+      0.21729,
+      -0.0002,
+      -0.97611
+     ],
+     [
+      2e-05,
+      1.0,
+      -0.0002
+     ]
+    ],
+    "freeze": "False",
+    "collision": "True"
+   },
+   "tibia_R": {
+    "mass_kg": 1.5,
+    "lwh_al": [
+     0.05,
+     0.42,
+     0.05
+    ],
+    "pos_world_al": [
+     -3.34807,
+     0.32829,
+     -0.06
+    ],
+    "R_world": [
+     [
+      0.99685,
+      3e-05,
+      0.07933
+     ],
+     [
+      0.07933,
+      -0.0002,
+      -0.99685
+     ],
+     [
+      -1e-05,
+      1.0,
+      -0.0002
+     ]
+    ],
+    "freeze": "False",
+    "collision": "True"
+   },
+   "femur_R": {
+    "mass_kg": 3.5,
+    "lwh_al": [
+     0.05,
+     0.05,
+     0.42
+    ],
+    "pos_world_al": [
+     -3.40457,
+     0.75456,
+     -0.06
+    ],
+    "R_world": [
+     [
+      0.99133,
+      -0.13139,
+      0.0
+     ],
+     [
+      0.13139,
+      0.99133,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "freeze": "False",
+    "collision": "True"
+   },
+   "Root": {
+    "mass_kg": 30.991,
+    "lwh_al": [
+     0.2,
+     0.278,
+     0.2
+    ],
+    "pos_world_al": [
+     -3.454,
+     1.02,
+     0.0
+    ],
+    "R_world": [
+     [
+      0.9831,
+      -0.18309,
+      0.0
+     ],
+     [
+      0.18309,
+      0.9831,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "freeze": "False",
+    "collision": "True"
+   }
+  },
+  "joints": {
+   "toe_L": {
+    "child_body": "toe_L",
+    "pos_local_al": [
+     -0.02,
+     0.0,
+     0.0
+    ],
+    "world_al": [
+     -3.24474,
+     0.08535,
+     0.06
+    ],
+    "axis_world_al": [
+     -0.0002,
+     -0.0002,
+     1.0
+    ],
+    "lower_deg": 0.0,
+    "upper_deg": 0.0
+   },
+   "ankle_L": {
+    "child_body": "foot_L",
+    "pos_local_al": [
+     -0.050101,
+     -7e-06,
+     -0.040024
+    ],
+    "world_al": [
+     -3.36525,
+     0.10062,
+     0.06
+    ],
+    "axis_world_al": [
+     -0.0002,
+     -1.0,
+     -0.00041
+    ],
+    "lower_deg": -20.0,
+    "upper_deg": -5.0
+   },
+   "knee_L": {
+    "child_body": "tibia_L",
+    "pos_local_al": [
+     0.0,
+     0.0,
+     -0.22
+    ],
+    "world_al": [
+     -3.36552,
+     0.5476,
+     0.06004
+    ],
+    "axis_world_al": [
+     0.0002,
+     1.0,
+     -0.00039
+    ],
+    "lower_deg": 0.0,
+    "upper_deg": 60.0
+   },
+   "hip_L": {
+    "child_body": "femur_L",
+    "pos_local_al": [
+     0.0,
+     0.21,
+     0.0
+    ],
+    "world_al": [
+     -3.43216,
+     0.96274,
+     0.06
+    ],
+    "axis_world_al": [
+     -0.0002,
+     0.0,
+     -1.0
+    ],
+    "lower_deg": -15.0,
+    "upper_deg": 23.0
+   },
+   "toe_R": {
+    "child_body": "toe_R",
+    "pos_local_al": [
+     -0.02,
+     0.0,
+     0.0
+    ],
+    "world_al": [
+     -3.24474,
+     0.08535,
+     -0.06
+    ],
+    "axis_world_al": [
+     -0.0002,
+     -0.0002,
+     -1.0
+    ],
+    "lower_deg": 0.0,
+    "upper_deg": 0.0
+   },
+   "ankle_R": {
+    "child_body": "foot_R",
+    "pos_local_al": [
+     -0.050101,
+     -7e-06,
+     -0.040024
+    ],
+    "world_al": [
+     -3.36525,
+     0.10062,
+     -0.06
+    ],
+    "axis_world_al": [
+     -0.0002,
+     -1.0,
+     -0.00041
+    ],
+    "lower_deg": -20.0,
+    "upper_deg": -5.0
+   },
+   "knee_R": {
+    "child_body": "tibia_R",
+    "pos_local_al": [
+     0.0,
+     0.0,
+     -0.22
+    ],
+    "world_al": [
+     -3.36552,
+     0.5476,
+     -0.05996
+    ],
+    "axis_world_al": [
+     0.0002,
+     1.0,
+     0.0008
+    ],
+    "lower_deg": 0.0,
+    "upper_deg": 60.0
+   },
+   "hip_R": {
+    "child_body": "femur_R",
+    "pos_local_al": [
+     0.0,
+     0.21,
+     0.0
+    ],
+    "world_al": [
+     -3.43216,
+     0.96274,
+     -0.06
+    ],
+    "axis_world_al": [
+     0.0,
+     0.0,
+     -1.0
+    ],
+    "lower_deg": -15.0,
+    "upper_deg": 23.0
+   }
+  },
+  "muscles": {
+   "hip_L_swing": {
+    "attachments": [
+     "body_L_f",
+     "femur_L_f"
+    ],
+    "max_tension": 1000.0,
+    "kse": 62850.0,
+    "kpe": 4000.0,
+    "B": 800.0,
+    "L0": 0.17,
+    "lwidth": 0.0889,
+    "length_in_rest_pose": 0.16105,
+    "stimulus": {
+     "a": -0.05,
+     "b": 1000.0,
+     "c": 200.0,
+     "d": 0.0
+    }
+   },
+   "hip_R_stance": {
+    "attachments": [
+     "femur_R_b",
+     "Body_R_b"
+    ],
+    "max_tension": 1500.0,
+    "kse": 62000.0,
+    "kpe": 4000.0,
+    "B": 800.0,
+    "L0": 0.21,
+    "lwidth": 0.08,
+    "length_in_rest_pose": 0.15681,
+    "stimulus": {
+     "a": -0.05,
+     "b": 1500.0,
+     "c": 200.0,
+     "d": 0.0
+    }
+   },
+   "knee_L_swing": {
+    "attachments": [
+     "femur_L_b_low",
+     "tibia_L_b"
+    ],
+    "max_tension": 1000.0,
+    "kse": 62500.0,
+    "kpe": 3770.0,
+    "B": 600.0,
+    "L0": 0.345,
+    "lwidth": 0.1,
+    "length_in_rest_pose": 0.34365,
+    "stimulus": {
+     "a": -0.05,
+     "b": 1000.0,
+     "c": 200.0,
+     "d": 0.0
+    }
+   },
+   "ankle_L_swing": {
+    "attachments": [
+     "foot_L_f",
+     "tibia_L_f_low"
+    ],
+    "max_tension": 1000.0,
+    "kse": 31900.0,
+    "kpe": 4000.0,
+    "B": 400.0,
+    "L0": 0.22464,
+    "lwidth": 1.0,
+    "length_in_rest_pose": 0.22464,
+    "stimulus": {
+     "a": -0.05,
+     "b": 500.0,
+     "c": 200.0,
+     "d": 0.0
+    }
+   },
+   "ankle_L_stance": {
+    "attachments": [
+     "foot_L_b",
+     "tibia_L_b_low"
+    ],
+    "max_tension": 1500.0,
+    "kse": 74887.0,
+    "kpe": 4493.0,
+    "B": 400.0,
+    "L0": 0.2475,
+    "lwidth": 1.0,
+    "length_in_rest_pose": 0.2475,
+    "stimulus": {
+     "a": -0.05,
+     "b": 1000.0,
+     "c": 200.0,
+     "d": 0.0
+    }
+   },
+   "knee_L_stance": {
+    "attachments": [
+     "femur_L_f_low",
+     "knee_L",
+     "tibia_L"
+    ],
+    "max_tension": 1500.0,
+    "kse": 77193.0,
+    "kpe": 4632.0,
+    "B": 600.0,
+    "L0": 0.34,
+    "lwidth": 0.08,
+    "length_in_rest_pose": 0.34776,
+    "stimulus": {
+     "a": -0.05,
+     "b": 800.0,
+     "c": 200.0,
+     "d": 0.0
+    }
+   },
+   "knee_R_stance": {
+    "attachments": [
+     "femur_R-f_low",
+     "knee_R",
+     "tibia_R_f"
+    ],
+    "max_tension": 1500.0,
+    "kse": 77193.0,
+    "kpe": 4632.0,
+    "B": 600.0,
+    "L0": 0.34,
+    "lwidth": 0.08,
+    "length_in_rest_pose": 0.34776,
+    "stimulus": {
+     "a": -0.05,
+     "b": 800.0,
+     "c": 200.0,
+     "d": 0.0
+    }
+   },
+   "ankle_R_swing": {
+    "attachments": [
+     "tibia_R_f_low",
+     "foot_R_f"
+    ],
+    "max_tension": 1000.0,
+    "kse": 31900.0,
+    "kpe": 4000.0,
+    "B": 400.0,
+    "L0": 0.22464,
+    "lwidth": 1.0,
+    "length_in_rest_pose": 0.22464,
+    "stimulus": {
+     "a": -0.05,
+     "b": 500.0,
+     "c": 200.0,
+     "d": 0.0
+    }
+   },
+   "knee_R_swing": {
+    "attachments": [
+     "femur_R_b_low",
+     "tibia_R_b"
+    ],
+    "max_tension": 1000.0,
+    "kse": 62500.0,
+    "kpe": 3770.0,
+    "B": 600.0,
+    "L0": 0.345,
+    "lwidth": 0.1,
+    "length_in_rest_pose": 0.34365,
+    "stimulus": {
+     "a": -0.05,
+     "b": 1000.0,
+     "c": 200.0,
+     "d": 0.0
+    }
+   },
+   "ankle_R_stance": {
+    "attachments": [
+     "tibia_R_b_low",
+     "foot_R_b"
+    ],
+    "max_tension": 1500.0,
+    "kse": 74887.0,
+    "kpe": 4493.0,
+    "B": 400.0,
+    "L0": 0.2475,
+    "lwidth": 1.0,
+    "length_in_rest_pose": 0.2475,
+    "stimulus": {
+     "a": -0.05,
+     "b": 1000.0,
+     "c": 200.0,
+     "d": 0.0
+    }
+   },
+   "hip_R_swing": {
+    "attachments": [
+     "body_R_f",
+     "femur_R_f"
+    ],
+    "max_tension": 1000.0,
+    "kse": 62850.0,
+    "kpe": 4000.0,
+    "B": 800.0,
+    "L0": 0.17,
+    "lwidth": 0.0889,
+    "length_in_rest_pose": 0.16106,
+    "stimulus": {
+     "a": -0.05,
+     "b": 1000.0,
+     "c": 200.0,
+     "d": 0.0
+    }
+   },
+   "hip_L_stance": {
+    "attachments": [
+     "body_L_b",
+     "femur_L_b"
+    ],
+    "max_tension": 1500.0,
+    "kse": 62000.0,
+    "kpe": 4000.0,
+    "B": 800.0,
+    "L0": 0.21,
+    "lwidth": 0.08,
+    "length_in_rest_pose": 0.15698,
+    "stimulus": {
+     "a": -0.05,
+     "b": 1500.0,
+     "c": 200.0,
+     "d": 0.0
+    }
+   }
+  },
+  "springs": [
+   {
+    "name": "Body_11",
+    "natural_length": 0.088,
+    "stiffness": 16000.0,
+    "damping": 20000.0
+   },
+   {
+    "name": "toe_R_spring",
+    "natural_length": 0.088,
+    "stiffness": 16000.0,
+    "damping": 20000.0
+   }
+  ]
+ },
+ "w2l": {
+  "aproj": "D:/GitHub/Bipedal_Robot/Neuromechanical_Models/Walker_2_Layer_CPG/Walker_2_Layer_CPG.aproj",
+  "timestep": 0.001,
+  "gravity": -9.8,
+  "boxes": {
+   "toe_L_contact": {
+    "mass_kg": 0.0024,
+    "lwh_al": [
+     0.015,
+     0.08,
+     0.002
+    ],
+    "pos_world_al": [
+     -3.49857,
+     0.02613,
+     0.06
+    ],
+    "R_world": [
+     [
+      0.99911,
+      -0.04217,
+      5e-05
+     ],
+     [
+      -0.04217,
+      -0.99911,
+      0.0004
+     ],
+     [
+      3e-05,
+      -0.00041,
+      -1.0
+     ]
+    ],
+    "freeze": "False",
+    "collision": "True"
+   },
+   "toe_L": {
+    "mass_kg": 0.064,
+    "lwh_al": [
+     0.04,
+     0.08,
+     0.02
+    ],
+    "pos_world_al": [
+     -3.50662,
+     0.0371,
+     0.06
+    ],
+    "R_world": [
+     [
+      0.99911,
+      -0.04217,
+      5e-05
+     ],
+     [
+      -0.04217,
+      -0.99911,
+      0.0004
+     ],
+     [
+      3e-05,
+      -0.00041,
+      -1.0
+     ]
+    ],
+    "freeze": "False",
+    "collision": "True"
+   },
+   "foot_L_contact": {
+    "mass_kg": 0.0096,
+    "lwh_al": [
+     0.06,
+     0.002,
+     0.08
+    ],
+    "pos_world_al": [
+     -3.60671,
+     0.0308,
+     0.06
+    ],
+    "R_world": [
+     [
+      0.99703,
+      -3e-05,
+      -0.07701
+     ],
+     [
+      -0.07701,
+      -0.0002,
+      -0.99703
+     ],
+     [
+      2e-05,
+      1.0,
+      -0.0002
+     ]
+    ],
+    "freeze": "False",
+    "collision": "True"
+   },
+   "foot_L": {
+    "mass_kg": 0.4,
+    "lwh_al": [
+     0.12,
+     0.02,
+     0.08
+    ],
+    "pos_world_al": [
+     -3.59053,
+     0.04396,
+     0.06
+    ],
+    "R_world": [
+     [
+      0.99703,
+      -3e-05,
+      -0.07701
+     ],
+     [
+      -0.07701,
+      -0.0002,
+      -0.99703
+     ],
+     [
+      2e-05,
+      1.0,
+      -0.0002
+     ]
+    ],
+    "freeze": "False",
+    "collision": "True"
+   },
+   "tibia_L": {
+    "mass_kg": 1.5,
+    "lwh_al": [
+     0.05,
+     0.42,
+     0.05
+    ],
+    "pos_world_al": [
+     -3.55453,
+     0.30047,
+     0.06
+    ],
+    "R_world": [
+     [
+      0.97661,
+      -3e-05,
+      -0.21503
+     ],
+     [
+      -0.21503,
+      -0.0002,
+      -0.97661
+     ],
+     [
+      -1e-05,
+      1.0,
+      -0.0002
+     ]
+    ],
+    "freeze": "False",
+    "collision": "True"
+   },
+   "femur_L": {
+    "mass_kg": 3.5,
+    "lwh_al": [
+     0.05,
+     0.05,
+     0.42
+    ],
+    "pos_world_al": [
+     -3.48418,
+     0.72467,
+     0.06
+    ],
+    "R_world": [
+     [
+      0.98652,
+      0.16362,
+      0.0
+     ],
+     [
+      -0.16362,
+      0.98652,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "freeze": "False",
+    "collision": "True"
+   },
+   "toe_R_contact": {
+    "mass_kg": 0.0024,
+    "lwh_al": [
+     0.015,
+     0.08,
+     0.002
+    ],
+    "pos_world_al": [
+     -3.4985,
+     0.02675,
+     -0.06
+    ],
+    "R_world": [
+     [
+      0.99911,
+      0.04217,
+      -2e-05
+     ],
+     [
+      -0.04217,
+      0.99911,
+      0.0
+     ],
+     [
+      2e-05,
+      -0.0,
+      1.0
+     ]
+    ],
+    "freeze": "False",
+    "collision": "True"
+   },
+   "toe_R": {
+    "mass_kg": 0.064,
+    "lwh_al": [
+     0.04,
+     0.08,
+     0.02
+    ],
+    "pos_world_al": [
+     -3.50662,
+     0.0371,
+     -0.06
+    ],
+    "R_world": [
+     [
+      0.99911,
+      0.04217,
+      -2e-05
+     ],
+     [
+      -0.04217,
+      0.99911,
+      0.0
+     ],
+     [
+      2e-05,
+      -0.0,
+      1.0
+     ]
+    ],
+    "freeze": "False",
+    "collision": "True"
+   },
+   "foot_R_contact": {
+    "mass_kg": 0.0096,
+    "lwh_al": [
+     0.06,
+     0.002,
+     0.08
+    ],
+    "pos_world_al": [
+     -3.60494,
+     0.03221,
+     -0.06
+    ],
+    "R_world": [
+     [
+      0.99703,
+      -3e-05,
+      -0.07701
+     ],
+     [
+      -0.07701,
+      -0.0002,
+      -0.99703
+     ],
+     [
+      2e-05,
+      1.0,
+      -0.0002
+     ]
+    ],
+    "freeze": "False",
+    "collision": "True"
+   },
+   "foot_R": {
+    "mass_kg": 0.4,
+    "lwh_al": [
+     0.12,
+     0.02,
+     0.08
+    ],
+    "pos_world_al": [
+     -3.59053,
+     0.04396,
+     -0.06
+    ],
+    "R_world": [
+     [
+      0.99703,
+      -3e-05,
+      -0.07701
+     ],
+     [
+      -0.07701,
+      -0.0002,
+      -0.99703
+     ],
+     [
+      2e-05,
+      1.0,
+      -0.0002
+     ]
+    ],
+    "freeze": "False",
+    "collision": "True"
+   },
+   "tibia_R": {
+    "mass_kg": 1.5,
+    "lwh_al": [
+     0.05,
+     0.42,
+     0.05
+    ],
+    "pos_world_al": [
+     -3.55453,
+     0.30047,
+     -0.06
+    ],
+    "R_world": [
+     [
+      0.97661,
+      -3e-05,
+      -0.21503
+     ],
+     [
+      -0.21503,
+      -0.0002,
+      -0.97661
+     ],
+     [
+      -1e-05,
+      1.0,
+      -0.0002
+     ]
+    ],
+    "freeze": "False",
+    "collision": "True"
+   },
+   "femur_R": {
+    "mass_kg": 3.5,
+    "lwh_al": [
+     0.05,
+     0.05,
+     0.42
+    ],
+    "pos_world_al": [
+     -3.48418,
+     0.72467,
+     -0.06
+    ],
+    "R_world": [
+     [
+      0.98652,
+      0.16362,
+      0.0
+     ],
+     [
+      -0.16362,
+      0.98652,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "freeze": "False",
+    "collision": "True"
+   },
+   "Root": {
+    "mass_kg": 30.991,
+    "lwh_al": [
+     0.2,
+     0.278,
+     0.2
+    ],
+    "pos_world_al": [
+     -3.454,
+     0.99298,
+     0.0
+    ],
+    "R_world": [
+     [
+      0.99374,
+      0.11177,
+      0.0
+     ],
+     [
+      -0.11177,
+      0.99374,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "freeze": "True",
+    "collision": "True"
+   }
+  },
+  "joints": {
+   "toe_L": {
+    "child_body": "toe_L",
+    "pos_local_al": [
+     -0.02,
+     0.0,
+     0.0
+    ],
+    "world_al": [
+     -3.5266,
+     0.03794,
+     0.06
+    ],
+    "axis_world_al": [
+     -0.0002,
+     -0.0002,
+     1.0
+    ],
+    "lower_deg": 0.0,
+    "upper_deg": 0.0
+   },
+   "ankle_L": {
+    "child_body": "foot_L",
+    "pos_local_al": [
+     -0.050101,
+     -7e-06,
+     -0.040024
+    ],
+    "world_al": [
+     -3.6374,
+     0.08772,
+     0.06
+    ],
+    "axis_world_al": [
+     -0.0002,
+     -1.0,
+     -0.00041
+    ],
+    "lower_deg": -20.0,
+    "upper_deg": -5.0
+   },
+   "knee_L": {
+    "child_body": "tibia_L",
+    "pos_local_al": [
+     0.0,
+     0.0,
+     -0.22
+    ],
+    "world_al": [
+     -3.50723,
+     0.51532,
+     0.06004
+    ],
+    "axis_world_al": [
+     0.0002,
+     1.0,
+     -0.00039
+    ],
+    "lower_deg": 0.0,
+    "upper_deg": 60.0
+   },
+   "hip_L": {
+    "child_body": "femur_L",
+    "pos_local_al": [
+     0.0,
+     0.21,
+     0.0
+    ],
+    "world_al": [
+     -3.44982,
+     0.93184,
+     0.06
+    ],
+    "axis_world_al": [
+     -0.0002,
+     0.0,
+     -1.0
+    ],
+    "lower_deg": -15.0,
+    "upper_deg": 23.0
+   },
+   "toe_R": {
+    "child_body": "toe_R",
+    "pos_local_al": [
+     -0.02,
+     0.0,
+     0.0
+    ],
+    "world_al": [
+     -3.5266,
+     0.03794,
+     -0.06
+    ],
+    "axis_world_al": [
+     -0.0002,
+     -0.0002,
+     -1.0
+    ],
+    "lower_deg": 0.0,
+    "upper_deg": 0.0
+   },
+   "ankle_R": {
+    "child_body": "foot_R",
+    "pos_local_al": [
+     -0.050101,
+     -7e-06,
+     -0.040024
+    ],
+    "world_al": [
+     -3.6374,
+     0.08772,
+     -0.06
+    ],
+    "axis_world_al": [
+     -0.0002,
+     -1.0,
+     -0.00041
+    ],
+    "lower_deg": -20.0,
+    "upper_deg": -5.0
+   },
+   "knee_R": {
+    "child_body": "tibia_R",
+    "pos_local_al": [
+     0.0,
+     0.0,
+     -0.22
+    ],
+    "world_al": [
+     -3.50723,
+     0.51532,
+     -0.05996
+    ],
+    "axis_world_al": [
+     0.0002,
+     1.0,
+     0.0008
+    ],
+    "lower_deg": 0.0,
+    "upper_deg": 60.0
+   },
+   "hip_R": {
+    "child_body": "femur_R",
+    "pos_local_al": [
+     0.0,
+     0.21,
+     0.0
+    ],
+    "world_al": [
+     -3.44982,
+     0.93184,
+     -0.06
+    ],
+    "axis_world_al": [
+     0.0,
+     0.0,
+     -1.0
+    ],
+    "lower_deg": -15.0,
+    "upper_deg": 23.0
+   }
+  },
+  "muscles": {
+   "hip_L_flx": {
+    "attachments": [
+     "body_L_f",
+     "femur_L_f"
+    ],
+    "max_tension": 1500.0,
+    "kse": 62850.0,
+    "kpe": 4000.0,
+    "B": 800.0,
+    "L0": 0.17,
+    "lwidth": 0.0889,
+    "length_in_rest_pose": 0.16105,
+    "stimulus": {
+     "a": -0.07,
+     "b": 1000.0,
+     "c": 100.0,
+     "d": 0.0
+    }
+   },
+   "hip_R_flx": {
+    "attachments": [
+     "femur_R_b",
+     "Body_R_b"
+    ],
+    "max_tension": 1500.0,
+    "kse": 62000.0,
+    "kpe": 4000.0,
+    "B": 800.0,
+    "L0": 0.21,
+    "lwidth": 0.08,
+    "length_in_rest_pose": 0.15681,
+    "stimulus": {
+     "a": -0.07,
+     "b": 1000.0,
+     "c": 100.0,
+     "d": 0.0
+    }
+   },
+   "knee_L_flx": {
+    "attachments": [
+     "femur_L_b_low",
+     "tibia_L_b"
+    ],
+    "max_tension": 1000.0,
+    "kse": 62500.0,
+    "kpe": 3770.0,
+    "B": 600.0,
+    "L0": 0.345,
+    "lwidth": 0.1,
+    "length_in_rest_pose": 0.34365,
+    "stimulus": {
+     "a": -0.05,
+     "b": 1000.0,
+     "c": 200.0,
+     "d": 0.0
+    }
+   },
+   "ankle_L_ext": {
+    "attachments": [
+     "foot_L_b",
+     "tibia_L_b_low"
+    ],
+    "max_tension": 1000.0,
+    "kse": 31900.0,
+    "kpe": 4000.0,
+    "B": 400.0,
+    "L0": 0.22464,
+    "lwidth": 1.0,
+    "length_in_rest_pose": 0.2475,
+    "stimulus": {
+     "a": -0.05,
+     "b": 500.0,
+     "c": 200.0,
+     "d": 0.0
+    }
+   },
+   "ankle_L_flx": {
+    "attachments": [
+     "foot_L_f",
+     "tibia_L_f_low"
+    ],
+    "max_tension": 1500.0,
+    "kse": 74887.0,
+    "kpe": 4493.0,
+    "B": 400.0,
+    "L0": 0.2475,
+    "lwidth": 1.0,
+    "length_in_rest_pose": 0.22464,
+    "stimulus": {
+     "a": -0.05,
+     "b": 1000.0,
+     "c": 200.0,
+     "d": 0.0
+    }
+   },
+   "knee_L_ext": {
+    "attachments": [
+     "femur_L_f_low",
+     "knee_L",
+     "tibia_L"
+    ],
+    "max_tension": 1500.0,
+    "kse": 77193.0,
+    "kpe": 4632.0,
+    "B": 600.0,
+    "L0": 0.34,
+    "lwidth": 0.08,
+    "length_in_rest_pose": 0.34776,
+    "stimulus": {
+     "a": -0.05,
+     "b": 800.0,
+     "c": 200.0,
+     "d": 0.0
+    }
+   },
+   "knee_R_ext": {
+    "attachments": [
+     "femur_R-f_low",
+     "knee_R",
+     "tibia_R_f"
+    ],
+    "max_tension": 1500.0,
+    "kse": 77193.0,
+    "kpe": 4632.0,
+    "B": 600.0,
+    "L0": 0.34,
+    "lwidth": 0.08,
+    "length_in_rest_pose": 0.34776,
+    "stimulus": {
+     "a": -0.05,
+     "b": 800.0,
+     "c": 200.0,
+     "d": 0.0
+    }
+   },
+   "ankle_R_ext": {
+    "attachments": [
+     "tibia_R_b_low",
+     "foot_R_b"
+    ],
+    "max_tension": 1000.0,
+    "kse": 31900.0,
+    "kpe": 4000.0,
+    "B": 400.0,
+    "L0": 0.22464,
+    "lwidth": 1.0,
+    "length_in_rest_pose": 0.2475,
+    "stimulus": {
+     "a": -0.05,
+     "b": 500.0,
+     "c": 200.0,
+     "d": 0.0
+    }
+   },
+   "knee_R_flx": {
+    "attachments": [
+     "femur_R_b_low",
+     "tibia_R_b"
+    ],
+    "max_tension": 1000.0,
+    "kse": 62500.0,
+    "kpe": 3770.0,
+    "B": 600.0,
+    "L0": 0.345,
+    "lwidth": 0.1,
+    "length_in_rest_pose": 0.34365,
+    "stimulus": {
+     "a": -0.05,
+     "b": 1000.0,
+     "c": 200.0,
+     "d": 0.0
+    }
+   },
+   "ankle_R_flx": {
+    "attachments": [
+     "tibia_R_f_low",
+     "foot_R_f"
+    ],
+    "max_tension": 1500.0,
+    "kse": 74887.0,
+    "kpe": 4493.0,
+    "B": 400.0,
+    "L0": 0.2475,
+    "lwidth": 1.0,
+    "length_in_rest_pose": 0.22464,
+    "stimulus": {
+     "a": -0.05,
+     "b": 1000.0,
+     "c": 200.0,
+     "d": 0.0
+    }
+   },
+   "hip_R_ext": {
+    "attachments": [
+     "body_R_f",
+     "femur_R_f"
+    ],
+    "max_tension": 1500.0,
+    "kse": 62850.0,
+    "kpe": 4000.0,
+    "B": 800.0,
+    "L0": 0.17,
+    "lwidth": 0.0889,
+    "length_in_rest_pose": 0.16106,
+    "stimulus": {
+     "a": -0.07,
+     "b": 1500.0,
+     "c": 200.0,
+     "d": 0.0
+    }
+   },
+   "hip_L_ext": {
+    "attachments": [
+     "body_L_b",
+     "femur_L_b"
+    ],
+    "max_tension": 1500.0,
+    "kse": 62000.0,
+    "kpe": 4000.0,
+    "B": 800.0,
+    "L0": 0.21,
+    "lwidth": 0.08,
+    "length_in_rest_pose": 0.15698,
+    "stimulus": {
+     "a": -0.07,
+     "b": 1500.0,
+     "c": 200.0,
+     "d": 0.0
+    }
+   }
+  },
+  "springs": [
+   {
+    "name": "Body_11",
+    "natural_length": 0.088,
+    "stiffness": 16000.0,
+    "damping": 20000.0
+   },
+   {
+    "name": "toe_R_spring",
+    "natural_length": 0.088,
+    "stiffness": 16000.0,
+    "damping": 20000.0
+   }
+  ]
+ }
+}

@@ -1,0 +1,57 @@
+\begin{table}[!ht]
+\centering
+\caption{Search bounds and the saved tuned sets for s3k. The bounds are those declared in \texttt{\_curriculum.py}, the staged search behind the first tuned set; for the wean round of s3k only the drive scale has a fixed interval (0.05 to 0.40), and its other values are listed without bounds because that round searched windows around the values it inherited. A dash means that the search script does not declare the parameter or that the value is an on/off switch. The units are those of the scripts' parameter tables: conductances in $\mu$S, currents in nA, times in s, lengths in m, and stiffness in N/m; scales, gains, and switches are dimensionless. Tuned sets: Stage-4 set = \texttt{decomp\_winner\_s3k\_mutfix.json} (study \texttt{curr\_s4\_nocross\_mutfix\_20261003}, trial 25, score $-192.2092$); Wean round 8 = \texttt{reports\_20261016/wean\_human/round8\_best3.json} (study \texttt{curr\_s8b\_wean04}, trial 35, score $-145.0728$).}
+\label{tab:search_s3k}\scriptsize
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Parameter & Stage-4 set: lower & Stage-4 set: upper & Stage-4 set & Wean round 8 \\
+\midrule
+\texttt{drive} & 1.2 & 4 & 1.97572 & 2.07732 \\
+\texttt{rg\_nap\_h} & 0.15 & 0.9 & 0.301991 & 0.842083 \\
+\texttt{desc\_e} & 0.8 & 1.8 & 0.848808 & 1.6988 \\
+\texttt{desc\_f} & 0.7 & 2.2 & 1.3826 & 0.996393 \\
+\texttt{rg\_to\_pf} & 1.8 & 3 & 2.73062 & 2.60051 \\
+\texttt{heel\_rge} & 0 & 0.5 & 0.4422 & 1.48276 \\
+\texttt{toe\_rge} & 0 & 0.5 & 0.0971699 & 0.360005 \\
+\texttt{ib\_e\_central} & 0 & 0.5 & 0.328002 & 0.139386 \\
+\texttt{ia\_f\_central} & 0 & 0.5 & 0.247175 & 0.199811 \\
+\texttt{ii\_f\_central} & 0 & 0.5 & 0.469328 & 0.480083 \\
+\texttt{ii\_e\_central} & 0 & 0.5 & 0.489497 & 0.202184 \\
+\texttt{c1\_gain} & 0.1 & 0.8 & 0.610532 & 0.497897 \\
+\texttt{v3\_gain} & 0 & 0.3 & 0.282497 & 0.09483 \\
+\texttt{ib\_rge} & 0 & 1 & 0.183277 & 0.312219 \\
+\texttt{ia\_in} & 0 & 1.2 & 0.0400799 & 0.126186 \\
+\texttt{ia\_f\_contra\_f} & 0 & 1 & 0.270039 & 0.797446 \\
+\texttt{v3\_to\_ibexc} & 0 & 1 & 0.928986 & 0.878404 \\
+\texttt{ankle\_post\_walk\_trim} & 0.05 & 1 & 0.564312 & 0.330863 \\
+\texttt{contact\_onset} & 0 & 1 & 0.575306 & 0.817273 \\
+\texttt{pelvis\_ty} & 0.88 & 0.93 & 0.914309 & 0.921529 \\
+\texttt{f1\_anklepf\_inh} & 0 & 1.2 & 0.93503 & 0.792663 \\
+\texttt{pf\_gain} & 0.3 & 3 & 1.04277 & 0.308665 \\
+\texttt{contra\_swing} & 0 & 1.5 & 0.0244176 & 1.02163 \\
+\texttt{contra\_kinh} & 0 & 2 & 1.26486 & 1.42511 \\
+\texttt{pm\_gain} & 0 & 1 & 0.0757987 & 0.365012 \\
+\texttt{pm\_T} & 0.8 & 2 & 1.85295 & 1.79135 \\
+\texttt{pm\_ws} & 0 & 1 & 0.104492 & 0.117332 \\
+\texttt{pm\_add} & 0 & 1 & 0.363025 & 0.235425 \\
+\texttt{pm\_aff} & 0 & 1 & 0.091082 & 0.351935 \\
+\texttt{ky\_scale} & 0.02 & 1 & 0.150339 & 0.246957 \\
+\texttt{full\_rules} & --- & --- & 1 & 0 \\
+\texttt{no\_cross} & --- & --- & 1 & 1 \\
+\texttt{rg\_adapt} & --- & --- & --- & 1.29537 \\
+\texttt{e2\_pf} & --- & --- & --- & 1.95896 \\
+\texttt{f1\_df} & --- & --- & --- & 1.52313 \\
+\texttt{f1\_kf} & --- & --- & --- & 1.13821 \\
+\texttt{e2\_adapt} & --- & --- & --- & 2.56508 \\
+\texttt{post\_kneext} & --- & --- & --- & 1.50309 \\
+\texttt{post\_hipext} & --- & --- & --- & 0.518986 \\
+\texttt{kx} & --- & --- & --- & 268.698 \\
+\texttt{phase\_reset\_e} & --- & --- & --- & 0.0636959 \\
+\texttt{phase\_reset\_f} & --- & --- & --- & 2.28768 \\
+\texttt{f1\_kneext\_inh} & --- & --- & --- & 0.178469 \\
+\texttt{renshaw} & --- & --- & --- & 0.5 \\
+\texttt{drive\_scale} & 0.05 & 0.4 & --- & 0.380738 \\
+\bottomrule
+\end{tabular}
+\end{table}
+

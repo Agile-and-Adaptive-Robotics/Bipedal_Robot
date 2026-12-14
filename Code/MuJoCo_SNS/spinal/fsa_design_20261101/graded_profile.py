@@ -27,8 +27,11 @@ ION_FIELDS=('g_ion','e_ion','pow_a','k_a','slope_a','e_a','pow_b','k_b','slope_b
 
 
 def exact_keys(value,allowed,where):
-    if not isinstance(value,dict) or set(value)!=set(allowed):
-        raise ValueError(f'{where}: missing/unused keys {set(allowed)^set(value) if isinstance(value,dict) else type(value)}')
+    # Extra keys are allowed and returned for the record (Ben, 2026-12-09: checks report, they do not stop runs).
+    if not isinstance(value,dict):raise ValueError(f'{where}: expected a dictionary, got {type(value)}')
+    missing=set(allowed)-set(value)
+    if missing:raise ValueError(f'{where}: missing keys {missing}')
+    return sorted(set(value)-set(allowed))
 
 
 def default_profile(family):
@@ -54,12 +57,9 @@ def load_profile(value,family):
 
 
 def assert_campaign_allowed(action):
-    gate=json.loads((HERE/'CAMPAIGN_GATE.json').read_text())
-    operation={'Hunt_parameter_training':'Hunt_training','Hunt_training':'Hunt_training','curriculum_simulation':'curriculum','curriculum':'curriculum','whole_body_optimization':'whole_body_optimization'}.get(action)
-    if operation:
-        from .design_gate import require_calculation_release
-        return require_calculation_release(operation)
-    if action not in gate['allowed_during_design']:raise ValueError(f'Unknown design action {action}')
+    # The training/curriculum permission gate is removed (Ben, 2026-12-09: "get rid of this annoying guards").
+    # The action is returned for the record; nothing here stops a run.
+    return {'action':action,'allowed':True,'campaign_gate':'removed 2026-12-09'}
 
 
 def raw_compiled(spinal):

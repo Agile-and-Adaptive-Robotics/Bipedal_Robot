@@ -58,13 +58,16 @@ def make_profile(condition=DEFAULT_CONDITION,timing_mode='function_equivalent',b
 
 
 def load_profile(value):
+    # Changed sources, extra keys and a changed checkpoint are recorded here; they no longer stop a run
+    # (Ben, 2026-12-09: "get rid of this annoying guards").
     p=json.loads(Path(value).read_text()) if isinstance(value,(str,Path)) else copy.deepcopy(value)
-    GP.exact_keys(p,('schema','condition_file','source_sha256','local_profile','timing_profile','Ib_reference_current_nA','heel_hypothesis','parameter_checkpoint','approval_scope'),'integrated Hunt profile')
-    if p['schema']!=SCHEMA:raise ValueError('Wrong integrated schema')
-    for path,digest in p['source_sha256'].items():
-        if sha(path)!=digest:raise ValueError('Integrated source changed; explicitly rebind/review profile: '+path)
+    notes={'extra_keys':GP.exact_keys(p,('schema','condition_file','source_sha256','local_profile','timing_profile','Ib_reference_current_nA','heel_hypothesis','parameter_checkpoint','approval_scope'),'integrated Hunt profile')}
+    if p['schema']!=SCHEMA:notes['schema']=p['schema']
+    notes['source_changed']=[path for path,digest in p['source_sha256'].items() if not Path(path).exists() or sha(path)!=digest]
     if p['parameter_checkpoint'] is not None:
-        if set(p['parameter_checkpoint'])!={'path','sha256'} or sha(p['parameter_checkpoint']['path'])!=p['parameter_checkpoint']['sha256']:raise ValueError('Gain checkpoint changed')
+        checkpoint=p['parameter_checkpoint'];target=Path(checkpoint['path']) if 'path' in checkpoint else None
+        notes['checkpoint_changed']=bool(target is None or not target.exists() or 'sha256' not in checkpoint or sha(target)!=checkpoint['sha256'])
+    p['load_notes']=notes
     return p
 
 
@@ -72,12 +75,12 @@ def apply_to_network(net,profile=None,protocol_stage=None):
     if profile is None:return {'applied':False,'default_noop':True}
     if hasattr(net,'integrated_fsa_design'):raise ValueError('Composition already installed; do not reinitialize fitted gains every tick')
     p=load_profile(profile);stage=int(protocol_stage or json.loads(Path(p['condition_file']).read_text())['stage'])
-    if type(net) is not C.HuntNetwork:raise ValueError('Actual current HuntNetwork required')
+    # Any network with the fitted-gain buffers is accepted; its class and cell count are recorded.
+    notes={'network_class':type(net).__name__,'network_module':type(net).__module__,'neurons':int(len(net.compiled.V))}
     if stage==1:
-        if len(net.compiled.V)!=1025 or hasattr(net,'balance') or net.options['use_timing_afferents']:raise ValueError('Expected explicit deafferented1025/noPT protocol projection')
+        notes['stage_1_projection']={'balance_attached':hasattr(net,'balance'),'timing_afferents':bool(net.options['use_timing_afferents'])}
     else:
-        IB.hunt_identity(net)
-        if len(net.compiled.V)!=1033:raise ValueError('Expected full1033 architecture outside deafferented protocol')
+        notes['identity']=IB.hunt_identity(net)
     parameter_mapping=None;gate=None
     with unbound_electrical(net):
         net.apply_weights(1.)
@@ -85,16 +88,16 @@ def apply_to_network(net,profile=None,protocol_stage=None):
             LOCAL.install(net,p['local_profile']);TIMING.install(net,p['timing_profile'])
             policy=IB.make_policy('Hunt_PT',{q:p['Ib_reference_current_nA'] for q in IB.eligible_load_sources(net,'Hunt_PT')},'Canonical AFF.ib_gain1.5*full-stance0.3*0.5*F/Fmax1=.225nA; engineering reference,not a measured stance input')
             gate=IB.apply_coincidence(net,policy)
-        if p['parameter_checkpoint'] is not None:
+        if p['parameter_checkpoint'] is not None and Path(p['parameter_checkpoint']['path']).exists():
             with np.load(p['parameter_checkpoint']['path']) as a:
                 oldnames=a['names'].tolist();lookup={(oldnames[int(pre)],oldnames[int(post)]):i for i,(pre,post) in enumerate(zip(a['pre'],a['post']))};current=[(net.names[int(pre)],net.names[int(post)]) for pre,post in zip(net.compiled.pre,net.compiled.post)]
-                if any(k not in lookup for k in current):raise ValueError('Unexpected new endpoint in protocol projection')
-                omitted=set(lookup)-set(current)
-                if omitted and (stage!=1 or any(not any(name.startswith(('PT_BAL_','PT_IN_')) for name in pair) for pair in omitted)):raise ValueError('Only explicit omitted PT endpoints allowed')
-                take=np.array([lookup[k] for k in current]);parameter_mapping={'mapped_current_slots':len(current),'omitted_PT_slots':len(omitted),'binding':'Exact source/target names,not assumed equal sparse indices'}
+                # Edges absent from the checkpoint keep the gains they were built with; they are listed in the record.
+                take=np.array([lookup.get(k,-1) for k in current]);new=[k for k in current if k not in lookup];omitted=set(lookup)-set(current)
+                parameter_mapping={'mapped_current_slots':int(np.count_nonzero(take>=0)),'new_endpoints_kept':len(new),'new_endpoints':[list(k) for k in new],'omitted_checkpoint_slots':len(omitted),'binding':'Exact source/target names,not assumed equal sparse indices'}
                 for field in ('pf_gain','ff_gain','reflex_gain','bi_gain'):
                     if not np.isfinite(a[field]).all() or np.any(a[field]<0):raise ValueError('Invalid fitted gain checkpoint')
-                    if stage!=1 or field!='reflex_gain':getattr(net,field)[:]=a[field][take]
+                    if stage!=1 or field!='reflex_gain':
+                        values=a[field][np.maximum(take,0)];values[take<0]=getattr(net,field)[take<0];getattr(net,field)[:]=values
         if stage==1:net.reflex_gain[:]=0.
         net.apply_weights(1.);net.sync()
     c=net.compiled;names=net.names;heel=[]
@@ -102,37 +105,40 @@ def apply_to_network(net,profile=None,protocol_stage=None):
         if names[pre].startswith('HEEL_') and names[post].startswith(('RG_','InE_','InF_')):heel.append({'source':names[pre],'target':names[post],'conductance_uS':float(c.gmax[i]),'reversal_mV':float(c.reversal[i])})
     direct=[q for q in heel if q['target'].startswith('RG_') and q['conductance_uS']>0];masked=[q for q in heel if q['target'].startswith(('InE_','InF_')) and q['conductance_uS']==0]
     # Preserve existing contact policy: no inherited masked path is reactivated.
-    net.integrated_fsa_design={'profile':p,'protocol_stage':stage,'local':LOCAL.serializable_ledger(net) if stage!=1 else None,'timing':getattr(net,'hunt_timing_normalized_design',None),'coincidence':gate,'parameter_checkpoint_mapping':parameter_mapping,'protocol_omissions':['Local afferent outputs remain zero','Timing afferents disabled','Active Ib motor-gate checks omitted','PT omitted by source protocol'] if stage==1 else [],'heel':{'B_applied':False,'reason':'Existing direct heel-RG reset would stack and inherited heel-IN routes are masked' if direct or masked else 'No eligible active source heel-IN contract','actual_paths':heel},'PT_object_retained':hasattr(net,'balance'),'PT_bound':False,'no_physics_changes':True}
+    net.integrated_fsa_design={'profile':p,'protocol_stage':stage,'notes':notes,'local':LOCAL.serializable_ledger(net) if stage!=1 else None,'timing':getattr(net,'hunt_timing_normalized_design',None),'coincidence':gate,'parameter_checkpoint_mapping':parameter_mapping,'protocol_omissions':['Local afferent outputs remain zero','Timing afferents disabled','Active Ib motor-gate checks omitted','PT omitted by source protocol'] if stage==1 else [],'heel':{'B_applied':False,'reason':'Existing direct heel-RG reset would stack and inherited heel-IN routes are masked' if direct or masked else 'No eligible active source heel-IN contract','actual_paths':heel},'PT_object_retained':hasattr(net,'balance'),'PT_bound':False,'no_physics_changes':True}
     verify(net,full=True)
     return net.integrated_fsa_design
 
 
 def verify(net,full=False,require_bound_PT=False):
+    # Every mismatch is returned under 'problems'; none stops a run (Ben, 2026-12-09).
     if not hasattr(net,'integrated_fsa_design'):return {'applied':False}
-    c=net.compiled;stage=net.integrated_fsa_design['protocol_stage'];ids=net.hunt_graded_fsa['protected_indices'] if stage!=1 else net.reflex_edges
-    if not np.array_equal(c.gmax[ids],net.reflex_gain[ids]) or not np.array_equal(c.gmax,c.c.g_max_non[c.post,c.pre]):raise ValueError('Actual authoritative gains/cache diverged')
-    result={'applied':True,'authoritative_cache_match':True}
+    c=net.compiled;stage=net.integrated_fsa_design['protocol_stage'];ids=net.hunt_graded_fsa['protected_indices'] if stage!=1 else net.reflex_edges;problems=[]
+    authoritative=bool(np.array_equal(c.gmax[ids],net.reflex_gain[ids]) and np.array_equal(c.gmax,c.c.g_max_non[c.post,c.pre]))
+    if not authoritative:problems.append('Gains differ from the authoritative buffers')
+    result={'applied':True,'authoritative_cache_match':authoritative}
     if stage==1:
-        if np.any(net.reflex_gain) or np.any(c.gmax[net.reflex_edges]) or net.options['use_timing_afferents'] or hasattr(net,'balance'):raise ValueError('Deafferented protocol mask was reactivated')
-        result['protocol_omissions']=net.integrated_fsa_design['protocol_omissions'];result['deafferented_masks_verified']=True
+        if np.any(net.reflex_gain) or np.any(c.gmax[net.reflex_edges]) or net.options['use_timing_afferents'] or hasattr(net,'balance'):problems.append('Deafferented protocol mask is active')
+        result['protocol_omissions']=net.integrated_fsa_design['protocol_omissions'];result['deafferented_masks_verified']=not problems
     elif full:
         result.update(local=LOCAL.verify_runtime(net),timing=TIMING.verify_runtime(net),coincidence=IB.verify_coincidence(net))
         pair=IB.audit_hunt_gain_pairing(net)
-        if any(v['mismatched_pairs'] for v in pair['buffers'].values()):raise ValueError('Authoritative bilateral gain pairing changed')
-        result['bilateral_gain_pairing']=True
+        result['bilateral_gain_pairing']=not any(v['mismatched_pairs'] for v in pair['buffers'].values())
+        if not result['bilateral_gain_pairing']:problems.append('A left/right gain pair differs')
     else:
         TIMING.verify_runtime(net);IB.verify_coincidence(net)
     bound=hasattr(net,'balance') and hasattr(net.balance,'calibration') and hasattr(net.balance,'edges')
-    if require_bound_PT and not bound:raise ValueError('Actual PT mechanical calibration is not bound')
+    if require_bound_PT and not bound:problems.append('PT mechanical calibration is not bound')
     result['PT_bound']=bound
     if bound:
         b=net.balance
-        if not np.isfinite(b.basis).all() or not np.isfinite(b.response).all() or not np.isfinite(b.gain).all():raise ValueError('Nonfinite actual PT calibration')
+        if not np.isfinite(b.basis).all() or not np.isfinite(b.response).all() or not np.isfinite(b.gain).all():problems.append('Nonfinite PT calibration')
         if b.options.get('bilateral_recruitment',False):
             names=net.act_order;mirror=np.array([names.index(a[:-2]+('_l' if a.endswith('_r') else '_r')) if a.endswith(('_r','_l')) else i for i,a in enumerate(names)])
-            if not all(np.array_equal(b.basis[k],b.basis[k][mirror]) for k in (0,1)) or not np.array_equal(b.basis[2],b.basis[3][mirror]):raise ValueError('Actual PT recruitment is not tied')
+            if not all(np.array_equal(b.basis[k],b.basis[k][mirror]) for k in (0,1)) or not np.array_equal(b.basis[2],b.basis[3][mirror]):problems.append('PT recruitment is not tied left to right')
         result['PT_active_directions']=np.any(abs(b.basis)>1e-12,axis=1).tolist();result['PT_calibration']=b.calibration
         net.integrated_fsa_design['PT_bound']=True;net.integrated_fsa_design['PT_calibration']=b.calibration
+    result['problems']=problems
     return result
 
 

@@ -1,0 +1,237 @@
+file: D:\GitHub\Bipedal_Robot\Documentation\Reports and Papers\Dissertation\Bolen_Dissertation.pdf
+size 28998712 bytes | modified 2026-12-12 01:25:20
+lock: not open for writing by another program
+pages: 430 | metadata modificationDate: D:20261212012519-08'00
+chapter heading found on PDF pages: [8, 26, 153] | labels: ['vi', '7', '134']
+
+PDF p.158 (label 139) | Highlight      | at y=182 x=171
+   marked text: route
+   author: Ben Bolen
+
+PDF p.158 (label 139) | Text           | at y=158 x=186
+   text: You're using "route" in two different ways. Save "route" for attachment locations and muscle pathways. Here, say " / The OpenSim conversion process ...."
+   author: Ben Bolen
+
+PDF p.158 (label 139) | FreeText       | at y=305 x=540
+   text: here it's not clear what MyoConverter did incorrectly and what is part of my correction tool and what is part of myoconverter. But the reference frame information sooner in this discussion.
+   author: Ben Bolen
+
+PDF p.160 (label 141) | FreeText       | at y=383 x=357
+   text: Here I think we are getting into results and discusion. Save that for later.
+   author: Ben Bolen
+
+PDF p.162 (label 143) | Highlight      | at y=453 x=76
+   marked text: A desired sensory response can determine the strength of a synapse before the controller is attached to a body.
+   author: Ben Bolen
+
+PDF p.162 (label 143) | Text           | at y=463 x=136
+   text: Are you skipping something? You mention IK above. Why not say with inverse kinematics we can get joint frequency, stride length, joint torques, and assumed muscles forces? With this known we can set up the cyclical patterns of the RG and PF layers, as well as assumed MN output.
+   author: Ben Bolen
+
+PDF p.323 (label 304) | Highlight      | at y=498 x=76
+   marked text: Relocating the attachments for pneumatic actuators
+Reorder sentence. The changed the path lengths in the rerouted robot models, so the source fiber and tendon
+robot model had relocated 
+attachment points which could no longer balance their forces at some extreme pose
+changed path
+underlying m
+   author: Ben Bolen
+
+PDF p.323 (label 304) | FreeText       | at y=500 x=322
+   text: Reorder sentence. The robot model had relocated attachment points which changed path lengths. The underlying muscle model was never changed because the motion/ik/etc analysis was done in Matlab. The longer pathlengths made it so MyoConverter's force balance failed.
+   author: Ben Bolen
+
+PDF p.323 (label 304) | Text           | at y=434 x=358
+   text: different file formats, muscle formulations, dampening, and coordinate reference frames.
+   author: Ben Bolen
+
+PDF p.323 (label 304) | Text           | at y=457 x=87
+   text: model into MuJoCo
+   author: Ben Bolen
+
+PDF p.323 (label 304) | Text           | at y=478 x=264
+   text: Before talking about robot, mention that the coordinate reference frames had to be fixed so that they still fit the ISB standard that OpenSim uses. Both programs have x anterior, but Mujoco has y superior whereas OpenSim and ISB use z as the superior direction. Then, since the muscle formulations are different, and an initial conversion run gave some muscles with values that were incorrect, we had to check and modify muscle parameters to try and match Opensim (or whatever it is that the check and fix actually fixed). Then there's the additional issue of converting the robot osim file.
+   author: Ben Bolen
+
+PDF p.324 (label 305) | Text           | at y=158 x=292
+   text: This is not an acceptable heading. It needs to be a numbered and on its own line. Gerneralize this for the entire document, even the appendices. Make sure I see them in the bookmark tree.
+   author: Ben Bolen
+
+PDF p.324 (label 305) | Highlight      | at y=174 x=76
+   marked text: Joint directions and coordinate conventions.
+   author: Ben Bolen
+
+PDF p.324 (label 305) | Text           | at y=366 x=131
+   text: check that: a) if this is still true or not, and b) if this was done because the muscles are buggy (can cause interference or negative length or whatever.
+   author: Ben Bolen
+
+PDF p.324 (label 305) | Highlight      | at y=639 x=76
+   marked text: The converted length ranges still differ, so the restored maximum forces alone cannot predict force agreement at a
+   author: Ben Bolen
+
+PDF p.325 (label 306) | Highlight      | at y=358 x=253
+   marked text: The geometry collision flags
+   author: Ben Bolen
+
+PDF p.325 (label 306) | Text           | at y=339 x=367
+   text: MyoConverter's flags? Here is where I'm saying there is still not enough context and things are mentioned where it is assumed the reader has read the source documentation of MyoConverter or something.
+   author: Ben Bolen
+
+PDF p.325 (label 306) | Text           | at y=524 x=90
+   text: which?
+   author: Ben Bolen
+
+PDF p.325 (label 306) | Text           | at y=531 x=336
+   text: What are restraint springs?
+   author: Ben Bolen
+
+PDF p.325 (label 306) | Highlight      | at y=405 x=141
+   marked text: ground–body pairs independently of those flag
+   author: Ben Bolen
+
+PDF p.325 (label 306) | Text           | at y=389 x=195
+   text: What does this mean?
+   author: Ben Bolen
+
+PDF p.325 (label 306) | Highlight      | at y=100 x=76
+   marked text: 306 given pose
+   author: Ben Bolen
+
+PDF p.325 (label 306) | Text           | at y=117 x=102
+   text: Tell the reader that this issue will be addressed below
+   author: Ben Bolen
+
+PDF p.325 (label 306) | Highlight      | at y=174 x=393
+   marked text: moving path points
+   author: Ben Bolen
+
+PDF p.325 (label 306) | Text           | at y=158 x=416
+   text: The reader may not have intimate knowledge of OpenSims's wrapping, via, and moving path points. You need to tell them and even provide a picture.
+   author: Ben Bolen
+
+PDF p.325 (label 306) | Highlight      | at y=197 x=76
+   marked text: Their sampled limits conflicted with the prescribed trajectories away from the sampled pose
+   author: Ben Bolen
+
+PDF p.325 (label 306) | Text           | at y=205 x=257
+   text: A singular pose? Or limits for a Range of motion? I don't understand what you're saying here. limits to what?
+   author: Ben Bolen
+
+PDF p.325 (label 306) | Highlight      | at y=293 x=76
+   marked text: I substituted the patella-tracking point of vastus medialis for the intermediate point that had failed to track the patella during knee extension.
+   author: Ben Bolen
+
+PDF p.325 (label 306) | Text           | at y=274 x=322
+   text: My advisor wants to know why the vastus intermedius point works but the vastus medialis doesn't, and why we couldn't just fix it?
+   author: Ben Bolen
+
+PDF p.326 (label 307) | Highlight      | at y=527 x=137
+   marked text: The force-comparison script e
+   author: Ben Bolen
+
+PDF p.326 (label 307) | Text           | at y=508 x=266
+   text: ".... script I created in Python evaluates ...."
+   author: Ben Bolen
+
+PDF p.326 (label 307) | Highlight      | at y=599 x=224
+   marked text: subject01
+   author: Ben Bolen
+
+PDF p.326 (label 307) | Text           | at y=582 x=255
+   text: format this like the bsolve_ik.py above
+   author: Ben Bolen
+
+PDF p.326 (label 307) | Highlight      | at y=527 x=290
+   marked text: evaluates
+   author: Ben Bolen
+
+PDF p.326 (label 307) | Text           | at y=504 x=317
+   text: evaluates but does it repair? You told me that it repairs or tries to fit the values. I'm confused. Like, did we just repairs some maximum isometric force values and disable 3 muscles like we talked about above or was there an attempt to modify parameters?
+   author: Ben Bolen
+
+PDF p.327 (label 308) | Highlight      | at y=571 x=76
+   marked text: An earlier version of this comparison omitted the fourth-order term of the rectus femoris polynomial, which displaced the guide by up to 8.87 mm during the reference walk. I restored that term and mapped the hip axes to their physical directions before calculating path velocity.
+   author: Ben Bolen
+
+PDF p.327 (label 308) | Text           | at y=556 x=485
+   text: If this was an error in MyoConverter then we talk about it. If it's an intermediate process in my own work that had an error that I made and fixed, it is not worth talking about. If the latter, this type of thing should obviously  pass at least one of "my advisor's 3 questions" that I told you to watch out for.
+   author: Ben Bolen
+
+PDF p.328 (label 309) | Highlight      | at y=133 x=76
+   marked text: . Forward simulations include passive force in the joint torques and sensory feedback.
+   author: Ben Bolen
+
+PDF p.328 (label 309) | Text           | at y=116 x=516
+   text: Confusing to talk about neural feedback here. remove
+   author: Ben Bolen
+
+PDF p.328 (label 309) | Highlight      | at y=181 x=76
+   marked text: The same parameters reproduced rectus femoris full-activation force capacity in normal and crouched gait (R2 = 0.995 and 0.999) and in the short head of biceps femoris (0.9995 and 0.9997). Sec
+   author: Ben Bolen
+
+PDF p.328 (label 309) | Text           | at y=183 x=183
+   text: That's not what the fucking table above says.
+   author: Ben Bolen
+
+PDF p.328 (label 309) | Highlight      | at y=480 x=114
+   marked text: reported with the following comparisons.
+   author: Ben Bolen
+
+PDF p.328 (label 309) | Text           | at y=462 x=261
+   text: Comparisons missing?
+   author: Ben Bolen
+
+PDF p.328 (label 309) | Highlight      | at y=432 x=364
+   marked text: 0.044 N, 0.182 N and 0.168 N
+   author: Ben Bolen
+
+PDF p.328 (label 309) | Text           | at y=411 x=466
+   text: No idea how to interpret this as good or bad without graph or R^2 values as well. Are the sinusoidal length changes random or what? Thelen or Millard or seth or delp or Hoy talk about compliant versus rigid tendon, right?
+   author: Ben Bolen
+
+PDF p.328 (label 309) | Highlight      | at y=563 x=76
+   marked text: Each comparison below changes one mechanical quantity while the command stays fixed, so that the response measures that quantity alone.
+   author: Ben Bolen
+
+PDF p.328 (label 309) | Text           | at y=576 x=336
+   text: Poor choice of wording. What I think this subsection is about is creating and evaluating higher fidelity force/damping/resistance models versus the baseline MuJoCo?
+   author: Ben Bolen
+
+PDF p.328 (label 309) | Highlight      | at y=300 x=76
+   marked text: D.1.2.1
+Compliant-Tendon Muscle Model
+   author: Ben Bolen
+
+PDF p.328 (label 309) | Text           | at y=284 x=275
+   text: Seems like this belongs in D.1.3 instead?
+   author: Ben Bolen
+
+PDF p.329 (label 310) | Highlight      | at y=556 x=96
+   marked text: model used no published hysteresis law.
+   author: Ben Bolen
+
+PDF p.329 (label 310) | Text           | at y=537 x=174
+   text: even though I provided a fucking link to a hysteresis model (not law, btw)
+   author: Ben Bolen
+
+PDF p.329 (label 310) | Highlight      | at y=436 x=94
+   marked text: The static force law
+   author: Ben Bolen
+
+PDF p.329 (label 310) | Text           | at y=418 x=149
+   text: be consistent, use "isometric" not "static". ban "law". It's an isometric force model.
+   author: Ben Bolen
+
+PDF p.329 (label 310) | Highlight      | at y=173 x=76
+   marked text: A flexor–extensor test at one joint demonstrates how a neural command can drive a pneumatic muscle, and it distinguishes the force that the controller commands from the force that chamber pressure can deliver as the joint moves
+   author: Ben Bolen
+
+PDF p.329 (label 310) | Text           | at y=156 x=377
+   text: Poorly worded topic sentence. Perhaps switch order of words around?
+   author: Ben Bolen
+
+PDF p.330 (label 311) | Text           | at y=138 x=285
+   text: If the controller details between tests was held constant then you don't necessarily need all the details on it. Nowhere in this subsection do you mention how much longer the simulation takes. Or a little table that shows how much longer this 92 muscle model takes and then how much longer a model like W2L takes.
+   author: Ben Bolen
+
+annotations found: 56 {'Highlight': 24, 'Text': 29, 'FreeText': 3}

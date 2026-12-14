@@ -12,7 +12,7 @@ H=Path(__file__).resolve().parent;S=H.parent
 sys.path[:0]=[str(S/'functional_gait2392'),str(S),str(S/'w2l_cpg')]
 import numpy as np
 import params as P,build_network as BN,build_network_w2lvar as W
-import network as F,deng2023_joint_pf as D
+import network as F,deng2023_joint_pf as D,biartic_layers as BL
 from sns_toolbox.neurons import NonSpikingNeuron
 from sparse_pairwise_eval import SparsePairwiseForward
 from mechanics import JOINTS
@@ -50,7 +50,7 @@ class HuntNetwork(D.JointIntegrationNetwork):
             'GRAC':((self.extra_pairs['HIP_X_'+side][1],'PF_KNEE-F_'+side),(self.extra_pairs['HIP_X_'+side][0],'PF_KNEE-E_'+side)),
             'TFL':(('PF_HIP-F_'+side,self.extra_pairs['HIP_X_'+side][0],'PF_KNEE-E_'+side),('PF_HIP-E_'+side,self.extra_pairs['HIP_X_'+side][1],'PF_KNEE-F_'+side))}
         for family,channels in combinations.items():
-            for cell,sources in zip(self.extra_pairs['BI_'+family+'_'+side],channels):
+            for cell,sources in zip(self.extra_pairs.get('BI_'+family+'_'+side,[]),channels):
                 for source in sources:n.add_connection(BN._syn(1./len(sources),True),source,cell)
         if side==self.sides[0]:
             self.hunt_pairs.update(lumbar_extension=tuple(self.extra_pairs['LUM_Z_mid']),
@@ -124,22 +124,42 @@ class HuntNetwork(D.JointIntegrationNetwork):
         if direct_gain>0.:assert len(self.direct_pf_edges)==4*len(self.sides)
         # Remove inherited timing inputs: the six fitted sensors are the only
         # sensory projections into each calibrated RG; local INs are retained.
+        # A candidate may switch the inherited W2L paths back on: 'central_afferent' for Ia/II of flexors
+        # to RG-F, InF and the flexor PF cells and Ib of stance extensors to RG-E, InE and the extensor PF
+        # cells; 'contact_paths' for heel/toe contact to the PF cells and the RG interneurons.
+        central=self.options.get('central_afferent') or {};contact=self.options.get('contact_paths') or {}
+        self.central_edges=[]
         for i in range(len(c.post)):
             pre,post=self.names[c.pre[i]],self.names[c.post[i]]
             crossed_contact=self.options.get('cross_contact_gain',0.)>0. and post.startswith('RG_F_') and pre=='HEEL_'+('l' if post.endswith('_r') else 'r')
             ipsi_heel=self.options.get('ipsilateral_heel_reset_gain',0.)>0. and post.startswith('RG_E_') and pre=='HEEL_'+post[-1]
-            if post.startswith('RG_') and not pre.startswith(('InE_','InF_','HUNT_AF_','HUNT_COMM_')) and not crossed_contact and not ipsi_heel:c.gmax[i]=0.
-            if post.startswith(('InE_','InF_')) and not pre.startswith('RG_'):c.gmax[i]=0.
+            afferent=pre.startswith(('Ia_','II_','Ib_')) and any(central.get(kind,0.)>0. for kind in ('ia','ii','ib'))
+            contact_pf=contact.get('to_pf',0.)>0. and post.startswith('PF_') and pre.startswith(('HEEL_','TOE_','TOEDF_'))
+            contact_in=contact.get('to_interneurons',0.)>0. and post.startswith(('InE_','InF_')) and pre.startswith(('HEEL_','TOE_'))
+            layer='to_rg' if post.startswith('RG_') else 'to_interneurons' if post.startswith(('InE_','InF_')) else 'to_pf' if post.startswith('PF_') else None
+            kept=bool(afferent and layer and central.get(layer,0.)>0.) or contact_pf or contact_in
+            if post.startswith('RG_') and not pre.startswith(('InE_','InF_','HUNT_AF_','HUNT_COMM_')) and not crossed_contact and not ipsi_heel and not kept:c.gmax[i]=0.
+            if post.startswith(('InE_','InF_')) and not pre.startswith('RG_') and not kept:c.gmax[i]=0.
             if post.startswith('PF_') and pre.startswith('RG_'):c.gmax[i]=0.
-            if post.startswith('PF_') and pre.startswith(('HEEL_','TOEDF_')):c.gmax[i]=0.
+            if post.startswith('PF_') and pre.startswith(('HEEL_','TOEDF_')) and not kept:c.gmax[i]=0.
+            if kept:self.central_edges.append(i)
+        self.central_edges=np.asarray(self.central_edges,dtype=int)
         c.gmax[self.mn_edges]=0.
         self.pf_gain=np.zeros(len(c.gmax));self.ff_gain=np.zeros(len(c.gmax));self.reflex_gain=np.zeros(len(c.gmax))
+        # The inherited sensory-to-central paths keep the strength they were built with, scaled by the
+        # candidate's per-layer factor; they are sensory feedback and do not follow the command gate.
+        self.central_gain=c.gmax.copy()
+        for i in self.central_edges:
+            pre,post=self.names[c.pre[i]],self.names[c.post[i]]
+            layer='to_rg' if post.startswith('RG_') else 'to_interneurons' if post.startswith(('InE_','InF_')) else 'to_pf'
+            source=central if pre.startswith(('Ia_','II_','Ib_')) else contact
+            self.central_gain[i]*=float(source.get(layer,1.))
         self.pf_gain[self.pf_internal_edges]=c.gmax[self.pf_internal_edges]
         self.geometry_factor=np.ones(len(c.gmax));self.step_count=0;self.training_gate=None
         self.reciprocal_edges=np.array([i for i in self.mn_edges if self.names[c.pre[i]].startswith('IaIN_')],dtype=int)
         self.bi_edges=np.array([i for i,(post,pre) in enumerate(zip(c.post,c.pre)) if self.names[post].startswith(('PF_BI_JOINT_HAM_','PF_BI_JOINT_RECT_')) and self.names[pre].startswith(('PF_HIP','PF_KNEE','PF_IN_BI_PAIR_'))],dtype=int)
         self.bi_input_edges=np.array([i for i in self.bi_edges if self.names[c.pre[i]].startswith(('PF_HIP','PF_KNEE'))],dtype=int)
-        self.bi_gain=c.gmax.copy()
+        self.bi_gain=c.gmax.copy();BL.prepare(self)
         self.load_weights()
         self.midline_drive_pairs=[]
         if self.options.get('bilateral_midline_drive',False):
@@ -178,13 +198,19 @@ class HuntNetwork(D.JointIntegrationNetwork):
         c.gmax[self.reflex_edges]=self.reflex_gain[self.reflex_edges]
         c.gmax[self.reciprocal_edges]=self.reflex_gain[self.reciprocal_edges] if self.options.get('learn_reciprocal',False) else self.original_g[self.reciprocal_edges]*self.options.get('reciprocal_gain',0.)
         c.gmax[self.stand_edges]=self.original_g[self.stand_edges]*(1.-gate)
+        if len(self.central_edges):c.gmax[self.central_edges]=self.central_gain[self.central_edges]
         if hasattr(self,'balance'):self.balance.apply()
         self.sync()
 
     def bind_mujoco(self,model,data):
         F.FunctionalNetwork.bind_mujoco(self,model,data)
-        self.goal[:]=np.mean(self.targets_data['qpos'][:,self.arm_model.addresses],axis=0)
-        if 'hip_abduction_goal' in self.options:self.goal[[1,8]]=self.options['hip_abduction_goal']
+        # The stored reference predates the hip-frame correction of repair 1: hip flexion and adduction are
+        # stored negative (metadata native_signs). The model's hip coordinates are OpenSim's, so those rows
+        # change sign. Abduction is negative in OpenSim, so an abduction goal enters with a minus.
+        native=self.target_meta.get('native_signs',{})
+        signs=np.array([float(native.get(name,1.)) for name in JOINTS])
+        self.goal[:]=np.mean(self.targets_data['qpos'][:,self.arm_model.addresses]*signs,axis=0)
+        if 'hip_abduction_goal' in self.options:self.goal[[1,8]]=-abs(float(self.options['hip_abduction_goal']))
         self.Fmax=np.maximum(model.actuator_gainprm[:,2],5.)
         if hasattr(self,'balance'):self.balance.bind(model,data)
 
@@ -241,10 +267,15 @@ def build(acts,dt=.002,interleg=False,options=None):
         sensory={side:dict(accepted=True,afferent_gains=timing['gains'][side]) for side in ('r','l')}
     if not a['accepted'] or not all(v['accepted'] for v in sensory.values()):raise RuntimeError('Intrinsic/sensory fits must pass before motor fitting.')
     P.NAP.update(a['nap']);P.TAU['rg_nap_h']=a['tau_h'];P.G['rg_mutual_inh']=a['mutual_inhibition'];P.G['rg_weak_exc']=0.
-    for key in ('w2l_ia_central','w2l_ii_central','w2l_ib_central'):W.GAINS[key]=0.
+    # Inherited W2L central afferent paths (Ia/II of flexors to RG-F, InF and the flexor PF cells; Ib of stance
+    # extensors to RG-E, InE and the extensor PF cells) are absent unless a candidate sets their gains.
+    central=options.get('central_afferent') or {}
+    for kind,key in (('ia','w2l_ia_central'),('ii','w2l_ii_central'),('ib','w2l_ib_central')):
+        if float(central.get(kind,0.))<0.:raise ValueError('central_afferent gains must be zero or positive')
+        W.GAINS[key]=float(central.get(kind,0.))
     for key,value in W.VARIANT_G.items():P.G[key]=float(value)
     opts={**F.DEFAULTS,'axes':True,'biarticular':True,'joint_mix_gain':1.,'axis_feedback':0.,'bi_afferent':0.,
-        'sensory':{s:v['afferent_gains'] for s,v in sensory.items()},'use_timing_afferents':True,**(options or {})}
+        'sensory':{s:v['afferent_gains'] for s,v in sensory.items()},'use_timing_afferents':True,**(options or {})};opts.update(BL.build_options(options))
     routing=json.loads((F.OUT/'routing_audit.json').read_text())
     muscles={act:W.classify(act) for act in acts}
     net=HuntNetwork(muscles=muscles,sides=tuple(sorted({m.side for m in muscles.values()})),interleg=False,options=opts,routing=routing)
@@ -277,6 +308,11 @@ def build(acts,dt=.002,interleg=False,options=None):
         for side,other in (('r','l'),('l','r')):net.net.add_connection(BN._syn(opts['cross_contact_gain'],True),'HEEL_'+side,'RG_F_'+other)
     if opts.get('ipsilateral_heel_reset_gain',0.)>0.:
         for side in ('r','l'):net.net.add_connection(BN._syn(opts['ipsilateral_heel_reset_gain'],True),'HEEL_'+side,'RG_E_'+side)
+    # Heel contact into the Ib pathway: the load-gated Ib excitatory interneurons of the same side.
+    contact=opts.get('contact_paths') or {}
+    if contact.get('to_ibexc',0.)>0.:
+        for name in list(net.idx):
+            if name.startswith('IBEXC_'):net.net.add_connection(BN._syn(contact['to_ibexc'],True),'HEEL_'+name[-1],name)
     net.midline_mirrors=[]
     if opts.get('bilateral_midline_drive',False):
         # Legacy lumbar PF fits used only the first leg's phase bank. Average

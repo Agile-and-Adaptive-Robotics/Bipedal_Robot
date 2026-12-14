@@ -834,7 +834,8 @@ def main():
     cli.add_argument("--calibrate", type=Path)
     cli.add_argument("--atlas", type=Path)
     cli.add_argument("--stage", type=int, choices=DURATION, default=1)
-    cli.add_argument("--design", choices=("baseline", "selected"), default="baseline")
+    cli.add_argument("--design", choices=("baseline", "optimized", "selected"), default="baseline",
+                     help="Use optimized for the new 20 mm replacements. The old selected key replays Table 4.12 sizing.")
     cli.add_argument("--config", type=Path)
     cli.add_argument(
         "--fit",

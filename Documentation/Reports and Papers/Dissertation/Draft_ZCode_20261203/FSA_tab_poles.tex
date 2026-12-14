@@ -1,0 +1,18 @@
+\begin{table}[!ht]
+\centering
+\setlength{\tabcolsep}{3pt}
+\caption{Pole $a=1-\Delta t\,G/C$ of the explicit-Euler update for several elements at $\Delta t=2$ ms. $G$ in $\mu$S, $C$ in nF, and the last two columns in $\mu$S: the total conductance at which the update stops being monotone, and the conductance at which it starts to grow.}
+\label{tab:poles}\scriptsize
+\begin{tabular}{@{}p{5.6cm}rrrrrr@{}}
+\toprule
+Element & $G$ & $C$ & $a$ & Monotone & $C/\Delta t$ & $2C/\Delta t$ \\
+\midrule
+Sensory encoder, solved & 1.0000 & 3.8962 & 0.486683 & yes & 1.9481 & 3.8962 \\
+MN pool, no synapse & 1.0000 & 30.0000 & 0.933333 & yes & 15.0000 & 30.0000 \\
+MN pool, Ia synapse at $0.1\,\mu$S & 1.1000 & 30.0000 & 0.926667 & yes & 15.0000 & 30.0000 \\
+MN pool, Ib synapse at $0.0714\,\mu$S & 1.0714 & 30.0000 & 0.928571 & yes & 15.0000 & 30.0000 \\
+W2L MN pool, PF synapse at full drive & 3.0000 & 30.0000 & 0.8 & yes & 15.0000 & 30.0000 \\
+\bottomrule
+\end{tabular}
+\end{table}
+

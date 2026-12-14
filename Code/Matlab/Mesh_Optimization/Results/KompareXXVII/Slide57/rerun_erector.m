@@ -31,7 +31,7 @@ for k=1:2
     record.torso_to_pelvis=fr_chainT(kin,kin.qDefault,'torso','pelvis');
     record.femur_to_pelvis=fr_chainT(kin,kin.qDefault,'femur_r','pelvis');
     write(fullfile(out,['erector_' branches{k} '.json']),record);
-    fprintf('Selected %s: %d BPAs, gain %d, %d topology sheaves, %.1f%% target, %.1f%% no force.\n', ...
+    fprintf('Optimized %s: %d BPAs, gain %d, %d topology sheaves, %.1f%% target, %.1f%% no force.\n', ...
         record.branch,record.count,record.gain,record.sheaves,100*record.fractionMet,100*record.noForce);
 end
 end

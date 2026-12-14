@@ -1,0 +1,41 @@
+fr_targets: ercspn -> targets_v2 RESAMPLED onto the DENSE verification grid (31 cells, ercspn)
+fr_targets: ercspn -> targets_v2 RESAMPLED onto the DENSE verification grid (31 cells, ercspn)
+fr_targets: ercspn -> targets_v2 RESAMPLED onto the DENSE verification grid (31 cells, ercspn)
+ERROR Error using maxBPAforce (line 32)
+The value of 'restingLength' is invalid. It must satisfy the function: @(x)isnumeric(x)&&all(x>0).
+
+Error in BiPam_pulley2_xi3pose/get.Fmax (line 888)
+                maxF = maxBPAforce(rest, '20');
+                       ^^^^^^^^^^^^^^^^^^^^^^^
+Error in BiPam_pulley2_xi3pose>LokBi2 (line 1960)
+Fm = obj.Fmax;
+     ^^^^^^^^
+Error in BiPam_pulley2_xi3pose/updateBiPulleyGeometry (line 1033)
+                dBr1_f, uHat1_f] = LokBi2( ...
+                                   ^^^^^^^^^^^
+Error in BiPam_pulley2_xi3pose (line 752)
+                PD = PD.updateBiPulleyGeometry();
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in fr_mechBuild (line 254)
+        m = BiPam_pulley2_xi3pose(caseDef.name, loc, caseDef.cross, ...
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in fr_primaryRoutingSweep (line 4)
+[m,meta]=fr_mechBuild(C,cs,d,kin,branch,qg);
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in fit20 (line 58)
+        [fixedTau,fixedActive]=fr_primaryRoutingSweep(C,kin,cc,fr_unpackX(cc,r.x),'compliant');
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in run20>one (line 43)
+        fit20(home,C,t,mode,queue);
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in run20 (line 27)
+        one(home,mo,T(i,:),mode,[]);
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+semimem_r exact replay, 25/25 met, 25/25 in tension, geometric arm 8.664 to 26.222 mm.
+vas_int_r exact replay, 15/25 met, 25/25 in tension, geometric arm -6.529 to 37.474 mm.
+soleus_r exact replay, 25/25 met, 25/25 in tension, geometric arm 44.874 to 54.145 mm.
+med_gas_r exact replay, 25/25 met, 25/25 in tension, geometric arm -8.357 to 29.512 mm.
+tib_post_r exact replay, 25/25 met, 25/25 in tension, geometric arm 17.980 to 33.425 mm.
+glut_max_r exact replay, 15/15 met, 15/15 in tension, geometric arm 49.331 to 53.191 mm.
+add_mag_r exact replay, 15/15 met, 15/15 in tension, geometric arm 13.775 to 48.871 mm.
+Total seconds 12.45

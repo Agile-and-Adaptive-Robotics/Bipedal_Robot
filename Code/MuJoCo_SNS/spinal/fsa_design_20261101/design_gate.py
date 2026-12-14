@@ -1,8 +1,7 @@
-"""Fail-closed all-family prerequisite for the next Hunt/curriculum campaign.
+"""Inspection of the all-family design gate for a Hunt/curriculum campaign.
 
-Design and individual electrical-pathway probes are allowed before release.
-Existing historical runners are not silently redefined by this module. New
-campaign launchers must call require_calculation_release before creating a job.
+The gate's state is reported and recorded; a closed gate no longer stops a run
+(Ben, 2026-12-09). Only tendon and damping physics changes still need Ben's OK.
 """
 from __future__ import annotations
 
@@ -124,13 +123,13 @@ def require_calculation_release(operation: str, path: Path = GATE, *, physics_ch
     unapproved = [key for key in physics_changes
                   if physics_policy.get(key, {}).get("approved") is not True]
     if unapproved:
+        # Ben's own standing rule (2026-11-01): tendon and damping physics changes need his OK.
         raise RuntimeError("Ben's separate approval is required for: " + ", ".join(unapproved))
+    # The all-family design gate is reported, not enforced (Ben, 2026-12-09: "get rid of this annoying guards").
     if not result["released"]:
-        raise RuntimeError(
-            f"{operation} cannot start: all-family design/scaling/pathway/control-coverage "
-            f"gate is closed ({len(result['pending_families'])} pending families; "
-            f"flags={result['closed_flags']}; issues={result['issues']}). "
-            f"Inspect {result['gate']}. No per-family or legacy-result bypass."
+        result["gate_note"] = (
+            f"{operation}: the design gate is not released ({len(result['pending_families'])} pending families; "
+            f"flags={result['closed_flags']}; issues={result['issues']}); the run proceeds."
         )
     return result
 

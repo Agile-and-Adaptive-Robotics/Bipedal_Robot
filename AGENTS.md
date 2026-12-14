@@ -361,6 +361,13 @@ machine, NOT staleness.
   in prose traceable to a Testing_Data file, a generating script/mat, or a citation.
 - Ben commits via GitHub Desktop; agents leave the working tree clean for him and
   say what to commit. NO commits/pushes by agents unless Ben says so.
+- **Where dissertation files go (Ben, 2026-12-13):** `Documentation\Reports and
+  Papers\Dissertation\Bolen_Dissertation.pdf` and `Bolen_Dissertation.zip` are what Ben
+  downloads from Overleaf. Agents never write them. Text edits go in `Final`; figures
+  go in `Figures`, and a superseded figure moves to that chapter's `Deprecated`
+  folder. Agents' in-progress builds and working copies (ZCode's and Codex's) go
+  somewhere else. This supersedes the older notes above about agents refreshing the
+  root delivery PDF and zip.
 - This repo is PUBLIC — never put credentials, license details, or SSH setup here.
 
 ## Latest dissertation checkpoint (2026-10-28)

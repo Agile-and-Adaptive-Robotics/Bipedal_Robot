@@ -4,8 +4,8 @@ addpath(fullfile(repo,'Code','Matlab','Robot_Data'));
 addpath(fullfile(repo,'Code','Matlab','Mesh_Optimization'));
 pkg=fullfile(repo,'Code','Matlab','Mesh_Optimization','Results','KompareXXVII');
 out=fullfile(fileparts(here),'packaging','build'); if ~isfolder(out), mkdir(out); end
-c=readtable(fullfile(pkg,'route_configurations.csv'),'TextType','string');
-c=c(c.side=="selected",:); routes=cell(height(c),1);
+c=readtable(fullfile(pkg,'Sources','Table412','route_configurations.csv'),'TextType','string');
+c=c(c.side=="optimized",:); routes=cell(height(c),1);
 for k=1:height(c)
     [~,n,e]=fileparts(c.mat_file(k));
     f=fullfile(repo,'Code','Matlab','Mesh_Optimization','Results','BiPulley_surveys',n+e);

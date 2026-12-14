@@ -61,8 +61,8 @@ def knee_routes():
 
 
 def survey_routes(geometry):
-    with (SURVEY / "route_configurations.csv").open(encoding="utf-8-sig", newline="") as stream:
-        rows = [row for row in csv.DictReader(stream) if row["side"] == "selected"]
+    with (SURVEY / "Sources" / "Table412" / "route_configurations.csv").open(encoding="utf-8-sig", newline="") as stream:
+        rows = [row for row in csv.DictReader(stream) if row["side"] == "optimized"]
     model = loadmat(slides.HERE / "route_projection.mat", squeeze_me=True, struct_as_record=False)
     assert [r["site"] for r in rows] == [s.site for s in model["sel"]]
     assert len(rows) == 27 and sum(int(row["nBPA"]) for row in rows) == 69

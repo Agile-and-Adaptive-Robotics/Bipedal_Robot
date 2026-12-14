@@ -88,19 +88,19 @@ def install(net, profile=None):
 def verify_runtime(net):
     """Check dynamic authoritative buffers, not a stale one-time matrix hash.
 
-    Gait command and geometry may change other registered weights. Local
-    reflex parameters must be explicit and bilaterally tied if later fitted.
-    Future fitting must regenerate/verify its declared functional gain targets.
+    Gait command and geometry may change other registered weights. Every
+    mismatch is returned under 'problems'; none stops a run (Ben, 2026-12-09).
     """
     ledger = net.hunt_graded_fsa
     ids = ledger["protected_indices"]
     c = net.compiled
+    problems = []
     if not np.array_equal(c.gmax[ids], net.reflex_gain[ids]):
-        raise ValueError("Command policy overwrote the new local-reflex parameters")
+        problems.append("Local-reflex gains differ from reflex_gain")
     if not np.array_equal(c.c.g_max_non[c.post, c.pre], c.gmax):
-        raise ValueError("Sparse/dense Hunt weights are not synchronized")
+        problems.append("Sparse and dense weights are not synchronized")
     if not np.all(np.isfinite(c.gmax[ids])) or np.any(c.gmax[ids] < 0):
-        raise ValueError("Invalid local-reflex conductance")
+        problems.append("Invalid local-reflex conductance")
     pairs = {}
     for i in ids:
         key = GP.canonical_edge(net.names[c.pre[i]], net.names[c.post[i]])
@@ -108,12 +108,12 @@ def verify_runtime(net):
         pairs.setdefault((a, b, relation), {})[side] = float(c.gmax[i])
     for key, pair in pairs.items():
         if set(pair) != {"r", "l"} or not np.isclose(pair["r"], pair["l"], rtol=1e-12, atol=1e-14):
-            raise ValueError("Unpaired/asymmetrical local-reflex parameter: " + str(key))
+            problems.append("Left and right local-reflex gains differ: " + str(key))
     expected_cap = {row["index"]: row["capacitance_backend_microF"]
                     for row in ledger["design_ledger"]["encoders"]}
     if any(c.c.c_m[index] != value for index, value in expected_cap.items()):
-        raise ValueError("Encoder capacitance was overwritten")
-    return {"local_reflex_pairs": len(pairs), "restored_II_paths": len(ledger["restored_homonymous_II"])}
+        problems.append("Encoder capacitance changed")
+    return {"local_reflex_pairs": len(pairs), "restored_II_paths": len(ledger["restored_homonymous_II"]), "problems": problems}
 
 
 def serializable_ledger(net):

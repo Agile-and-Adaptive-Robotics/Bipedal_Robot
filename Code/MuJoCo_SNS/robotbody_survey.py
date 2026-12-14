@@ -1,4 +1,4 @@
-"""Transfer the Appendix C 27-site BPA sizing to the mirrored Gait2392 robotbody."""
+"""Transfer a KompareXXVII sizing to the existing mirrored robotbody paths."""
 import csv
 from pathlib import Path
 
@@ -12,10 +12,16 @@ ALIASES = {"vas_int": "vas_med", "glut_max": "glut_max3", "add_mag": "add_mag3"}
 
 
 def load_design(variant):
-    with DESIGNS.open(newline="") as source:
-        rows = [r for r in csv.DictReader(source) if r["side"] == variant]
-    with REFERENCE.open(newline="") as source:
-        references = {r["site"]: r for r in csv.DictReader(source) if r["design"] == variant}
+    # Historical run manifests still request the original 69-actuator design.
+    archive = DESIGNS.parent / "Sources/Table412"
+    legacy = variant == "selected"
+    design_file = archive / DESIGNS.name if legacy else DESIGNS
+    ref_file = archive / REFERENCE.name if legacy else REFERENCE
+    side = "optimized" if legacy else variant
+    with design_file.open(newline="") as source:
+        rows = [r for r in csv.DictReader(source) if r["side"] == side]
+    with ref_file.open(newline="") as source:
+        references = {r["site"]: r for r in csv.DictReader(source) if r["design"] == side}
     if len(rows) != 27 or len(references) != 27:
         raise ValueError("The sizing and its source pose must cover 27 unique sites per side.")
     designs = {}
@@ -24,9 +30,8 @@ def load_design(variant):
         route_name = ALIASES.get(source_name, source_name)
         designs[route_name] = (row, references[row["site"]])
     counts = sum(int(r["nBPA"]) for r in rows)
-    if ((variant == "baseline" and counts != 51) or (variant == "selected" and counts != 69)
-            or len(designs) != 27):
-        raise ValueError("Unexpected Appendix C actuator sizing or site aliases.")
+    if counts != {"baseline": 51, "selected": 69, "optimized": 117}[variant] or len(designs) != 27:
+        raise ValueError("Unexpected KompareXXVII actuator sizing or site aliases.")
     return designs
 
 
@@ -64,7 +69,7 @@ def configuration(names, lengths, assignments, variant, mount, reference_contrac
             equivalent_input = source_input
         else:
             equivalent_input = fixed + rest - start_contraction * (rest - free)
-        # At a selected primary reverse tackle, output travel = G * sleeve
+        # At a primary reverse tackle, output travel = G * sleeve
         # travel and output tension = bundle tension / G. Its datum determines
         # the initial amount of line taken up by the transmission.
         extra_output_span = gain * (equivalent_input - source_input) + (source_output - paired_output)
@@ -96,7 +101,7 @@ def configuration(names, lengths, assignments, variant, mount, reference_contrac
             extra_output_cable_m=extension, pressure_max_kpa=float(row["pressure_kPa"]),
             transfer_reference_contraction=start_contraction,
             tau_fill_s=.040, tau_vent_s=.060, delay_s=0.,
-            provenance=f"Appendix C {variant} sizing, {row['site']}; {force_source}. "
+            provenance=f"KompareXXVII {variant} sizing, {row['site']}. {force_source}. "
                        "Saved design free length; valve timing assumed. See configuration mount and source MAT.",
             source_mat=row["mat_file"].replace("\\","/").rsplit("/",1)[-1],
         )

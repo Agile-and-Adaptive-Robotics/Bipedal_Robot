@@ -115,7 +115,7 @@ def draw_erector(ax, record):
     ax.scatter(*project(points).T, s=7, color=COLORS["bundle"], zorder=3)
 
 
-def draw_table(selected, record, stem):
+def draw_table(optimized, record, stem):
     fig, ax = plt.subplots(figsize=(13.04, 5.63), facecolor="white")
     fig.subplots_adjust(left=0, right=1, bottom=0, top=1)
     ax.axis("off")
@@ -127,7 +127,7 @@ def draw_table(selected, record, stem):
         "tib_ant_r": "Tibialis Anterior",
         "psoas_r": "Psoas",
     }
-    for start, column in ((0, selected[:14]), (.5, selected[14:])):
+    for start, column in ((0, optimized[:14]), (.5, optimized[14:])):
         xs = (start + .025, start + .35, start + .44)
         for x, label, align in zip(xs, ("Actuator site", "BPAs", "Parts"),
                                    ("left", "center", "center"), strict=True):
@@ -151,12 +151,12 @@ def draw_table(selected, record, stem):
 
 
 def render(branch, geometry_dir, schematic_only):
-    with (HERE.parent / "route_configurations.csv").open(encoding="utf-8-sig", newline="") as f:
-        selected = [r for r in csv.DictReader(f) if r["side"] == "selected"]
-    assert len(selected) == 27
+    with (HERE.parent / "Sources" / "Table412" / "route_configurations.csv").open(encoding="utf-8-sig", newline="") as f:
+        optimized = [r for r in csv.DictReader(f) if r["side"] == "optimized"]
+    assert len(optimized) == 27
     m = loadmat(HERE / "route_projection.mat", squeeze_me=True, struct_as_record=False)
-    assert all(x.site == r["site"] for x, r in zip(m["sel"], selected, strict=True))
-    rows = {r["site"]: np.asarray(x.P) for r, x in zip(selected, m["Pel"], strict=True)}
+    assert all(x.site == r["site"] for x, r in zip(m["sel"], optimized, strict=True))
+    rows = {r["site"]: np.asarray(x.P) for r, x in zip(optimized, m["Pel"], strict=True)}
     neutral = json.loads(GEOMETRY.read_text(encoding="utf-8"))["bodyTransformsInGround"]["neutral"]
     psoas = connected_psoas(rows["psoas_r"], rows["iliacus_r"],
                             relative_frame(neutral, "torso", "pelvis"))
@@ -167,7 +167,7 @@ def render(branch, geometry_dir, schematic_only):
     fig = plt.figure(figsize=(5.8, 5.5), facecolor="white")
     ax = fig.add_axes([.0, .02, .73, .96])
     draw_skeleton(ax, m, neutral, geometry_dir)
-    for row in selected:
+    for row in optimized:
         name = row["site"]
         if name in ("psoas_r", "ercspn_r"):
             continue
@@ -184,8 +184,8 @@ def render(branch, geometry_dir, schematic_only):
     fig.savefig(HERE / f"route_schematic{suffix}.pdf")
     plt.close(fig)
     if not schematic_only:
-        draw_table(selected, record, f"actuator_site_table{suffix}")
-    counts = [record["count"] if row["site"] == "ercspn_r" else int(row["nBPA"]) for row in selected]
+        draw_table(optimized, record, f"actuator_site_table{suffix}")
+    counts = [record["count"] if row["site"] == "ercspn_r" else int(row["nBPA"]) for row in optimized]
     print(f"{sum(counts)} BPAs across {len(counts)} sites, counts {dict(sorted(Counter(counts).items()))}")
 
 

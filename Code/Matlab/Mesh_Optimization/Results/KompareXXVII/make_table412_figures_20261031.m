@@ -19,7 +19,7 @@
 clear; clc; close all;
 R = 'D:/GitHub/Bipedal_Robot';
 addpath(fullfile(R, 'Code', 'Matlab', 'Mesh_Optimization'));
-outDir = fullfile(R, 'Documentation', 'Reports and Papers', 'Dissertation', ...
+outDir = fullfile(R, 'Code', 'Matlab', 'Mesh_Optimization', ...
     'Results', 'KompareXXVII');
 figDir = fullfile(outDir, 'Figures');
 cmpDir = fullfile(outDir, 'Components');
@@ -32,17 +32,18 @@ fns = fieldnames(f);
 selCells = cell(27, 1);
 for i = 1:numel(fns)
     s = f.(fns{i});
-    if s.selected
+    if ~isfield(s,'optimized'), s.optimized=s.selected; end
+    if s.optimized
         selCells{s.actuator_id} = s;
     end
 end
-assert(all(~cellfun(@isempty, selCells)), 'missing selected sites');
+assert(all(~cellfun(@isempty, selCells)), 'missing optimized sites');
 sel = [selCells{:}];
 ids = arrayfun(@(x) x.actuator_id, sel);
 [ids, order] = sort(ids);
 sel = sel(order);
 nS = numel(ids);
-assert(nS == 27, 'expected 27 selected sites, got %d', nS);
+assert(nS == 27, 'expected 27 optimized sites, got %d', nS);
 
 % ---- reference transforms for composition (recorded, re-read) ----------
 refHip = load(fullfile(R, 'Code', 'Matlab', 'Mesh_Optimization', 'Results', ...
@@ -98,7 +99,7 @@ G = { ...
     "psoas",     '#CD34B5', 'p', '--'};    % magenta
 Gname = string(G(:, 1));
 
-% ---- compose every selected route into the pelvis frame ----------------
+% ---- compose every optimized route into the pelvis frame ----------------
 Pel = struct();  % sites 1..26 overlay; 27 kept separate
 for k = 1:nS
     s = sel(k);

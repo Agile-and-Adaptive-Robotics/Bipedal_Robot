@@ -1,6 +1,5 @@
 function export_robotbody_survey_reference(outputFile)
-% Export the saved Appendix C design's length and compliance at the starting pose.
-% The source grids use the original route and bracket geometry.
+% Export each saved route's length and series compliance at the starting pose.
 here = fileparts(mfilename('fullpath'));
 matlabRoot = fullfile(fileparts(here), 'Matlab');
 if nargin < 1
@@ -9,6 +8,8 @@ end
 addpath(fullfile(matlabRoot, 'Robot_Data'), fullfile(matlabRoot, 'Functions'), ...
     fullfile(matlabRoot, 'Functions','ModernRobotics'), fullfile(matlabRoot,'Mesh_Optimization'));
 results = fullfile(matlabRoot, 'Mesh_Optimization','Results');
+addpath(fullfile(matlabRoot,'Mesh_Optimization','Functional_Routing_20261027','campaign_20261103'));
+fr_setup();
 rows = readtable(fullfile(results,'KompareXXVII','route_configurations.csv'), 'TextType','string');
 fid = fopen(outputFile, 'w');
 closeFile = onCleanup(@() fclose(fid));
@@ -16,8 +17,26 @@ fprintf(fid, 'site,design,output_route_m,input_route_m,bracket_single_m_N,shared
 for i = 1:height(rows)
     row = rows(i,:);
     [~,name,ext] = fileparts(row.mat_file);
-    s = load(fullfile(results,'BiPulley_surveys',name+ext),'g','spec');
-    o = s.g.obj;
+    fresh = row.spec_source=="Optimization20mm";
+    if fresh
+        s=load(fullfile(results,'KompareXXVII','Optimization20mm',name+ext),'result','model');
+        o=s.model;
+        assert(s.result.replay_exact && s.result.count==row.nBPA && s.result.G==row.G_survey);
+        if row.site=="ercspn_r"
+            % Four independent cable springs in parallel. Reduce them to
+            % the one effective output spring used by the sizing adapter.
+            atZero=@(v)interp1(s.result.angles_deg(:),v(1:numel(s.result.angles_deg)),0);
+            fprintf(fid,'%s,%s,%.17g,%.17g,%.17g,%.17g\n',row.site,row.side, ...
+                atZero(s.result.reference_output_m),atZero(s.result.reference_input_m), ...
+                atZero(o.cbBracket),o.kSpr*row.nBPA);
+            continue
+        end
+        source=load(s.result.source,'spec');
+        s.spec=source.spec;
+    else
+        s = load(fullfile(results,'BiPulley_surveys',name+ext),'g','spec');
+        o = s.g.obj;
+    end
     assert(o.Diameter == row.diameter_saved_mm && abs(o.RestingL-row.resting_length_m)<1e-12);
     rigidLength = o.MuscleLength;
     [n1,n2] = size(rigidLength);

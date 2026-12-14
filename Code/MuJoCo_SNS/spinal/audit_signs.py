@@ -34,6 +34,10 @@ MODEL = Path(r"D:\GitHub\Bipedal_Robot\Solid_Models\OpenSim\Gait2392_Robotbody"
 
 # (muscle, joint, expected torque sign in the joint's positive direction)
 # anatomy from the gait2392 documentation (Delp 1990 / OpenSim docs)
+# Hip rows: the runner measures the hip frame and negates nothing, so positive is flexion and adduction as OpenSim
+# lists them. This method's sign is the OPPOSITE of the direction a muscle moves its joint under real activation (see
+# the caveat above), so hip extensors and abductors read positive here. Checked by real activation from the keyframe
+# pose: glut_max2 moves the hip -27 deg, iliacus +53 deg, add_long +19 deg of adduction, glut_med1 -3 deg.
 ANCHORS = [
     ("soleus_r",   "ankle_angle_r",    +1),  # plantarflexion (+ in gait2392)
     ("tib_ant_r",  "ankle_angle_r",    -1),  # dorsiflexion
@@ -42,21 +46,21 @@ ANCHORS = [
     ("rect_fem_r", "knee_angle_r",     -1),
     ("bifemsh_r",  "knee_angle_r",     +1),  # knee flexion
     ("semimem_r",  "knee_angle_r",     +1),
-    ("glut_max2_r", "hip_flexion_r",   -1),  # hip extension
-    ("iliacus_r",  "hip_flexion_r",    +1),  # hip flexion
-    ("psoas_r",    "hip_flexion_r",    +1),
-    ("sar_r",      "hip_flexion_r",    +1),
-    ("add_long_r", "hip_adduction_r",  +1),  # adduction (+)
-    ("glut_med1_r", "hip_adduction_r", -1),  # abduction
+    ("glut_max2_r", "hip_flexion_r",   +1),  # hip extension (negative angle; this method reads it positive)
+    ("iliacus_r",  "hip_flexion_r",    -1),  # hip flexion (positive angle; this method reads it negative)
+    ("psoas_r",    "hip_flexion_r",    -1),
+    ("sar_r",      "hip_flexion_r",    -1),
+    ("add_long_r", "hip_adduction_r",  -1),  # adduction (positive angle; this method reads it negative)
+    ("glut_med1_r", "hip_adduction_r", +1),  # abduction
     ("tib_ant_r",  "subtalar_angle_r", -1),  # inversion
     ("ercspn_r",   "lumbar_extension", -1),  # lumbar extension (=- flexion)
     # left side (mirrored frames)
     ("soleus_l",   "ankle_angle_l",    +1),
     ("vas_lat_l",  "knee_angle_l",     -1),
-    ("iliacus_l",  "hip_flexion_l",    +1),
-    ("glut_max2_l", "hip_flexion_l",   -1),
-    ("add_long_l", "hip_adduction_l",  +1),
-    ("glut_med1_l", "hip_adduction_l", -1),
+    ("iliacus_l",  "hip_flexion_l",    -1),
+    ("glut_max2_l", "hip_flexion_l",   +1),
+    ("add_long_l", "hip_adduction_l",  -1),
+    ("glut_med1_l", "hip_adduction_l", +1),
 ]
 
 

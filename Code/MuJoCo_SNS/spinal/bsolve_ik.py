@@ -23,7 +23,7 @@ sweep (hip adduction/subtalar/pelvis-list/hip-rotation flips have weak
 length signatures but huge frontal-torque signatures).
 
 Outputs (in this folder):
-    bsolve_out.npz          everything for fit_pf.py / plotting
+    bsolve_out.npz          recruitment, signed actuator force, tensile force, and fit diagnostics
     bsolve_lengths.png      MuJoCo vs OpenSim muscle-length trajectories
     bsolve_activations.png  NNLS vs OpenSim SO
     bsolve_groups.png       functional-group activation vs gait cycle
@@ -504,6 +504,10 @@ def main(argv):
     cal_r = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_BODY, "calcn_r")
     cal_l = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_BODY, "calcn_l")
     a_sol = np.zeros((T, model.nu))
+    actuator_force = np.empty_like(a_sol)
+    passive_force = np.empty_like(a_sol)
+    full_force = np.empty_like(a_sol)
+    heel_x = np.empty((T, 2))
     tau_fit = np.zeros((T, len(rows)))
     res_norm = np.zeros(T)
     jacp = np.zeros((3, model.nv))
@@ -550,6 +554,15 @@ def main(argv):
         sol = lsq_linear(Aaug, baug, bounds=(0.0, 1.0), tol=1e-10,
                          max_iter=200)
         a_sol[k] = np.where(good, sol.x, 0.0)
+        # Muscle actuators pull with negative signed force. Evaluate the fitted
+        # activation independently and verify the affine law used in the solve.
+        data.act[:] = a_sol[k]
+        mujoco.mj_forward(model, data)
+        actuator_force[k] = data.actuator_force
+        np.testing.assert_allclose(actuator_force[k], f0 + unit * a_sol[k],
+                                   rtol=1e-8, atol=1e-8)
+        passive_force[k], full_force[k] = f0, f1
+        heel_x[k] = data.xpos[[cal_r, cal_l], 0]
         res_norm[k] = np.linalg.norm(B @ a_sol[k] - rhs) / \
             max(np.linalg.norm(rhs), 1e-9)
 
@@ -604,6 +617,10 @@ def main(argv):
         output_dir / out_name,
         t=t_ik, qpos=qd, signs=json.dumps(signs),
         acts=a_sol, act_names=np.array(acts), Fmax=Fmax,
+        actuator_force_N=actuator_force, tension_N=-actuator_force,
+        passive_actuator_force_N=passive_force, full_actuator_force_N=full_force,
+        calcaneus_x_m=heel_x, calcaneus_sides=np.array(["r", "l"]),
+        vertical_grf_N=np.column_stack((Fv_r, Fv_l)),
         tau_fit=tau_fit, fit_joints=np.array(FIT_JOINTS),
         res_norm=res_norm, L_mj=L_mj,
         L_os_names=L_os["names"] if L_os else np.array([]),

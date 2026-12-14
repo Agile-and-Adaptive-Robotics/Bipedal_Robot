@@ -1,77 +1,323 @@
-\chapter{Appendix E: Supporting SADb Records}\label{app:sadb_records}
+\chapter{Appendix E: Tools for Adapting Models and Connecting Signals}\label{app:tools}
 \graphicspath{{../Figures/96-AppendixE/}{figs/96-AppendixE/}}
 
-Chapter~\ref{ch:database} follows a researcher from one pathway search to a candidate rule. This appendix explains which records each view counts, why two labels can apply to the same paper, and which sources support the named pathways.
+This appendix describes the tools behind Chapter~\ref{ch:sns}. It covers the changes needed to carry the OpenSim models into MuJoCo, the comparisons that show how closely the converted and upgraded models reproduce their sources, the Simulink blocks and signals that connect a neural model to a mechanical model, the virtual harness, the pressure-driven robot2372 model, and the scripts that record and reproduce an experiment. Appendix~\ref{app:muscle_calcs} gives the muscle force calculations, and Appendix~\ref{app:neuron_equations} gives the neuron equations, including the general calculation of a synaptic conductance (Section~\ref{sec:app_fsa_solve}). Section~\ref{sec:app_fsa_design} reports that calculation on three controllers. The coupled experiments that use these tools are reported in Appendix~\ref{app:model_results}.
 
-\section{Record Sets and Coverage}
+\section{Adapting Mechanical Models and Connecting Signals}\label{sec:app_conversion_repairs}\label{sec:app_repairs}
 
-A search in the SADb Explorer app can retrieve papers that no longer fit in the Airtable working base. The full app contains 1,393 records across five tables. These comprise 943 Papers, 247 Models, 157 Review Papers, 42 Feedback pathways, and 4 Recorders. At the time of curation the Airtable working base had a 1,000-record limit. I retained 957 records there, comprising 561 Papers, 244 Models, 109 Review Papers, 39 Feedback pathways, and 4 Recorders. The app marks the other 436 records as archived. The archived records comprise 382 Papers and 54 records from the other tables whose paper links had been removed. The Table view includes all five record types. The Pivot and citation views use the Papers category.
+OpenSim and MuJoCo differ in file format, muscle formulation, joint damping, and coordinate reference frame, so a model cannot be carried from one to the other unchanged. MyoConverter performs the translation: it copies the bodies, joints, and muscle paths of an OpenSim model into a MuJoCo file and then fits MuJoCo's muscle parameters, two normalized lengths and two force scales, to OpenSim's force--length curves over a range of activations \citep{wang_myosim_2022}. The converted models used here required three further kinds of change, which Sections~\ref{sec:app_frame} through~\ref{sec:app_robot_conversion} describe. The coordinate frame and joint directions came first, because a joint angle or torque has the same meaning in both programs only when both follow the convention that OpenSim uses. Second, muscle values that the conversion produced incorrectly were identified and modified to match OpenSim. Third, the rerouted robot models required a change to the converter itself.
 
-Table~\ref{tab:sadb_field_coverage} compares the searchable fields in the full app with those retained in Airtable. One paper can contribute to several rows. An empty field means that the curator did not record that classification.
+\subsection{Coordinate Frame and Joint Directions}\label{sec:app_frame}
+
+The converted human model stands in MuJoCo's default frame, in which $z$ points up, whereas OpenSim uses the frame recommended by the International Society of Biomechanics, with $x$ anterior, $y$ superior, and $z$ to the right \citep{wu_for_1995,wu_isb_2002}. Gravity in the converted model therefore acts along $-z$, and the right leg lies at negative $y$. Joint angles are reported with OpenSim's sign conventions: hip flexion and hip adduction are positive, and knee flexion is negative. When the human model is loaded, \path{runner.py} evaluates each hip axis against the OpenSim directions and negates an axis only where the evaluation fails. The first converted file carried hip extension as positive and needed all four hip axes negated. The converted file used here already carries the OpenSim axes, so no axis is negated. The knee coordinate keeps flexion negative, as in the OpenSim model.
+
+\subsection{Muscle Values in the Converted Human Model}\label{sec:app_muscle_values}
+
+The converted human model also carried muscle values that needed correction, and \path{runner.py} applies these corrections each time the model is loaded. Three short hip muscles on each side are set to produce no force by zeroing their active and passive force scales: the quadratus femoris (\texttt{quad\_fem}), the gemellus (\texttt{gem}), and the muscle labeled \texttt{peri}, which attaches between the underside of the pelvis and the proximal femur. The reason recorded with the code is that these short rotators behave poorly even in OpenSim, and their optimal fiber lengths in the OpenSim model are only \qtyrange{24}{54}{\milli\meter}. Their six entries remain among the model's 92 actuators with zero force, which leaves 86 actuators that can develop force.
+
+Eight other muscle entries had an active maximum-force scale of only \qty{1}{\newton}. I restored the four bilateral scales from the source model (Table~\ref{tab:app_force_scale_repairs}), and the passive-force scales already matched the source.
 
 \begin{table}[htbp]
 \centering
-\caption{Paper records with an entry in each field of the full SADb Explorer app and the Airtable working collection.}
-\label{tab:sadb_field_coverage}
+\caption{Active maximum-force scales restored in the converted human model.}
+\label{tab:app_force_scale_repairs}
 \begin{tabular}{@{}lrr@{}}
 \toprule
-\textbf{Field} & \textbf{Full app (943)} & \textbf{Airtable (561)} \\
+Muscle & Converted scale (\unit{\newton}) & Restored scale (\unit{\newton}) \\
 \midrule
-Curation note & 833 & 523 \\
-Animal or human study tag & 606 & 426 \\
-Assessment of a possible animal study & 316 & 240 \\
-Link to a named feedback pathway & 119 & 118 \\
-Afferent class & 95 & 86 \\
-Proposed robot or simulation application & 363 & 258 \\
-Digital object identifier & 892 & 550 \\
-PDF attachment recorded in Airtable & 318 & 231 \\
+Erector spinae & 1 & 2500 \\
+Internal oblique & 1 & 900 \\
+External oblique & 1 & 900 \\
+Extensor hallucis longus & 1 & 162 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-For a single paper, use Table to check the record type and archive status. For a group of papers, start in Pivot and open a cell to read the underlying records. Tagged groups overlap. For example, a Paper tagged with both Ia and Ib can appear in both afferent rows for the same animal. Adding those rows would count that Paper twice. The citation neighborhood in Figure~\ref{fig:sadb_clusters} answers a separate question about which papers cite one another.
+The converted muscle-length ranges also differ from those of the source model; the erector spinae and the obliques, for example, keep a placeholder range of \qtyrange{0.01}{1}{\meter}. The restored maximum forces alone therefore cannot predict force agreement at a given pose. Section~\ref{sec:muscle-models-compare} compares the forces at the poses of a recorded walk.
 
-The \emph{Ib disynaptic excitation} pathway links six papers. The collection also links 12 papers to fictive locomotion without sensory feedback and one paper apiece to the somatosensory, vestibular, and visual contributions to postural control.
+\subsection{Moving Path Points at the Knee}\label{sec:app_path_points}
 
-Citation links can connect papers with different pathway tags. In the citation map, 730 papers cite another paper in the collection. Counting the papers they cite brings the connected set to 816. The 18 named citation communities group papers by their citation links. For the review by \citet{grillner_neurobiological_1985} in Figure~\ref{fig:sadb_clusters}, the app links to 13 of its references and to 57 papers that cite it. Following the references and citing papers of those immediate neighbors expands the map to 555 distinct papers in total.
+A muscle path in OpenSim is a polyline whose points are usually fixed to a body \citep{delp_opensim_2007}. Three kinds of point or surface keep the path from cutting through the skeleton on the straight line between origin and insertion. A moving path point is attached to a structure that moves relative to the muscle's origin and insertion, as the quadriceps points are to the patella. A via point is a fixed location that the path must pass through, which bends the path at that location. A wrapping surface is a cylinder or ellipsoid attached to a body that the muscle slides over. The converted file contains no wrapping surfaces; every muscle path in it is a polyline of points.
 
-\section{Afferent Classes and Linked Pathways}
+MyoConverter replaces each moving point with a small helper body. The helper body carries two or three slide joints, and a polynomial function of the joint angle, the knee angle for the quadriceps, sets each slide through an equality constraint. The human model has 82 such slide joints. Each slide joint carried a travel range that MyoConverter set from positions it sampled around the single pose stored as the model's keyframe, in which the knee is at zero. The polynomial trajectories leave those ranges as the knee moves away from that pose. At \ang{10} of extension, 14 of the 36 knee-driven slides lie outside their ranges, and at \ang{120} of flexion 25 do, by at most \qty{1}{\milli\meter}. A joint limit is a stiff constraint in MuJoCo, so the limit and the polynomial constraint opposed each other, which stalled the knee and produced large constraint forces.
 
-Table~\ref{tab:sadb_afferents} relates each receptor to a candidate model input, and Table~\ref{tab:sadb_pathways} gives the searchable pathway names. The two pathway links in the McCrea record illustrate why the experimental conditions belong alongside the label (Section~\ref{sec:sadb_worked_rule}). In cats given clonidine after acute spinal transection, the inhibition seen at rest diminished during fictive locomotion, but the short-latency excitation seen with midbrain stimulation did not appear \citep{mccrea_disynaptic_1995}. A model of the experiment after transection would therefore need a different test from the one drawn in Figure~\ref{fig:sadb_group_i_rule}. The Ib pathway label is a way to retrieve this paper. Its Ia and Ib afferent tags preserve the broader identity of the stimulated group~I fibers.
+The loader therefore removes the travel limits from the helper slide joints and keeps their polynomial couplings. It also adds an armature to each helper joint, so that the mass matrix stays nonsingular when many muscles pull on these nearly massless bodies. The converted file listed ranges for its leg joints without enforcing them. The loader switches the ranges on for the seven leg joints on each side, the hip flexion, adduction, and rotation joints, the knee, the ankle, the subtalar joint, and the metatarsophalangeal joint, with the converted values of \ang{-120} to \ang{10} at the knee, \ang{120} at the hips, and \ang{90} at the ankle, subtalar, and metatarsophalangeal joints.
+
+The quadriceps needed one further path correction, which Table~\ref{tab:knee_moment_arms} documents. With its own converted points, rectus femoris acts as an extensor only in deep flexion. At flexion angles smaller than about \ang{36}, its tendon lengthens as the knee extends, so it acts as a flexor with a moment arm that reaches \qty{35}{\milli\meter} at \ang{10} of extension. A trial with the muscle fully activated showed the same error: it accelerated the knee into flexion. The points of the three vasti keep the extensor sign over the whole range. The rectus femoris path differs from theirs between the femur and the patella: it has one fixed point on the femur followed by the polynomial patella point, whereas each vastus also has one or two points that move along straight lines. The loader therefore routes rectus femoris through the moving guide point of the vastus medialis, which restores an extensor moment arm at every knee angle. Refitting the rectus femoris points to OpenSim would be the alternative and was not done.
 
 \begin{table}[htbp]
-\caption{Afferent classes, encoded signals, and pathway roles represented in the Sensory Afferent Database. The cited studies give examples of these pathways. Ia, II, and Ib signal summaries follow \citet{prochazka_ensemble_1998}.}
-\label{tab:sadb_afferents}
-\small
-\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.14\textwidth}>{\raggedright\arraybackslash}p{0.16\textwidth}>{\raggedright\arraybackslash}p{0.16\textwidth}>{\raggedright\arraybackslash}X@{}}
+\centering\small
+\caption[Knee moment arms of the converted quadriceps paths]{Knee moment arm of the right rectus femoris and vastus medialis in OpenSim and in the converted model. Positive values extend the knee, and flexion is negative. The converted values are static evaluations of the converted paths with the other joints at their default positions. The rerouted rectus femoris passes through the vastus medialis guide point.}
+\label{tab:knee_moment_arms}
+\begin{tabular}{@{}rrrrrr@{}}
 \toprule
-\textbf{Class} & \textbf{Receptor} & \textbf{Signal carried} & \textbf{Examples of pathway roles} \\
+& \multicolumn{3}{c}{Rectus femoris (\unit{\milli\meter})} & \multicolumn{2}{c}{Vastus medialis (\unit{\milli\meter})} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-6}
+Knee angle & OpenSim & Own points & Rerouted & OpenSim & Converted \\
 \midrule
-Ia & muscle spindle primary & muscle length and velocity & homonymous stretch excitation \citep{eccles_integrative_1958}; reciprocal inhibition of the antagonist pool \citep{jankowska_effect_1967} \\
-II & muscle spindle secondary & static muscle length & midlumbar relay to motor nuclei in the cat \citep{edgley_interneuronal_1987} and evidence for a contribution to soleus activity during human stance \citep{mazzaro_afferent_2006} \\
-Ib & Golgi tendon organ & whole-muscle force & extensor load feedback contributes to support during stance and to the timing of swing onset \citep{dietz_significance_2000, dominguez_candidate_2020} \\
-III/IV & free nerve endings & metabolic and nociceptive signals & convergence with cutaneous and group II--III flexor-reflex afferents and phase-dependent resetting of the locomotor rhythm \citep{schomburg_flexor_1998} \\
-Cutaneous & skin and foot-pad receptors & contact and perturbation events & flexor excitation and phase-modulated stance correction \citep{sherrington_flexion_1910, forssberg_stumbling_1979} \\
+\ang{-120} & 18.9 & 23.2 & 22.8 & 23.3 & 23.9 \\
+\ang{-105} & 23.1 & 25.5 & 22.6 & 25.9 & 23.4 \\
+\ang{-90} & 26.9 & 28.1 & 24.6 & 29.4 & 24.6 \\
+\ang{-75} & 32.8 & 29.6 & 29.3 & 32.2 & 28.3 \\
+\ang{-60} & 39.8 & 27.9 & 35.4 & 35.5 & 33.2 \\
+\ang{-45} & 45.4 & 15.5 & 42.0 & 40.2 & 38.4 \\
+\ang{-30} & 49.6 & -9.0 & 49.1 & 44.1 & 44.3 \\
+\ang{-15} & 49.7 & -24.7 & 56.9 & 45.5 & 51.3 \\
+\ang{0} & 49.7 & -32.1 & 65.7 & 46.3 & 59.3 \\
+\ang{10} & 38.4 & -35.1 & 71.8 & 31.5 & 64.6 \\
 \bottomrule
-\end{tabularx}
+\end{tabular}
 \end{table}
 
-\begin{sidewaystable}[p]
-\caption{Selected SADb pathway records, their reported actions, and the number of Papers linked to each. Each pathway has the same count in the 943-paper export and the 561-paper retained subset.}
-\label{tab:sadb_pathways}
-\fontsize{10pt}{12pt}\selectfont
-\setlength{\tabcolsep}{4pt}\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.18\linewidth}>{\raggedright\arraybackslash}p{0.085\linewidth}>{\raggedright\arraybackslash}X>{\centering\arraybackslash}p{0.065\linewidth}>{\raggedright\arraybackslash}p{0.23\linewidth}@{}}
+The rerouted rectus femoris and the converted vastus medialis agree with OpenSim within \qty{16}{\percent} between \ang{30} and \ang{105} of flexion. Near full extension their converted moment arms are longer than those of OpenSim, by \qty{32}{\percent} for the rerouted rectus femoris and \qty{28}{\percent} for the vastus medialis at \ang{0}. The converted paths therefore reproduce the OpenSim moment arms through the flexed part of the range and overstate them near full extension.
+
+\subsection{Contact Settings}\label{sec:app_contact_settings}
+
+MuJoCo decides which geometries can touch with two bit masks on each geometry. Two geometries can collide when one's mask of collision types shares a bit with the other's mask of acceptable collision partners, or the reverse. The converted model lists its contacts explicitly instead. A listed pair names the floor and one of 19 body meshes, and a listed pair collides regardless of the bit masks. The bit masks alone therefore could not remove foot--ground contact in trials with the feet off the ground. The loader removes all 19 pairs for those trials. For trials on the ground it keeps the six pairs between the floor and the talus, calcaneus, and toe meshes of each foot, so that only the feet touch the floor. The small spheres that mark the path points are set so that they never collide, because contact on their nearly massless bodies produced large forces. These settings decide which bodies can load a foot or supply external support during a trial.
+
+\subsection{Damping in the Mechanical Restraints}\label{sec:app_damping_repair}
+
+Every joint that does not set its own damping inherits the converted file's default of 0.05. The joints that inherit it are the three lumbar coordinates, the 14 leg coordinates listed in Section~\ref{sec:app_path_points}, and the 82 helper slide joints; the six pelvis coordinates are set to zero. The virtual harness adds a spring and a viscous damper to 19 joints (Section~\ref{sec:app_harness}): the six pelvis coordinates, the three lumbar coordinates, the two hip-rotation joints, and, as stand-ins for ligaments, the ankle, subtalar, metatarsophalangeal, and hip-adduction joints of each leg. Thirteen of these 19 joints had no damping value of their own in the converted file. The damping intended for them was not written, and they kept the default. An optional repair, \path{damping_repair.py}, writes the inherited value on every joint before the harness is applied, so that the intended viscous damping takes effect. The fitted muscles, mass, inertia, and joint stiffness were unchanged in the comparison. An independent spring--mass test with a linear damper reproduced the analytical position to within \qty{0.065}{\milli\meter}, which supports the implementation of linear viscous restraint. Section~\ref{sec:app_damping_comparison} reports the separate experiments on muscle and joint damping. The impact test in \path{physics_fidelity/contact_benchmark.py} concerns foot--ground contact impedance, which is a separate model setting.
+
+\subsection{Converting the Rerouted Robot Models}\label{sec:app_robot_conversion}
+
+The rerouted robot models kept the muscle models of the human model, because their joint motion, inverse kinematics, and torque analysis were performed in MATLAB. Relocating the attachment points for pneumatic actuators changed the muscle path lengths. The longer paths made MyoConverter's fiber--tendon force balance fail at some extreme poses. I modified the converter to skip those poses and fit the remaining samples. The rerouted robot model could then be converted into MuJoCo, and the human model provided the force reference for controller development.
+
+\subsection{Matched-Pose Force Comparison}
+\label{sec:muscle-models-compare}
+
+The converted muscle paths reproduced the OpenSim estimates of active force most closely when evaluated with the OpenSim force equations. Static optimization is a tool of OpenSim. Given a recorded motion and its measured ground forces, it finds the smallest muscle activations that produce the joint torques of that motion at each time step. It assumes an inextensible tendon and scales active force capacity at the current muscle length and shortening speed by activation \citep{opensim_static_optimization_docs,opensim_static_optimization_source}. I ran it on the subject-scaled model with the \path{subject01} walking example supplied with OpenSim, from the script \path{bsolve_ik.py}, which also solves the same problem in Python for the later experiments. The joint positions and speeds came from an inverse-kinematics solution of the recorded marker data, and the activations from the OpenSim run. Active force is compared because the activation sets it and because its equations differ between the two programs. A script I created in Python, \path{_muscle_force_compare.py}, evaluates active force with the native MuJoCo equations and with the OpenSim equations re-implemented in Python, using the same converted paths and muscle parameters. It replays the 126 positions, speeds, and estimated activations from the \path{subject01} walk (\qtyrange{0.492}{2.492}{\second}). Holding these inputs fixed isolates the effect of the force equations within the converted model. The script evaluates and does not repair. The repairs are those of Sections~\ref{sec:app_frame} through~\ref{sec:app_damping_repair}, and no muscle parameter was refitted after conversion.
+
+Table~\ref{tab:force-r2} gives the root-mean-square error in newtons and $R^2=1-\sum_i(\hat F_i-F_i)^2/\sum_i(F_i-\bar F)^2$, where $F_i$ is reference force, $\hat F_i$ is estimated force, and $\bar F$ is mean reference force.
+
+\begin{table}[htbp]
+  \centering\small
+  \caption[Active muscle force during the reference walk]{Active force of the right-side muscles on the converted MuJoCo paths, compared with the active force that OpenSim static optimization produces. The MuJoCo columns use MuJoCo's native equations, and the OpenSim columns use the OpenSim active-force equations on the same converted paths, at the same positions, speeds, and activations.}
+  \label{tab:force-r2}
+  \begin{tabular}{lrrrr}
+    \toprule
+    & \multicolumn{2}{c}{MuJoCo} & \multicolumn{2}{c}{OpenSim} \\
+    \cmidrule(lr){2-3}\cmidrule(lr){4-5}
+    Muscle & $R^2$ & RMSE (N) & $R^2$ & RMSE (N) \\
+    \midrule
+    Soleus & 0.888 & 154.7 & 0.9993 & 11.94 \\
+    Medial gastrocnemius & 0.931 & 125.4 & 0.9990 & 15.40 \\
+    Lateral gastrocnemius & 0.931 & 27.8 & 0.9989 & 3.52 \\
+    Tibialis anterior & 0.979 & 10.9 & 1.0000 & 0.43 \\
+    Vastus lateralis & 0.963 & 31.8 & 0.9969 & 9.20 \\
+    Rectus femoris & 0.717 & 27.8 & 0.9953 & 3.57 \\
+    Semimembranosus & 0.939 & 20.6 & 0.9963 & 5.12 \\
+    Biceps femoris short head & 0.829 & 39.4 & 0.9996 & 1.95 \\
+    Psoas & 0.971 & 35.9 & 0.9999 & 1.89 \\
+    Gluteus maximus (2) & 0.980 & 6.7 & 1.0000 & 0.07 \\
+    Tensor fasciae latae & 0.936 & 4.8 & 0.9997 & 0.32 \\
+    Peroneus brevis & 0.979 & 1.5 & 0.9989 & 0.34 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+With the OpenSim force equations on the same converted paths, every muscle in Table~\ref{tab:force-r2} agrees with the reference at $R^2=0.995$ or higher. With MuJoCo's native equations the agreement is lower for every muscle. It is lowest for rectus femoris ($R^2=0.717$), the short head of biceps femoris (0.829), and the soleus (0.888, with a root-mean-square error of \qty{154.7}{\newton}). The difference between the two MuJoCo columns therefore comes from the muscle equations, because the paths, the inputs, and the reference are the same. Rectus femoris is also the muscle whose converted path differs from OpenSim's in its moment arm (Table~\ref{tab:knee_moment_arms}). Section~\ref{sec:app_muscle_clearance} tests how the muscle equations affect foot clearance when the controller receives feedback.
+
+\subsection{Higher-Fidelity Force, Damping, and Joint-Resistance Models}\label{sec:app_force_cost}
+
+The models in this subsection raise the fidelity of the baseline MuJoCo model in three places where its simplifications matter: the force model of a muscle or of a pneumatic actuator, the damping within joints and muscles, and the resistance at a joint limit. Each comparison changes one mechanical quantity while the command stays fixed, so that the response measures that quantity alone. Each added fidelity has a cost, which is reported where it was measured.
+
+\subsubsection{Compliant-Tendon Muscle Model}\label{sec:app_compliant_tendon_impl}
+
+MuJoCo's built-in muscle model uses a rigid-tendon approximation, whereas the Thelen model of OpenSim uses a compliant tendon. A rigid-tendon approximation reproduces an elastic-tendon model only when the tendon is short, and it runs faster \citep{millard_flexing_2013}. Tendon compliance also changes the moment a musculotendon actuator produces at a given joint angle \citep{hoy_musculoskeletal_1990}. The compliant-tendon implementation I created for MuJoCo solves the Thelen fiber--tendon force balance as the muscle path changes length (Appendix~\ref{app:muscle_calcs}, Eqs.~\ref{eq:app_muscle_equilibrium} and~\ref{eq:app_thelen_velocity_multiplier}).
+
+To evaluate the implementation, \path{validate_thelen_dynamic.py} prescribes the same sinusoidal musculotendon length change in OpenSim and in the implementation: \qty{4}{\milli\meter} peak to peak at \qty{1}{\hertz} for \qty{1}{\second}, about a length of \qty{0.302}{\meter}. The three cases differ in activation and pennation angle. Each uses the parameters of one muscle, with a maximum isometric force of \qty{1000}{\newton}, an optimal fiber length of \qty{0.1}{\meter}, and a tendon slack length of \qty{0.2}{\meter}. Table~\ref{tab:tendon_transients} lists the results. At a \qty{2}{\milli\second} time step, the root-mean-square force error is \qtyrange{0.044}{0.182}{\newton}, which is \qty{0.21}{\percent} of the force range in each case, and $R^2$ is 0.99997 in all three. Halving the time step approximately halved each error.
+
+\begin{table}[htbp]
+\centering\small
+\caption[Compliant-tendon force under a prescribed length change]{Force error of the compliant-tendon implementation against OpenSim for a sinusoidal musculotendon length change of \qty{4}{\milli\meter} peak to peak at \qty{1}{\hertz} for \qty{1}{\second}. The cases differ in activation and pennation angle. The force range is the range of the OpenSim force over the motion.}
+\label{tab:tendon_transients}
+\begin{tabular}{@{}rrrrrr@{}}
 \toprule
-\textbf{Pathway record} & \textbf{Afferents studied} & \textbf{Reported action} & \textbf{Papers} & \textbf{Selected references} \\
+Activation & Pennation (rad) & Force range (N) & RMS error (N) & Error / range & $R^2$ \\
 \midrule
-Ia monosynaptic excitation & Ia & stretch excitation of the homonymous motor pool, with the pathway gain modulated over the step cycle & 7 & \citep{eccles_integrative_1958, capaday_amplitude_1986} \\
-Ia reciprocal inhibition & Ia & inhibition of the antagonist motor pool through the Ia inhibitory interneurons, rhythmically active in fictive locomotion & 6 & \citep{jankowska_effect_1967, pratt_ia_1987} \\
-Ib disynaptic inhibition & I (Ia, Ib) & ankle extensor Ia and Ib afferents converge on spinal interneurons in cats. In humans, conditioning the soleus reflex from the medial gastrocnemius nerve produced less inhibition during walking than during quiet sitting & 5 & \citep{jankowska_common_1981, stephens_short_1996} \\
-Ib disynaptic excitation & I (Ia, Ib) & plantaris group I input excited medial gastrocnemius motoneurons during the extensor phase of midbrain-evoked fictive locomotion in cats & 6 & \citep{mccrea_disynaptic_1995, pearson_enhancement_1998} \\
-Ib stance to swing & I (includes Ib) & extensor load feedback can delay swing onset. During fictive locomotion in cats, stimulation of extensor group I afferents can prolong extension or reset the rhythm to extension & 17 & \citep{dietz_significance_2000, dominguez_candidate_2020} \\
-Ia or II stance to swing & Ia, II & flexor-length gate on stance termination: lengthening of flexor muscles in late stance ends extension and resets the cycle & 10 & \citep{hiebert_contribution_1996, akay_degradation_2014} \\
-type II excitatory & II & a midlumbar relay projects to motor nuclei in cats. Human ankle perturbations suggest a group II contribution to soleus activity during stance & 5 & \citep{edgley_interneuronal_1987, mazzaro_afferent_2006} \\
-Cutaneous flexor excitation & Cutaneous & flexion withdrawal and the stumbling corrective reaction, phase-modulated over the cycle & 16 & \citep{sherrington_flexion_1910, forssberg_stumbling_1979} \\
+0.05 & 0 & 41.9 to 63.1 & 0.044 & 0.21\% & 0.99997 \\
+0.30 & 0 & 268.3 to 353.0 & 0.182 & 0.21\% & 0.99997 \\
+0.30 & 0.3 & 261.2 to 339.3 & 0.168 & 0.21\% & 0.99997 \\
 \bottomrule
-\end{tabularx}
-\end{sidewaystable}
+\end{tabular}
+\end{table}
+
+\subsubsection{Force Commanded and Force Delivered}\label{sec:app_force_delivered}
+
+The force that a controller commands and the force that chamber pressure can deliver differ as a pneumatic muscle moves a joint. A flexor--extensor test at one joint demonstrates the difference and shows how a neural command drives a pneumatic muscle. The isolated two-actuator model inverts Equation~\ref{eq:force} using the requested actuator force, the BPA length implied by the current path geometry, and the series extension at the requested force. It limits the pressure command to the modeled supply and uses separate filling and venting time constants to update chamber pressure. The simulated pressure thus rises or falls toward a target, and the forward force calculation uses the updated pressure and solves for series extension at the current musculotendon length. Pressure therefore drives the force calculation even when the upstream command specifies force. This differs from the controller in Section~\ref{sec:app_cad_supported_stance}, which chooses how the body's actuators share a joint torque.
+
+The isometric force model assigns one force to each pressure and contraction, so two trajectories that reach the same length and pressure from different prior loads produce the same force. To test sensitivity to loading history, I also increased or decreased the model force by up to \qty{8}{\percent} according to a filtered history of the velocity of the path. Its magnitude, time constant, and sign were trial assumptions, as were the fill and vent delays. This history term is an assumed approximation and does not implement a published dynamic model of BPA pressure and force \citep{elzein_pressure_2025}. Identifying the force difference for these BPAs requires recording the length between the fittings, the chamber pressure, and the tension through load reversals. The sign of BPA velocity distinguishes shortening from lengthening under tension, and zero velocity identifies an isometric interval.
+
+\subsubsection{Cost of a Compliant Tendon}\label{sec:app_tendon_cost}
+
+Solving the fiber--tendon force balance at every step costs computation time. Table~\ref{tab:tendon_timing} lists the measured wall times of the human model with 92 muscles. Within each trial the excitation or controller, the contact settings, and the restraints were the same for every muscle model, so the difference in time measures the muscle model alone. In the replays of a saved excitation sequence, the compliant tendon took 1.69 times the rigid tendon with the approximate force--velocity model and 2.04 times with the Thelen force--velocity model. In the standing trial, in which the syn6 controller ran in the loop, the compliant tendon took 13 percent longer than the rigid tendon and 27 percent longer than the native model. The timed standing protocol included a \qty{0.6}{\second} initialization and \qty{7.4}{\second} of motion with sensory feedback, with lateral and rotational restraints active, and the feet carried a mean vertical load of 1.024 times body weight in the compliant trial. A fresh process reproduced the compliant trial's joint positions, excitations, activations, and muscle forces exactly. These are wall times on one computer. They include mechanics, muscle updates, contact, and logging, and they exclude imports and compilation.
+
+\begin{table}[htbp]
+\centering\small
+\caption[Computation time of the compliant-tendon muscle model]{Wall time, in seconds, of the human model with 92 muscles for three muscle models at a \qty{2}{\milli\second} time step. Each trial simulates eight seconds, and within a trial the excitation or controller, the contact settings, and the restraints were the same for every muscle model. The last column is the compliant time divided by the rigid time. A dash marks a combination that was not run.}
+\label{tab:tendon_timing}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Trial & Native & Rigid & Compliant & Ratio \\
+\midrule
+Replay, approximate model & 2.69 & 2.31 & 3.90 & 1.69 \\
+Replay, Thelen model & -- & 3.26 & 6.66 & 2.04 \\
+Standing with controller & 29.70 & 33.37 & 37.66 & 1.13 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{Joint Damping and Muscle Damping}\label{sec:app_damping_comparison}
+
+Joint damping resists joint motion, whereas damping within a muscle acts through that muscle's moment arm. Table~\ref{tab:damping_comparison} compares the two in eight-second replays of the same excitation sequence, which used the approximate fiber force--velocity model. Doubling the bilateral hip, knee, and ankle damping raised the largest normal force on one foot from 0.799 to 0.911 times body weight. Doubling the assumed fiber damping instead lowered it to 0.617 times body weight. The same excitation, tendon model, support, and contact parameters were used in all three trials. The joint damping in that test is the value written by the damping repair of Section~\ref{sec:app_damping_repair}.
+
+\begin{table}[htbp]
+\centering\small
+\caption[Peak load on one foot under doubled damping]{Largest normal force on one foot in three eight-second replays of the same excitation sequence, with the compliant-tendon model and \qty{70}{\percent} of body weight carried by the virtual harness.}
+\label{tab:damping_comparison}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Trial & Largest force on one foot (body weight) \\
+\midrule
+Reference damping & 0.799 \\
+Hip, knee, and ankle damping doubled & 0.911 \\
+Fiber damping doubled & 0.617 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{Resistance at a Joint Limit}\label{sec:app_joint_limit}
+
+A nonlinear passive-joint model can distinguish resistance to displacement from resistance to motion. If the reference angle is $q_0$ and the measured tangent stiffness is $k(q)$, the restoring moment relative to $q_0$ is $-\int_{q_0}^{q} k(\theta)\,\mathrm{d}\theta$. A damping moment of the form $-c(q,|\dot q|)\dot q$ always opposes motion when $c\geq 0$. Measurements at multiple speeds in both directions would be needed to separate these components for a particular joint.
+
+An isolated hinge tests the effect of passive resistance at a joint limit without involving foot contact. Its moment of inertia was \qty{0.06}{\kilogram\meter\squared}, its background spring stiffness was \qty{2}{\newton\meter\per\radian}, and its viscous damping was \qty{0.15}{\newton\meter\second\per\radian}. The joint started at \qty{0.45}{\radian}, below an upper limit of \qty{0.60}{\radian}. An applied moment of \qty{4}{\newton\meter} drove the joint into the limit for \qty{0.35}{\second}. A reverse moment of \qty{-1}{\newton\meter} for \qty{0.15}{\second} and a final unloaded interval completed the one-second test. One stop retained constant constraint impedance of 0.95. The other increased impedance from 0.10 to 0.95 over the first \qty{0.04}{\radian} beyond the limit. Both used the same limiting time constant of \qty{0.02}{\second} and damping ratio of 1. With a \qty{2}{\milli\second} step, peak displacement beyond the limit increased from \ang{1.49} to \ang{2.36}, and peak resisting moment decreased from \qty{24.59}{\newton\meter} to \qty{19.57}{\newton\meter}. Both differences retained their direction at \qty{1}{\milli\second} and \qty{0.5}{\milli\second}. Under a smaller load that kept the joint within its limits, the two trajectories were identical. The times reported in Section~\ref{sec:sns_execution} are medians of 15 paired batches of 60 replays, with the order alternated between batches. The tested impedances characterize the numerical stop. Estimating anatomical stiffness and damping would require joint moments measured over a range of angles and speeds.
+
+\subsection{SNS-Simscape Blocks, Signals, and the MuJoCo--Simulink Interface}\label{sec:app_signal_contracts}
+
+SNS-Simscape replicates the neuron and synapse models of SNS-Toolbox as Simulink blocks, so that a neural model can be drawn graphically, inspected connection by connection, and run with a mechanical model. This subsection describes those blocks, the signals they exchange, the editor that assembles them, and the interface that connects them to a MuJoCo body. Connecting the same circuit to different bodies requires a consistent definition of each signal and its units.
+
+\subsubsection{Neuron and Synapse Blocks}
+
+The neural blocks exchange conductance and reversal-potential terms. Membrane voltage, current, and conductance are represented in millivolts, nanoamperes, and microsiemens in both the graphical and programmatic implementations. The one-input SNS-Simscape synapse passes the pair $[g_k,\,g_kE_k]^{\mathsf T}$ to the postsynaptic neuron, which calculates
+\begin{equation}
+I_{\mathrm{syn}}=\sum_k g_kE_k-V\sum_k g_k
+=\sum_k g_k(E_k-V).
+\label{eq:app_synaptic_contract}
+\end{equation}
+Here $g_k$ is the conductance calculated from the presynaptic voltage and the specified saturation ramp, and $E_k$ is the reversal potential. Summing these two transmitted quantities within the neuron preserves the conductance-based driving force without a separate postsynaptic-voltage wire to every synapse. The \texttt{SynSum} block combines additional incoming pairs using the same operation.
+
+\subsubsection{Sensory, Muscle, and Actuator Blocks}
+
+The sensory blocks turn mechanical measurements into neural input, and the actuator blocks translate neural output into force. The knee and arm circuits each contain six sensory connections. Ia excites the motor neuron of the corresponding muscle and inhibits its antagonist. Ib inhibits the motor neuron of the muscle supplying the force signal. In the biological knee, the Ia input combines fiber stretch relative to the resting posture with signed fiber velocity, both normalized by the muscle's optimal fiber length. In the arm, the corresponding inputs use the signed elbow displacement and angular velocity scaled by \qty{0.3}{\radian}. Each Ia encoder limits its output to \qtyrange{0}{10}{\nano\ampere}. The knee Ib encoders receive the extensor and flexor forces with gains of 0.0200 and \qty{0.0222}{\nano\ampere\per\newton}, respectively. Each arm Ib encoder uses \qty{0.008}{\nano\ampere\per\newton}.
+
+The rigid-tendon biological-muscle block in the palette takes activation, musculotendon length, and lengthening velocity. The compliant-tendon blocks in the biological knee calculate fiber length and velocity as the tendon stretches (Section~\ref{sec:app_knee_transient}). I implemented the quasi-static BPA force model from Chapter~\ref{ch:muscles} in MuJoCo and in SNS-Simscape. It takes pressure in kilopascals and current path length in metres, uses the specified BPA, tendon, and fitting lengths to determine contraction, and returns actuator force in newtons. At a given pressure and contraction the isometric force model gives the same force during shortening and lengthening. Hysteresis would give different forces at that same point depending on the loading history.
+
+At the elbow, a normalized motor command $A$ sets the pressure to $620A$\,kPa, and the fitted \qty{20}{\milli\meter} BPA block computes actuator force from pressure and length.
+
+\subsubsection{Building a Network in the Graphical Editor}
+
+The \emph{Build} action in \texttt{SNSGui} generates the saved nonspiking neurons, synapses, and external current destinations as Simulink blocks. In the W2L example, the left extensor and flexor PF neurons project to the corresponding MNs. A researcher can inspect each connection's conductance, reversal potential, and activation ramp. In the two single-joint tests, the experiment builders attached the muscles, joints, and sensor inputs to the neural blocks emitted by this action. Each generated circuit retained all six neurons, six signed connections, membrane parameters, and synaptic strengths. To open the editor, run \verb|app = SNSGui()| from \path{Code/Matlab/SNS_Simscape/gui}. Choosing \emph{Build} calls \path{sns_build_from_json.m}.
+
+\subsubsection{The MuJoCo--Simulink Interface}
+
+The block of the MathWorks MuJoCo--Simulink blockset is a C++ S-function that exchanges command and measurement arrays with an existing MuJoCo mechanism \citep{mathworks_mujoco_blockset}. I adapted the build for MuJoCo 2.3.7 and Windows MinGW, chose keyframe 0 on reset when present, and added five right-side readbacks to a copy of the mechanism in MuJoCo's native XML model format (MJCF). These signals report knee angle and angular speed and vastus medialis path length, velocity, and force. The runtime interface preserves the mechanism supplied to it. Preparing that mechanism from OpenSim requires the corresponding geometry paths and MyoConverter patches.
+
+The interface ran with two time-step arrangements. In the bridge test, the Simulink controller supplied a muscle command every \qty{1}{\milli\second}, and MuJoCo updated the mechanical model and its sensors every \qty{5}{\milli\second}. The Gait2392 controller trials instead used a common \qty{2}{\milli\second} step for the neural and mechanical calculations.
+
+\subsubsection{Interface Tests}
+
+Three separate runs exercised the interface. In the first, a neural model built with SNS-Simscape commanded all 92 actuators of the human model for \qty{5}{\second}. In the second, a constant command to the right vastus medialis was sent in two runs of the same MuJoCo model, one through the Simulink interface and one directly from Python. Both runs gave the same knee angle, knee angular velocity, muscle path length, path velocity, and muscle force over 80 steps from \qty{0.005}{\second} through \qty{0.400}{\second}. That agreement shows that the interface passed the command and the measurements without changing them. The third run closed the sensory loop and is described next.
+
+The bridge returned a Simulink command to the right vastus medialis actuator in MuJoCo, but its length measurement saturated the sensory encoder. This closed-loop example, E1, sent the actuator measurements through Ia, II, and Ib. Its length encoder computes $\operatorname{clip}\!\left(0.5+L/[2(L_{\max}-L_0)],0,1\right)$ from raw path length $L$, with $L_0\approx\qty{0.1735}{\meter}$ and $L_{\max}\approx\qty{0.2467}{\meter}$. The encoder therefore reaches its upper limit as soon as $L\geq L_{\max}-L_0$, well below $L_0$. It reached 1 at all 300 noninitial \qty{5}{\milli\second} samples in each feedback-on and feedback-off recording. The II block thus returned a constant \qty{4}{\nano\ampere} and the length contribution to Ia stayed constant, whereas the velocity and force signals could still vary. Centering the input at $L_0$ by using $L-L_0$ in the numerator would give the encoder room to respond near the resting length. The knee experiment in Section~\ref{sec:app_knee_transient} supplies a separate test with an encoder driven by fiber stretch. The recorded bridge response applies to the original encoder.
+
+\subsection{Virtual Harness and Support}\label{sec:app_harness}
+
+A virtual harness is the external support that the simulation applies to one segment of a model, the pelvis or the torso, in place of a physical frame. It has three parts that can be set independently. A prescribed lift carries a stated fraction of the model's weight. A spring and a damper adjust the vertical force according to the height and vertical speed of that segment, so they can add to the lift or replace it. Horizontal and rotational restraints keep the segment near a fixed position. Some trials also add a fore--aft tether, a spring and damper that oppose forward and backward motion of the pelvis (Section~\ref{sec:app_combined_design}). Raising the pelvis keeps the feet clear of the ground and isolates neural timing. Lowering it brings the feet into contact, so that changes in stance-foot load and swing-foot clearance can be measured.
+
+The harness forces are recorded together with the force at each foot, which shows how the harness and the legs share the load. A trial therefore reports the prescribed lift and the measured total assistance separately, because the two differ. In one W2L replay the prescribed lift was removed, and the spring, damper, and position restraints together still supplied approximately \qty{16.75}{\percent} of the legacy \qty{411}{\newton} weight (Section~\ref{sec:app_supported_replays}). Where the harness attaches also matters. A force applied at the torso can exert a moment about the lumbar joint, whereas a force applied at the pelvis cannot (Section~\ref{sec:sns_discussion}).
+
+\subsection{Pressure-Driven robot2372 and the Survey Baseline}\label{sec:app_robotbody_pressure}
+To test how a pneumatic muscle moves the rerouted model, I transferred the baseline and the optimized actuator designs from the 27-site survey to both legs of the Gait2392 model (Tables~\ref{tab:survey_dofs_sizes} and~\ref{tab:capability_by_site}). The optimized designs are the actuator set of robot2372. The two configurations retain the survey's BPA dimensions, parallel actuator counts, transmissions, and series compliance. For example, the baseline short head of biceps femoris used one \qty{20}{\milli\meter} BPA. The optimized design used three parallel \qty{20}{\milli\meter} BPAs and a tackle that doubled output travel and halved the force delivered by the bundle. The force calculation uses the fitted models from Chapter~\ref{ch:muscles} for \qtylist{10;20}{\milli\meter} BPAs and a manufacturer-derived curve for the optimized \qty{40}{\milli\meter} BPAs. Some survey BPAs have resting lengths outside the range measured in Chapter~\ref{ch:muscles}, so their calculated forces require extrapolation. Installing the documented BPAs and cables directly on the new paths would also put some BPAs outside their working range of contraction. I therefore assumed a fixed starting contraction for each BPA and cable extensions that put each BPA within its operating range. These are assumptions about how each BPA would be installed. With the pelvis fixed and both feet clear of the ground, 17 joint coordinates remained free within their passive limits. The 38 remaining biological actuators supplied zero force.
+
+A pressure step on the right vastus initially extended the knee relative to a matched constant-pressure trial. A step on the short head of biceps femoris initially flexed it. I raised one of the 54 pressure commands from \qty{350}{\kPa} to \qty{600}{\kPa} at \qty{5}{\milli\second}. Both actuator configurations gave these initial directions in OpenSim and MuJoCo. In OpenSim at \qty{30}{\milli\second}, before the knee reached its stop, the baseline vastus and short-head trials differed from the control by \ang{1.3} more extension and \ang{0.3} more flexion, respectively. The optimized design gave \ang{0.6} more extension and \ang{0.5} more flexion. As the joints approached their stops, the motion of the coupled leg changed the angle difference. In OpenSim the baseline short-head pressure step initially produced more flexion, yet the knee ended in greater extension than in the constant-pressure trial at \qty{150}{\milli\second}. The final angle therefore measures the response of the whole mechanism to the pressure step.
+
+A separate trial tested whether a neural circuit could move the pressure-driven model while receiving feedback from its actuators. Starting with the actuators unpressurized, each of the 54 motor-neuron outputs of a 256-cell nonspiking circuit commanded pressure at one site. The actuators supplied the forces calculated from chamber pressure and BPA length. Each step returned muscle length, velocity, and force to the sensory inputs. At \qty{100}{\milli\second}, before the right knee reached its stop, the neural controller produced more right-knee extension than a zero-pressure control in each model. With baseline and optimized actuators, respectively, the differences were \ang{0.55} and \ang{2.03} in OpenSim and \ang{0.33} and \ang{0.89} in MuJoCo.
+
+To isolate the contribution of sensory feedback, I repeated the trial with the same descending drive and disabled the Ia, II, and Ib inputs. Restoring those inputs changed the commanded pressures and increased right-knee flexion relative to the feedback-disabled trial in both engines. At \qty{125}{\milli\second}, before the knee reached its stop, the additional flexion in OpenSim was \ang{0.22} for the baseline design and \ang{0.63} for the optimized design. The program \path{Code/MuJoCo_SNS/run_robotbody_bpa.py} runs the pressure-step and neural comparisons.
+
+In the ground trials the pelvis could move. A 264-neuron controller set chamber-pressure commands on the same 54 routes. The simulation used first-order filling and venting with assumed time constants of \qtylist{40;60}{\milli\second}. At the end of BPA travel, the remaining stretch of the output cable limited the transmitted force. Installing each survey design on the mirrored robot required assumed lengths of free cable and fixed path. Those dimensions must be measured on the physical robot before using the model to choose where each BPA is installed.
+
+With the optimized design from Table~\ref{tab:survey_dofs_sizes}, robot2372 transferred weight between its feet under two levels of pelvic lift. In the alternating-loading trial reported here, the pelvic lift was about \qty{79}{\percent} of body weight, and each foot took load seven times. The knees flexed twice per loading cycle. At \qty{50.5}{\percent} lift the right and left feet carried mean loads of \qty{29.9}{\percent} and \qty{19.6}{\percent} of body weight over $5\leq t<13$\,s. The right foot cleared the ground five times and the left six times while the opposite foot accepted load. All four independent trials retained those clearances with the original settings, an altered starting posture, half the integration time step, or stiffer contact. The harness also supplied \qty{52.8}{\newton} of horizontal force and \qty{72.5}{\newton\meter} of rotational assistance (root-mean-square magnitudes) in the nominal lower-lift trial. Knee excursions were approximately \ang{14} on the right and \ang{18} on the left around a deeply crouched posture. Fore--aft center-of-mass displacement over the full trial was about \qty{1.1}{\centi\meter}.
+
+The full five-stage search also tested whether the controller met the prescribed joint-motion and loading targets at each stage. In the separate five-stage criterion test at \qty{78.5}{\percent} lift, one trial of the optimized design met the ground-stepping criteria for both knee motion and foot loading. Four of eight \qty{1}{\percent} gain perturbations retained that result. Changing the starting knee angles, reducing the time step, or stiffening foot contact preserved alternating loading but changed the knee motion enough to miss the criterion. Across both designs, neither passed all five stages under the independent test conditions.
+
+Pressure and length distinguish inadequate recruitment from inadequate actuator capacity. At \qty{50.5}{\percent} lift, right vastus pressure reached \qty{132}{\kPa} during right-foot loading and the route delivered up to \qty{48}{\newton} of actuator force. At the same recorded lengths, a pressure of \qty{620}{\kPa} gave a median predicted capacity of \qty{1.94}{\kilo\newton}. Higher recruitment could therefore increase vastus force. The fixed configurations can be repeated with \path{Code/MuJoCo_SNS/robotbody_curriculum.py}.
+
+\section{Execution, Provenance, and Reproduction Tools}\label{sec:app_execution_provenance}
+
+Saving the model, controller weights, and input signals allows a researcher to rerun a chosen experiment and compare two versions on the same time axis. Figure~\ref{fig:app_research_toolchain} shows how the mechanical and neural models are prepared, combined, and recorded. Table~\ref{tab:app_script_map} identifies the files used at each step.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{research_toolchain_workflow.pdf}
+\caption[Neuromechanical experimentation workflow]{The source model determines the mechanical preparation required. The researcher connects a neural circuit to actuators and sensors, executes the simulation, and compares the recorded signals across trials. The solid boxes show steps supported by the tools listed in Table~\ref{tab:app_script_map}. The dashed band identifies a proposed interface for selecting and launching experiments across all six steps.}
+\label{fig:app_research_toolchain}
+\end{figure}
+
+The complete-process timing in Table~\ref{tab:sns_runtime} used the earlier 1,025-cell BiW2Lvar+ controller. Each implementation ran one \qty{16}{\second} trial with the feet off the ground and sensory return disabled, including \qty{0.6}{\second} of held-pose preparation and \qty{15.4}{\second} on the physics clock.
+
+A separate benchmark using the original MuJoCo muscles and a 1,033-cell configuration included a balance pathway responsive to center-of-mass motion and Renshaw cells that return inhibition to motor pools. A compact update reused working arrays and calculated ionic current only for channels with nonzero conductance. After 1,200 state-agreement steps per controller family, three blocks of 3,000 neural updates gave median times of \qty{0.895}{\second} for sparse and \qty{0.555}{\second} for compact execution, a $1.61\times$ speedup. A separate pair of \qty{16}{\second} stepping evaluations enabled ground contact and pelvic support (physical stage~4 in Table~\ref{tab:sns_curriculum}). Including mechanics, recording, and scoring, the elapsed time fell from \qty{92.94}{\second} to \qty{91.52}{\second}, a $1.016\times$ speedup, showing that the mechanical simulation, rather than the neural update, limited the time of the complete evaluation. This timer excluded process startup, setup, and final file writing. With the revised equations for the four thigh muscles, the two ways of calculating neural updates again produced identical states, muscle forces, and sensor histories in matched trials with the feet off the ground and in ground contact. The quoted timings come from the original benchmark. The compact update preserves summation order. Networks with spiking or electrical synapses use their existing backends.
+
+The compact implementation also shortened the isolated W2L neural calculation without changing the body trajectory. In the bilateral-RG circuit with Ib input ports, the timing ratio was 1.43 for one warm block of 10,000 neural updates per backend following 5,000 state-comparison steps. The paired \qty{30}{\second} body trajectories agreed exactly. This measurement times the isolated W2L neural updates. Only the first Gait2392 comparison above timed the complete process externally.
+
+Table~\ref{tab:app_script_map} identifies the scripts for model preparation, circuit assembly, simulation, and replay. Section~\ref{sec:app_knee_transient} gives a runnable example using two portable model files. The BiW2Lvar+ record omits the original launch adapter and complete command stream (Section~\ref{sec:app_biw2l_air}). The CAD source reproduces the recorded heights and all numerical arrays, although the original compiled binary is unavailable (Section~\ref{sec:app_cad_supported_stance}).
+
+A saved connectome drawing in \path{Neuromechanical_Models/Mujoco_SNS_models/} shows the four-cell rectus femoris and hamstring circuit on each side of an earlier BiW2Lvar+ configuration. Changes to the drawing are saved separately from the controller used in a simulation.
+
+The Gait2392 recorder saves neural inputs and update times, joint states, muscle commands, foot loads, harness forces, and the compiled model. A separate file gives the actuator forces. Plots use each signal's recorded time base. Restoring saved joint positions allows the same movement to be viewed from another angle.
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.43\textwidth}>{\raggedright\arraybackslash}p{0.52\textwidth}@{}}
+\caption[Reproducible implementation and experiment sources]{Relevant source scripts and the tests they support. Prefixes are given below the table. Model builders and test drivers are distinguished from figure-only exporters.}\label{tab:app_script_map}\\
+\toprule
+\textbf{Source entry point} & \textbf{Role and retained evidence} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Source entry point} & \textbf{Role and retained evidence} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\path{convert_to_mujoco.py}; \path{repair_robotbody_muscles.py} (M); \path{runner.py} (P) & Convert source musculoskeletal models, construct the mirrored robot routes, and apply the named human-model loading/repair path. External MyoConverter patches and machine paths require a preflight test. \\
+\path{build_ah001.py}; \path{prepare_opensim_routes.py}; \path{build_opensim_routes.py} (C) & Assemble the CAD mechanism and transfer source route points into audited body frames. \\
+\path{dynamic_routes.py}; \path{verify_dynamic_routes.py}; \path{verify_knee_tangent.py} (C) & Evaluate moving/conditional sites and verify path derivatives and four-bar tangent kinematics. \\
+\path{sns_build_library.m}; \path{sns_build_actuators.m} (S) & Rebuild neural/sensory blocks and pressure--length BPA or biological-muscle blocks; parameterized model sources. \\
+\path{sns_units_test_2n.m}; \path{sns_test_actuators.m} (S) & Matched two-neuron calculation and actuator-force tests against the stated equations. \\
+\path{demos/sns_build_biological_knee.m} and \path{demos/sns_build_gui_arm.m} (S) & Build the biological knee and pneumatic arm around the circuits generated by the graphical editor. Section~\ref{sec:app_knee_transient} gives the trial commands. \\
+\path{sns_build_from_json.m}; \path{sns_verify_from_json.m} (S) & Circuit-specification import and matched-input implementation comparison. \\
+\path{mujoco_bridge/matlab/laptop_build_bridge.m} (S) & Build and test the MuJoCo--Simulink runtime bridge; command/measurement exchange, not mechanism conversion. \\
+\path{mujoco_bridge/matlab/run_bridge_tests.m}, \path{e1_sns_reflex_loop.m}, and \path{e2_cpg_open_loop.m} (S) & With the patched blockset installed, call \path{run_bridge_tests} from its MATLAB directory. Test b verifies the \qty{5}{\milli\second} sampling interval, and test c gives zero maximum difference for all five sensors. E1 and E2 exercise closed- and open-loop commands. \\
+\path{_muscle_force_compare.py} (P) & Replay the recorded joint positions, speeds, and activations and compare active force under both muscle formulations. \\
+\path{physics_fidelity/thelen_dynamic.py}, \path{validate_thelen_dynamic.py}, and \path{shared_force_surrogate_audit.py} (P) & Compare compliant-tendon forces under prescribed motion with OpenSim, or fit native actuator parameters to bilateral static poses. \\
+\path{postural_pilot_20261104/run.py}, \path{serial_bench.py}, and \path{serial_delivery.py} (P) & Test single-link and multi-link upright recovery under imposed disturbances. \\
+\path{bpa_neural_coordination/actuator_interface.py} and \path{run_fixture.py} (C) & Translate actuator-force requests into chamber pressure and test the paired muscles under imposed pressure and force variations. \\
+\path{fsa_design_20261101/graded_profile.py} (P) & Set a sensory pathway's target response and derive conductances in a copy of the chosen connectome. \\
+\path{bsolve_ik.py}, \path{hunt_training/compliant_recruitment.py}, \path{fsa_backsolve.py}, and \path{build_network_syn6.py} (P) & Estimate muscle recruitment for native or compliant-tendon muscles from reference gait, calculate candidate connection strengths, and build the six-channel controller. \\
+\path{fsa_design_20261101/table2_glif.py} and \path{verify_conductance_match.py} (P) & Derive spiking parameters for a specified rate transfer and measure the response of the connected populations. \\
+\path{controller_profiles_20261104/train.py}; \path{fit_waveform_edges.py} (P) & Search bounded rhythm and timing parameters, or fit bilateral pattern-formation weights to motor recruitment by least squares. \\
+\path{hunt_training/verification_capture.py}; \path{verification_figures.py} (P) & Record signals and sampling times, plot chosen intervals, and replay saved body positions with the corresponding model. \\
+\path{controller_profiles_20261104/campaign.py} (P) & Ordered neural fitting with stored manifests and independent repeats; output fitting is separate from physical acceptance. \\
+\path{controller_profiles_20261104/air_validation.py} and \path{dominant_cycles.py} (P) & Run coupled air tests and identify principal knee-flexion peaks and interpeak intervals, including detector rejection controls. \\
+\path{controller_profiles_20261104/noise_trials.py}; \path{stimulus_trials.py} (P) & Frozen-controller current-noise and layer-current interventions; actual input samples retained with aligned states. \\
+\path{controller_profiles_20261104/pf_timing_audit.py}; \path{pf_design_gate.py} (P) & Test implemented PF transmission against declared timing targets and prevent downstream promotion after a failed PF-design test. \\
+\path{controller_profiles_20261104/native_pf.py}; \path{native_pf_check.py}; \path{syn6_s5_timing.py} (P) & Native timing relays, cadence-controlled replay tests, and live timing acceptance after handover; separate from the original failed PF checkpoint. \\
+\path{controller_profiles_20261104/diagram_routes.py}; \path{circuit_trace_figures.py} (P) & Draw the compiled circuit and verify routes avoid neuron interiors; drawing tests do not alter circuit equations. \\
+\path{w2l_cpg/compact_pairwise_eval.py} (P) & Optional compact neural backend; numerical agreement and scoped evaluator timing are evaluated separately. \\
+\end{longtable}
+
+M denotes \path{Solid_Models/OpenSim/Gait2392_Robotbody/}, C denotes \path{Code/MuJoCo_SNS/robot_torso/}, S denotes \path{Code/Matlab/SNS_Simscape/}, and P denotes \path{Code/MuJoCo_SNS/spinal/}. Subsequent bare filenames in a row use the directory of its first filename. The dissertation's \path{Defense/Session1_Handoff_20261104/} directory supplies portable configuration summaries and source paths for the newer experiments. Where it lists machine-local recordings or compiled models, full replay requires access to those files. The knee example in Section~\ref{sec:app_knee_transient} uses only the repository sources.
+
+\subsection{Hardware Interface Boundary}\label{sec:app_embedded_interfaces}
+
+The \path{Code/Hardware/walker_io/} modules separate sensor readings, afferent encoding, valve commands, communications, and operator supervision. Connecting the device readers and the neural update is necessary to measure the sensor-to-valve delay on hardware.

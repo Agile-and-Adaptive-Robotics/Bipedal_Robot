@@ -1,12 +1,12 @@
 \chapter{Appendix A: Muscle Force and Joint Torque Calculations}\label{app:muscle_calcs}
 \graphicspath{{../Figures/92-AppendixA/}{figs/92-AppendixA/}}
 
-Chapter~\ref{ch:torque} uses isometric muscle force to define human knee-torque targets. In Chapter~\ref{ch:sns}, the model must also determine how force changes as a muscle shortens or lengthens under neural control. This appendix describes the human muscle formulation in Gait2392, the tension law used after conversion to MuJoCo, and the separate pressure-dependent force and compliance calculations used for the robot actuators in Chapters~\ref{ch:muscles} and~\ref{ch:torque}.
+Chapter~\ref{ch:torque} uses isometric muscle force to define human knee-torque targets. In Chapter~\ref{ch:sns}, the model must also determine how force changes as a muscle shortens or lengthens under neural control. This appendix describes the human muscle formulation in Gait2392, the tension model used after conversion to MuJoCo, and the separate pressure-dependent force and compliance calculations used for the robot actuators in Chapters~\ref{ch:muscles} and~\ref{ch:torque}.
 
 \section{Human Muscle Force Calculations}
 \subsection{OpenSim Thelen2003 and Millard2012 Formulations}\label{sec:app_opensim_curves}
 
-The OpenSim Gait2392 human model, its subject01 version used for static optimization, and the rerouted robot counterpart each specify \texttt{Thelen2003Muscle} for all 92 muscles. The Millard equilibrium muscle provides a comparison with another way of representing active fibers, passive tissue, and a tendon in series \citep{thelen_adjustment_2003,millard_flexing_2013}. For either formulation, the force and length balances are
+The OpenSim Gait2392 human model, its subject01 version used for static optimization, and the rerouted robot model (\texttt{gait2392\_robotbody}) each specify \texttt{Thelen2003Muscle} for all 92 muscles. The Millard equilibrium muscle provides a comparison with another way of representing active fibers, passive tissue, and a tendon in series \citep{thelen_adjustment_2003,millard_flexing_2013}. For either formulation, the force and length balances are
 \begin{equation}
  F_T(l_T)=F_M(l_M,\dot l_M,a)\cos\alpha,
  \qquad l_{MT}=l_T+l_M\cos\alpha,
@@ -24,7 +24,7 @@ where $F_0$ is maximum isometric fiber force, $\tilde l_M$ is fiber length divid
 
 \subsubsection{Thelen activation and contraction dynamics}
 
-A change in neural excitation first changes activation. Fiber length and shortening or lengthening speed then determine how much tension that activation can produce \citep{thelen_adjustment_2003}. The equations below follow the Thelen formulation with the tensile branches used in OpenSim \citep{opensim_muscle_curves_44}. A bar denotes normalization by maximum isometric fiber force $F_0^M$ or by optimal fiber length $L_0^M$, as appropriate.
+A change in neural excitation first changes activation. Fiber length and shortening or lengthening speed then determine how much tension that activation can produce \citep{thelen_adjustment_2003}. The equations in this section follow the Thelen formulation with the tensile branches used in OpenSim \citep{opensim_muscle_curves_44}. A bar denotes normalization by maximum isometric fiber force $F_0^M$ or by optimal fiber length $L_0^M$, as appropriate.
 
 Activation follows
 \begin{equation}
@@ -158,11 +158,11 @@ At fixed total path length, series elasticity allows the tendon to lengthen as a
 The effective moment arm about the knee is the generalized knee torque per unit tendon tension, in meters. Under workless path constraints, it also equals the signed tendon-excursion derivative $r_k(\theta_k)=-\partial l_{\mathrm{MT}}/\partial\theta_k$, with the knee angle in radians and other independent coordinates fixed \citep{sherman_what_2013}. Prescribed moving path points need not satisfy that condition.
 Positive tension acting through a positive moment arm produces torque in the positive knee-coordinate direction.
 The reference torque in Section~\ref{sec:optimization} is $\tau_{k,\mathrm{ref}}(\theta_k)=r_k(\theta_k)F_{\mathrm{iso}}(\theta_k)$, in newton meters, where $F_{\mathrm{iso}}$ denotes the muscle's isometric tensile force at that pose.
-The archived \nolinkurl{OpenSim_Vasti_MomentArm.txt} and \nolinkurl{OpenSim_Bifem_MomentArm.txt} contain the moment arms.
-The corresponding \nolinkurl{OpenSim_Vasti_Results.txt} and \nolinkurl{OpenSim_Bifem_Results.txt} contain the torque curves.
+The archived \path{OpenSim_Vasti_MomentArm.txt} and \path{OpenSim_Bifem_MomentArm.txt} contain the moment arms.
+The corresponding \path{OpenSim_Vasti_Results.txt} and \path{OpenSim_Bifem_Results.txt} contain the torque curves.
 The extensor search reads the vastus medialis torque column, and the flexor search reads the biceps femoris short-head torque column
 (\texttt{buildKneeExtContext20mm.m}, lines 119--139, and \texttt{buildKneeFlexorContext20mm.m}, lines 129--134).
-For a straight path crossing one planar revolute joint, the signed moment arm obtained from Equation~\eqref{eq:app_perpfoot} below agrees with the tendon-excursion definition.
+For a straight path crossing one planar revolute joint, the signed moment arm obtained from Equation~\eqref{eq:app_perpfoot} agrees with the tendon-excursion definition.
 OpenSim evaluates the human muscle paths with their moving points and couplings.
 
 \section{Converted MuJoCo Muscle Formulation}
@@ -206,9 +206,9 @@ For velocity, let $h$ be the maximum lengthening-force multiplier minus one. For
 \end{align}
 The converted right biceps femoris short head, for example, has $x_{\min}=0$, $x_{\max}=2$, and $h=0.4$. At optimal length and zero speed it produces its active force scale at full activation. At half its maximum shortening speed the velocity multiplier falls to 0.25. In the default Millard comparison the corresponding multiplier is 0.158 (Table~\ref{tab:app_millard_curves}). Equal activation and equal normalized speed can therefore produce different tensile forces even before tendon stretch or pennation is considered.
 
-In the walking comparison (Appendix~\ref{sec:muscle-models-compare}), the prescribed joint speeds determine the rate of change of each muscle path. The native MuJoCo and OpenSim active-force calculations use those speeds and the same activations. In a forward simulation, passive tension also contributes to the joint torque and the force available to load receptors. The pressure-dependent calculations below apply to the artificial actuators.
+In the walking comparison (Section~\ref{sec:muscle-models-compare}), the prescribed joint speeds determine the rate of change of each muscle path. The native MuJoCo and OpenSim active-force calculations use those speeds and the same activations. In a forward simulation, passive tension also contributes to the joint torque and the force available to load receptors. The pressure-dependent calculations in Section~\ref{sec:app_bpa_force} apply to the artificial actuators.
 
-\section{BPA Force Model Implementation}
+\section{BPA Force Model Implementation}\label{sec:app_bpa_force}
 
 \subsection{Strain Measures}
 The musculotendon path length $l_{LMT}$ is the sum of straight segments between route via points, transformed into a common frame at each frame crossing. The contractile strain used by the force model subtracts the artificial tendon and both end-cap fittings from the path length before normalization by the resting length,
@@ -216,24 +216,24 @@ The musculotendon path length $l_{LMT}$ is the sum of straight segments between 
     \varepsilon \;=\; \frac{l_{0} - \left(l_{LMT} - l_{ten} - 2\,l_{fitting} - \chi_{0}\right)}{l_{0}},
     \label{eq:app_strain}
 \end{equation}
-where $\chi_{0}$ is the constant length offset of Section~\ref{sec:improved_model} (zero in the baseline model). The tendon and the two end fittings occupy part of the origin-to-insertion path. Only the remaining BPA length enters the strain calculation. The constructor in \nolinkurl{MonoPamDataExplicit.m} sets each fitting to \qty{25.4}{\mm} by default. Its \texttt{get.Contraction} method and the pinned-flexor evaluator \nolinkurl{minimizeFlxPin.m} implement this subtraction.
+where $\chi_{0}$ is the constant length offset of Section~\ref{sec:improved_model} (zero in the baseline model). The tendon and the two end fittings occupy part of the origin-to-insertion path. Only the remaining BPA length enters the strain calculation. The constructor in \path{MonoPamDataExplicit.m} sets each fitting to \qty{25.4}{\mm} by default. Its \texttt{get.Contraction} method and the pinned-flexor evaluator \path{minimizeFlxPin.m} implement this subtraction.
 
 The maximum free-load contraction at \qty{620}{\kPa} is $\varepsilon_{620} = (l_{0}-l_{620})/l_{0}$, where $l_{620}$ is the BPA length at \qty{620}{\kPa} with no external load (code variable \texttt{KMAX}; \texttt{MonoPamDataExplicit.m} line 278). The relative strain is $\varepsilon^{*} = \varepsilon / \varepsilon_{620}$ (line 281).
 
 \subsection{Normalized Force Surface}
-The normalized isometric force surface of Equation~(\ref{eq:Fstar}) is implemented in closed form in \nolinkurl{Functions/f_festo.m} (lines 1--26),
+The normalized isometric force surface of Equation~(\ref{eq:Fstar}) is implemented in closed form in \path{Functions/f_festo.m} (lines 1--26),
 \begin{equation}
     F^{*} = c_{0}\left(e^{-c_{1}\varepsilon^{*}} - 1\right)
             + P^{*}\,e^{-c_{2}(\varepsilon^{*})^{2}},
     \qquad F^{*}\le 0 \;\Rightarrow\; 0,
     \label{eq:app_fstar}
 \end{equation}
-with $P^{*} = P/\qty{620}{\kPa}$. The zero-clamp $F^{*}\le 0 \Rightarrow 0$ is applied by the callers (e.g.\ \nolinkurl{Functions/festo4.m} line 35), not inside \nolinkurl{f_festo.m} itself. The coefficients were fitted with \texttt{fittype} nonlinear least squares and least-absolute-residual robustness (\nolinkurl{Testing_Data/bpaFits.m}, lines 45--60 and 115--140, lower bounds $[0,0,0]$) and are reported in Table~\ref{tab:Fstar}. The code additionally holds a \qty{40}{\mm} fit not used in this dissertation ($c_0 = 0.1224$, $c_1 = 10.47$, $c_2 = 2.023$; \nolinkurl{f_festo.m} lines 17--20).
+with $P^{*} = P/\qty{620}{\kPa}$. The zero-clamp $F^{*}\le 0 \Rightarrow 0$ is applied by the callers (e.g.\ \path{Functions/festo4.m} line 35), not inside \path{f_festo.m} itself. The coefficients were fitted with \texttt{fittype} nonlinear least squares and least-absolute-residual robustness (\path{Testing_Data/bpaFits.m}, lines 45--60 and 115--140, lower bounds $[0,0,0]$) and are reported in Table~\ref{tab:Fstar}. The code additionally holds a \qty{40}{\mm} fit not used in this dissertation ($c_0 = 0.1224$, $c_1 = 10.47$, $c_2 = 2.023$; \path{f_festo.m} lines 17--20).
 
-At runtime the torque model may alternatively evaluate a spline interpolation of the manufacturer's datasheet curves (\nolinkurl{Functions/festo4.m}, backed by \texttt{FestoLookup.mat}), with force clamped to zero for $\varepsilon^{*}>1$ or $F^{*}<0$. Equation~(\ref{eq:app_fstar}) replaced this lookup in the improved model.
+At runtime the torque model may alternatively evaluate a spline interpolation of the manufacturer's datasheet curves (\path{Functions/festo4.m}, backed by \texttt{FestoLookup.mat}), with force clamped to zero for $\varepsilon^{*}>1$ or $F^{*}<0$. Equation~(\ref{eq:app_fstar}) replaced this lookup in the improved model.
 
 \subsection{Maximum Force}
-The resting-length-dependent maximum force of Equation~(\ref{eq:Fmax_3D}) is implemented in \nolinkurl{Functions/maxBPAforce.m} (\qty{10}{\mm}: line 46; \qty{20}{\mm}: line 57; duplicate for \qty{20}{\mm} in \nolinkurl{Functions/Fmax20.m}) with the fixed \qty{7.5}{\mm} end-contact offset. The fitted \qty{20}{\mm} coefficients carry confidence intervals $a_1 \in [1.4745, 1.5011]$\,\si{\N\per\kPa} and $a_2 \in [0.0238, 0.0258]$\,\si{\per\kPa\per\metre} (\texttt{Fmax20.m} lines 26--27). Total force is the product $F = F^{*}(\varepsilon^{*},P^{*})\,F_{620}(l_{0})$, resolved into a vector along the force direction (\texttt{MonoPamDataExplicit.m} lines 283--287).
+The resting-length-dependent maximum force of Equation~(\ref{eq:Fmax_3D}) is implemented in \path{Functions/maxBPAforce.m} (\qty{10}{\mm}: line 46; \qty{20}{\mm}: line 57; duplicate for \qty{20}{\mm} in \path{Functions/Fmax20.m}) with the fixed \qty{7.5}{\mm} end-contact offset. The fitted \qty{20}{\mm} coefficients carry confidence intervals $a_1 \in [1.4745, 1.5011]$\,\si{\N\per\kPa} and $a_2 \in [0.0238, 0.0258]$\,\si{\per\kPa\per\metre} (\texttt{Fmax20.m} lines 26--27). Total force is the product $F = F^{*}(\varepsilon^{*},P^{*})\,F_{620}(l_{0})$, resolved into a vector along the force direction (\texttt{MonoPamDataExplicit.m} lines 283--287).
 
 \section{Muscle Path Length and Moment Arm}
 
@@ -244,7 +244,7 @@ The vector from the joint origin to the nearest point on the line of action is
     \mathbf{r} \;=\; \mathbf{p} \;-\; \hat{\mathbf{u}}\left(\hat{\mathbf{u}}\cdot\mathbf{p}\right),
     \label{eq:app_perpfoot}
 \end{equation}
-where $\mathbf{p}$ runs from the joint origin to the crossing point and $\hat{\mathbf{u}}$ points along the tensile force (\texttt{MonoPamDataExplicit.m}, lines 156--168, \texttt{MonoMuscleData.m}, lines 111--123, \texttt{Mom} in \texttt{minimizeFlxPin.m}, and \nolinkurl{MonoPam_mult.m}, lines 186--201).
+where $\mathbf{p}$ runs from the joint origin to the crossing point and $\hat{\mathbf{u}}$ points along the tensile force (\texttt{MonoPamDataExplicit.m}, lines 156--168, \texttt{MonoMuscleData.m}, lines 111--123, \texttt{Mom} in \texttt{minimizeFlxPin.m}, and \path{MonoPam_mult.m}, lines 186--201).
 The force $\mathbf{f}=F\hat{\mathbf{u}}$ produces the moment vector $\mathbf{m}=\mathbf{r}\times\mathbf{f}$. Its signed knee-axis component is $M_{\mathbf{k}}=\hat{\mathbf{z}}_{\mathbf{k}}\cdot(\mathbf{r}\times\mathbf{f})$, so the signed moment arm per unit tensile force is $\hat{\mathbf{z}}_{\mathbf{k}}\cdot(\mathbf{r}\times\hat{\mathbf{u}})$. Equation~\eqref{eq:project_ma} uses the projected line of action and the corresponding in-plane force magnitude to obtain the same knee-axis torque. The flexor predictor also reports the unsigned in-plane length of $\mathbf{r}$ as \texttt{hypot(mA(:,1),mA(:,2))} (\texttt{predictKneeFlexor20mm.m}, line 217). The force routine clips negative tension to zero and discards moments for excessive stretching, $\varepsilon<-0.02$ (\texttt{MonoPamDataExplicit.m}, lines 283--287 and 307--311).
 
 \section{Compliance Model Implementation}
@@ -256,23 +256,23 @@ Before the attachments deflect, Equation~(\ref{eq:Lm}) gives the muscle length a
     k_{\hat{u},br} = \left(\hat{u}^{\,T}\mathbf{K}_{br}^{-1}\hat{u}\right)^{-1},
     \label{eq:app_kbr}
 \end{equation}
-matching Equation~\ref{eq:bktstiffness}. The origin-side bracket adds a scalar compliance $c_{b2}$ in series. The adopted pinned-flexor fit, row 77 of \nolinkurl{minimizeFlxPin10_results.mat}, used \nolinkurl{minimizeFlxPin2brk.m} with both brackets enabled and the \texttt{2trans} setting. Each bracket frame therefore used both rotations in Equation~\eqref{eq:app_bracketframe}. The stiffness arrays were $[X_1,X_2,X_1]$ at insertion and $[X_1,X_1,X_2]$ at origin (Table~\ref{tab:app_stiffness_arrays}). The separate \nolinkurl{minimizeFlxPin.m} uses only the first, $z$-axis rotation at both attachments.
+matching Equation~\ref{eq:bktstiffness}. The origin-side bracket adds a scalar compliance $c_{b2}$ in series. The adopted pinned-flexor fit, row 77 of \path{minimizeFlxPin10_results.mat}, used \path{minimizeFlxPin2brk.m} with both brackets enabled and the \texttt{2trans} setting. Each bracket frame therefore used both rotations in Equation~\eqref{eq:app_bracketframe}. The stiffness arrays were $[X_1,X_2,X_1]$ at insertion and $[X_1,X_1,X_2]$ at origin (Table~\ref{tab:app_stiffness_arrays}). The separate \path{minimizeFlxPin.m} uses only the first, $z$-axis rotation at both attachments.
 
 The artificial tendon is modeled as an axial spring with stiffness
 \begin{equation}
     k_{ten} \;=\; \frac{n\,A_{c}\,E}{L_{ten}},
     \label{eq:app_tendon}
 \end{equation}
-where $n$ is the number of parallel cable segments represented in the stiffness calculation. The model uses $n=2$ for the \qty{10}{\mm} actuator and $n=6$ for the \qty{20}{\mm} actuator. Each 19-strand cable has $A_c=\qty{1.51e-6}{\metre\squared}$ and $E=\qty{193e9}{\pascal}$ (\nolinkurl{MonoPam_mult.m}, function \texttt{Spr()}, lines 628--637). The evaluators obtain the spring rate through \nolinkurl{Spr(bpa_i)} (\texttt{minimizeFlxPin.m}, line 156). Series combination with the projected bracket compliance gives $k_{eq} = \left(k_{\hat{u},br}^{-1} + k_{ten}^{-1} + c_{b2}\right)^{-1}$ (\texttt{minimizeFlxPin.m}, lines 394--409).
+where $n$ is the number of parallel cable segments represented in the stiffness calculation. The model uses $n=2$ for the \qty{10}{\mm} actuator and $n=6$ for the \qty{20}{\mm} actuator. Each 19-strand cable has $A_c=\qty{1.51e-6}{\metre\squared}$ and $E=\qty{193e9}{\pascal}$ (\path{MonoPam_mult.m}, function \texttt{Spr()}, lines 628--637). The evaluators obtain the spring rate through \path{Spr(bpa_i)} (\texttt{minimizeFlxPin.m}, line 156). Series combination with the projected bracket compliance gives $k_{eq} = \left(k_{\hat{u},br}^{-1} + k_{ten}^{-1} + c_{b2}\right)^{-1}$ (\texttt{minimizeFlxPin.m}, lines 394--409).
 
 The scalar compliance displacement $\delta$ of Equation~(\ref{eq:complianceforcebalance}) is found numerically with \texttt{fzero} on the bracket $[0,\, l_{m}-l_{620}]$,
 \begin{equation}
     F_{620}(l_{0})\,F^{*}\!\left(\varepsilon^{*}(\delta),P^{*}\right) - k_{eq}\,\delta = 0,
     \label{eq:app_forcebalance}
 \end{equation}
-with $\delta \equiv 0$ when the relative strain before attachment deflection is at least one (\texttt{minimizeFlxPin.m} lines 426--441). The vector bracket deflection is then $\boldsymbol{\epsilon}_{br} = \mathbf{K}_{br}^{-1}\left(\norm{\mathbf{f}}\,\hat{\mathbf{u}}\right)$ (line 461), the cable stretch is $\norm{\mathbf{f}}/k_{ten}$ (line 478), and the attachment point, path, moment arm, and torque are recomputed. For the two-BPA flexor, both muscles share one force. The solver uses \texttt{fzero} when finite residuals of opposite sign bracket a root on $[0,F_{620}]$. If it cannot bracket or solve the root, it uses the mean of the two initial force estimates and bounds the result to the same interval (\nolinkurl{MonoPam_mult.m}, lines 556--584).
+with $\delta \equiv 0$ when the relative strain before attachment deflection is at least one (\texttt{minimizeFlxPin.m} lines 426--441). The vector bracket deflection is then $\boldsymbol{\epsilon}_{br} = \mathbf{K}_{br}^{-1}\left(\norm{\mathbf{f}}\,\hat{\mathbf{u}}\right)$ (line 461), the cable stretch is $\norm{\mathbf{f}}/k_{ten}$ (line 478), and the attachment point, path, moment arm, and torque are recomputed. For the two-BPA flexor, both muscles share one force. The solver uses \texttt{fzero} when finite residuals of opposite sign bracket a root on $[0,F_{620}]$. If it cannot bracket or solve the root, it uses the mean of the two initial force estimates and bounds the result to the same interval (\path{MonoPam_mult.m}, lines 556--584).
 
 \section{Wrapping-Loss Implementation}
 
-For the pinned-knee extensor, Equation~(\ref{eq:deltaL}) is implemented segment-wise over the wrap arc with radii $R_1 = \qty{12}{\mm}$ and $R_2 = \qty{40}{\mm}$ and segment boundaries $\theta_{1} = \ang{27}$ and $\theta_{2} = \ang{-23}$ (\texttt{minimizeExtX3.m}, nested \texttt{Contraction}, lines 327--370). For the biomimetic-knee \qty{20}{\mm} cell, the arc-length factor is the routed bend measure $b(\theta_{k})$ (arc length swept by the wrap, built with the \texttt{wRap} bend radius in \texttt{buildKneeFlexorRoute20mm.m} lines 265--268), giving $\Delta l = \chi_{3}\, b(\theta_{k})\,(1-\varepsilon^{*})^{2}$ (\nolinkurl{MonoPam_mult.m} lines 398--441), with a hardcoded-geometry fallback for degenerate routes (lines 428--434). The loss enters only the force-producing strain; the kinematic (prediction) strain excludes it (\texttt{minimizeExtX3.m} lines 236--240).
+For the pinned-knee extensor, Equation~(\ref{eq:deltaL}) is implemented segment-wise over the wrap arc with radii $R_1 = \qty{12}{\mm}$ and $R_2 = \qty{40}{\mm}$ and segment boundaries $\theta_{1} = \ang{27}$ and $\theta_{2} = \ang{-23}$ (\texttt{minimizeExtX3.m}, nested \texttt{Contraction}, lines 327--370). For the biomimetic-knee \qty{20}{\mm} cell, the arc-length factor is the routed bend measure $b(\theta_{k})$ (arc length swept by the wrap, built with the \texttt{wRap} bend radius in \texttt{buildKneeFlexorRoute20mm.m} lines 265--268), giving $\Delta l = \chi_{3}\, b(\theta_{k})\,(1-\varepsilon^{*})^{2}$ (\path{MonoPam_mult.m} lines 398--441), with a hardcoded-geometry fallback for degenerate routes (lines 428--434). The loss enters only the force-producing strain; the kinematic (prediction) strain excludes it (\texttt{minimizeExtX3.m} lines 236--240).
 

@@ -1,0 +1,44 @@
+\begin{table}[!ht]
+\centering
+\caption{Search bounds and the saved tuned sets for W2Lvar and syn6. The bounds are those declared in \texttt{\_curriculum\_w2lvar.py} and \texttt{\_curriculum\_syn6.py}, the staged searches behind the first tuned sets; Lower and Upper are the bounds of that search. A dash means that the search script does not declare the parameter or that the value is an on/off switch. The units are those of the scripts' parameter tables: conductances in $\mu$S, currents in nA, times in s, lengths in m, and stiffness in N/m; scales, gains, and switches are dimensionless. Tuned sets: W2Lvar = \texttt{decomp\_winner\_w2lvar.json} (study \texttt{curr\_w2lvar\_s3\_fix\_20261003}, trial 0, score $25.6995$); syn6 = \texttt{decomp\_winner\_syn6.json} (study \texttt{curr\_syn6\_s5\_reseed\_20261003}, trial 0, score $-200.3796$). In W2Lvar the searched values of \texttt{rg\_to\_pf} and \texttt{pf\_to\_mn} do not reach the built network (Section~\ref{sec:tuned}).}
+\label{tab:search_pair}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+\multicolumn{4}{c}{\textbf{W2Lvar}} \\
+Parameter & Lower & Upper & Tuned set \\
+\midrule
+\texttt{drive} & 1.2 & 4 & 3.88805 \\
+\texttt{rg\_nap\_h} & 0.15 & 0.9 & 0.674634 \\
+\texttt{desc\_e} & 0.8 & 1.8 & 1.79987 \\
+\texttt{desc\_f} & 0.7 & 2.2 & 1.0301 \\
+\texttt{rg\_to\_pf} & 1.8 & 3 & 2.23327 \\
+\texttt{ia\_to\_mn} & 0 & 0.9 & 0.665857 \\
+\texttt{ia\_to\_antagonist} & 0 & 0.6 & 0.597873 \\
+\texttt{ii\_to\_mn} & 0 & 0.6 & 0.189808 \\
+\texttt{ib\_to\_mn\_inh} & 0 & 0.5 & 0.0682723 \\
+\texttt{vest\_prop} & 0 & 1 & 0 \\
+\texttt{rig\_scale} & 0.05 & 1 & 1 \\
+\bottomrule
+\end{tabular}\hfill
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+\multicolumn{4}{c}{\textbf{syn6}} \\
+Parameter & Lower & Upper & Tuned set \\
+\midrule
+\texttt{drive} & 1.2 & 4 & 2.78641 \\
+\texttt{rg\_nap\_h} & 0.15 & 0.9 & 0.352551 \\
+\texttt{desc\_e} & 0.8 & 1.8 & 1.47955 \\
+\texttt{desc\_f} & 0.7 & 2.2 & 1.44945 \\
+\texttt{rg\_to\_pf} & 1.8 & 3 & 2.02496 \\
+\texttt{heel\_rge} & 0 & 0.5 & 0.123123 \\
+\texttt{toe\_rge} & 0 & 0.5 & 0.101781 \\
+\texttt{rg\_mutual\_inh} & 2 & 6 & 4.59429 \\
+\texttt{rg\_weak\_exc} & 0 & 0.5 & 0.176944 \\
+\texttt{pf\_recip\_inh} & 1 & 5 & 3.80377 \\
+\texttt{contact\_onset} & 0 & 1 & 0 \\
+\texttt{contra\_swing} & 0 & 1.5 & 0 \\
+\texttt{ib\_rge} & 0 & 0.5 & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+

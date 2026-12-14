@@ -1,0 +1,15 @@
+- Lateral gastrocnemius, 3 BPAs. Archived 5/25 met. Heel 13/25 active and 13/25 met. Saved first test.
+- Lateral gastrocnemius, 3 BPAs. Archived 5/25 met. Heel 13/25 active and 13/25 met. Exact fresh MATLAB repeat.
+- Verified all five motion files. Read [51, 119, 101, 101, 101] samples from the numeric rows.
+- Checked 675 target entries against 54 archived MATLAB arrays, seven redesigns, and 24 foot routes across both versions. The lumbar redesign has a separate two-axis file.
+- Checked 675 target entries against 54 archived MATLAB arrays, seven redesigns, and 24 foot routes across both versions. The lumbar redesign has a separate two-axis file.
+- Exported detail.pdf, individual plots, and text alternatives.
+- Exported survey.pdf, individual plots, and text alternatives.
+- Verified the two fixed femoral pivots against 241 linkage poses, the instantaneous center by intersection, the MATLAB transform chain and fixed insertion over 100 poses, and 20 OpenSim moment-arm checks.
+- Verified the domain, original attachment points, and archived valid pose counts against the 54 replay entries. Saved the usable torque masks.
+- Exported detail.pdf, individual plots, and text alternatives.
+- Exported survey.pdf, individual plots, and text alternatives.
+- OpenSim maximum-isometric comparison of the three magnus compartments reproduced all 25 values to within 4.9e-10 N m. The 15 graded locations retain the survey mask.
+- Saved the target sensitivity figure and sample counts beyond the higher-resolution torque grids. No gait torque interpolation was used.
+- Verified the 36-page PDF, every survey page title, each gait key, and 35 individual PNGs with text alternatives.
+- Checked 43 links in SUMMARY.md and inspected the exported guide, knee, paired-axis plots, heel and adductor comparisons, and the ankle-only limits on the tibialis posterior plot.

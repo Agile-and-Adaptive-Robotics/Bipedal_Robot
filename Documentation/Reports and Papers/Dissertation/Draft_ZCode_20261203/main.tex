@@ -26,6 +26,8 @@
 \usepackage{mathpazo}
 \usepackage{booktabs} % For \toprule etc. in tables
 \usepackage{titlesec}
+\titleformat{\paragraph}[hang]{\normalfont\normalsize\bfseries}{\theparagraph}{1em}{}
+\titlespacing*{\paragraph}{0pt}{\baselineskip}{0.5\baselineskip}
 \usepackage{etoolbox} % For \AtBeginDocument etc.
 %\usepackage{tabto} % To use tab for alignment on first page
 \usepackage{xcolor, colortbl} % To provide color for soul (for english editing), for adding cell color of table
@@ -154,6 +156,9 @@ David Turcic}
   \fi
 \fi
 \makeatother
+\setcounter{secnumdepth}{4}
+\hypersetup{bookmarksdepth=4}
+\makeatletter\@ifundefined{l@paragraph}{\newcommand{\l@paragraph}[2]{\ifnum 4>\c@tocdepth\else\@dottedtocline{4}{10pc}{4.6em}{#1}{#2}\fi}}{}\makeatother
 \begin{document}
 
 \hypersetup{pageanchor=false}
@@ -188,9 +193,11 @@ David Turcic}
 %-------------------------Listings-----------------------------
 % Table of contents, list of figures, etc
 % Manually uncomment the listings for types that are present in the document
+\begin{singlespacing}
 \tableofcontents
 \listoftables
 \listoffigures
+\end{singlespacing}
 \include{chapters/09-glossary}
 % \listofappendices removed 2026-09-08: it stayed blank because the class only
 % fills it under the [seploa] option, which would MOVE the appendices out of
@@ -234,6 +241,7 @@ David Turcic}
 \include{chapters/94-AppendixC}
 \include{chapters/95-AppendixD}
 \include{chapters/96-AppendixE}
+\include{chapters/97-AppendixF}
 
 
 \end{document}

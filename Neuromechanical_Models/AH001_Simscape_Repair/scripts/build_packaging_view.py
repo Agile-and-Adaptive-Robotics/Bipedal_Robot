@@ -164,7 +164,7 @@ spine=trimesh.creation.box(extents=[.02,.25,.02]);spine.apply_translation([0,.12
 addmesh('Rigid 0.25 m spine','lumbar_torso',spine.triangles)
 
 routes=json.loads((REP/'packaging/build/saved_routes.json').read_text())
-configs={r['site']:r for r in csv.DictReader((PKG/'route_configurations.csv').open()) if r['side']=='selected'}
+configs={r['site']:r for r in csv.DictReader((PKG/'Sources'/'Table412'/'route_configurations.csv').open()) if r['side']=='optimized'}
 def body(fr):
     if fr.startswith('pelvis'):return 'pelvis'
     if fr.startswith('femur'):return 'thigh_r'

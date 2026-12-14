@@ -1,0 +1,15 @@
+{
+  "neurons": [
+    {"name":"RG", "C_nF":5, "leak_uS":1},
+    {"name":"PF", "C_nF":10, "leak_uS":1},
+    {"name":"MN", "C_nF":5, "leak_uS":1},
+    {"name":"Renshaw", "C_nF":5, "leak_uS":1}
+  ],
+  "synapses": [
+    {"from":"RG", "to":"PF", "g_uS":0.8, "E_mV":-20},
+    {"from":"PF", "to":"MN", "g_uS":1.2, "E_mV":-20},
+    {"from":"MN", "to":"Renshaw", "g_uS":0.5, "E_mV":-20},
+    {"from":"Renshaw", "to":"MN", "g_uS":0.5, "E_mV":-80}
+  ]
+}
+

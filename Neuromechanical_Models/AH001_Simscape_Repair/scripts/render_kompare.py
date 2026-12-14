@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""render_kompare.py -- robot CAD + dissertation 27-route set (KompareXXVII,
-side=selected) in the standing ISB world. Route points: route_points.csv
+"""render_kompare.py -- robot CAD + optimized 27-route set (KompareXXVII,
+side=optimized) in the standing ISB world. Route points: route_points.csv
 (frame-local), placed via the ah001_neural.xml body chain. Survey sub-frames
 (calcnA/calcnSub/femurB/tibia_rigid/pelvisShift/torsoA/torsoB) approximated by
 their parent frames (disclosed)."""
@@ -60,16 +60,16 @@ FRAME2BODY = {
     "torso": "lumbar_torso", "torsoA": "lumbar_torso", "torsoB": "lumbar_torso",
 }
 
-# ---------- selected configs ----------
+# ---------- optimized configs ----------
 cfg = {}
 for row in csv.DictReader(open(os.path.join(K27, "route_configurations.csv"))):
-    if row["side"] == "selected":
+    if row["side"] == "optimized":
         cfg[row["site"]] = row
 
-# ---------- route points (selected) ----------
+# ---------- route points (optimized) ----------
 by_site = defaultdict(list)
 for row in csv.DictReader(open(os.path.join(K27, "route_points.csv"))):
-    if row["side"] != "selected":
+    if row["side"] != "optimized":
         continue
     by_site[row["site"]].append(row)
 
@@ -199,7 +199,7 @@ for body_name, mirror in (("foot_l", 1), ("foot_r", -1)):
 fig.update_layout(
     scene=dict(aspectmode="data",
                xaxis_title="x ant (m)", yaxis_title="z right (m)", zaxis_title="y up (m)"),
-    title="AH001 CAD + KompareXXVII selected 27-route BPA set (dissertation Table 4.12 designs)",
+    title="AH001 CAD + KompareXXVII optimized 27-route BPA set",
     height=1050)
 out_html = os.path.join(REP, "robot_bpa27_kompare.html")
 fig.write_html(out_html, include_plotlyjs="cdn")

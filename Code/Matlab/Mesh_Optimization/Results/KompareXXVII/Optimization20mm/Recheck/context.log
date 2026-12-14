@@ -1,0 +1,168 @@
+robot raw, gait2392 home, adapter
+    1.0000         0         0   -0.0063
+         0    1.0000         0   -0.4428
+         0         0    1.0000         0
+         0         0         0    1.0000
+
+    1.0000         0         0   -0.0045
+         0    1.0000         0   -0.3958
+         0         0    1.0000         0
+         0         0         0    1.0000
+
+    1.0000         0         0    0.0018
+         0    1.0000         0    0.0470
+         0         0    1.0000         0
+         0         0         0    1.0000
+
+   -1.0000    0.3366    1.0000
+   -1.0000    0.4286    1.0000
+    1.0000   33.3360   35.0000
+   -1.0000   -0.4028    1.0000
+   -1.0000    0.7618    1.0000
+    1.0000   34.8715   35.0000
+    0.5384    1.1488    3.3648
+    0.0630    0.0968    0.5250
+    1.0000    1.0000    1.0000
+
+         nPulleyBPA: [1 1]
+    tackleLineParts: [2 1]
+               gain: [2 1]
+        routingMode: {'moving_via'  'moving_via'}
+       tackleFamily: 'L'
+
+    0.0080
+
+    {'T_Pam'               }
+    {'T_Pam_inv'           }
+    {'T_ICR_t1'            }
+    {'T_t1_ICR'            }
+    {'T_t1_f'              }
+    {'T_f_t1'              }
+    {'phi'                 }
+    {'phiD'                }
+    {'pos'                 }
+    {'N'                   }
+    {'Name'                }
+    {'CrossPoint'          }
+    {'routeRows'           }
+    {'femurRows'           }
+    {'t1Rows'              }
+    {'Dia'                 }
+    {'BPAcount'            }
+    {'T'                   }
+    {'t1toICR'             }
+    {'fitting'             }
+    {'wraps'               }
+    {'idxMaxFlex'          }
+    {'humanAngleD'         }
+    {'targetName'          }
+    {'humanTorque'         }
+    {'humanTorqueAbs'      }
+    {'torqueScale'         }
+    {'targetPressure'      }
+    {'Pbins'               }
+    {'KMAX'                }
+    {'maxRelStrain'        }
+    {'minStrain'           }
+    {'requiredTorqueMargin'}
+    {'Xi0'                 }
+    {'Xi1'                 }
+    {'Xi2'                 }
+    {'Xi3'                 }
+    {'routeSeed'           }
+    {'geo'                 }
+    {'x0'                  }
+    {'lb'                  }
+    {'ub'                  }
+    {'initialRawLocation'  }
+    {'initialLocation'     }
+    {'initialLmt0'         }
+    {'initialMaxLmt0'      }
+    {'initialIdxMaxLmt0'   }
+    {'initialMaxLmtAngleD' }
+    {'initialRest0'        }
+    {'initialTendon0'      }
+    {'initialTendonMax'    }
+
+    {'raw'                   }
+    {'candidateRaw'          }
+    {'active'                }
+    {'tendonMax'             }
+    {'endcap_t1'             }
+    {'targetType'            }
+    {'femurOverflow'         }
+    {'femurCrossingCollision'}
+    {'angleCull'             }
+    {'CrossPoint'            }
+    {'routeRows'             }
+    {'pointFrame'            }
+    {'addedAngleD'           }
+    {'addedPoint'            }
+    {'addedSweepIndex'       }
+    {'eliminatedAngleD'      }
+    {'eliminatedPoint'       }
+    {'eliminatedSweepIndex'  }
+    {'initiallyEliminated'   }
+    {'seedColinearAngleD'    }
+    {'activeAtFullFlexion'   }
+    {'bendRadius'            }
+    {'wrap'                  }
+    {'wrapAngleRad'          }
+    {'wrapLength'            }
+    {'sweepD'                }
+    {'sweepStepD'            }
+    {'seedOriginal'          }
+    {'seed20'                }
+    {'activationOrder'       }
+    {'eliminationOrder'      }
+
+ -120.0000   10.0000
+
+D:\GitHub\Bipedal_Robot\Solid_Models\OpenSim\Gait2392_Robotbody\gait2392_simbody.osim
+    1.0000         0         0   -0.0488
+         0    1.0000         0   -0.0420
+         0         0    1.0000    0.0079
+         0         0         0    1.0000
+
+
+ans = 
+
+  struct with fields:
+
+                     repo: 'D:\GitHub\Bipedal_Robot'
+                     camp: 'D:\GitHub\Bipedal_Robot\Code\Matlab\Mesh_Optimization\Functional_Routing_20261027\campaign_20261103'
+                     geom: 'D:\GitHub\Bipedal_Robot\Code\Matlab\Mesh_Optimization\Functional_Routing_20261027\geometry_20261103'
+                  mechDir: 'D:\GitHub\Bipedal_Robot\Code\Matlab\Mesh_Optimization\Functional_Routing_20261027\mechanics_20261103'
+               targetsDir: 'D:\GitHub\Bipedal_Robot\Code\Matlab\Mesh_Optimization\Functional_Routing_20261027\targets_20261103'
+                osimStock: 'D:\GitHub\Bipedal_Robot\Solid_Models\OpenSim\Gait2392_Robotbody\gait2392_simbody.osim'
+                osimRobot: 'D:\GitHub\Bipedal_Robot\Solid_Models\OpenSim\Gait2392_Robotbody\gait2392_robotbody.osim'
+                 hardware: 'D:\GitHub\Bipedal_Robot\Neuromechanical_Models\AH001_Simscape_Repair\packaging\hardware\hardware_candidates.json'
+             boneCloudDir: 'D:\GitHub\Bipedal_Robot\Code\Matlab\Bone_Mesh_Plots\Open_Sim_Bone_Geometry'
+                outputDir: 'D:\GitHub\Bipedal_Robot\Code\Matlab\Mesh_Optimization\Functional_Routing_20261027\campaign_20261103\output'
+                 pressure: 620
+                diameters: [10 20]
+        maxContractionPct: [11 struct]
+             LminFraction: [11 struct]
+        diameterEndpoints: [11 struct]
+              diameterLaw: 'linear in contraction between calibrated endpoints'
+                     wRap: 0.0250
+            fittingLength: 0.0250
+             kneeRangeDeg: [-120 0]
+                       Xi: [11 struct]
+       hardwareCandidates: [11 struct]
+                 families: [31 containers.Map]
+                   bowden: [11 struct]
+    patchRadiusDefault_mm: 30
+              standoff_mm: [1 35]
+          clearanceBone_m: 1.0000e-03
+      clearanceEnvelope_m: 0.0030
+     exactSegmentDistance: 1
+     fullFittingEnvelopes: 1
+                   solver: [11 struct]
+         refinementRounds: 1
+          refineTolerance: 1.0000e-06
+       parallelMaxWorkers: 10
+                  rngSeed: 20261103
+                 kinTolMm: 0.5000
+                  verbose: 1
+

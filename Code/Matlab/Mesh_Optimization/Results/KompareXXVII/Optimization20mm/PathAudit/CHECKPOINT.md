@@ -1,0 +1,23 @@
+- 2026-12-12 17:39:13 Saved 34596 Routing27 lumbar poses per route. Verified extrema, lengths, and moment arms against the OpenSim path objects.
+- 2026-12-12 17:39:15 OpenSim computed human torques on 4331 extension and bending pairs at zero rotation. Maximum reference error 0 N m at the nine original target angles.
+- Saved 4331 paired poses with signed torque, tension, and active flags. Verified lengths and extension endpoints.
+- semimem_r counts 1 through 12 screened with fixed geometry and original reference row.
+- vas_int_r counts 1 through 12 screened with fixed geometry and original reference row.
+- soleus_r counts 1 through 12 screened with fixed geometry and original reference row.
+- med_gas_r counts 1 through 12 screened with fixed geometry and original reference row.
+- tib_post_r counts 1 through 12 screened with fixed geometry and original reference row.
+- glut_max_r counts 1 through 12 screened with fixed geometry and original reference row.
+- add_mag_r counts 1 through 12 screened with fixed geometry and original reference row.
+- 2026-12-12 17:43:49 Saved posed OpenSim overlays, signed joint comparisons, and coverage maps.
+- Saved medial gastrocnemius heel-frame sensitivity check with the same 12 actuators.
+- 2026-12-12 17:46:23 Saved posed OpenSim overlays, signed joint comparisons, and coverage maps.
+- 2026-12-12 17:46:34 Saved PathAudit/lumbar_counts.csv from independent parallel load copies. The original four-copy results match the MATLAB flags.
+- 2026-12-12 17:47:55 Completed PathAudit/SUMMARY.md. Verified links, OpenSim model load, 838 inactive poses, both 25/25 heel sensitivity results, and fresh count checks. Four saved lumbar lines meet both targets over 61.32 percent of the extension and bending range. No saved design was replaced.
+- 2026-12-12 18:40:31 Saved all_paths_crosspoints.png and signs_guides.png, their alternate text, and the edit record. Both colors mark the first point after a frame change on each multipoint path. The cam contact geometry is in ../Recheck/cam_path.png.
+- 2026-12-13 15:02:19 Fixed P9. 108/121 active, 38 met. Slack 0, infeasible 13, fit warning 0, minimum margin -40.94803 Nm.
+- 2026-12-13 15:02:55 Fixed P9. 108/121 active, 38 met. Slack 0, infeasible 13, fit warning 0, minimum margin -40.94803 Nm. Exact fresh MATLAB repeat.
+- 2026-12-13 15:03:37 Fixed P9. 121/121 active, 121 met. Slack 0, infeasible 0, fit warning 0, minimum margin 4.08778 Nm. Tendon 538.81492893 mm.
+- 2026-12-13 15:03:51 Fixed P9. 121/121 active, 121 met. Slack 0, infeasible 0, fit warning 0, minimum margin 4.08778 Nm. Tendon 538.81492893 mm. Exact fresh MATLAB repeat.
+- 2026-12-13 15:10:26 [Verified frame transitions and fixed cam insertion](FRAME_CHECK.md). Gluteus maximus F3, semimembranosus F2 and T4. The saved cam uses T7 as its first active tibial contact at neutral and T9 for insertion. Seven 20 mm BPAs with a 538.815 mm tendon met 121/121 static targets. Packaging remains open.
+- 2026-12-13 15:10:26 Corrected terminology across the reports and exports. L_0 is resting BPA length, L_m current BPA length, and L_mt pathway length. Verified all 121 saved MATLAB rows unchanged, the headers, both repeat logs, 152 document links, and figures.
+- 2026-12-13 15:57:04 [Knee landmarks, 12 foot routes, and 27 torque maps with normal and four crouch motions](GaitBoxes/SUMMARY.md). Lateral gastrocnemius heel check improved 5/25 to 13/25 with an exact fresh repeat. Three magnus compartments were scored in the survey. The comparison PDF has 36 pages.

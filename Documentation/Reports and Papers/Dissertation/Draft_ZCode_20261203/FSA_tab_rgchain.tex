@@ -1,0 +1,30 @@
+\begin{table}[!ht]
+\centering
+\caption{Transfer function from the rhythm generator to the motor neuron for the default conductances of the stack (\texttt{rg\_to\_pf} $2.4\,\mu$S, \texttt{pf\_to\_mn} $2.0\,\mu$S), linearized at a stated operating point. Each stage is a first-order low-pass: Equation~\eqref{eq:stage}. The simulation rows integrate the two linearized stages with Euler's method at 2 ms.}
+\label{tab:rgchain}\footnotesize
+\begin{tabular}{@{}p{8.6cm}l@{}}
+\toprule
+Quantity & Value \\
+\midrule
+Operating point: RG, PF, and MN voltages (mV) & 0.9470, 2.5000, 4.0000 \\
+Synapse fractions at the operating point & RG $\rightarrow$ PF 0.1894; PF $\rightarrow$ MN 0.5000 \\
+Transconductance of each synapse ($\mu$S) & $k_1$ 2.6400; $k_2$ 1.6000 \\
+Effective conductance of PF cell and MN ($\mu$S) & 1.4545; 2.0000 \\
+Time constants (ms): builder default $\to$ at the operating point & PF 80 $\to$ 55.0000; MN 30 $\to$ 15.0000 \\
+Builder default of the PF cell times \texttt{PF\_SHAPE} (ms) & E1 48; E2 72; F1 72; F2 128 \\
+DC gain of each stage and of the chain & 1.8150; 0.8000; product 1.4520 \\
+Elmore sum of the two stages (ms) & 70.0000 \\
+Lag at $f_1$ = 1.7889 Hz: PF, then MN (continuous) & 31.724$^\circ$; 41.295$^\circ$ \\
+Lag at $f_1$: PF, then MN (Euler 2 ms, one update of latency each) & 31.901$^\circ$; 41.488$^\circ$ \\
+Lag at $f_1$ measured by Euler simulation & 31.901$^\circ$; 41.488$^\circ$ \\
+Gain at $f_1$: PF, then MN (simulated) & 1.5516; 1.2263 \\
+Lag at $f_d$ = 7.1556 Hz: PF, then MN (continuous) & 67.982$^\circ$; 101.978$^\circ$ \\
+Lag at $f_d$: PF, then MN (Euler 2 ms, one update of latency each) & 70.203$^\circ$; 104.985$^\circ$ \\
+Lag at $f_d$ measured by Euler simulation & 70.203$^\circ$; 104.985$^\circ$ \\
+Gain at $f_d$: PF, then MN (simulated) & 0.6915; 0.4686 \\
+Time constant of the muscle activation stage at this operating point (ms) & 17.00 \\
+Lag of the activation stage at $f_1$ / $f_d$ & 10.818$^\circ$ / 37.392$^\circ$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+

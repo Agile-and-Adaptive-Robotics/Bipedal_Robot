@@ -33,8 +33,13 @@ oldpose=R.apply_start_pose
 def pose(m,d):
     oldpose(m,d);targets=np.load(H/'runs/targets/targets.npz',allow_pickle=True)
     ar=CoupledArms(m);mean=targets['qpos'][:,ar.addresses].mean(axis=0)
+    # The stored reference predates the hip-frame correction of repair 1: its metadata (native_signs)
+    # records hip flexion and adduction as negative. The model's hip coordinates are OpenSim's now, so
+    # those four rows change sign here. Abduction is then negative (OpenSim), hence the -0.04.
+    native=json.loads((H/'runs/targets/metadata.json').read_text()).get('native_signs',{})
+    mean=mean*np.array([float(native.get(name,1.)) for name in JOINTS])
     for k in range(7):mean[k]=mean[k+7]=.5*(mean[k]+mean[k+7])
-    mean[[1,8]]=.04;mean[[2,9,5,12,6,13]]=0.
+    mean[[1,8]]=-.04;mean[[2,9,5,12,6,13]]=0.
     for label,row in (('hip',0),('knee',3),('ankle',4)):
         if 'start_'+label+'_deg' in cfg:mean[[row,row+7]]=np.radians(cfg['start_'+label+'_deg'])
     d.qpos[ar.addresses]=mean
@@ -109,6 +114,9 @@ def build(acts,dt,interleg):
     options['ipsilateral_heel_reset_gain']=0. if stage==1 else cfg.get('ipsilateral_heel_reset_gain',0.)
     options['bilateral_midline_drive']=cfg.get('bilateral_midline_drive',False)
     options['learn_reciprocal']=cfg.get('learn_reciprocal',False)
+    # Inherited W2L sensory-to-central paths, when a candidate switches them on (strengths are tuned per trial).
+    for key in ('central_afferent','contact_paths','biartic'):
+        if cfg.get(key):options[key]=cfg[key]
     # Select the opt-in implementation before install() builds mutable edge
     # caches. Keep the provenance-locked controller.py and old profiles intact.
     original_sparse_constructor=C.SparsePairwiseForward
@@ -152,6 +160,10 @@ def build(acts,dt,interleg):
         source_hashes['renshaw_autogenic_design.py']=hashlib.sha256(rc_helper.read_bytes()).hexdigest()
         source_hashes['renshaw_autogenic_profile']=hashlib.sha256(rc_path.read_bytes()).hexdigest()
         capture['renshaw_autogenic_design']={**rc_proof,'profile_file':str(rc_path),'profile_file_sha256':source_hashes['renshaw_autogenic_profile'],'helper_file':str(rc_helper),'helper_file_sha256':source_hashes['renshaw_autogenic_design.py']}
+    if cfg.get('biartic'):
+        # Settings of the biarticular pattern-formation cells, applied after every fitted profile.
+        from biartic_layers import apply_settings
+        capture['biartic']=apply_settings(n,cfg['biartic'])
     native_step=n.step
     event_state=dict(loaded=np.zeros(2,dtype=bool),unloaded_s=np.zeros(2),trace=np.zeros(2),whole_unloaded_s=np.zeros(2))
     if cfg.get('diagnose_swing',False):

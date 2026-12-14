@@ -195,16 +195,21 @@ def install(net,profile=None):
 
 
 def verify_runtime(net):
-    design=net.hunt_timing_normalized_design;c=net.compiled
-    if net.options['timing_scale']!=1.:raise AssertionError('Normalized input strength was recompressed')
+    # Mismatches are returned under 'problems'; none stops a run (Ben, 2026-12-09).
+    design=net.hunt_timing_normalized_design;c=net.compiled;problems=[]
+    if net.options['timing_scale']!=1.:problems.append('Normalized input strength was recompressed')
+    gain=True;window=True;tied_all=True
     for row in design['edges']:
         value=row['new_conductance_uS'];i=row['index']
-        if c.gmax[i]!=value or c.c.g_max_non[row['post'],row['pre']]!=value or net.original_g[i]!=value:raise AssertionError('Timing budget overwritten by runtime policy')
-        if c.c.e_lo[row['post'],row['pre']]!=row['new_threshold_mV'] or c.c.e_hi[row['post'],row['pre']]!=row['new_saturation_mV'] or c.elo[i]!=row['new_threshold_mV'] or c.erange[i]!=row['new_saturation_mV']-row['new_threshold_mV']:raise AssertionError('Timing presynaptic window/cache overwritten')
+        if c.gmax[i]!=value or c.c.g_max_non[row['post'],row['pre']]!=value or net.original_g[i]!=value:gain=False
+        if c.c.e_lo[row['post'],row['pre']]!=row['new_threshold_mV'] or c.c.e_hi[row['post'],row['pre']]!=row['new_saturation_mV'] or c.elo[i]!=row['new_threshold_mV'] or c.erange[i]!=row['new_saturation_mV']-row['new_threshold_mV']:window=False
         mirror=next(x for x in design['edges'] if x['feature']==row['feature'] and x['side']!=row['side'])
-        if design['profile']['mode']!='saturated_source_equivalent' and value!=mirror['new_conductance_uS']:raise AssertionError('Timing budget is not bilaterally tied')
+        if design['profile']['mode']!='saturated_source_equivalent' and value!=mirror['new_conductance_uS']:tied_all=False
+    if not gain:problems.append('Timing gains changed by a runtime policy')
+    if not window:problems.append('Timing presynaptic window or cache changed')
+    if not tied_all:problems.append('Timing gains are not tied left to right')
     tied=all(row['new_conductance_uS']==next(x for x in design['edges'] if x['feature']==row['feature'] and x['side']!=row['side'])['new_conductance_uS'] for row in design['edges'])
-    return dict(selected_edges=12,selected_encoders=12,bilateral_tied=tied,source_asymmetry_preserved=design['profile']['mode']=='saturated_source_equivalent',authoritative_source_and_sparse_arrays_match=True,presynaptic_window_caches_match=True)
+    return dict(selected_edges=12,selected_encoders=12,bilateral_tied=tied,source_asymmetry_preserved=design['profile']['mode']=='saturated_source_equivalent',authoritative_source_and_sparse_arrays_match=gain,presynaptic_window_caches_match=window,problems=problems)
 
 
 def run_checks(condition,output,profile=None):

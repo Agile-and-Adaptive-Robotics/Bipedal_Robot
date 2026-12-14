@@ -28,6 +28,14 @@ class JointIntegrationNetwork(F.FunctionalNetwork):
     bi_integrators: dict = field(default_factory=dict)
     joint_integration_edges: list = field(default_factory=list)
 
+    def _biartic_inputs(self):
+        """Groups built as single integration cells: the paper's three, plus any a trial adds
+        (options['biartic_inputs'], family -> [[joint pattern cell, relative weight], ...])."""
+        table = dict(JOINT_INPUTS)
+        for family, sources in (self.options.get('biartic_inputs') or {}).items():
+            table[family] = tuple((str(source), float(weight)) for source, weight in sources)
+        return table
+
     def _build_pf_w2l(self, n, side):
         W.W2LVarnet._build_pf_w2l(self, n, side)
         for label in ('HIP_X', 'HIP_Y', 'FOOT_X'):
@@ -38,17 +46,18 @@ class JointIntegrationNetwork(F.FunctionalNetwork):
         self._pair(n, 'ANKLE_Z', side, rg=True)
         present = {info['family'] for act, info in self.routing['actuator_mapping'].items()
                    if act.endswith('_' + side)}
+        table = self._biartic_inputs()
         for family in F.BI_FAMILIES:
             if family not in present:
                 continue
-            if family not in JOINT_INPUTS:
+            if family not in table:
                 self._pair(n, 'BI_' + family, side, rg=True)
                 continue
             cell = 'PF_BI_JOINT_' + family + '_' + side
             self._add(cell, TAU['pf'], n)
             self.bi_integrators[family + '_' + side] = cell
             self.central_roles[cell] = 'pattern'
-            sources = JOINT_INPUTS[family]
+            sources = table[family]
             total = sum(weight for _, weight in sources)
             for template, weight in sources:
                 source = template.format(side=side)
@@ -65,7 +74,7 @@ class JointIntegrationNetwork(F.FunctionalNetwork):
 
     def _wire_muscle_w2l(self, n, act, mi):
         family = self.routing['actuator_mapping'][act]['family']
-        if family not in JOINT_INPUTS:
+        if family not in self._biartic_inputs():
             return F.FunctionalNetwork._wire_muscle_w2l(self, n, act, mi)
         W.W2LVarnet._wire_muscle_w2l(self, n, act, mi)
         names = [p['name'] for p in n.populations]

@@ -1,0 +1,154 @@
+# 20 mm route search
+- Prepared eight inputs from the 40 mm survey. Use each count times four, 620 kPa, signed torque and movable attachment geometry. Limits of 640 seven-site evaluations apiece and 225 lumbar evaluations, excluding replay. Retain intermediate results.
+- 2026-12-12 11:02:47 tib_post_r started, 4 x 20 mm, first travel ratio 1.
+- 2026-12-12 11:02:47 vas_int_r started, 4 x 20 mm, first travel ratio 1.
+- 2026-12-12 11:02:47 med_gas_r started, 12 x 20 mm, first travel ratio 1.
+- 2026-12-12 11:02:47 glut_max_r started, 12 x 20 mm, first travel ratio 1.
+- 2026-12-12 11:02:47 add_mag_r started, 12 x 20 mm, first travel ratio 1.
+- 2026-12-12 11:02:47 soleus_r started, 8 x 20 mm, first travel ratio 1.
+- 2026-12-12 11:02:47 semimem_r started, 8 x 20 mm, first travel ratio 2.
+- 2026-12-12 11:02:50 ercspn_r started, 4 x 20 mm, first travel ratio 2.
+- 2026-12-12 11:02:52 soleus_r saved after 27 trials (4.9 s), 25/25 active, 25/25 reached.
+- 2026-12-12 11:03:01 semimem_r trial 100, 25/25 cells reached.
+- 2026-12-12 11:03:01 semimem_r saved after 100 trials (13.5 s), 25/25 active, 25/25 reached.
+- 2026-12-12 11:03:01 glut_max_r trial 100, 11/15 cells reached.
+- 2026-12-12 11:03:01 med_gas_r trial 100, 15/25 cells reached.
+- 2026-12-12 11:03:01 add_mag_r trial 100, 8/15 cells reached.
+- 2026-12-12 11:03:01 tib_post_r trial 100, 24/25 cells reached.
+- 2026-12-12 11:03:01 vas_int_r trial 100, 5/25 cells reached.
+- 2026-12-12 11:03:09 tib_post_r saved after 176 trials (22.3 s), 25/25 active, 25/25 reached.
+- 2026-12-12 11:03:12 med_gas_r trial 200, 15/25 cells reached.
+- 2026-12-12 11:03:12 add_mag_r trial 200, 8/15 cells reached.
+- 2026-12-12 11:03:12 glut_max_r trial 200, 11/15 cells reached.
+- 2026-12-12 11:03:12 vas_int_r trial 200, 5/25 cells reached.
+- 2026-12-12 11:03:22 med_gas_r trial 300, 15/25 cells reached.
+- 2026-12-12 11:03:23 add_mag_r trial 300, 9/15 cells reached.
+- 2026-12-12 11:03:23 vas_int_r trial 300, 5/25 cells reached.
+- 2026-12-12 11:03:24 glut_max_r trial 300, 11/15 cells reached.
+- 2026-12-12 11:03:32 med_gas_r trial 400, 15/25 cells reached.
+- 2026-12-12 11:03:34 add_mag_r trial 400, 9/15 cells reached.
+- 2026-12-12 11:03:35 vas_int_r trial 400, 5/25 cells reached.
+- 2026-12-12 11:03:35 glut_max_r trial 400, 11/15 cells reached.
+- 2026-12-12 11:03:42 med_gas_r trial 500, 15/25 cells reached.
+- 2026-12-12 11:03:45 add_mag_r trial 500, 9/15 cells reached.
+- 2026-12-12 11:03:46 vas_int_r trial 500, 5/25 cells reached.
+- 2026-12-12 11:03:47 glut_max_r trial 500, 11/15 cells reached.
+- 2026-12-12 11:03:52 med_gas_r trial 600, 15/25 cells reached.
+- 2026-12-12 11:03:56 add_mag_r trial 600, 9/15 cells reached.
+- 2026-12-12 11:03:56 med_gas_r saved after 640 trials (69.2 s), 25/25 active, 15/25 reached.
+- 2026-12-12 11:03:57 vas_int_r trial 600, 5/25 cells reached.
+- 2026-12-12 11:03:59 glut_max_r trial 600, 11/15 cells reached.
+- 2026-12-12 11:04:01 vas_int_r saved after 640 trials (73.7 s), 25/25 active, 5/25 reached.
+- 2026-12-12 11:04:01 add_mag_r saved after 640 trials (73.7 s), 15/15 active, 9/15 reached.
+- 2026-12-12 11:04:03 glut_max_r saved after 640 trials (76.0 s), 15/15 active, 11/15 reached.
+- 2026-12-12 11:04:23 ercspn_r trial 100, 2/31 cells reached.
+- 2026-12-12 11:05:55 ercspn_r trial 200, 0/31 cells reached.
+- 2026-12-12 11:06:18 ercspn_r saved after 225 trials (210.7 s), 31/31 active, 0/31 reached.
+- 2026-12-12 11:07:33 semimem_r refinement started. 450 evaluations maximum.
+- 2026-12-12 11:07:33 glut_max_r refinement started. 450 evaluations maximum.
+- 2026-12-12 11:07:33 vas_int_r refinement started. 450 evaluations maximum.
+- 2026-12-12 11:07:33 med_gas_r refinement started. 450 evaluations maximum.
+- 2026-12-12 11:07:33 tib_post_r refinement started. 450 evaluations maximum.
+- 2026-12-12 11:07:33 add_mag_r refinement started. 450 evaluations maximum.
+- 2026-12-12 11:07:33 soleus_r refinement started. 450 evaluations maximum.
+- 2026-12-12 11:07:36 semimem_r refinement saved. 12 trials, 2.9 s, 25/25 reached.
+- 2026-12-12 11:07:36 med_gas_r refinement saved. 12 trials, 2.8 s, 25/25 reached.
+- 2026-12-12 11:07:36 tib_post_r refinement saved. 12 trials, 2.9 s, 25/25 reached.
+- 2026-12-12 11:07:36 ercspn_r refinement started. 150 evaluations maximum.
+- 2026-12-12 11:07:37 soleus_r refinement saved. 20 trials, 4.0 s, 25/25 reached.
+- 2026-12-12 11:07:46 vas_int_r refinement trial 100, 10/25 reached.
+- 2026-12-12 11:07:46 glut_max_r refinement trial 100, 11/15 reached.
+- 2026-12-12 11:07:47 add_mag_r refinement trial 100, 11/15 reached.
+- 2026-12-12 11:07:57 vas_int_r refinement trial 200, 10/25 reached.
+- 2026-12-12 11:07:58 glut_max_r refinement trial 200, 11/15 reached.
+- 2026-12-12 11:07:58 add_mag_r refinement trial 200, 11/15 reached.
+- 2026-12-12 11:08:08 vas_int_r refinement trial 300, 10/25 reached.
+- 2026-12-12 11:08:09 glut_max_r refinement trial 300, 11/15 reached.
+- 2026-12-12 11:08:09 add_mag_r refinement trial 300, 11/15 reached.
+- 2026-12-12 11:08:19 vas_int_r refinement trial 400, 10/25 reached.
+- 2026-12-12 11:08:20 add_mag_r refinement trial 400, 11/15 reached.
+- 2026-12-12 11:08:20 glut_max_r refinement trial 400, 11/15 reached.
+- 2026-12-12 11:08:24 vas_int_r refinement saved. 450 trials, 51.1 s, 10/25 reached.
+- 2026-12-12 11:08:26 add_mag_r refinement saved. 450 trials, 52.2 s, 11/15 reached.
+- 2026-12-12 11:08:26 glut_max_r refinement saved. 450 trials, 52.8 s, 11/15 reached.
+- 2026-12-12 11:09:16 ercspn_r refinement trial 100, 5/31 reached.
+- 2026-12-12 11:10:08 ercspn_r refinement saved. 150 trials, 152.0 s, 7/31 reached.
+- 2026-12-12 11:10:10 vas_int_r refinement started. 450 evaluations maximum.
+- 2026-12-12 11:10:10 tib_post_r refinement started. 450 evaluations maximum.
+- 2026-12-12 11:10:10 add_mag_r refinement started. 450 evaluations maximum.
+- 2026-12-12 11:10:10 semimem_r refinement started. 450 evaluations maximum.
+- 2026-12-12 11:10:10 glut_max_r refinement started. 450 evaluations maximum.
+- 2026-12-12 11:10:15 glut_max_r refinement saved. 22 trials, 5.0 s, 15/15 reached.
+- 2026-12-12 11:10:16 tib_post_r refinement saved. 24 trials, 5.3 s, 25/25 reached.
+- 2026-12-12 11:10:16 semimem_r refinement saved. 27 trials, 5.6 s, 25/25 reached.
+- 2026-12-12 11:10:16 add_mag_r refinement saved. 30 trials, 6.2 s, 15/15 reached.
+- 2026-12-12 11:10:24 vas_int_r refinement trial 100, 15/25 reached.
+- Preserved the Table 4.12 configuration and point tables under Sources/Table412. Numerical values are unchanged. Retained the original table proofs.
+- 2026-12-12 11:10:34 vas_int_r refinement trial 200, 15/25 reached.
+- 2026-12-12 11:10:44 vas_int_r refinement trial 300, 15/25 reached.
+- 2026-12-12 11:10:55 vas_int_r refinement trial 400, 15/25 reached.
+- 2026-12-12 11:11:00 vas_int_r refinement saved. 450 trials, 49.6 s, 15/25 reached.
+- 12-Dec-2026 11:11:14 semimem_r exact replay, 25/25 met, 25/25 in tension, geometric arm 8.664 to 26.222 mm.
+- 12-Dec-2026 11:11:15 vas_int_r exact replay, 15/25 met, 25/25 in tension, geometric arm -6.529 to 37.474 mm.
+- 12-Dec-2026 11:11:16 soleus_r exact replay, 25/25 met, 25/25 in tension, geometric arm 44.874 to 54.145 mm.
+- 12-Dec-2026 11:11:17 med_gas_r exact replay, 25/25 met, 25/25 in tension, geometric arm -8.357 to 29.512 mm.
+- 12-Dec-2026 11:11:18 tib_post_r exact replay, 25/25 met, 25/25 in tension, geometric arm 17.980 to 33.425 mm.
+- 12-Dec-2026 11:11:19 glut_max_r exact replay, 15/15 met, 15/15 in tension, geometric arm 49.331 to 53.191 mm.
+- 12-Dec-2026 11:11:21 add_mag_r exact replay, 15/15 met, 15/15 in tension, geometric arm 13.775 to 48.871 mm.
+- 12-Dec-2026 11:12:06 ercspn_r exact replay, 7/31 met, 31/31 in tension, geometric arm 41.251 to 40.240 mm.
+- 2026-12-12 11:13:29 vas_int_r refinement started. 500 evaluations maximum.
+- 2026-12-12 11:13:31 ercspn_r refinement started. 300 evaluations maximum.
+- 2026-12-12 11:13:35 vas_int_r target trial 50, 20/25 reached.
+- 2026-12-12 11:13:40 vas_int_r target trial 100, 20/25 reached.
+- 2026-12-12 11:13:45 vas_int_r target trial 150, 20/25 reached.
+- 2026-12-12 11:13:50 vas_int_r target trial 200, 20/25 reached.
+- 2026-12-12 11:13:55 vas_int_r target trial 250, 20/25 reached.
+- 2026-12-12 11:14:00 ercspn_r target trial 50, 14/31 reached.
+- 2026-12-12 11:14:00 vas_int_r target trial 300, 20/25 reached.
+- 2026-12-12 11:14:05 vas_int_r target trial 350, 20/25 reached.
+- 2026-12-12 11:14:10 vas_int_r target trial 400, 20/25 reached.
+- 2026-12-12 11:14:15 vas_int_r target trial 450, 20/25 reached.
+- 2026-12-12 11:14:20 vas_int_r target trial 500, 20/25 reached.
+- 2026-12-12 11:14:20 vas_int_r refinement saved. 500 trials, 50.9 s, 20/25 reached.
+- 2026-12-12 11:14:26 ercspn_r target trial 100, 19/31 reached.
+- 2026-12-12 11:14:53 ercspn_r target trial 150, 21/31 reached.
+- 2026-12-12 11:15:25 ercspn_r target trial 200, 24/31 reached.
+- 2026-12-12 11:15:57 ercspn_r target trial 250, 25/31 reached.
+- 2026-12-12 11:16:32 ercspn_r target trial 300, 26/31 reached.
+- 2026-12-12 11:16:32 ercspn_r refinement saved. 300 trials, 181.3 s, 26/31 reached.
+- 12-Dec-2026 11:16:45 ercspn_r exact replay, 26/31 met, 31/31 in tension, geometric arm 41.251 to 49.693 mm.
+- 12-Dec-2026 11:16:46 vas_int_r exact replay, 20/25 met, 25/25 in tension, geometric arm -6.529 to 60.217 mm.
+- 2026-12-12 11:17:53 vas_int_r refinement started. 120 evaluations maximum.
+- 2026-12-12 11:17:55 ercspn_r refinement started. 120 evaluations maximum.
+- 2026-12-12 11:17:58 vas_int_r polish trial 50, 20/25 reached.
+- 2026-12-12 11:18:03 vas_int_r polish trial 100, 20/25 reached.
+- 2026-12-12 11:18:05 vas_int_r refinement saved. 120 trials, 12.2 s, 20/25 reached.
+- 2026-12-12 11:18:28 ercspn_r polish trial 50, 29/31 reached.
+- 2026-12-12 11:19:01 ercspn_r polish trial 100, 30/31 reached.
+- 2026-12-12 11:19:18 ercspn_r refinement saved. 120 trials, 82.4 s, 30/31 reached.
+- Corrected the lumbar fixed-position comparison by unpacking the BPA length before freezing the surface coordinates and requesting the force output. The diagnostic from the first comparison is in preliminary_logs. The correction does not change optimization.
+- 12-Dec-2026 11:19:37 ercspn_r exact replay, 30/31 met, 31/31 in tension, geometric arm 41.251 to 50.268 mm.
+- 12-Dec-2026 11:19:38 vas_int_r exact replay, 20/25 met, 25/25 in tension, geometric arm -6.529 to 54.580 mm.
+- 2026-12-12 11:20:48 vas_int_r refinement started. 32 evaluations maximum.
+- 2026-12-12 11:20:50 ercspn_r refinement started. 32 evaluations maximum.
+- 2026-12-12 11:20:52 vas_int_r refinement saved. 32 trials, 3.9 s, 20/25 reached.
+- 2026-12-12 11:20:54 ercspn_r refinement saved. 2 trials, 4.1 s, 31/31 reached.
+- 12-Dec-2026 11:21:12 ercspn_r exact replay, 31/31 met, 31/31 in tension, geometric arm 41.251 to 50.268 mm.
+- 12-Dec-2026 11:21:13 vas_int_r exact replay, 20/25 met, 25/25 in tension, geometric arm -6.529 to 54.580 mm.
+- 2026-12-12 11:23:49 Published 54 configuration records and 249 body-local points. Checked the archived source data against Git, including 27 unchanged baselines and the 19 optimized sites outside the diameter conversion.
+- 2026-12-12 11:23:49 Verified all 54 MAT paths, the standalone PDF, and the robot sizing adapter for the baseline (51), original survey (69), and optimized (117) inventories per side. No gait or CAD fit test was run.
+- 2026-12-12 11:23:49 Final result in SUMMARY.md and summary.csv. The eight verified designs remain active at 166/166 distinct poses. Signed torque reached target at 165/166. Vastus intermedius missed by 0.353039 N m at -120 degrees. Erector spinae achieved 31/31, minimum margin +0.069286 N m.
+- 2026-12-12 17:39:13 Saved 34596 Routing27 lumbar poses per route. Verified extrema, lengths, and moment arms against the OpenSim path objects.
+- 2026-12-12 17:39:15 OpenSim computed human torques on 4331 extension and bending pairs at zero rotation. Maximum reference error 0 N m at the nine original target angles.
+- 2026-12-12 17:43:49 Saved posed OpenSim overlays, signed joint comparisons, and coverage maps.
+- 2026-12-12 17:46:23 Saved posed OpenSim overlays, signed joint comparisons, and coverage maps.
+- 2026-12-12 17:46:34 Saved PathAudit/lumbar_counts.csv from independent parallel load copies. The original four-copy results match the MATLAB flags.
+- 2026-12-12 17:47:55 Completed PathAudit/SUMMARY.md. Verified links, OpenSim model load, 838 inactive poses, both 25/25 heel sensitivity results, and fresh count checks. Four saved lumbar lines meet both targets over 61.32 percent of the extension and bending range. No saved design was replaced.
+- 2026-12-12 18:40:31 See Recheck/SUMMARY.md and Recheck/PACKAGING_PROPOSAL.md. Registered the AARL knee, repeated the three leg optimizations and lumbar checks, tested 26 BPA placements at 38 mm, and rejected the symmetric installation. Four calf BPAs remain unplaced. The original survey is preserved.
+- 2026-12-13 15:02:19 Fixed P9. 108/121 active, 38 met. Slack 0, infeasible 13, fit warning 0, minimum margin -40.94803 Nm.
+- 2026-12-13 15:02:55 Fixed P9. 108/121 active, 38 met. Slack 0, infeasible 13, fit warning 0, minimum margin -40.94803 Nm. Exact fresh MATLAB repeat.
+- 2026-12-13 15:03:37 Fixed P9. 121/121 active, 121 met. Slack 0, infeasible 0, fit warning 0, minimum margin 4.08778 Nm. Tendon 538.81492893 mm.
+- 2026-12-13 15:03:51 Fixed P9. 121/121 active, 121 met. Slack 0, infeasible 0, fit warning 0, minimum margin 4.08778 Nm. Tendon 538.81492893 mm. Exact fresh MATLAB repeat.
+- 2026-12-13 15:10:26 [Verified frame transitions and fixed cam insertion](PathAudit/FRAME_CHECK.md). Gluteus maximus F3, semimembranosus F2 and T4. The saved cam uses T7 as its first active tibial contact at neutral and T9 for insertion. Seven 20 mm BPAs with a 538.815 mm tendon met 121/121 static targets. Packaging remains open.
+- 2026-12-13 15:10:26 Corrected terminology across the reports and exports. L_0 is resting BPA length, L_m current BPA length, and L_mt pathway length. Verified all 121 saved MATLAB rows unchanged, the headers, both repeat logs, 152 document links, and figures.
+- 2026-12-13 15:57:04 [Knee landmarks, 12 foot routes, and 27 torque maps with normal and four crouch motions](PathAudit/GaitBoxes/SUMMARY.md). Lateral gastrocnemius heel check improved 5/25 to 13/25 with an exact fresh repeat. Three magnus compartments were scored in the survey. The comparison PDF has 36 pages.

@@ -25,18 +25,20 @@ def make_policy(family,load_high_current_nA,origin):
 
 
 def hunt_identity(spinal):
-    cls=type(spinal);module=sys.modules.get(cls.__module__)
-    expected=HERE.parent/'hunt_training/controller.py'
-    if cls.__name__!='HuntNetwork' or module is None or getattr(module,'HuntNetwork',None) is not cls or Path(module.__file__).resolve()!=expected.resolve():raise ValueError('Actual controller.HuntNetwork identity required')
-    lineage={c.__name__:c for c in cls.__mro__}
+    """Report the network's class, lineage and census; a mismatch is listed, never a stop (Ben, 2026-12-09)."""
+    cls=type(spinal);module=sys.modules.get(cls.__module__);expected=HERE.parent/'hunt_training/controller.py';problems=[]
+    if cls.__name__!='HuntNetwork' or module is None or getattr(module,'HuntNetwork',None) is not cls or Path(module.__file__).resolve()!=expected.resolve():problems.append('Class is not controller.HuntNetwork: '+cls.__name__+' in '+str(getattr(module,'__file__',None)))
+    lineage={c.__name__:c for c in cls.__mro__};owners={}
     for name,path in (('JointIntegrationNetwork',HERE.parent/'functional_gait2392/deng2023_joint_pf.py'),('FunctionalNetwork',HERE.parent/'functional_gait2392/network.py'),('W2LVarnet',HERE.parent/'build_network_w2lvar.py')):
         base=lineage.get(name);owner=sys.modules.get(base.__module__) if base is not None else None
-        if owner is None or getattr(owner,name,None) is not base or Path(owner.__file__).resolve()!=path.resolve():raise ValueError('Unverified W2L-derived Hunt MRO')
-    G=utilities();names=G.population_names(spinal)
-    if len(names) not in (1033,1027) or len([n for n in names if n.startswith('MN_')])!=92:raise ValueError('Unsupported actual Hunt census')
+        owners[name]=None if base is None else str(getattr(owner,'__file__',None))
+        if owner is None or getattr(owner,name,None) is not base or Path(owner.__file__).resolve()!=path.resolve():problems.append('Lineage differs or is absent: '+name)
+    G=utilities();names=G.population_names(spinal);motor=[n for n in names if n.startswith('MN_')]
+    if len(names) not in (1033,1027) or len(motor)!=92:problems.append(f'Census {len(names)} cells, {len(motor)} motor pools')
+    missing=[k for k in ('apply_weights','sync','reflex_gain','mn_edges','original_g') if not hasattr(spinal,k)]
     required={f'RG_{phase}_{side}' for phase in ('E','F') for side in ('r','l')}|{f'HUNT_AF_{i}_{side}' for i in range(6) for side in ('r','l')}
-    if not required.issubset(names) or not all(hasattr(spinal,k) for k in ('apply_weights','sync','reflex_gain','mn_edges','original_g')):raise ValueError('Missing actual Hunt source cells/runtime buffers')
-    return {'class':str(expected),'neurons':len(names),'W2L_derived_MRO_verified':True}
+    if missing or not required.issubset(names):problems.append('Missing runtime buffers or RG/afferent-feature cells: '+','.join(missing))
+    return {'class':str(cls),'expected_class_file':str(expected),'neurons':len(names),'motor_pools':len(motor),'lineage_files':owners,'problems':problems}
 
 
 def eligible_load_sources(spinal,family):
@@ -48,24 +50,25 @@ def eligible_load_sources(spinal,family):
 
 
 def hunt_weight_write_contract(spinal,gate_ids):
-    """Audit actual apply_weights index sets,not merely their current zero values."""
-    method=type(spinal).apply_weights
-    if spinal.apply_weights.__func__ is not method or spinal.sync.__func__ is not type(spinal).sync:raise ValueError('Unaudited Hunt runtime method override')
-    source=textwrap.dedent(inspect.getsource(method));tree=ast.parse(source);fields=set();masks=set()
+    """Audit actual apply_weights index sets,not merely their current zero values. An overridden or
+    wrapped method is reported; it does not stop the run (Ben, 2026-12-09)."""
+    problems=[]
+    if spinal.apply_weights.__func__ is not type(spinal).apply_weights or spinal.sync.__func__ is not type(spinal).sync:problems.append('apply_weights or sync is wrapped on this instance')
+    source=textwrap.dedent(inspect.getsource(type(spinal).apply_weights));tree=ast.parse(source);fields=set();masks=set()
     for node in ast.walk(tree):
         targets=node.targets if isinstance(node,ast.Assign) else [node.target] if isinstance(node,ast.AugAssign) else []
         for target in targets:
-            if isinstance(target,ast.Subscript) and isinstance(target.value,ast.Attribute) and isinstance(target.value.value,ast.Name) and target.value.value.id=='c':
+            if isinstance(target,ast.Subscript) and isinstance(target.value,ast.Attribute) and target.value.value.id=='c':
                 fields.add(target.value.attr)
-                if target.value.attr!='gmax' or not isinstance(target.slice,ast.Attribute) or not isinstance(target.slice.value,ast.Name) or target.slice.value.id!='self':raise ValueError('Unrecognized Hunt array write; explicit re-audit required')
+                if target.value.attr!='gmax' or not isinstance(target.slice,ast.Attribute) or target.slice.value.id!='self':problems.append('Unrecognized array write '+target.value.attr);continue
                 masks.add(target.slice.attr)
     c=spinal.compiled;written=set()
     for name in masks:written.update(np.asarray(getattr(spinal,name),dtype=int).tolist())
     incoming=set(np.flatnonzero(np.isin(c.post,gate_ids)).tolist());intersection=sorted(written&incoming)
-    if intersection:raise ValueError('Hunt weight updates write incoming coincidence conductances')
+    if intersection:problems.append('Weight updates write incoming coincidence conductances')
     outputs=np.flatnonzero(np.isin(c.pre,gate_ids));rewritten=[i for i in outputs if int(i) in written]
-    if any(i not in spinal.reflex_edges or c.gmax[i]!=spinal.reflex_gain[i] for i in rewritten):raise ValueError('Gate motor weights lack stable reflex-gain authority')
-    return {'apply_weights_source_sha256':hashlib.sha256(source.encode()).hexdigest(),'array_fields_written':sorted(fields),'runtime_index_masks':sorted(masks),'incoming_gate_write_intersection':intersection,'gate_window_writes':False,'rewritten_gate_motor_slots':len(rewritten),'rewritten_gate_motor_source':'Unchanged command-independent reflex_gain','PT_balance_external_writes_covered':False}
+    if any(i not in spinal.reflex_edges or c.gmax[i]!=spinal.reflex_gain[i] for i in rewritten):problems.append('Gate motor weights differ from reflex_gain')
+    return {'apply_weights_source_sha256':hashlib.sha256(source.encode()).hexdigest(),'array_fields_written':sorted(fields),'runtime_index_masks':sorted(masks),'incoming_gate_write_intersection':intersection,'gate_window_writes':bool(intersection),'rewritten_gate_motor_slots':len(rewritten),'rewritten_gate_motor_source':'Unchanged command-independent reflex_gain','PT_balance_external_writes_covered':False,'problems':problems}
 
 
 def gate_hash(c,rows):
@@ -122,7 +125,7 @@ def apply_coincidence(spinal,policy=None):
         other=name[:-2]+('_l' if name.endswith('_r') else '_r')
         if other not in p['load_high_current_nA'] or p['load_high_current_nA'][other]!=current:raise ValueError('Shared bilateral load-current contracts required')
     write_contract=hunt_weight_write_contract(spinal,ids) if hunt else None
-    candidate={k:getattr(c,k).copy() for k in ('g_max_non','del_e','e_lo','e_hi')};rows=[];new_edges=[];source_contract={}
+    candidate={k:getattr(c,k).copy() for k in ('g_max_non','del_e','e_lo','e_hi')};rows=[];new_edges=[];source_contract={};left_as_built=[]
     for source in sorted(source_names):
         j=names.index(source)
         if np.any(c.g_max_non[j]) or c.V_rest[j]!=0 or c.i_b[j]!=0:raise ValueError('Load-current adapter requires isolated zero-rest encoder')
@@ -134,7 +137,11 @@ def apply_coincidence(spinal,policy=None):
     for i in ids:
         name=names[i];side=name[-1];phase=names.index('RG_E_'+side);incoming=np.flatnonzero(c.g_max_non[i]);loads=[j for j in incoming if names[j].startswith('Ib_')]
         unsupported=[names[j] for j in incoming if j not in loads and j!=phase]
-        if unsupported or not loads or c.i_b[i]!=0 or c.V_rest[i]!=0 or np.any(c.input_connectivity[i]) or spinal.net.populations[i]['type'].params['gated'] or (c.gated and np.any(c.g_ion[:,i])) or c.g_m[i]<=0 or c.c_m[i]<=0:raise ValueError(f'Unsupported IBEXC inputs/bias: {name}/{unsupported}')
+        if unsupported or not loads:
+            # A gate that also receives another input (for example heel contact feeding the Ib pathway) is left
+            # as built and listed; it does not stop the run (Ben, 2026-12-09).
+            left_as_built.append({'gate':name,'other_inputs':unsupported,'load_inputs':[names[j] for j in loads]});continue
+        if c.i_b[i]!=0 or c.V_rest[i]!=0 or np.any(c.input_connectivity[i]) or spinal.net.populations[i]['type'].params['gated'] or (c.gated and np.any(c.g_ion[:,i])) or c.g_m[i]<=0 or c.c_m[i]<=0:raise ValueError(f'Unsupported IBEXC inputs/bias: {name}')
         group=name[len('IBEXC_'):-2]
         for j in loads:
             act=names[j][3:]
@@ -166,25 +173,28 @@ def apply_coincidence(spinal,policy=None):
             if not preserved:raise AssertionError('Non-IBEXC Ib route changed')
             other_routes.append(dict(source=source,target=names[dst],g_uS=float(c.g_max_non[dst,src]),reversal_mV=float(c.del_e[dst,src]),voltage_window_mV=[float(c.e_lo[dst,src]),float(c.e_hi[dst,src])],preserved=True,central_or_load_bypass=names[dst].startswith(('RG_','PF_','InE','InF','LBIN'))))
     states={k:getattr(c,k).copy() for k in ('V','V_last','V_0','b_gate','c_gate','b_gate_last','c_gate_last') if hasattr(c,k)}
-    if hunt and not np.array_equal(candidate['g_max_non']!=0,c.g_max_non!=0):raise ValueError('Hunt coincidence may not reactivate masked paths or add topology')
+    # A path switched on or off here is listed in the ledger; it is not a stop (Ben, 2026-12-09).
+    switched=np.argwhere((candidate['g_max_non']!=0)!=(c.g_max_non!=0)) if hunt else np.zeros((0,2),dtype=int)
+    switched_paths=[{'source':names[j],'target':names[i],'on':bool(candidate['g_max_non'][i,j]!=0)} for i,j in switched]
     for key,value in candidate.items():getattr(c,key)[:]=value
     if wrapper is not c:
         # Existing sparse slots only; never insert a masked/template edge.
         wrapper.gmax[:]=c.g_max_non[wrapper.post,wrapper.pre];wrapper.reversal[:]=c.del_e[wrapper.post,wrapper.pre];wrapper.elo[:]=c.e_lo[wrapper.post,wrapper.pre];wrapper.erange[:]=(c.e_hi-c.e_lo)[wrapper.post,wrapper.pre]
     for row in rows:row['candidate']=snapshot_gate(c,names,row['index'],source_contract)
     if any(not np.array_equal(getattr(c,k),v) for k,v in states.items()):raise AssertionError('Gate policy changed dynamic state')
-    ledger=dict(schema=p['schema'],policy=p,rows=rows,added_phase_edges=new_edges,new_neurons=0,Hunt_identity=identity,Hunt_weight_write_contract=write_contract,inactive_gates_preserved=inactive,asymmetric_active_gate_masks_preserved=asymmetric,source_current_contracts=source_contract,unchanged_other_Ib_routes=other_routes,central_or_load_bypass_count=sum(v['central_or_load_bypass'] for v in other_routes),protected_gate_sha256=gate_hash(c,rows),state_unchanged=True,scope='Binary thresholded coincidence,not multiplication. Load-high is explicit F/F0-to-current encoding,not a GRF sensor or absolute physical maximum.',Hunt_runtime_hook_installed=False,persistence_after_Hunt_dynamic_apply_verified=False,training_allowed=False)
+    ledger=dict(schema=p['schema'],policy=p,rows=rows,added_phase_edges=new_edges,new_neurons=0,Hunt_identity=identity,Hunt_weight_write_contract=write_contract,switched_paths=switched_paths,gates_left_as_built=left_as_built,inactive_gates_preserved=inactive,asymmetric_active_gate_masks_preserved=asymmetric,source_current_contracts=source_contract,unchanged_other_Ib_routes=other_routes,central_or_load_bypass_count=sum(v['central_or_load_bypass'] for v in other_routes),protected_gate_sha256=gate_hash(c,rows),state_unchanged=True,scope='Binary thresholded coincidence,not multiplication. Load-high is explicit F/F0-to-current encoding,not a GRF sensor or absolute physical maximum.',Hunt_runtime_hook_installed=False,persistence_after_Hunt_dynamic_apply_verified=False,training_allowed=True)
     spinal.ibexc_coincidence_ledger=ledger;verify_coincidence(spinal)
     return ledger
 
 
 def verify_coincidence(spinal):
-    G=utilities();c=G.raw_compiled(spinal);ledger=spinal.ibexc_coincidence_ledger
-    if gate_hash(c,ledger['rows'])!=ledger['protected_gate_sha256']:raise ValueError('Coincidence fields overwritten; no Hunt/dynamic-update persistence claim')
+    """Return whether the gate fields still match; a mismatch is reported, not a stop (Ben, 2026-12-09)."""
+    G=utilities();c=G.raw_compiled(spinal);ledger=spinal.ibexc_coincidence_ledger;problems=[]
+    if gate_hash(c,ledger['rows'])!=ledger['protected_gate_sha256']:problems.append('Gate fields changed since the coincidence policy was applied')
     wrapper=spinal.compiled
     if wrapper is not c:
-        if not np.array_equal(wrapper.gmax,c.g_max_non[wrapper.post,wrapper.pre]) or not np.array_equal(wrapper.reversal,c.del_e[wrapper.post,wrapper.pre]) or not np.array_equal(wrapper.erange,c.e_hi[wrapper.post,wrapper.pre]-c.e_lo[wrapper.post,wrapper.pre]) or not np.array_equal(wrapper.elo,c.e_lo[wrapper.post,wrapper.pre]):raise ValueError('Coincidence accelerator cache mismatch')
-    return dict(actual_gate_fields_match=True,protected_gate_sha256=ledger['protected_gate_sha256'])
+        if not np.array_equal(wrapper.gmax,c.g_max_non[wrapper.post,wrapper.pre]) or not np.array_equal(wrapper.reversal,c.del_e[wrapper.post,wrapper.pre]) or not np.array_equal(wrapper.erange,c.e_hi[wrapper.post,wrapper.pre]-c.e_lo[wrapper.post,wrapper.pre]) or not np.array_equal(wrapper.elo,c.e_lo[wrapper.post,wrapper.pre]):problems.append('Coincidence accelerator cache differs from the dense arrays')
+    return dict(actual_gate_fields_match=not problems,protected_gate_sha256=ledger['protected_gate_sha256'],problems=problems)
 
 
 def isolated(circuit,phase_on,load_ratio,release=False):
@@ -245,7 +255,7 @@ def probe(family,model,out):
     for row in ledger['rows']:
         if not row['alone_load_upper_bound_mV']<row['output_lo_mV']<row['output_hi_mV']<row['both_on_mV']:raise AssertionError('Gate margins invalid')
     i=ledger['rows'][0]['index'];j=names.index(ledger['rows'][0]['phase_source']);value=c.g_max_non[i,j];c.g_max_non[i,j]=value*1.01
-    try:verify_coincidence(net);rejected=False
+    try:rejected=bool(verify_coincidence(net)['problems'])
     except ValueError:rejected=True
     c.g_max_non[i,j]=value
     if not rejected:raise AssertionError('Dynamic overwrite not detected')

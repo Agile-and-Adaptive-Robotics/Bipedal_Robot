@@ -1,0 +1,18 @@
+\begin{table}[!ht]
+\centering
+\setlength{\tabcolsep}{3pt}
+\caption{Reversal potentials and operating ranges of the model of this note and of its sources, in mV at the resting potential of each source. A number in parentheses is a difference from the resting potential, except in the second column, where it is a number of cells, and in the third, where it is a number of links. The native rows are read from two AnimatLab exports of the W2L model in the repository, \texttt{Walker\_2\_Layer\_CPG\_BilateralRG\_Standalone\_modern.asim}, the export that the port of Section~\ref{sec:cond} was corrected against, and \texttt{W2L\_VirtualWalker\_Newer\_Standalone.asim}; their operating ranges count the links onto the cells at the most common resting potential. The last column holds the persistent current of the rhythm generator; for the native rows it is the calcium-type current of AnimatLab, for which no current is computed. The row of Szczecinski, Hunt, and Quinn (2017, \emph{Biological Cybernetics}, doi:10.1007/s00422-017-0711-4) quotes Appendix 7.1 and 7.2 of that paper. A dash means that no value is stated or quoted.}
+\label{tab:potentials}\scriptsize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.7cm}>{\raggedright\arraybackslash}p{1.7cm}>{\raggedright\arraybackslash}p{2.2cm}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{2.0cm}>{\raggedright\arraybackslash}p{3.4cm}@{}}
+\toprule
+Source & Resting potential & Operating range of a synapse & Reversal potentials above rest & Reversal potentials below rest & Persistent current of the rhythm generator \\
+\midrule
+SNS-Toolbox 1.5.2, defaults (\texttt{neurons.py}, \texttt{connections.py}) & 0 & 0 to 20 & 40 & -- & Sodium channel: reversal 110; activation midpoint 20; inactivation midpoint 0. Current 20.7 nA at rest and 20.0 nA at 20 mV, the top of the range \\
+Szczecinski, Hunt, and Quinn (2017), Appendix 7.1 and 7.2 (quoted) & $-60$ & $-60$ to $-40$ unless stated; $-70$ to $-30$ for two connection types & $-40$ ($+20$), $-20$ ($+40$), 0 ($+60$), 300 ($+360$) & $-100$ ($-40$); $-61$ ($-21$ onto a cell resting at $-40$ mV) & Half-center neurons: conductance 1 $\mu$S; reversal 50 ($+110$); activation midpoint $-40$ ($+20$); inactivation midpoint $-60$ (at rest) \\
+Native W2L in AnimatLab, \texttt{BilateralRG} export, the source of the port of Section~\ref{sec:cond} & $-60$ (84 cells); $-100$ (12 cells); no tonic stimulus & $-60$ to $-40$ (96); $-60$ to $-25$ (28); 3 other ranges (28) & $-10$ ($+50$; $+90$ onto the $-100$ mV cells), $-40$ ($+20$; $+60$ onto the $-100$ mV cells), $-70$ ($+30$ onto the $-100$ mV cells) & $-70$ ($-10$) & Calcium-type current: reversal 60 ($+120$); activation midpoint $-40$ ($+20$); slow gate with midpoint $-60$ (at rest) and time constant 350 ms; conductance 1.5 $\mu$S; a variant on 12 other cells \\
+Native W2L in AnimatLab, 108-cell export & $-60$ (96 cells); $-100$ (12 cells); no tonic stimulus & $-60$ to $-40$ (86); $-60$ to $-25$ (32); 4 other ranges (30) & $-10$ ($+50$; $+90$ onto the $-100$ mV cells), $-40$ ($+20$; $+60$ onto the $-100$ mV cells), $-50$ ($+10$), $-70$ ($+30$ onto the $-100$ mV cells) & $-70$ ($-10$) & Calcium-type current: reversal 60 ($+120$); activation midpoint $-40$ ($+20$); slow gate with midpoint $-60$ (at rest) and time constant 700 ms; conductance 1.5 $\mu$S; a variant on 12 other cells \\
+The model of this note: s3k, W2Lvar, syn6, and the W2L port (\texttt{params.py}, \texttt{build\_network.py}) & 0 & 0 to 5 & 8 & $-5$ & Sodium channel: reversal 8; activation midpoint 2; inactivation midpoint $3.5$. Current 16.1 nA at rest and 1.6 nA at 5 mV, the top of the range \\
+\bottomrule
+\end{tabular}
+\end{table}
+

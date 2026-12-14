@@ -1,0 +1,168 @@
+- 2026-12-12 17:58:26 Lumbar 90, scores [42.193 23.066 22.629], 12.5 s
+- 2026-12-12 17:58:37 Lumbar 180, scores [28.759 14.547 19.215], 23.9 s
+- 2026-12-12 17:58:49 Lumbar 270, scores [23.54 12.01 13.885], 35.3 s
+- 2026-12-12 17:59:00 Lumbar 360, scores [10.643 11.412 12.548], 46.7 s
+- 2026-12-12 17:59:12 Lumbar 450, scores [7.1748 9.0027 10.375], 58.0 s
+- 2026-12-12 17:59:23 Lumbar 540, scores [7.1748 7.6069 8.9059], 69.6 s
+- 2026-12-12 17:59:34 Lumbar 630, scores [7.1307 6.8499 8.7315], 80.5 s
+- 2026-12-12 17:59:45 Lumbar 720, scores [7.1307 6.6711 8.03], 91.5 s
+- Registered Gait2392 and the Y7 model using 241 right knee poses. Saved station_sweep.csv and registration.json.
+- 2026-12-12 17:59:56 Lumbar 810, scores [7.0912 5.9908 7.5383], 102.8 s
+- 2026-12-12 18:00:07 Lumbar 900, scores [5.9866 5.6218 7.4856], 113.6 s
+- 2026-12-12 18:00:12 Lumbar search complete at 945 in 118.7 s
+- 2026-12-12 18:01:02 Lumbar 4331 poses, G2 n6, percent [100 100 100 100], violation 0.0125089. 36.2 s
+- 2026-12-12 18:01:53 Lumbar fresh replay exact.
+- 2026-12-12 18:02:58 Bundle G2 n6 gap -10.655 mm overlap 0.000 mm score 63.69
+- 2026-12-12 18:02:58 Bundle G3 n8 gap -11.337 mm overlap 0.000 mm score 69.11
+- 2026-12-12 18:03:01 Bundle G2 n6 gap -9.942 mm overlap 0.000 mm score 60.12
+- 2026-12-12 18:03:01 Bundle G3 n8 gap -11.332 mm overlap 0.000 mm score 69.09
+- 2026-12-12 18:03:07 Bundle G3 n8 gap -11.271 mm overlap 0.000 mm score 68.78
+- 2026-12-12 18:03:13 Bundle G1 n8 gap -14.438 mm overlap 0.000 mm score 84.32
+- 2026-12-12 18:03:14 Bundle G1 n9 gap -12.997 mm overlap 0.000 mm score 78.57
+- 2026-12-12 18:03:17 Bundle G3 n8 gap -11.006 mm overlap 0.000 mm score 67.52
+- 2026-12-12 18:03:20 Bundle G2 n6 gap -9.541 mm overlap 0.000 mm score 58.19
+- 2026-12-12 18:03:22 Lumbar 90, scores [78.568 58.188 67.521], 25.2 s
+- 2026-12-12 18:03:42 Bundle G1 n9 gap -12.738 mm overlap 0.000 mm score 77.19
+- 2026-12-12 18:03:44 Bundle G3 n8 gap -10.883 mm overlap 0.000 mm score 66.83
+- 2026-12-12 18:03:47 Lumbar 180, scores [77.193 58.188 66.833], 50.2 s
+- 2026-12-12 18:03:54 Bundle G3 n8 gap -10.747 mm overlap 0.000 mm score 66.26
+- 2026-12-12 18:03:55 Bundle G3 n9 gap -10.500 mm overlap 0.000 mm score 65.54
+- 2026-12-12 18:04:09 Lumbar 270, scores [77.193 58.188 65.544], 72.4 s
+- 2026-12-12 18:04:31 bundle search complete at 360 in 94.9 s
+- 2026-12-12 18:05:30 Lumbar 4331 poses, G2 n6, percent [100 100 100 100], violation 0.0101005. 43.4 s
+- 2026-12-12 18:06:24 bundle fresh replay exact.
+- 2026-12-12 18:06:33 calf 1 G1 n6 active 15/25, met 1, ratio -3.9262
+- 2026-12-12 18:06:33 cam 1 G1 n5 active 8/16, met 7, ratio 0.0000
+- 2026-12-12 18:06:33 calf 2 G2 n12 active 25/25, met 3, ratio -1.9173
+- 2026-12-12 18:06:34 cam 2 G2 n12 active 13/16, met 11, ratio 0.0000
+- 2026-12-12 18:06:34 calf 3 G3 n12 active 25/25, met 2, ratio -1.3062
+- 2026-12-12 18:06:34 cam 3 G3 n12 active 16/16, met 13, ratio 0.0715
+- 2026-12-12 18:06:35 cam 6 G3 n12 active 16/16, met 15, ratio 0.0814
+- 2026-12-12 18:06:35 calf 9 G3 n8 active 25/25, met 7, ratio -0.7156
+- 2026-12-12 18:06:35 calf 11 G2 n11 active 23/25, met 16, ratio -0.1888
+- 2026-12-12 18:06:36 cam 12 G3 n12 active 17/17, met 17, ratio 0.0863
+- 2026-12-12 18:06:37 cam 21 G3 n12 active 17/17, met 17, ratio 0.0876
+- 2026-12-12 18:06:38 cam 24 G3 n11 active 16/16, met 16, ratio 0.0937
+- 2026-12-12 18:06:41 cam 39 G3 n9 active 16/16, met 16, ratio 0.1182
+- 2026-12-12 18:06:41 calf 35 G2 n12 active 25/25, met 17, ratio -0.6678
+- 2026-12-12 18:06:43 calf 42 G3 n10 active 25/25, met 19, ratio -0.0967
+- 2026-12-12 18:06:43 cam 54 G3 n9 active 16/16, met 16, ratio 0.1204
+- 2026-12-12 18:06:45 cam 60 G3 n8 active 16/16, met 16, ratio 0.1355
+- 2026-12-12 18:06:45 calf 54 G3 n10 active 25/25, met 19, ratio 0.0150
+- 2026-12-12 18:06:50 cam 93 G3 n8 active 16/16, met 16, ratio 0.1381
+- 2026-12-12 18:06:54 cam 114 G3 n8 active 16/16, met 16, ratio 0.1390
+- 2026-12-12 18:06:54 calf 96 G3 n10 active 25/25, met 19, ratio 0.0162
+- 2026-12-12 18:06:55 cam 120 G3 n8 active 16/16, met 16, ratio 0.1412
+- 2026-12-12 18:06:57 calf 108 G3 n12 active 25/25, met 23, ratio 0.0320
+- 2026-12-12 18:06:58 cam 138 G3 n7 active 16/16, met 16, ratio 0.1460
+- 2026-12-12 18:07:04 calf 135 G3 n11 active 25/25, met 23, ratio 0.0631
+- 2026-12-12 18:07:06 cam 183 G3 n7 active 16/16, met 16, ratio 0.1503
+- 2026-12-12 18:07:13 calf 177 G3 n12 active 25/25, met 24, ratio 0.0690
+- 2026-12-12 18:07:15 cam 234 G3 n7 active 16/16, met 16, ratio 0.1539
+- 2026-12-12 18:07:16 cam 243 G3 n7 active 16/16, met 16, ratio 0.1568
+- 2026-12-12 18:07:19 cam 261 G3 n7 active 16/16, met 16, ratio 0.1573
+- 2026-12-12 18:07:33 calf 267 G3 n10 active 25/25, met 24, ratio 0.0724
+- 2026-12-12 18:07:35 calf 276 G3 n12 active 25/25, met 25, ratio 0.0848
+- 2026-12-12 18:07:37 cam 363 G3 n7 active 16/16, met 16, ratio 0.1577
+- 2026-12-12 18:07:49 calf 342 G3 n11 active 25/25, met 25, ratio 0.0914
+- 2026-12-12 18:07:55 cam search 465 trials in 83.2s
+- 2026-12-12 18:08:07 calf 426 G3 n11 active 25/25, met 25, ratio 0.0917
+- 2026-12-12 18:08:08 calf 429 G3 n11 active 25/25, met 25, ratio 0.0926
+- 2026-12-12 18:08:14 cam G1, 11 by 20 mm, active 69/121 met 62, smallest margins -55.73 Nm
+- 2026-12-12 18:08:14 cam G2, 12 by 20 mm, active 118/121 met 111, smallest margins -17.39 Nm
+- 2026-12-12 18:08:14 cam G3, 7 by 20 mm, active 121/121 met 121, smallest margins 4.087 Nm
+- 2026-12-12 18:08:15 calf search 465 trials in 103.7s
+- 2026-12-12 18:08:33 cam all finalists exact in fresh MATLAB process, 4.8s
+- 2026-12-12 18:08:36 calf G1, 12 by 20 mm, active 169/169 met 40, smallest margins [-37.76 2.075] Nm
+- 2026-12-12 18:08:36 calf G2, 12 by 20 mm, active 169/169 met 144, smallest margins [1.078 -11.2] Nm
+- 2026-12-12 18:08:36 calf G3, 11 by 20 mm, active 169/169 met 169, smallest margins [2.658 0.9265] Nm
+- 2026-12-12 18:08:55 calf all finalists exact in fresh MATLAB process, 5.5s
+- 2026-12-12 18:09:37 semi 1 G1 n2 active 4/25, met 3, ratio 0.0000
+- 2026-12-12 18:09:37 semi 2 G2 n10 active 13/25, met 6, ratio -0.2881
+- 2026-12-12 18:09:37 semi 3 G3 n9 active 21/25, met 6, ratio -0.5515
+- 2026-12-12 18:09:38 semi 6 G3 n10 active 25/25, met 4, ratio -0.3883
+- 2026-12-12 18:09:39 semi 17 G2 n9 active 25/25, met 5, ratio -0.3611
+- 2026-12-12 18:09:41 semi 32 G2 n12 active 25/25, met 9, ratio -0.2105
+- 2026-12-12 18:09:49 semi 74 G2 n12 active 25/25, met 14, ratio 0.0552
+- 2026-12-12 18:09:49 semi 77 G2 n12 active 25/25, met 14, ratio 0.0568
+- 2026-12-12 18:09:51 semi 86 G2 n12 active 25/25, met 15, ratio 0.0551
+- 2026-12-12 18:09:57 semi 119 G2 n12 active 25/25, met 17, ratio 0.0649
+- 2026-12-12 18:10:03 semi 153 G3 n12 active 25/25, met 18, ratio 0.0536
+- 2026-12-12 18:10:07 semi 173 G2 n12 active 25/25, met 19, ratio 0.0290
+- 2026-12-12 18:10:09 semi 188 G2 n12 active 25/25, met 19, ratio 0.0603
+- 2026-12-12 18:10:11 semi 197 G2 n12 active 25/25, met 20, ratio 0.0296
+- 2026-12-12 18:10:16 semi 224 G2 n12 active 25/25, met 21, ratio 0.0539
+- 2026-12-12 18:10:21 semi 251 G2 n12 active 25/25, met 23, ratio 0.0482
+- 2026-12-12 18:10:35 semi 329 G2 n12 active 25/25, met 23, ratio 0.0509
+- 2026-12-12 18:10:42 semi 368 G2 n11 active 25/25, met 24, ratio 0.0707
+- 2026-12-12 18:10:45 semi 386 G2 n12 active 25/25, met 25, ratio 0.0867
+- 2026-12-12 18:11:02 semi search 465 trials in 86.1s
+- 2026-12-12 18:11:22 semi G1, 12 by 20 mm, active 169/169 met 115, smallest margins [-56.12 -7.59] Nm
+- 2026-12-12 18:11:23 semi G2, 12 by 20 mm, active 169/169 met 169, smallest margins [2.698 0.7896] Nm
+- 2026-12-12 18:11:23 semi G3, 12 by 20 mm, active 169/169 met 128, smallest margins [-3.693 -11.65] Nm
+- 2026-12-12 18:11:42 semi all finalists exact in fresh MATLAB process, 5.9s
+- 2026-12-12 18:12:25 Rail 7, active 1.000 both 1.000 gap 3.30 mm overlap 0.00 mm margins [3.034 28.13]
+- 2026-12-12 18:12:42 check line 1, active 195/195, 4.7 seconds elapsed
+- 2026-12-12 18:12:45 check line 2, active 195/195, 7.0 seconds elapsed
+- 2026-12-12 18:12:47 check line 3, active 195/195, 9.3 seconds elapsed
+- 2026-12-12 18:12:49 check line 4, active 195/195, 11.5 seconds elapsed
+- 2026-12-12 18:12:51 check line 5, active 195/195, 13.4 seconds elapsed
+- 2026-12-12 18:12:53 check line 6, active 195/195, 15.4 seconds elapsed
+- 2026-12-12 18:12:53 Rail check: active 1.0000 both 1.0000 gap 3.301 overlap 0.000 margins [3.0341 28.126]
+- CAD BPA rejection test, 13 poses and 24 bundle angles per group, 13.8s. Failed reservations stay provisional.
+- 2026-12-12 18:14:30 dense line 5, active 4331/4331, 54.7 seconds elapsed
+- 2026-12-12 18:14:31 dense line 1, active 4331/4331, 55.9 seconds elapsed
+- 2026-12-12 18:14:31 dense line 4, active 4331/4331, 56.9 seconds elapsed
+- 2026-12-12 18:14:32 dense line 6, active 4331/4331, 56.6 seconds elapsed
+- 2026-12-12 18:14:32 dense line 3, active 4331/4331, 56.8 seconds elapsed
+- 2026-12-12 18:14:32 dense line 2, active 4331/4331, 56.8 seconds elapsed
+- 2026-12-12 18:14:48 dense line 1, active 4331/4331, 2.1 seconds elapsed
+- 2026-12-12 18:14:48 dense line 2, active 4331/4331, 2.2 seconds elapsed
+- 2026-12-12 18:14:48 dense line 3, active 4331/4331, 2.3 seconds elapsed
+- 2026-12-12 18:14:48 dense line 4, active 4331/4331, 2.4 seconds elapsed
+- 2026-12-12 18:14:48 dense line 5, active 4331/4331, 2.5 seconds elapsed
+- 2026-12-12 18:14:48 dense line 6, active 4331/4331, 2.6 seconds elapsed
+- 2026-12-12 18:14:51 Rail dense: active 1.0000 both 1.0000 gap 3.301 overlap 0.000 margins [3.0341 28.126]
+- 2026-12-12 18:16:08 verify line 1, active 4331/4331, 56.2 seconds elapsed
+- 2026-12-12 18:16:08 verify line 5, active 4331/4331, 56.3 seconds elapsed
+- 2026-12-12 18:16:09 verify line 4, active 4331/4331, 58.3 seconds elapsed
+- 2026-12-12 18:16:10 verify line 2, active 4331/4331, 58.1 seconds elapsed
+- 2026-12-12 18:16:10 verify line 6, active 4331/4331, 58.0 seconds elapsed
+- 2026-12-12 18:16:10 verify line 3, active 4331/4331, 58.7 seconds elapsed
+- 2026-12-12 18:16:26 verify line 1, active 4331/4331, 2.0 seconds elapsed
+- 2026-12-12 18:16:26 verify line 2, active 4331/4331, 2.1 seconds elapsed
+- 2026-12-12 18:16:26 verify line 3, active 4331/4331, 2.2 seconds elapsed
+- 2026-12-12 18:16:26 verify line 4, active 4331/4331, 2.3 seconds elapsed
+- 2026-12-12 18:16:27 verify line 5, active 4331/4331, 2.4 seconds elapsed
+- 2026-12-12 18:16:27 verify line 6, active 4331/4331, 2.5 seconds elapsed
+- 2026-12-12 18:16:28 Rail fresh repeat exact.
+- 2026-12-12 18:16:28 Rail verify: active 1.0000 both 1.0000 gap 3.301 overlap 0.000 margins [3.0341 28.126]
+- CAD BPA rejection test, 13 poses and 24 bundle angles per group, 10.7s. Failed reservations stay provisional.
+- All 72 leg bank scores and the tentative envelopes matched the initial run in a fresh Python process. pack_witnesses.csv records the CAD component and vertex per knee angle.
+- 2026-12-12 18:20:05 Install 1, live 195/195, both 195, margins [3.0341 28.126] Nm, max overlap 0.000 mm
+- 2026-12-12 18:20:17 Install 2, live 175/195, both 0, margins [-90.689 -84.501] Nm, max overlap 7.002 mm
+- 2026-12-12 18:20:56 Install 1, live 195/195, both 195, margins [3.0341 28.126] Nm, max overlap 0.000 mm
+- 2026-12-12 18:21:08 Install 2, live 175/195, both 0, margins [-90.689 -84.501] Nm, max overlap 7.002 mm
+- 2026-12-12 18:21:08 Installation sensitivity fresh repeat exact.
+- cam BPA positions saved for screening, 336 layouts screened, 1.0 s elapsed.
+- semi BPA positions unresolved, 840 layouts screened, 1.6 s elapsed.
+- calf BPA positions saved for screening, 168 layouts screened, 1.8 s elapsed.
+- repeat_cam BPA positions saved for screening, 336 layouts screened, 1.0 s elapsed.
+- repeat_semi BPA positions unresolved, 840 layouts screened, 1.6 s elapsed.
+- repeat_calf BPA positions saved for screening, 168 layouts screened, 1.8 s elapsed.
+- Reoriented hamstring racks. 35280 trials, 0 surface checks. Clear seed found = False. 22.6 seconds.
+- repeat_Reoriented hamstring racks. 35280 trials, 0 surface checks. Clear seed found = False. 22.3 seconds.
+- Split hamstrings. 15540 blocks, 72 surface checks, 72 retained. 7.2 seconds.
+- Split hamstrings. 15540 blocks, 110 surface checks, 108 retained. 9.7 seconds.
+- repeat_Split hamstrings. 15540 blocks, 110 surface checks, 108 retained. 9.6 seconds.
+- Reopened the calf after placing 12 hamstrings. Tested 8500 calf shifts, calf retained = False, 13.8 s.
+- Reopened the calf after placing 12 hamstrings. Tested 8500 calf shifts, calf retained = True, 19.2 s.
+- repeat_Reopened the calf after placing 12 hamstrings. Tested 8500 calf shifts, calf retained = True, 19.2 s.
+- Checked the saved placements through 121 poses and 325 pairs. Exported 3146 boxes in thigh coordinates. 2.1 s.
+- Clearance correction for 26 BPAs at 38 mm over 121 poses. 1 updates in 4.5 s.
+- repeat_Clearance correction for 26 BPAs at 38 mm over 121 poses. 1 updates in 5.1 s.
+- Neutral symmetric installation check. 8 right BPAs cross the median plane, 15 right-left pairs overlap.
+- 2026-12-12 18:40:31 Wrote SUMMARY.md, PACKAGING_PROPOSAL.md, and REPRODUCE.md. Final verification used verify_delivery.py. All model and illustration sources remain separate from the historical design. Continue with the bilateral three-group milestone. Use repaired_mounts.csv and repaired_boxes.csv only as initial guesses. No approved installation.
+- 2026-12-13 15:10:26 [Verified frame transitions and fixed cam insertion](../PathAudit/FRAME_CHECK.md). Gluteus maximus F3, semimembranosus F2 and T4. The saved cam uses T7 as its first active tibial contact at neutral and T9 for insertion. Seven 20 mm BPAs with a 538.815 mm tendon met 121/121 static targets. Packaging remains open.
+- 2026-12-13 15:10:26 Corrected terminology across the reports and exports. L_0 is resting BPA length, L_m current BPA length, and L_mt pathway length. Verified all 121 saved MATLAB rows unchanged, the headers, both repeat logs, 152 document links, and figures.
+- 2026-12-13 15:57:04 [Knee landmarks, 12 foot routes, and 27 torque maps with normal and four crouch motions](../PathAudit/GaitBoxes/SUMMARY.md). Lateral gastrocnemius heel check improved 5/25 to 13/25 with an exact fresh repeat. Three magnus compartments were scored in the survey. The comparison PDF has 36 pages.
