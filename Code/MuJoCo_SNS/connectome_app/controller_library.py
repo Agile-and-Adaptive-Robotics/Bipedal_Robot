@@ -4,7 +4,7 @@ import csv,hashlib,json,re,copy
 from pathlib import Path
 from collections import defaultdict
 from xml.etree import ElementTree as E
-from project import normalize,flatten
+from project import normalize,flatten,classify_w2l_ia
 
 REPO=Path(__file__).resolve().parents[3]
 STANDING=REPO/'Neuromechanical_Models/Mujoco_SNS_models/Gait2392_standing_families'
@@ -100,6 +100,7 @@ def native108():
     for r in edge_records:
         edges.append({'id':r['source_connection_ID'],'fromId':r['source_ID'],'toId':r['target_ID'],'from':byid[r['source_ID']]['label'],'to':byid[r['target_ID']]['label'],'sign':'exc' if float(r['reversal_mV'])>-60 else 'inh','gain':float(r['gmax_uS']),'synapse':{k:float(r[k]) for k in ('gmax_uS','reversal_mV','threshold_mV','saturation_mV')},'source_record':r,'pts':[]})
     assert len(nodes)==108 and len(edges)==216
+    classify_w2l_ia(nodes, neuron_sha256=sha(names))
     arrange(nodes)
     return normalize({'title':'W2L108 — GENTLE108 saved native execution','nodes':nodes,'edges':edges,'clock':{'dt_ms':2},'presentation':{'style':'schematic'},'source':{'neuron_file':str(names),'neuron_sha256':sha(names),'edge_file':str(ep),'edge_sha256':sha(ep),'native_source':str(source),'native_source_sha256':sha(source) if source.exists() else None,'execution_provenance':json.loads((NATIVE/'SCHEMATIC_PROVENANCE.json').read_text())},'editor_notice':'GENTLE108 saved execution: 108 neurons, 216 synapses. Native dynamics are preserved as source data; the desktop builder does not yet implement them.'})
 

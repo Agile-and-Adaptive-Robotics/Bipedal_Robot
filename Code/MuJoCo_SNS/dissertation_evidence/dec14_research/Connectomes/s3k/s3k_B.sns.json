@@ -1,0 +1,1065 @@
+{
+ "schema": "sns-connectome-project/1",
+ "title": "s3k    /    PF inputs and motor feedback",
+ "clock": {
+  "dt_ms": 2
+ },
+ "source": {
+  "scope": "Selected pathways for illustration. The complete controller defines cell dynamics and other synapses."
+ },
+ "presentation": {
+  "style": "schematic",
+  "paper": {
+   "title": "s3k    /    PF inputs and motor feedback",
+   "subtitle": "Gait2392, recorded inputs   ·   Left knee   ·   Selected connections",
+   "height": 1092,
+   "labels": [
+    [
+     660,
+     958,
+     "Ia, II, and Ib inputs came from a prescribed trajectory.",
+     30,
+     "reg",
+     "center",
+     "#163347"
+    ]
+   ],
+   "notes": [
+    "Vastus medialis and Biceps femoris, short head.",
+    "The training trial prescribed the sensory input histories. Muscle paths indicate the corresponding physical quantities."
+   ]
+  }
+ },
+ "nodes": [
+  {
+   "id": "PF_E2_l",
+   "x": 402,
+   "y": 175,
+   "label": "PF E2",
+   "type": "HC-PF-E",
+   "role": "PF",
+   "source_id": "PF_E2_l",
+   "model": {
+    "kind": "unresolved"
+   },
+   "view": {
+    "width": 220,
+    "height": 60,
+    "fill": "#ffe7a4",
+    "shape": "box"
+   }
+  },
+  {
+   "id": "PF_E1_l",
+   "x": 660,
+   "y": 175,
+   "label": "PF E1",
+   "type": "HC-PF-E",
+   "role": "PF",
+   "source_id": "PF_E1_l",
+   "model": {
+    "kind": "unresolved"
+   },
+   "view": {
+    "width": 220,
+    "height": 60,
+    "fill": "#ffe7a4",
+    "shape": "box"
+   }
+  },
+  {
+   "id": "PF_F1_l",
+   "x": 918,
+   "y": 175,
+   "label": "PF F1",
+   "type": "HC-PF-F",
+   "role": "PF",
+   "source_id": "PF_F1_l",
+   "model": {
+    "kind": "unresolved"
+   },
+   "view": {
+    "width": 220,
+    "height": 60,
+    "fill": "#ffe7a4",
+    "shape": "box"
+   }
+  },
+  {
+   "id": "EM",
+   "x": 445,
+   "y": 352,
+   "label": "Extensor MN",
+   "type": "MN",
+   "role": "MN",
+   "source_id": "MN_vas_med_l",
+   "model": {
+    "kind": "unresolved"
+   },
+   "view": {
+    "width": 250,
+    "height": 81,
+    "fill": "#9cd6ec",
+    "shape": "box"
+   }
+  },
+  {
+   "id": "Emu",
+   "x": 148,
+   "y": 352,
+   "label": "VM",
+   "type": "MUSCLE",
+   "role": "MUSCLE",
+   "source_id": "Emu",
+   "model": {
+    "kind": "physical"
+   },
+   "view": {
+    "width": 202,
+    "height": 72,
+    "fill": "#eda899",
+    "shape": "muscle"
+   }
+  },
+  {
+   "id": "EIa",
+   "x": 173,
+   "y": 510,
+   "label": "Ia",
+   "type": "SN-Ia",
+   "role": "sense",
+   "source_id": "Ia_vas_med_l",
+   "model": {
+    "kind": "unresolved"
+   },
+   "view": {
+    "width": 106,
+    "height": 60,
+    "fill": "#c3e7d5",
+    "shape": "box"
+   }
+  },
+  {
+   "id": "EII",
+   "x": 173,
+   "y": 670,
+   "label": "II",
+   "type": "SN-II",
+   "role": "sense",
+   "source_id": "II_vas_med_l",
+   "model": {
+    "kind": "unresolved"
+   },
+   "view": {
+    "width": 106,
+    "height": 60,
+    "fill": "#c3e7d5",
+    "shape": "box"
+   }
+  },
+  {
+   "id": "EIb",
+   "x": 173,
+   "y": 817,
+   "label": "Ib",
+   "type": "SN-Ib",
+   "role": "sense",
+   "source_id": "Ib_vas_med_l",
+   "model": {
+    "kind": "unresolved"
+   },
+   "view": {
+    "width": 106,
+    "height": 60,
+    "fill": "#c3e7d5",
+    "shape": "box"
+   }
+  },
+  {
+   "id": "ibext",
+   "x": 539,
+   "y": 821,
+   "label": "Ib IN",
+   "type": "IN-Ib+",
+   "role": "IN",
+   "source_id": "IBEXC_knee_ext_l",
+   "model": {
+    "kind": "unresolved"
+   },
+   "view": {
+    "width": 115,
+    "height": 60,
+    "fill": "#b9dcf1",
+    "shape": "box"
+   }
+  },
+  {
+   "id": "FM",
+   "x": 875,
+   "y": 352,
+   "label": "Flexor MN",
+   "type": "MN",
+   "role": "MN",
+   "source_id": "MN_bifemsh_l",
+   "model": {
+    "kind": "unresolved"
+   },
+   "view": {
+    "width": 250,
+    "height": 81,
+    "fill": "#9cd6ec",
+    "shape": "box"
+   }
+  },
+  {
+   "id": "Fmu",
+   "x": 1172,
+   "y": 352,
+   "label": "BF short",
+   "type": "MUSCLE",
+   "role": "MUSCLE",
+   "source_id": "Fmu",
+   "model": {
+    "kind": "physical"
+   },
+   "view": {
+    "width": 202,
+    "height": 72,
+    "fill": "#eda899",
+    "shape": "muscle"
+   }
+  },
+  {
+   "id": "FIa",
+   "x": 1147,
+   "y": 510,
+   "label": "Ia",
+   "type": "SN-Ia",
+   "role": "sense",
+   "source_id": "Ia_bifemsh_l",
+   "model": {
+    "kind": "unresolved"
+   },
+   "view": {
+    "width": 106,
+    "height": 60,
+    "fill": "#c3e7d5",
+    "shape": "box"
+   }
+  },
+  {
+   "id": "FII",
+   "x": 1147,
+   "y": 670,
+   "label": "II",
+   "type": "SN-II",
+   "role": "sense",
+   "source_id": "II_bifemsh_l",
+   "model": {
+    "kind": "unresolved"
+   },
+   "view": {
+    "width": 106,
+    "height": 60,
+    "fill": "#c3e7d5",
+    "shape": "box"
+   }
+  },
+  {
+   "id": "FIb",
+   "x": 1147,
+   "y": 817,
+   "label": "Ib",
+   "type": "SN-Ib",
+   "role": "sense",
+   "source_id": "Ib_bifemsh_l",
+   "model": {
+    "kind": "unresolved"
+   },
+   "view": {
+    "width": 106,
+    "height": 60,
+    "fill": "#c3e7d5",
+    "shape": "box"
+   }
+  }
+ ],
+ "edges": [
+  {
+   "id": "e1",
+   "fromId": "EM",
+   "toId": "Emu",
+   "fromPort": {
+    "side": "left",
+    "offset": 0.5
+   },
+   "toPort": {
+    "side": "right",
+    "offset": 0.5
+   },
+   "pts": [],
+   "kind": "physical",
+   "map": {
+    "quantity": "motor command"
+   },
+   "sign": "physical",
+   "from": "Extensor MN",
+   "to": "VM"
+  },
+  {
+   "id": "e2",
+   "fromId": "PF_E2_l",
+   "toId": "EM",
+   "fromPort": {
+    "side": "bottom",
+    "offset": 0.5
+   },
+   "toPort": {
+    "side": "top",
+    "offset": 0.16
+   },
+   "pts": [
+    {
+     "x": 360.0,
+     "y": 283.5
+    }
+   ],
+   "sign": "exc",
+   "synapse": {
+    "gmax_uS": 0.01799218164802221,
+    "reversal_mV": 8.0,
+    "threshold_mV": 0.0,
+    "saturation_mV": 5.0
+   },
+   "gain": 0.01799218164802221,
+   "source_record": {
+    "source": "PF_E2_l",
+    "target": "MN_vas_med_l",
+    "sign": "+",
+    "max_uS": "0.01799218164802221",
+    "reversal_mV": "8.0",
+    "onset_mV": "0.0",
+    "saturation_mV": "5.0",
+    "modulation": "static"
+   },
+   "from": "PF E2",
+   "to": "Extensor MN"
+  },
+  {
+   "id": "e3",
+   "fromId": "PF_E1_l",
+   "toId": "EM",
+   "fromPort": {
+    "side": "bottom",
+    "offset": 0.32
+   },
+   "toPort": {
+    "side": "top",
+    "offset": 0.8400000000000001
+   },
+   "pts": [
+    {
+     "x": 530.0,
+     "y": 283.5
+    }
+   ],
+   "sign": "exc",
+   "synapse": {
+    "gmax_uS": 0.011994787765348142,
+    "reversal_mV": 8.0,
+    "threshold_mV": 0.0,
+    "saturation_mV": 5.0
+   },
+   "gain": 0.011994787765348142,
+   "source_record": {
+    "source": "PF_E1_l",
+    "target": "MN_vas_med_l",
+    "sign": "+",
+    "max_uS": "0.011994787765348142",
+    "reversal_mV": "8.0",
+    "onset_mV": "0.0",
+    "saturation_mV": "5.0",
+    "modulation": "static"
+   },
+   "from": "PF E1",
+   "to": "Extensor MN"
+  },
+  {
+   "id": "e4",
+   "fromId": "Emu",
+   "toId": "EIa",
+   "fromPort": {
+    "side": "left",
+    "offset": 0.5
+   },
+   "toPort": {
+    "side": "left",
+    "offset": 0.5
+   },
+   "pts": [
+    {
+     "x": 34,
+     "y": 352.0
+    },
+    {
+     "x": 34,
+     "y": 510
+    }
+   ],
+   "kind": "physical",
+   "map": {
+    "quantity": "stretch signal"
+   },
+   "sign": "physical",
+   "from": "VM",
+   "to": "Ia"
+  },
+  {
+   "id": "e5",
+   "fromId": "Emu",
+   "toId": "EII",
+   "fromPort": {
+    "side": "left",
+    "offset": 0.418
+   },
+   "toPort": {
+    "side": "left",
+    "offset": 0.5
+   },
+   "pts": [
+    {
+     "x": 21,
+     "y": 346.096
+    },
+    {
+     "x": 21,
+     "y": 670
+    }
+   ],
+   "kind": "physical",
+   "map": {
+    "quantity": "length"
+   },
+   "sign": "physical",
+   "from": "VM",
+   "to": "II"
+  },
+  {
+   "id": "e6",
+   "fromId": "Emu",
+   "toId": "EIb",
+   "fromPort": {
+    "side": "left",
+    "offset": 0.33599999999999997
+   },
+   "toPort": {
+    "side": "left",
+    "offset": 0.5
+   },
+   "pts": [
+    {
+     "x": 8,
+     "y": 340.192
+    },
+    {
+     "x": 8,
+     "y": 817
+    }
+   ],
+   "kind": "physical",
+   "map": {
+    "quantity": "force"
+   },
+   "sign": "physical",
+   "from": "VM",
+   "to": "Ib"
+  },
+  {
+   "id": "e7",
+   "fromId": "EIa",
+   "toId": "EM",
+   "fromPort": {
+    "side": "right",
+    "offset": 0.32
+   },
+   "toPort": {
+    "side": "bottom",
+    "offset": 0.096
+   },
+   "pts": [
+    {
+     "x": 344,
+     "y": 499.2
+    }
+   ],
+   "sign": "exc",
+   "synapse": {
+    "gmax_uS": 1.7621449608556972,
+    "reversal_mV": 8.0,
+    "threshold_mV": 0.0,
+    "saturation_mV": 5.0
+   },
+   "gain": 1.7621449608556972,
+   "source_record": {
+    "source": "Ia_vas_med_l",
+    "target": "MN_vas_med_l",
+    "sign": "+",
+    "max_uS": "1.7621449608556972",
+    "reversal_mV": "8.0",
+    "onset_mV": "0.0",
+    "saturation_mV": "5.0",
+    "modulation": "static"
+   },
+   "from": "Ia",
+   "to": "Extensor MN"
+  },
+  {
+   "id": "e8",
+   "fromId": "EII",
+   "toId": "EM",
+   "fromPort": {
+    "side": "right",
+    "offset": 0.5
+   },
+   "toPort": {
+    "side": "bottom",
+    "offset": 0.336
+   },
+   "pts": [
+    {
+     "x": 404,
+     "y": 670
+    }
+   ],
+   "sign": "exc",
+   "synapse": {
+    "gmax_uS": 0.4,
+    "reversal_mV": 8.0,
+    "threshold_mV": 0.0,
+    "saturation_mV": 5.0
+   },
+   "gain": 0.4,
+   "source_record": {
+    "source": "II_vas_med_l",
+    "target": "MN_vas_med_l",
+    "sign": "+",
+    "max_uS": "0.4",
+    "reversal_mV": "8.0",
+    "onset_mV": "0.0",
+    "saturation_mV": "5.0",
+    "modulation": "static"
+   },
+   "from": "II",
+   "to": "Extensor MN"
+  },
+  {
+   "id": "e9",
+   "fromId": "EIb",
+   "toId": "EM",
+   "fromPort": {
+    "side": "right",
+    "offset": 0.5
+   },
+   "toPort": {
+    "side": "bottom",
+    "offset": 0.576
+   },
+   "pts": [
+    {
+     "x": 464,
+     "y": 817
+    }
+   ],
+   "sign": "inh",
+   "synapse": {
+    "gmax_uS": 0.03070659307638014,
+    "reversal_mV": -5.0,
+    "threshold_mV": 0.0,
+    "saturation_mV": 5.0
+   },
+   "gain": 0.03070659307638014,
+   "source_record": {
+    "source": "Ib_vas_med_l",
+    "target": "MN_vas_med_l",
+    "sign": "-",
+    "max_uS": "0.03070659307638014",
+    "reversal_mV": "-5.0",
+    "onset_mV": "0.0",
+    "saturation_mV": "5.0",
+    "modulation": "static"
+   },
+   "from": "Ib",
+   "to": "Extensor MN"
+  },
+  {
+   "id": "e10",
+   "fromId": "EIb",
+   "toId": "ibext",
+   "fromPort": {
+    "side": "bottom",
+    "offset": 0.6
+   },
+   "toPort": {
+    "side": "bottom",
+    "offset": 0.5
+   },
+   "pts": [
+    {
+     "x": 183.6,
+     "y": 894
+    },
+    {
+     "x": 539.0,
+     "y": 894
+    }
+   ],
+   "sign": "exc",
+   "synapse": {
+    "gmax_uS": 0.043866561537685915,
+    "reversal_mV": 8.0,
+    "threshold_mV": 0.0,
+    "saturation_mV": 5.0
+   },
+   "gain": 0.043866561537685915,
+   "source_record": {
+    "source": "Ib_vas_med_l",
+    "target": "IBEXC_knee_ext_l",
+    "sign": "+",
+    "max_uS": "0.043866561537685915",
+    "reversal_mV": "8.0",
+    "onset_mV": "0.0",
+    "saturation_mV": "5.0",
+    "modulation": "static"
+   },
+   "from": "Ib",
+   "to": "Ib IN"
+  },
+  {
+   "id": "e11",
+   "fromId": "ibext",
+   "toId": "EM",
+   "fromPort": {
+    "side": "top",
+    "offset": 0.5
+   },
+   "toPort": {
+    "side": "bottom",
+    "offset": 0.876
+   },
+   "pts": [],
+   "sign": "exc",
+   "synapse": {
+    "gmax_uS": 0.6,
+    "reversal_mV": 8.0,
+    "threshold_mV": 0.0,
+    "saturation_mV": 5.0
+   },
+   "gain": 0.6,
+   "source_record": {
+    "source": "IBEXC_knee_ext_l",
+    "target": "MN_vas_med_l",
+    "sign": "+",
+    "max_uS": "0.6",
+    "reversal_mV": "8.0",
+    "onset_mV": "0.0",
+    "saturation_mV": "5.0",
+    "modulation": "static"
+   },
+   "from": "Ib IN",
+   "to": "Extensor MN"
+  },
+  {
+   "id": "e12",
+   "fromId": "FM",
+   "toId": "Fmu",
+   "fromPort": {
+    "side": "right",
+    "offset": 0.5
+   },
+   "toPort": {
+    "side": "left",
+    "offset": 0.5
+   },
+   "pts": [],
+   "kind": "physical",
+   "map": {
+    "quantity": "motor command"
+   },
+   "sign": "physical",
+   "from": "Flexor MN",
+   "to": "BF short"
+  },
+  {
+   "id": "e13",
+   "fromId": "PF_E1_l",
+   "toId": "FM",
+   "fromPort": {
+    "side": "bottom",
+    "offset": 0.6799999999999999
+   },
+   "toPort": {
+    "side": "top",
+    "offset": 0.16
+   },
+   "pts": [
+    {
+     "x": 790.0,
+     "y": 283.5
+    }
+   ],
+   "sign": "exc",
+   "synapse": {
+    "gmax_uS": 0.030067497315471422,
+    "reversal_mV": 8.0,
+    "threshold_mV": 0.0,
+    "saturation_mV": 5.0
+   },
+   "gain": 0.030067497315471422,
+   "source_record": {
+    "source": "PF_E1_l",
+    "target": "MN_bifemsh_l",
+    "sign": "+",
+    "max_uS": "0.030067497315471422",
+    "reversal_mV": "8.0",
+    "onset_mV": "0.0",
+    "saturation_mV": "5.0",
+    "modulation": "static"
+   },
+   "from": "PF E1",
+   "to": "Flexor MN"
+  },
+  {
+   "id": "e14",
+   "fromId": "PF_F1_l",
+   "toId": "FM",
+   "fromPort": {
+    "side": "bottom",
+    "offset": 0.5
+   },
+   "toPort": {
+    "side": "top",
+    "offset": 0.8400000000000001
+   },
+   "pts": [
+    {
+     "x": 960.0,
+     "y": 283.5
+    }
+   ],
+   "sign": "exc",
+   "synapse": {
+    "gmax_uS": 1.082429903356971,
+    "reversal_mV": 8.0,
+    "threshold_mV": 0.0,
+    "saturation_mV": 5.0
+   },
+   "gain": 1.082429903356971,
+   "source_record": {
+    "source": "PF_F1_l",
+    "target": "MN_bifemsh_l",
+    "sign": "+",
+    "max_uS": "1.082429903356971",
+    "reversal_mV": "8.0",
+    "onset_mV": "0.0",
+    "saturation_mV": "5.0",
+    "modulation": "static"
+   },
+   "from": "PF F1",
+   "to": "Flexor MN"
+  },
+  {
+   "id": "e15",
+   "fromId": "Fmu",
+   "toId": "FIa",
+   "fromPort": {
+    "side": "right",
+    "offset": 0.5
+   },
+   "toPort": {
+    "side": "right",
+    "offset": 0.5
+   },
+   "pts": [
+    {
+     "x": 1286,
+     "y": 352.0
+    },
+    {
+     "x": 1286,
+     "y": 510
+    }
+   ],
+   "kind": "physical",
+   "map": {
+    "quantity": "stretch signal"
+   },
+   "sign": "physical",
+   "from": "BF short",
+   "to": "Ia"
+  },
+  {
+   "id": "e16",
+   "fromId": "Fmu",
+   "toId": "FII",
+   "fromPort": {
+    "side": "right",
+    "offset": 0.418
+   },
+   "toPort": {
+    "side": "right",
+    "offset": 0.5
+   },
+   "pts": [
+    {
+     "x": 1299,
+     "y": 346.096
+    },
+    {
+     "x": 1299,
+     "y": 670
+    }
+   ],
+   "kind": "physical",
+   "map": {
+    "quantity": "length"
+   },
+   "sign": "physical",
+   "from": "BF short",
+   "to": "II"
+  },
+  {
+   "id": "e17",
+   "fromId": "Fmu",
+   "toId": "FIb",
+   "fromPort": {
+    "side": "right",
+    "offset": 0.33599999999999997
+   },
+   "toPort": {
+    "side": "right",
+    "offset": 0.5
+   },
+   "pts": [
+    {
+     "x": 1312,
+     "y": 340.192
+    },
+    {
+     "x": 1312,
+     "y": 817
+    }
+   ],
+   "kind": "physical",
+   "map": {
+    "quantity": "force"
+   },
+   "sign": "physical",
+   "from": "BF short",
+   "to": "Ib"
+  },
+  {
+   "id": "e18",
+   "fromId": "FIa",
+   "toId": "FM",
+   "fromPort": {
+    "side": "left",
+    "offset": 0.32
+   },
+   "toPort": {
+    "side": "bottom",
+    "offset": 0.904
+   },
+   "pts": [
+    {
+     "x": 976,
+     "y": 499.2
+    }
+   ],
+   "sign": "exc",
+   "synapse": {
+    "gmax_uS": 1.7621449608556972,
+    "reversal_mV": 8.0,
+    "threshold_mV": 0.0,
+    "saturation_mV": 5.0
+   },
+   "gain": 1.7621449608556972,
+   "source_record": {
+    "source": "Ia_bifemsh_l",
+    "target": "MN_bifemsh_l",
+    "sign": "+",
+    "max_uS": "1.7621449608556972",
+    "reversal_mV": "8.0",
+    "onset_mV": "0.0",
+    "saturation_mV": "5.0",
+    "modulation": "static"
+   },
+   "from": "Ia",
+   "to": "Flexor MN"
+  },
+  {
+   "id": "e19",
+   "fromId": "FII",
+   "toId": "FM",
+   "fromPort": {
+    "side": "left",
+    "offset": 0.5
+   },
+   "toPort": {
+    "side": "bottom",
+    "offset": 0.6639999999999999
+   },
+   "pts": [
+    {
+     "x": 916,
+     "y": 670
+    }
+   ],
+   "sign": "exc",
+   "synapse": {
+    "gmax_uS": 0.4,
+    "reversal_mV": 8.0,
+    "threshold_mV": 0.0,
+    "saturation_mV": 5.0
+   },
+   "gain": 0.4,
+   "source_record": {
+    "source": "II_bifemsh_l",
+    "target": "MN_bifemsh_l",
+    "sign": "+",
+    "max_uS": "0.4",
+    "reversal_mV": "8.0",
+    "onset_mV": "0.0",
+    "saturation_mV": "5.0",
+    "modulation": "static"
+   },
+   "from": "II",
+   "to": "Flexor MN"
+  },
+  {
+   "id": "e20",
+   "fromId": "FIb",
+   "toId": "FM",
+   "fromPort": {
+    "side": "left",
+    "offset": 0.5
+   },
+   "toPort": {
+    "side": "bottom",
+    "offset": 0.42400000000000004
+   },
+   "pts": [
+    {
+     "x": 856,
+     "y": 817
+    }
+   ],
+   "sign": "inh",
+   "synapse": {
+    "gmax_uS": 0.03070659307638014,
+    "reversal_mV": -5.0,
+    "threshold_mV": 0.0,
+    "saturation_mV": 5.0
+   },
+   "gain": 0.03070659307638014,
+   "source_record": {
+    "source": "Ib_bifemsh_l",
+    "target": "MN_bifemsh_l",
+    "sign": "-",
+    "max_uS": "0.03070659307638014",
+    "reversal_mV": "-5.0",
+    "onset_mV": "0.0",
+    "saturation_mV": "5.0",
+    "modulation": "static"
+   },
+   "from": "Ib",
+   "to": "Flexor MN"
+  },
+  {
+   "id": "e21",
+   "fromId": "EIa",
+   "toId": "FM",
+   "fromPort": {
+    "side": "right",
+    "offset": 0.75
+   },
+   "toPort": {
+    "side": "left",
+    "offset": 0.65
+   },
+   "pts": [
+    {
+     "x": 500,
+     "y": 525
+    },
+    {
+     "x": 705,
+     "y": 364.15
+    }
+   ],
+   "sign": "inh",
+   "synapse": {
+    "gmax_uS": 1.1747633072371315,
+    "reversal_mV": -5.0,
+    "threshold_mV": 0.0,
+    "saturation_mV": 5.0
+   },
+   "gain": 1.1747633072371315,
+   "source_record": {
+    "source": "Ia_vas_med_l",
+    "target": "MN_bifemsh_l",
+    "sign": "-",
+    "max_uS": "1.1747633072371315",
+    "reversal_mV": "-5.0",
+    "onset_mV": "0.0",
+    "saturation_mV": "5.0",
+    "modulation": "static"
+   },
+   "from": "Ia",
+   "to": "Flexor MN"
+  },
+  {
+   "id": "e22",
+   "fromId": "FIa",
+   "toId": "EM",
+   "fromPort": {
+    "side": "left",
+    "offset": 0.75
+   },
+   "toPort": {
+    "side": "right",
+    "offset": 0.65
+   },
+   "pts": [
+    {
+     "x": 820,
+     "y": 525
+    },
+    {
+     "x": 615,
+     "y": 364.15
+    }
+   ],
+   "sign": "inh",
+   "synapse": {
+    "gmax_uS": 1.1747633072371315,
+    "reversal_mV": -5.0,
+    "threshold_mV": 0.0,
+    "saturation_mV": 5.0
+   },
+   "gain": 1.1747633072371315,
+   "source_record": {
+    "source": "Ia_bifemsh_l",
+    "target": "MN_vas_med_l",
+    "sign": "-",
+    "max_uS": "1.1747633072371315",
+    "reversal_mV": "-5.0",
+    "onset_mV": "0.0",
+    "saturation_mV": "5.0",
+    "modulation": "static"
+   },
+   "from": "Ia",
+   "to": "Extensor MN"
+  }
+ ],
+ "groups": {}
+}

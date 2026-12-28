@@ -1,0 +1,25 @@
+=== sensitivity_gate round 1 | 04-Nov-2026 05:09:18 ===
+machine: EASTEREGG2 | campaign: D:\GitHub\Bipedal_Robot\Code\Matlab\Mesh_Optimization\Functional_Routing_20261027\campaign_20261103
+KINEMATICS validation vs geometry_20261103 bodyTransformsInGround (6 poses, exact transforms): maxErr 0.036913 mm, maxRot 0.000000 deg (tol 0.50 mm)
+{Unable to resolve the name 'C.LminFraction.d20'.
+
+Error in fr_mechBuild>campaignLminFraction (line 204)
+    c = C.LminFraction.d20;
+        ^^^^^^^^^^^^^^^^^^
+Error in fr_mechBuild (line 53)
+kmax = campaignLminFraction(C, caseDef.diaStr) * rest;
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in fr_cases>fr_finishCase (line 406)
+[mechProbe, ~] = fr_mechBuild(C, cs, dProbe, kin, 'rigid', qgProbe);
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in fr_cases (line 74)
+    caseCell{i} = fr_finishCase(C, kin, caseCell{i});
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in fr_sensitivity_gate (line 60)
+cases = fr_cases(C, kin);
+        ^^^^^^^^^^^^^^^^
+Error in sensitivity_gate (line 12)
+fr_sensitivity_gate(round);
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+} 
+ERROR: MATLAB error Exit Status: 0x00000001

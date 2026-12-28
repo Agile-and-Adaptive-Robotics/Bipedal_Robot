@@ -1,0 +1,34 @@
+addpath('D:/GitHub/Bipedal_Robot/Code/Matlab/Mesh_Optimization/Functional_Routing_20261027/campaign_20261103');
+C = fr_setup();
+setenv('FR_TARGETS_SKIP', '1'); cln = onCleanup(@() setenv('FR_TARGETS_SKIP', ''));
+kin = fr_kinematics(C.osimStock);
+cases = fr_cases(C, kin);
+csDeep = cases(strcmp({cases.name}, 'hip_flex_ext')); csDeep = csDeep(1);
+csSup = cases(strcmp({cases.name}, 'sar_layering')); csSup = csSup(1);
+qg = struct('passIdx', 1, 'qList', {csSup.passes{1}.qStructs});
+dDeep = fr_unpackX(csDeep, csDeep.xSeed);
+env = fr_envelope(C, csDeep, dDeep, kin, csSup.passes{1}.qStructs, 'rigid');
+cap = env.capsules{ceil(numel(env.capsules)/2)}(1);
+capMid = 0.5*(cap.p1 + cap.p2);
+qRef = csSup.passes{1}.qStructs{ceil(numel(csSup.passes{1}.qStructs)/2)};
+Ti = fr_chainT(kin, qRef, 'ground', 'femur_r');
+pmF = (Ti(1:3,1:3)*capMid(:) + Ti(1:3,4))';
+csS = csSup;
+mv = find([csS.movable.row] == 2, 1);
+csS.movable(mv).patch = fr_patch(C, 'Femur', 'femur_r', pmF, 12);
+csS.seedLoc(2,:) = pmF;
+dS = fr_unpackX(csS, csS.xSeed);
+% path A: fr_mechBuild meta.loc
+[~, meta] = fr_mechBuild(C, csS, dS, kin, 'rigid', qg);
+locA = meta.loc;
+% path B: fr_locForPass
+[ptsB, bodB] = fr_locForPass(C, csS, dS, kin, 1);
+fprintf('nU meta %d vs locForPass %d\n', size(locA,1), size(ptsB,1));
+dMax = max(vecnorm(locA - ptsB, 2, 2));
+fprintf('max |locA - locB| = %.3f mm\n', dMax*1000);
+obsA = fr_obstacles(C, csS, locA, bodB, kin, qg.qList, {env});
+obsB = fr_obstacles(C, csS, ptsB, bodB, kin, qg.qList, {env});
+fprintf('depth with meta.loc %.3f | with locForPass %.3f\n', obsA.corridorDepthNorm, obsB.corridorDepthNorm);
+oq = struct('quiet', true); oq.envelopes = {env};
+[~, rep] = fr_objective(C, csS, kin, csS.xSeed, 'rigid', oq);
+fprintf('fr_objective corridorDepthNorm %.3f which %s\n', rep.corridorDepthNorm, rep.corridorWhich);

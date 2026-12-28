@@ -1,0 +1,51 @@
+== packaging SDF build (task 1) ==
+MJCF bodies: ['back_l', 'back_r', 'foot_l', 'foot_r', 'front_l', 'front_r', 'ilium_payload', 'lumbar_torso', 'pelvis', 'shank_l', 'shank_r', 'thigh_l', 'thigh_r']
+osim joints parsed: ['ankle_l', 'ankle_r', 'back', 'ground_pelvis', 'hip_l', 'hip_r', 'knee_l', 'knee_r', 'mtp_l', 'mtp_r', 'subtalar_l', 'subtalar_r']
+neutral pelvis: max|dT| vs extraction = 0.000e+00
+neutral femur_r: max|dT| vs extraction = 0.000e+00
+neutral tibia_r: max|dT| vs extraction = 2.045e-06
+neutral talus_r: max|dT| vs extraction = 2.045e-06
+neutral calcn_r: max|dT| vs extraction = 2.045e-06
+neutral toes_r: max|dT| vs extraction = 2.045e-06
+neutral torso: max|dT| vs extraction = 0.000e+00
+hipR=[-0.06104398 -0.04950945  0.065     ] b1=[ 0.03513188 -0.45563682  0.05675832] dbl=[-0.04056197 -0.02324412 -0.031     ] f1=[ 0.01735188 -0.44039682 -0.0172417 ] footOff=[-0.08058292 -0.31387591 -0.01356865]
+axes: back=[ 0.00000000e+00 -1.11022302e-16 -1.00000000e+00] shank=[ 2.05391260e-15  1.66533454e-16 -1.00000000e+00] front=[0. 0. 1.]
+OpenSim neutral (pelvis frame): hip=[-0.0707 -0.0661  0.0835] knee(tibia origin)=[-0.07519994 -0.46192274  0.0835    ] ankle=[-0.07519994 -0.89192274  0.0835    ]
+physical flexion at qpos0 (robot kneeAngle = 0): mesh-PCA 22.393 deg, pin-based 26.957 deg -- the robot model zero carries this much physical flexion (CORRECTED_SCENE: 17.20 deg by its own axis definition)
+knee table: 63 rows to -124.0 deg; max residual 4.441e-16 m; physical flexion check @ -60 deg table row: 77.39 deg
+MuJoCo cross-validation of the knee chain: max KB-pin dev = 5.562e-17 m
+knee-station residual over the sweep: mean 53.5 mm, max 87.0 mm
+registration errors (mm): hip 26.66 knee 86.97 ankleStation 88.80
+knee axis misalignment (deg, abs): 0.000
+shank length: OpenSim 430.0 mm, robot KB->foot 324.3 mm
+pelvis: tris 447300 grid (81, 91, 110) pts 810810
+  sdf stats: {"tris": 447300, "grid": [81, 91, 110], "voxel_m": 0.003, "vertex_abs_max_mm": 3.7644070107489824, "vertex_abs_mean_mm": 0.5473748897202313, "near_surface_parity_agreement": 0.5916666666666667, "shell_parity_agreement": 0.8616666666666667, "inside_frac": 0.09468062801396135, "pieces": ["pelvis_00", "pelvis_01", "pelvis_02"]}
+thigh_r: tris 193300 grid (54, 225, 64) pts 777600
+  sdf stats: {"tris": 193300, "grid": [54, 225, 64], "voxel_m": 0.0025, "vertex_abs_max_mm": 3.0850765760987997, "vertex_abs_mean_mm": 0.42737205512821674, "near_surface_parity_agreement": 0.7233333333333334, "shell_parity_agreement": 0.9033333333333333, "inside_frac": 0.06562114197530865, "pieces": ["thigh_r_00", "thigh_r_01"]}
+back_r: tris 6928 grid (47, 40, 37) pts 69560
+  sdf stats: {"tris": 6928, "grid": [47, 40, 37], "voxel_m": 0.0025, "vertex_abs_max_mm": 1.9209800520911813, "vertex_abs_mean_mm": 0.34216116182506084, "near_surface_parity_agreement": 0.9058333333333334, "shell_parity_agreement": 0.6516666666666666, "inside_frac": 0.10644048303622772, "pieces": ["back_r_00"]}
+front_r: tris 6920 grid (37, 51, 37) pts 69819
+  sdf stats: {"tris": 6920, "grid": [37, 51, 37], "voxel_m": 0.0025, "vertex_abs_max_mm": 2.8797294944524765, "vertex_abs_mean_mm": 0.3238189092371613, "near_surface_parity_agreement": 0.8858333333333334, "shell_parity_agreement": 0.7433333333333333, "inside_frac": 0.09421504175081281, "pieces": ["front_r_00"]}
+shank_r: tris 61414 grid (87, 161, 55) pts 770385
+  sdf stats: {"tris": 61414, "grid": [87, 161, 55], "voxel_m": 0.0025, "vertex_abs_max_mm": 3.1839455477893353, "vertex_abs_mean_mm": 0.48334230086766183, "near_surface_parity_agreement": 0.8216666666666667, "shell_parity_agreement": 0.8216666666666667, "inside_frac": 0.07646566327225997, "pieces": ["shank_r_00"]}
+foot_r: tris 108002 grid (107, 55, 56) pts 329560
+  sdf stats: {"tris": 108002, "grid": [107, 55, 56], "voxel_m": 0.003, "vertex_abs_max_mm": 3.5984888672828674, "vertex_abs_mean_mm": 0.7658636313863099, "near_surface_parity_agreement": 0.7683333333333333, "shell_parity_agreement": 0.7383333333333333, "inside_frac": 0.1014018691588785, "pieces": ["foot_r_00"]}
+saved sdf_pelvis.mat
+saved sdf_thigh_r.mat
+saved sdf_back_r.mat
+saved sdf_front_r.mat
+saved sdf_shank_r.mat
+saved sdf_foot_r.mat
+cloud Spine: n=5434 nn mean 3.2 mm max 11.83 mm
+cloud Pelvis_R: n=125 nn mean 11.6 mm max 28.13 mm
+cloud Sacrum: n=192 nn mean 6.6 mm max 14.55 mm
+cloud Talus: n=99 nn mean 4.9 mm max 7.77 mm
+cloud Calcaneus: n=1000 nn mean 3.4 mm max 9.18 mm
+cloud Toes: n=958 nn mean 1.9 mm max 5.91 mm
+cross-check hipCenter_to_FemurCloud_mm: 823.86 mm
+cross-check kneeCenter_to_FemurCloud_mm: 453.92 mm
+cross-check kneeCenter_to_TibiaCloud_mm: 206.33 mm
+cross-check ankleCenter_to_TibiaCloud_mm: 200.33 mm
+cross-check ankleCenter_to_TalusCloud_mm: 845.93 mm
+knee table + registration report written
+DONE

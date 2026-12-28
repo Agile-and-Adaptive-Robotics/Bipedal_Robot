@@ -1,0 +1,43 @@
+{
+  "hunt": {
+    "neurons": 1033,
+    "active_ion_entries": 4,
+    "compared_steps": 1200,
+    "exact": true,
+    "max_error": {
+      "V": 0.0,
+      "b_gate": 0.0,
+      "c_gate": 0.0,
+      "outputs": 0.0
+    },
+    "timings_3000steps": {
+      "exact_fast": {
+        "median_s": 6.299572199815884,
+        "repeats_s": [
+          8.260365199996158,
+          6.299572199815884,
+          6.182839900022373
+        ]
+      },
+      "sparse_pairwise": {
+        "median_s": 0.8952872001100332,
+        "repeats_s": [
+          0.8952872001100332,
+          0.9069833001121879,
+          0.8825918000657111
+        ]
+      },
+      "compact_pairwise": {
+        "median_s": 0.5550623000599444,
+        "repeats_s": [
+          0.5387067999690771,
+          0.5550623000599444,
+          0.5718863001093268
+        ]
+      }
+    },
+    "new_vs_current_speedup": 1.6129490329524199,
+    "new_vs_old_speedup": 11.349306553760824,
+    "wrapper_dense_workspaces_removed_bytes": 17073424
+  }
+}

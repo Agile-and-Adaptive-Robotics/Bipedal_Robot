@@ -1,0 +1,64 @@
+{
+  "family": "w2lvar",
+  "phase": "B",
+  "targets": "D:\\temp\\dissertation_revision_next\\neural\\four\\targets.npz",
+  "targets_sha256": "f234b3881b88257c956833ae48eb881c35fcf2ed4176e18e8617e667098b8cef",
+  "target_start_s": 0.617,
+  "target_period_s": 1.233,
+  "command_F": 0.15,
+  "command_E": 0.15,
+  "controller_profile": {
+    "schema": "gait_four_commands_central_afferents_v1",
+    "command_voltage_fullscale_mV": 5.0,
+    "command_current_fullscale_nA": 5.0,
+    "command_tau_s": 0.05,
+    "flexor_reference_current_nA": 1.2,
+    "extensor_reference_current_nA": 1.2,
+    "contralateral_flexor_fraction": 0.3333333333333333,
+    "alpha_presynaptic_k": 2.0,
+    "rg_type_budget_nA": 0.5,
+    "pf_type_budget_nA": 0.5,
+    "heel_reference_conductance_uS": 0.1,
+    "heel_on": 0.05,
+    "heel_off": 0.02,
+    "heel_rearm_s": 0.08,
+    "heel_decay_s": 0.1,
+    "command": {
+      "F_l": 0.0,
+      "E_l": 0.0,
+      "F_r": 0.0,
+      "E_r": 0.0
+    },
+    "pattern_enable": 1.0,
+    "rg_design": {
+      "nap": {
+        "g_ion": 12.0,
+        "e_ion": 8.0,
+        "k_m": 1.0,
+        "slope_m": 0.8,
+        "e_m": 0.0,
+        "k_h": 1.0,
+        "slope_h": -2.0,
+        "e_h": 2.0,
+        "tau_max_h": 0.35
+      },
+      "tau_h": 0.6313716989889969,
+      "mutual_inhibition": 6.0,
+      "c1_gain": 0.03,
+      "source": "D:\\GitHub\\Bipedal_Robot\\Code\\MuJoCo_SNS\\spinal\\hunt_training\\runs\\step_A\\winner.json",
+      "source_sha256": "7b76918829344eb1a5e47cdb8b4e7c78cc9e86b157977d937a3120e588cd8693"
+    }
+  },
+  "hunt_options": null,
+  "fixed_parameters": {
+    "tau_scale": 1.0,
+    "g_ion_scale": 1.0,
+    "commissural_F": 0.03,
+    "commissural_E": 0.001
+  },
+  "source_sha256": {
+    "D:\\GitHub\\Bipedal_Robot\\Code\\MuJoCo_SNS\\spinal\\controller_profiles_20261104\\profile.py": "60adf55fda6153ccefec2fa469e4daf9b0b56d3fab10fd3ac2a3896a984932a7",
+    "D:\\GitHub\\Bipedal_Robot\\Code\\MuJoCo_SNS\\spinal\\controller_profiles_20261104\\replay_adapter.py": "483e9fe26b3ae9dcecca8e7fd4e2de36c2afe93358c86e5d31dd86208ca18b86",
+    "D:\\GitHub\\Bipedal_Robot\\Code\\MuJoCo_SNS\\spinal\\controller_profiles_20261104\\train.py": "0de45fbebef52d56ee5858befd4c669f8158e06bdbbcd93eb30e7cb167c12f78"
+  }
+}

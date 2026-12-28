@@ -3,7 +3,7 @@ from __future__ import annotations
 import base64,copy,hashlib,json,math,re,uuid
 from pathlib import Path
 from lxml import etree as E
-from project import ProjectError,normalize
+from project import ProjectError,normalize,classify_w2l_ia
 from graph_ops import flat_document,preserve_hierarchy
 
 SYN={'gmax_uS':'SynAmp','reversal_mV':'Equil','threshold_mV':'ThreshV','saturation_mV':'SaturateV'}
@@ -73,6 +73,7 @@ def read_model(path):
     for a in r.iter('Adapter'):
         adapters.append({'id':a.findtext('ID'),'name':a.findtext('Name'),'direction':a.findtext('Type'),'source_id':a.findtext('SourceID'),'target_id':a.findtext('TargetID'),'source_data_type':a.findtext('SourceDataType'),'target_data_type':a.findtext('TargetDataType'),'enabled':a.findtext('Enabled')!='False','gain':{k:number(a.find('Gain'),k) for k in 'ABCD'}})
     native={'format':'AnimatLab-asim','asim_name':asim.name,'asim_b64':enc(raw),'asim_sha256':sha(raw),'project_name':project.name if project else None,'project_b64':enc(project.read_bytes()) if project else None,'project_sha256':sha(project.read_bytes()) if project else None,'primary_suffix':path.suffix.lower(),'adapters':adapters,'bodies':bodies,'source_files':{str(asim):sha(raw),**({str(project):sha(project.read_bytes())} if project else {})}}
+    classify_w2l_ia(ns, adapters=adapters)
     arrange(ns);flat=normalize({'title':path.stem,'nodes':ns,'edges':edges,'clock':{'dt_ms':number(module,'TimeStep')*1000},'native':native,'source':{'file':str(path),'condition':'Native W2L file; no external tuning/runtime overlays were applied.'},'editor_notice':'Native model: Save writes the real .asim and paired .aproj. Save As creates another model copy.'})
     doc=hierarchy(flat)
     sidecar=path.with_suffix('.editor.json')

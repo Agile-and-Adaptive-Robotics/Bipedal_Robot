@@ -1,0 +1,85 @@
+offsets: knee measured 9.08 deg more than its reading; ankle measured 12.51 deg more than its reading (level foot)
+hip, measured: 21.57 deg of flexion allowed, 16.43 deg of extension allowed
+joint readings: hip_L -15.0 to 23.0; knee_L 0.0 to 60.0; ankle_L -20.0 to -5.0
+
+T3: 31992 rows; standing on two feet 247; trunk upright and admissible 18
+
+standing_trunk_pitch_range: -22.5 to 20.0 (results.json: [-22.499999999625643, 20.0])
+   at the low end (-22.5): 1 rows. One step beyond (-25.0): 744 rows; failing: {'weight over sole + torque enough (one foot)': 180, 'weight over sole': 49, 'weight over sole + hip in range': 22, 'hip in range': 8, 'weight over sole + torque enough (two feet) + torque enough (one foot)': 225, 'weight over sole + hip in range + torque enough (two feet) + torque enough (one foot)': 260}
+   at the high end (20.0): 1 rows. One step beyond (22.5): 744 rows; failing: {'weight over sole + hip in range + torque enough (one foot)': 218, 'weight over sole + hip in range': 84, 'hip in range': 29, 'weight over sole + hip in range + torque enough (two feet) + torque enough (one foot)': 413}
+
+standing_knee_flex_range: 0.0 to 7.5 (results.json: [0.0, 7.5])
+   at the low end (0.0): 115 rows. One step beyond (-2.5): 0 rows; failing: {}
+   at the high end (7.5): 11 rows. One step beyond (10.0): 1333 rows; failing: {'weight over sole + hip in range + torque enough (two feet) + torque enough (one foot)': 60, 'weight over sole + torque enough (two feet) + torque enough (one foot)': 60, 'weight over sole + hip in range + torque enough (one foot)': 616, 'weight over sole + torque enough (one foot)': 238, 'weight over sole + hip in range': 158, 'weight over sole': 174, 'hip in range + torque enough (one foot)': 19, 'hip in range': 8}
+
+standing_ankle_range: -9.5 to -5.0 (results.json: [-9.50000000006498, -5.000000000064979])
+   at the low end (-9.5): 1 rows. One step beyond (-10.0): 1032 rows; failing: {'weight over sole + hip in range': 84, 'weight over sole': 75, 'hip in range': 4, 'hip in range + torque enough (one foot)': 5, 'weight over sole + hip in range + torque enough (one foot)': 217, 'weight over sole + torque enough (one foot)': 89, 'weight over sole + hip in range + torque enough (two feet) + torque enough (one foot)': 374, 'weight over sole + torque enough (two feet) + torque enough (one foot)': 184}
+   at the high end (-5.0): 56 rows. One step beyond (-4.5): 0 rows; failing: {}
+
+upright_trunk_knee_range: 0.0 to 7.5 (results.json: [0.0, 7.5])
+   at the low end (0.0): 8 rows. One step beyond (-2.5): 0 rows; failing: {}
+   at the high end (7.5): 1 rows. One step beyond (10.0): 1333 rows; failing: {'weight over sole + hip in range + torque enough (two feet) + torque enough (one foot)': 60, 'weight over sole + torque enough (two feet) + torque enough (one foot)': 60, 'weight over sole + hip in range + torque enough (one foot)': 616, 'weight over sole + torque enough (one foot)': 238, 'weight over sole + hip in range': 158, 'weight over sole': 174, 'hip in range + torque enough (one foot)': 19, 'hip in range': 8}
+
+upright_trunk_ankle_range: -8.5 to -5.0 (results.json: [-8.50000000006498, -5.000000000064979])
+   at the low end (-8.5): 1 rows. One step beyond (-9.0): 1032 rows; failing: {'weight over sole + hip in range': 90, 'weight over sole': 73, '(none fails)': 4, 'hip in range': 11, 'hip in range + torque enough (one foot)': 9, 'weight over sole + hip in range + torque enough (one foot)': 219, 'weight over sole + torque enough (one foot)': 80, 'weight over sole + hip in range + torque enough (two feet) + torque enough (one foot)': 371, 'weight over sole + torque enough (two feet) + torque enough (one foot)': 175}
+   at the high end (-5.0): 4 rows. One step beyond (-4.5): 0 rows; failing: {}
+
+single_sagittal_knee_range: 0.0 to 7.5 (results.json: [0.0, 7.5])
+   at the low end (0.0): 115 rows. One step beyond (-2.5): 0 rows; failing: {}
+   at the high end (7.5): 11 rows. One step beyond (10.0): 1333 rows; failing: {'weight over sole + hip in range + torque enough (two feet) + torque enough (one foot)': 60, 'weight over sole + torque enough (two feet) + torque enough (one foot)': 60, 'weight over sole + hip in range + torque enough (one foot)': 616, 'weight over sole + torque enough (one foot)': 238, 'weight over sole + hip in range': 158, 'weight over sole': 174, 'hip in range + torque enough (one foot)': 19, 'hip in range': 8}
+
+Upright and admissible: weight ahead of the ankle 5.6 to 53.9 mm; measured knee flexion 9.1 to 16.6; measured hip flexion 1.6 to 9.1
+Upright and admissible rows by knee reading and the weight range and ankle range in each:
+   knee reading 0.0: 8 rows; weight 7.3 to 53.9 mm ahead of the ankle; ankle reading -8.5 to -5.0; one-foot torque holds in 8 of 8 rows
+   knee reading 2.5: 6 rows; weight 5.6 to 38.9 mm ahead of the ankle; ankle reading -7.5 to -5.0; one-foot torque holds in 6 of 6 rows
+   knee reading 5.0: 3 rows; weight 10.6 to 23.8 mm ahead of the ankle; ankle reading -6.0 to -5.0; one-foot torque holds in 3 of 3 rows
+   knee reading 7.5: 1 rows; weight 8.9 to 8.9 mm ahead of the ankle; ankle reading -5.0 to -5.0; one-foot torque holds in 1 of 1 rows
+Standing rows at the widest trunk pitches:
+   trunk pitch -22.5: knee reading 5.0 to 5.0, ankle reading -5.0 to -5.0, weight 6.3 to 6.3 mm ahead of the ankle
+   trunk pitch +20.0: knee reading 0.0 to 0.0, ankle reading -5.0 to -5.0, weight 68.8 to 68.8 mm ahead of the ankle
+
+T5 one leg: 9610 rows, admissible 190
+   leg inclination -0.31 to 3.11 deg; trunk pitch -17.5 to 20.0; stance knee reading 0.0 to 5.0; weight 5.1 to 52.5 mm ahead of the ankle; ankle reading -8.0 to -5.0
+   tightest joint among the admissible rows: {'knee': 94, 'hip': 3, 'ankle': 93}; smallest ratio among them 1.61; largest 4.86
+   admissible rows by stance knee reading: {0.0: 94, 2.5: 67, 5.0: 29}
+   admissible rows by trunk pitch: {-17.499999999268532: 1, -17.499999999258684: 1, -17.49999999925689: 1, -17.499999999254275: 1, -14.999999999076739: 1, -14.99999999907218: 1, -14.99999999906879: 1, -14.999999999066842: 1, -14.999999999066564: 1, -14.999999999065446: 1, -14.999999999064295: 1, -14.999999999063542: 1, -14.999999999062775: 1, -14.999999999060428: 1, -14.999999999060268: 1, -12.500000000000005: 1, -12.5: 5, -12.499999999999998: 2, -12.499999999999995: 4, -12.499999999999993: 1, -12.499999999999991: 1, -10.000000000000004: 2, -10.0: 7, -9.999999999999998: 4, -9.999999999999995: 1, -7.500000000000004: 2, -7.500000000000003: 4, -7.500000000000001: 3, -7.499999999999999: 1, -7.499999999999998: 4, -5.0000000000000036: 2, -5.000000000000003: 1, -5.000000000000002: 3, -5.000000000000001: 5, -5.0: 2, -4.999999999999998: 1, -2.500000000000002: 1, -2.5000000000000013: 4, -2.500000000000001: 1, -2.5000000000000004: 1, -2.5: 1, -2.4999999999999996: 4, -2.4999999999999987: 2, -3.915618359759269e-15: 1, -3.068821480813401e-15: 1, -2.4120922665911404e-15: 1, -2.3608998243001875e-15: 1, -8.554022842305407e-16: 1, -6.722372397446334e-16: 1, -6.381055325892074e-16: 1, -5.670186938635659e-16: 1, -3.881847700368198e-16: 1, 7.17236476849088e-18: 1, 1.3698929973677093e-16: 1, 3.5331736627712416e-16: 1, 9.17863754124098e-16: 1, 1.2713191078998185e-15: 1, 2.499999999999996: 1, 2.499999999999997: 1, 2.499999999999998: 1, 2.4999999999999982: 1, 2.4999999999999987: 1, 2.4999999999999996: 4, 2.5: 1, 2.500000000000001: 1, 2.5000000000000013: 1, 2.5000000000000027: 1, 2.500000000000003: 1, 4.999999999999996: 3, 4.999999999999997: 1, 4.999999999999998: 1, 5.0: 3, 5.000000000000001: 2, 5.000000000000002: 2, 5.0000000000000036: 1, 5.000000000000006: 1, 7.499999999999995: 1, 7.4999999999999964: 2, 7.499999999999999: 4, 7.500000000000001: 1, 7.500000000000003: 4, 7.500000000000004: 1, 7.500000000000006: 1, 9.999999999999991: 3, 9.999999999999995: 3, 9.999999999999998: 2, 10.0: 2, 10.000000000000004: 2, 10.000000000000005: 2, 12.499999999999991: 1, 12.499999999999995: 3, 12.499999999999998: 3, 12.5: 1, 12.500000000000002: 2, 12.500000000000005: 2, 12.500000000000007: 1, 12.50000000000001: 1, 14.999999999999986: 1, 14.99999999999999: 3, 14.999999999999993: 3, 14.999999999999996: 1, 14.999999999999998: 1, 15.000000000000002: 2, 15.000000000000005: 1, 15.000000000000009: 1, 17.49999999999999: 1, 17.5: 2, 17.500000000000004: 1, 17.500000000000007: 3, 20.0: 1}
+   why rows are not admissible: {'weight over sole + torque (hip)': 183, 'weight over sole + torque (ankle)': 438, 'weight over sole + torque (ankle) + swing foot not clear': 1305, 'joint range + weight over sole + torque (ankle)': 2262, 'joint range + weight over sole + torque (hip)': 411, 'weight over sole': 914, 'weight over sole + swing foot not clear': 99, 'joint range + weight over sole': 959, 'joint range + torque (hip)': 74, 'torque (hip)': 28, 'joint range': 134, 'joint range + weight over sole + torque (ankle) + swing foot not clear': 757, 'weight over sole + torque (knee)': 290, 'weight over sole + torque (knee) + swing foot not clear': 443, 'joint range + weight over sole + torque (knee)': 958, 'joint range + weight over sole + torque (knee) + swing foot not clear': 165}
+
+T6 feet apart: holds up to 0.05 m; holds under every load sharing up to 0.05 m
+   0.00 m: 324 rows, solved 324, joints in range 267, weight over the soles 13, holds under some sharing 13, under every sharing 13
+      {'(joints in range) weight not over the soles': 254, '(joints in range)': 54, 'holds': 13, 'front ankle out of range': 3}
+      among the rows with joints in range: front hip -15.9 to 21.6, rear hip -15.9 to 21.6, trunk pitch -30.0 to 15.0
+   0.05 m: 324 rows, solved 242, joints in range 144, weight over the soles 14, holds under some sharing 14, under every sharing 14
+      {'front knee out of range + front ankle out of range': 19, '(joints in range) weight not over the soles': 130, 'front ankle out of range': 52, 'front hip past its flexion limit': 11, 'front knee out of range': 16, 'holds': 14}
+      among the rows with joints in range: front hip -15.0 to 21.5, rear hip -15.9 to 21.6, trunk pitch -30.0 to 15.0
+   0.10 m: 324 rows, solved 135, joints in range 35, weight over the soles 0, holds under some sharing 0, under every sharing 0
+      {'front knee out of range + front ankle out of range': 19, '(joints in range) weight not over the soles': 35, 'front ankle out of range': 56, 'front hip past its flexion limit': 9, 'front knee out of range': 13, 'front hip past its flexion limit + front knee out of range': 3}
+      among the rows with joints in range: front hip -12.2 to 18.4, rear hip -13.4 to 16.6, trunk pitch -30.0 to 5.0
+   0.15 m: 324 rows, solved 39, joints in range 0, weight over the soles 0, holds under some sharing 0, under every sharing 0
+      {'front knee out of range + front ankle out of range': 11, 'front ankle out of range': 28}
+   0.20 m: 324 rows, solved 7, joints in range 0, weight over the soles 0, holds under some sharing 0, under every sharing 0
+      {'front knee out of range + front ankle out of range': 4, 'front ankle out of range': 3}
+   0.25 m: 324 rows, solved 0, joints in range 0, weight over the soles 0, holds under some sharing 0, under every sharing 0
+      {}
+   0.30 m: 324 rows, solved 0, joints in range 0, weight over the soles 0, holds under some sharing 0, under every sharing 0
+      {}
+   0.35 m: 324 rows, solved 0, joints in range 0, weight over the soles 0, holds under some sharing 0, under every sharing 0
+      {}
+   0.40 m: 324 rows, solved 0, joints in range 0, weight over the soles 0, holds under some sharing 0, under every sharing 0
+      {}
+   0.45 m: 324 rows, solved 0, joints in range 0, weight over the soles 0, holds under some sharing 0, under every sharing 0
+      {}
+   0.50 m: 324 rows, solved 0, joints in range 0, weight over the soles 0, holds under some sharing 0, under every sharing 0
+      {}
+   0.55 m: 324 rows, solved 0, joints in range 0, weight over the soles 0, holds under some sharing 0, under every sharing 0
+      {}
+   0.60 m: 324 rows, solved 0, joints in range 0, weight over the soles 0, holds under some sharing 0, under every sharing 0
+      {}
+   0.65 m: 324 rows, solved 0, joints in range 0, weight over the soles 0, holds under some sharing 0, under every sharing 0
+      {}
+   0.70 m: 324 rows, solved 0, joints in range 0, weight over the soles 0, holds under some sharing 0, under every sharing 0
+      {}
+   0.75 m: 324 rows, solved 0, joints in range 0, weight over the soles 0, holds under some sharing 0, under every sharing 0
+      {}
+   0.80 m: 324 rows, solved 0, joints in range 0, weight over the soles 0, holds under some sharing 0, under every sharing 0
+      {}

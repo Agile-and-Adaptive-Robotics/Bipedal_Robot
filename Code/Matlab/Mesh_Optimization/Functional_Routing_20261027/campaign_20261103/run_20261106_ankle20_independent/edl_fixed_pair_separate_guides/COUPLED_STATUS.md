@@ -1,0 +1,7 @@
+# Coupled ankle stage
+
+Each non-soleus row uses one BiPulley equilibrium per ankle × second-coordinate pose. The human targets were recomputed on matching poses. Soleus uses an ankle-only sweep. Geometry checks are local and gains above 1× are ideal topology screens.
+
+| Group | Branch | Gain | Ankle met | Second coordinate met | Sampled RoM with no force | Local constraints | Seed ankle met | Seed second coordinate met |
+|---|---|---:|---:|---:|---:|---|---:|---:|
+| ext_dig | compliant | 1× | 94.8% | 97.3% | 0.0% | pass | 79.8% | 90.0% |

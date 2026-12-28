@@ -1,0 +1,41 @@
+INPUT Ia_biceps/1 <- thScl/1 (Gain) Gain=sagN
+INPUT Ia_biceps/2 <- thdScl/1 (Gain) Gain=sagN
+   Ia_biceps Wl = 24
+   Ia_biceps Wv = 8
+   Ia_biceps Imax = 10
+INPUT Ib_biceps/1 <- BPA_biceps/1 (SubSystem)
+   Ib_biceps Kf = 0.008
+   Ib_biceps Imax = 10
+INPUT TypeIISpindle_biceps/1 <- thScl/1 (Gain) Gain=sagN
+   TypeIISpindle_biceps Wl = 24
+   TypeIISpindle_biceps Imax = 10
+INPUT Ia_triceps/1 <- thSclT/1 (Gain) Gain=-sagN
+INPUT Ia_triceps/2 <- thdSclT/1 (Gain) Gain=-sagN
+   Ia_triceps Wl = 24
+   Ia_triceps Wv = 8
+   Ia_triceps Imax = 10
+INPUT TypeIISpindle_triceps/1 <- thSclT/1 (Gain) Gain=-sagN
+   TypeIISpindle_triceps Wl = 24
+   TypeIISpindle_triceps Imax = 10
+signal                    t=0.2      t=0.5        t=2        t=5     t=9.99
+II_E_bi                -44.5004   -44.5000   -44.5000   -44.5000   -44.5000
+II_E_tri               -52.0000   -52.0000   -52.0000   -52.0000   -52.0000
+II_I_bi                -44.5004   -44.5000   -44.5000   -44.5000   -44.5000
+II_I_tri               -52.0000   -52.0000   -52.0000   -52.0000   -52.0000
+IaIN_bi                -44.5000   -51.5043   -44.7980   -51.9024   -44.5751
+IaIN_tri               -52.0000   -44.7362   -49.9519   -44.5448   -51.9285
+MN_biceps              -44.5632   -44.6182   -44.5659   -44.6410   -44.5631
+MN_triceps             -44.7360   -44.5143   -44.6984   -44.5122   -44.6905
+SN_II_bi                +7.5457   -36.8706   -33.6256   -44.3851   -32.5794
+SN_II_tri              -52.0000   -52.0000   -52.0000   -52.0000   -52.0000
+SN_Ia_bi               -18.9257   -51.5208   -45.0388   -51.9057    -3.5690
+SN_Ia_tri              -50.2052    +2.6763   -40.3340   -32.3759   -51.9278
+SN_Ib_bi               -50.2368   -50.2005   -50.0176   -50.1429   -49.7666
+SN_Ib_tri              -51.6819   -50.4933   -50.6960   -50.3945   -50.8006
+Ia_biceps               +0.0000    +0.0000    +0.0000    +0.0000    +5.8339
+Ia_triceps              +0.8145    +7.0892    +3.5001    +0.4061    +0.0000
+Ib_biceps               +0.7175    +0.7131    +0.7975    +0.7296    +0.8988
+Ib_triceps              +0.1118    +0.6253    +0.4966    +0.6641    +0.4679
+TypeIISpindle_biceps    +7.0119    +1.3996    +2.0665    +0.7509    +2.5041
+TypeIISpindle_triceps    +0.0000    +0.0000    +0.0000    +0.0000    +0.0000
+ARM_CELLS_DONE

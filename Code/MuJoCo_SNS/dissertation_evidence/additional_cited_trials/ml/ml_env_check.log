@@ -1,0 +1,25 @@
+25.1.0.2973910 (R2025a) Update 1
+PCWIN64
+simulink loaded
+LIB SNS_Library/BPA_10mm | SubSystem
+LIB SNS_Library/BPA_20mm | SubSystem
+LIB SNS_Library/BPA_40mm | SubSystem
+LIB SNS_Library/BioMuscle | SubSystem
+LIB SNS_Library/IaMuscleSpindle | SubSystem
+LIB SNS_Library/IbGolgiTendon | SubSystem
+LIB SNS_Library/MuscleActivation | SubSystem
+LIB SNS_Library/NonSpikingNeuron | SubSystem
+LIB SNS_Library/NonSpikingSynapse | SubSystem
+LIB SNS_Library/SpikingLIFNeuron | SubSystem
+LIB SNS_Library/SynSum | SubSystem
+KneeReflexHuman top-level blocks: 71
+SYN KneeReflexHuman/syn_1_SN_Ia_ext_to_MN_ext | gmax=0.009 Esyn=0 ThrPre=-45 SlopePre=10
+SYN KneeReflexHuman/syn_2_SN_Ia_ext_to_MN_flex | gmax=0.0075 Esyn=-72 ThrPre=-45 SlopePre=10
+SYN KneeReflexHuman/syn_3_SN_Ia_flex_to_MN_flex | gmax=0.009 Esyn=0 ThrPre=-45 SlopePre=10
+SYN KneeReflexHuman/syn_4_SN_Ia_flex_to_MN_ext | gmax=0.0075 Esyn=-72 ThrPre=-45 SlopePre=10
+SYN KneeReflexHuman/syn_5_SN_Ib_ext_to_MN_ext | gmax=0.01 Esyn=-72 ThrPre=-45 SlopePre=10
+SYN KneeReflexHuman/syn_6_SN_Ib_flex_to_MN_flex | gmax=0.01 Esyn=-72 ThrPre=-45 SlopePre=10
+NEU MN_ext | Vrest=-52 Gm=0.5 Cm=2.5 Thr=-45 Slope=10
+NEU SN_Ia_ext | Vrest=-52 Gm=0.4 Cm=2 Thr=-55 Slope=1
+NEU SN_Ib_ext | Vrest=-52 Gm=0.4 Cm=2 Thr=-55 Slope=1
+ENV_CHECK_DONE

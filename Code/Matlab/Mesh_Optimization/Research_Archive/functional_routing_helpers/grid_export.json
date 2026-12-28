@@ -1,0 +1,4107 @@
+{
+  "contract": "functional_routing_targets_27_corrected",
+  "gridMachinery": "fr_cases27(fr_setup(), fr_kinematics(gait2392_simbody.osim)); pass-1 qStructs verbatim",
+  "osimModelStock": "D:\\GitHub\\Bipedal_Robot\\Solid_Models\\OpenSim\\Gait2392_Robotbody\\gait2392_simbody.osim",
+  "targetContract": "D:\\GitHub\\Bipedal_Robot\\Code\\Matlab\\Mesh_Optimization\\Functional_Routing_20261027\\targets_20261103\\target_contract.json",
+  "actuatorMap": "D:\\GitHub\\Bipedal_Robot\\Code\\Matlab\\Mesh_Optimization\\Routing27_v2\\actuator_map_27.json",
+  "kneeRangeOverrideDeg": [
+    -120,
+    0
+  ],
+  "clampingProtocol": "clamp requested radians into the model's stored Coordinate range (geometry_20261103 README protocol; model clamped flags are all false, so the clamp is applied by the evaluator, not by OpenSim); only the knee -120 deg request reaches the stored range endpoint",
+  "nGroups": 27,
+  "groups": [
+    {
+      "group": "ercspn",
+      "map_id": 1,
+      "region": "trunk/deep hip",
+      "stockMuscles": [
+        "ercspn_r"
+      ],
+      "diaStr": "20",
+      "nBPA_seed": 3,
+      "primaryDof": "lumbar_extension",
+      "pass1Name": "lumbar_sweep",
+      "secondaryDof": "",
+      "nCells": 9,
+      "cells": [
+        {
+          "index": 1,
+          "coord": "lumbar_extension",
+          "requested_rad": -0.3490658503988659,
+          "requested_deg": -20,
+          "realized_rad": -0.3490658503988659,
+          "realized_deg": -20,
+          "clamped": false,
+          "modelRange_rad": [
+            -1.57079633,
+            1.57079633
+          ]
+        },
+        {
+          "index": 2,
+          "coord": "lumbar_extension",
+          "requested_rad": -0.27270769562411395,
+          "requested_deg": -15.624999999999998,
+          "realized_rad": -0.27270769562411395,
+          "realized_deg": -15.624999999999998,
+          "clamped": false,
+          "modelRange_rad": [
+            -1.57079633,
+            1.57079633
+          ]
+        },
+        {
+          "index": 3,
+          "coord": "lumbar_extension",
+          "requested_rad": -0.19634954084936207,
+          "requested_deg": -11.25,
+          "realized_rad": -0.19634954084936207,
+          "realized_deg": -11.25,
+          "clamped": false,
+          "modelRange_rad": [
+            -1.57079633,
+            1.57079633
+          ]
+        },
+        {
+          "index": 4,
+          "coord": "lumbar_extension",
+          "requested_rad": -0.11999138607461016,
+          "requested_deg": -6.875,
+          "realized_rad": -0.11999138607461016,
+          "realized_deg": -6.875,
+          "clamped": false,
+          "modelRange_rad": [
+            -1.57079633,
+            1.57079633
+          ]
+        },
+        {
+          "index": 5,
+          "coord": "lumbar_extension",
+          "requested_rad": -0.043633231299858237,
+          "requested_deg": -2.5,
+          "realized_rad": -0.043633231299858237,
+          "realized_deg": -2.5,
+          "clamped": false,
+          "modelRange_rad": [
+            -1.57079633,
+            1.57079633
+          ]
+        },
+        {
+          "index": 6,
+          "coord": "lumbar_extension",
+          "requested_rad": 0.032724923474893676,
+          "requested_deg": 1.8749999999999998,
+          "realized_rad": 0.032724923474893676,
+          "realized_deg": 1.8749999999999998,
+          "clamped": false,
+          "modelRange_rad": [
+            -1.57079633,
+            1.57079633
+          ]
+        },
+        {
+          "index": 7,
+          "coord": "lumbar_extension",
+          "requested_rad": 0.1090830782496456,
+          "requested_deg": 6.25,
+          "realized_rad": 0.1090830782496456,
+          "realized_deg": 6.25,
+          "clamped": false,
+          "modelRange_rad": [
+            -1.57079633,
+            1.57079633
+          ]
+        },
+        {
+          "index": 8,
+          "coord": "lumbar_extension",
+          "requested_rad": 0.18544123302439752,
+          "requested_deg": 10.625,
+          "realized_rad": 0.18544123302439752,
+          "realized_deg": 10.625,
+          "clamped": false,
+          "modelRange_rad": [
+            -1.57079633,
+            1.57079633
+          ]
+        },
+        {
+          "index": 9,
+          "coord": "lumbar_extension",
+          "requested_rad": 0.26179938779914941,
+          "requested_deg": 14.999999999999998,
+          "realized_rad": 0.26179938779914941,
+          "realized_deg": 14.999999999999998,
+          "clamped": false,
+          "modelRange_rad": [
+            -1.57079633,
+            1.57079633
+          ]
+        }
+      ],
+      "coordDefaults_rad": {
+        "pelvis_tilt": 0,
+        "pelvis_list": 0,
+        "pelvis_rotation": 0,
+        "pelvis_tx": 0,
+        "pelvis_ty": 0.95,
+        "pelvis_tz": 0,
+        "lumbar_extension": 0,
+        "lumbar_bending": 0,
+        "lumbar_rotation": 0,
+        "hip_flexion_r": 0,
+        "hip_adduction_r": 0,
+        "hip_rotation_r": 0,
+        "knee_angle_r": 0,
+        "ankle_angle_r": 0,
+        "subtalar_angle_r": 0,
+        "mtp_angle_r": 0
+      }
+    },
+    {
+      "group": "intobl",
+      "map_id": 2,
+      "region": "trunk/deep hip",
+      "stockMuscles": [
+        "intobl_r"
+      ],
+      "diaStr": "20",
+      "nBPA_seed": 1,
+      "primaryDof": "lumbar_extension",
+      "pass1Name": "lumbar_sweep",
+      "secondaryDof": "",
+      "nCells": 9,
+      "cells": [
+        {
+          "index": 1,
+          "coord": "lumbar_extension",
+          "requested_rad": -0.3490658503988659,
+          "requested_deg": -20,
+          "realized_rad": -0.3490658503988659,
+          "realized_deg": -20,
+          "clamped": false,
+          "modelRange_rad": [
+            -1.57079633,
+            1.57079633
+          ]
+        },
+        {
+          "index": 2,
+          "coord": "lumbar_extension",
+          "requested_rad": -0.27270769562411395,
+          "requested_deg": -15.624999999999998,
+          "realized_rad": -0.27270769562411395,
+          "realized_deg": -15.624999999999998,
+          "clamped": false,
+          "modelRange_rad": [
+            -1.57079633,
+            1.57079633
+          ]
+        },
+        {
+          "index": 3,
+          "coord": "lumbar_extension",
+          "requested_rad": -0.19634954084936207,
+          "requested_deg": -11.25,
+          "realized_rad": -0.19634954084936207,
+          "realized_deg": -11.25,
+          "clamped": false,
+          "modelRange_rad": [
+            -1.57079633,
+            1.57079633
+          ]
+        },
+        {
+          "index": 4,
+          "coord": "lumbar_extension",
+          "requested_rad": -0.11999138607461016,
+          "requested_deg": -6.875,
+          "realized_rad": -0.11999138607461016,
+          "realized_deg": -6.875,
+          "clamped": false,
+          "modelRange_rad": [
+            -1.57079633,
+            1.57079633
+          ]
+        },
+        {
+          "index": 5,
+          "coord": "lumbar_extension",
+          "requested_rad": -0.043633231299858237,
+          "requested_deg": -2.5,
+          "realized_rad": -0.043633231299858237,
+          "realized_deg": -2.5,
+          "clamped": false,
+          "modelRange_rad": [
+            -1.57079633,
+            1.57079633
+          ]
+        },
+        {
+          "index": 6,
+          "coord": "lumbar_extension",
+          "requested_rad": 0.032724923474893676,
+          "requested_deg": 1.8749999999999998,
+          "realized_rad": 0.032724923474893676,
+          "realized_deg": 1.8749999999999998,
+          "clamped": false,
+          "modelRange_rad": [
+            -1.57079633,
+            1.57079633
+          ]
+        },
+        {
+          "index": 7,
+          "coord": "lumbar_extension",
+          "requested_rad": 0.1090830782496456,
+          "requested_deg": 6.25,
+          "realized_rad": 0.1090830782496456,
+          "realized_deg": 6.25,
+          "clamped": false,
+          "modelRange_rad": [
+            -1.57079633,
+            1.57079633
+          ]
+        },
+        {
+          "index": 8,
+          "coord": "lumbar_extension",
+          "requested_rad": 0.18544123302439752,
+          "requested_deg": 10.625,
+          "realized_rad": 0.18544123302439752,
+          "realized_deg": 10.625,
+          "clamped": false,
+          "modelRange_rad": [
+            -1.57079633,
+            1.57079633
+          ]
+        },
+        {
+          "index": 9,
+          "coord": "lumbar_extension",
+          "requested_rad": 0.26179938779914941,
+          "requested_deg": 14.999999999999998,
+          "realized_rad": 0.26179938779914941,
+          "realized_deg": 14.999999999999998,
+          "clamped": false,
+          "modelRange_rad": [
+            -1.57079633,
+            1.57079633
+          ]
+        }
+      ],
+      "coordDefaults_rad": {
+        "pelvis_tilt": 0,
+        "pelvis_list": 0,
+        "pelvis_rotation": 0,
+        "pelvis_tx": 0,
+        "pelvis_ty": 0.95,
+        "pelvis_tz": 0,
+        "lumbar_extension": 0,
+        "lumbar_bending": 0,
+        "lumbar_rotation": 0,
+        "hip_flexion_r": 0,
+        "hip_adduction_r": 0,
+        "hip_rotation_r": 0,
+        "knee_angle_r": 0,
+        "ankle_angle_r": 0,
+        "subtalar_angle_r": 0,
+        "mtp_angle_r": 0
+      }
+    },
+    {
+      "group": "extobl",
+      "map_id": 3,
+      "region": "trunk/deep hip",
+      "stockMuscles": [
+        "extobl_r"
+      ],
+      "diaStr": "20",
+      "nBPA_seed": 1,
+      "primaryDof": "lumbar_extension",
+      "pass1Name": "lumbar_sweep",
+      "secondaryDof": "",
+      "nCells": 9,
+      "cells": [
+        {
+          "index": 1,
+          "coord": "lumbar_extension",
+          "requested_rad": -0.3490658503988659,
+          "requested_deg": -20,
+          "realized_rad": -0.3490658503988659,
+          "realized_deg": -20,
+          "clamped": false,
+          "modelRange_rad": [
+            -1.57079633,
+            1.57079633
+          ]
+        },
+        {
+          "index": 2,
+          "coord": "lumbar_extension",
+          "requested_rad": -0.27270769562411395,
+          "requested_deg": -15.624999999999998,
+          "realized_rad": -0.27270769562411395,
+          "realized_deg": -15.624999999999998,
+          "clamped": false,
+          "modelRange_rad": [
+            -1.57079633,
+            1.57079633
+          ]
+        },
+        {
+          "index": 3,
+          "coord": "lumbar_extension",
+          "requested_rad": -0.19634954084936207,
+          "requested_deg": -11.25,
+          "realized_rad": -0.19634954084936207,
+          "realized_deg": -11.25,
+          "clamped": false,
+          "modelRange_rad": [
+            -1.57079633,
+            1.57079633
+          ]
+        },
+        {
+          "index": 4,
+          "coord": "lumbar_extension",
+          "requested_rad": -0.11999138607461016,
+          "requested_deg": -6.875,
+          "realized_rad": -0.11999138607461016,
+          "realized_deg": -6.875,
+          "clamped": false,
+          "modelRange_rad": [
+            -1.57079633,
+            1.57079633
+          ]
+        },
+        {
+          "index": 5,
+          "coord": "lumbar_extension",
+          "requested_rad": -0.043633231299858237,
+          "requested_deg": -2.5,
+          "realized_rad": -0.043633231299858237,
+          "realized_deg": -2.5,
+          "clamped": false,
+          "modelRange_rad": [
+            -1.57079633,
+            1.57079633
+          ]
+        },
+        {
+          "index": 6,
+          "coord": "lumbar_extension",
+          "requested_rad": 0.032724923474893676,
+          "requested_deg": 1.8749999999999998,
+          "realized_rad": 0.032724923474893676,
+          "realized_deg": 1.8749999999999998,
+          "clamped": false,
+          "modelRange_rad": [
+            -1.57079633,
+            1.57079633
+          ]
+        },
+        {
+          "index": 7,
+          "coord": "lumbar_extension",
+          "requested_rad": 0.1090830782496456,
+          "requested_deg": 6.25,
+          "realized_rad": 0.1090830782496456,
+          "realized_deg": 6.25,
+          "clamped": false,
+          "modelRange_rad": [
+            -1.57079633,
+            1.57079633
+          ]
+        },
+        {
+          "index": 8,
+          "coord": "lumbar_extension",
+          "requested_rad": 0.18544123302439752,
+          "requested_deg": 10.625,
+          "realized_rad": 0.18544123302439752,
+          "realized_deg": 10.625,
+          "clamped": false,
+          "modelRange_rad": [
+            -1.57079633,
+            1.57079633
+          ]
+        },
+        {
+          "index": 9,
+          "coord": "lumbar_extension",
+          "requested_rad": 0.26179938779914941,
+          "requested_deg": 14.999999999999998,
+          "realized_rad": 0.26179938779914941,
+          "realized_deg": 14.999999999999998,
+          "clamped": false,
+          "modelRange_rad": [
+            -1.57079633,
+            1.57079633
+          ]
+        }
+      ],
+      "coordDefaults_rad": {
+        "pelvis_tilt": 0,
+        "pelvis_list": 0,
+        "pelvis_rotation": 0,
+        "pelvis_tx": 0,
+        "pelvis_ty": 0.95,
+        "pelvis_tz": 0,
+        "lumbar_extension": 0,
+        "lumbar_bending": 0,
+        "lumbar_rotation": 0,
+        "hip_flexion_r": 0,
+        "hip_adduction_r": 0,
+        "hip_rotation_r": 0,
+        "knee_angle_r": 0,
+        "ankle_angle_r": 0,
+        "subtalar_angle_r": 0,
+        "mtp_angle_r": 0
+      }
+    },
+    {
+      "group": "bifemlh",
+      "map_id": 4,
+      "region": "thigh",
+      "stockMuscles": [
+        "bifemlh_r"
+      ],
+      "diaStr": "20",
+      "nBPA_seed": 1,
+      "primaryDof": "knee_angle_r",
+      "pass1Name": "knee_sweep",
+      "secondaryDof": "hip_flexion_r",
+      "nCells": 9,
+      "cells": [
+        {
+          "index": 1,
+          "coord": "knee_angle_r",
+          "requested_rad": -2.0943951023931953,
+          "requested_deg": -119.99999999999999,
+          "realized_rad": -2.0943951,
+          "realized_deg": -119.99999986287999,
+          "clamped": true,
+          "modelRange_rad": [
+            -2.0943951,
+            0.17453293
+          ]
+        },
+        {
+          "index": 2,
+          "coord": "knee_angle_r",
+          "requested_rad": -1.8325957145940461,
+          "requested_deg": -105,
+          "realized_rad": -1.8325957145940461,
+          "realized_deg": -105,
+          "clamped": false,
+          "modelRange_rad": [
+            -2.0943951,
+            0.17453293
+          ]
+        },
+        {
+          "index": 3,
+          "coord": "knee_angle_r",
+          "requested_rad": -1.5707963267948966,
+          "requested_deg": -90,
+          "realized_rad": -1.5707963267948966,
+          "realized_deg": -90,
+          "clamped": false,
+          "modelRange_rad": [
+            -2.0943951,
+            0.17453293
+          ]
+        },
+        {
+          "index": 4,
+          "coord": "knee_angle_r",
+          "requested_rad": -1.3089969389957472,
+          "requested_deg": -75.000000000000014,
+          "realized_rad": -1.3089969389957472,
+          "realized_deg": -75.000000000000014,
+          "clamped": false,
+          "modelRange_rad": [
+            -2.0943951,
+            0.17453293
+          ]
+        },
+        {
+          "index": 5,
+          "coord": "knee_angle_r",
+          "requested_rad": -1.0471975511965976,
+          "requested_deg": -59.999999999999993,
+          "realized_rad": -1.0471975511965976,
+          "realized_deg": -59.999999999999993,
+          "clamped": false,
+          "modelRange_rad": [
+            -2.0943951,
+            0.17453293
+          ]
+        },
+        {
+          "index": 6,
+          "coord": "knee_angle_r",
+          "requested_rad": -0.78539816339744828,
+          "requested_deg": -45,
+          "realized_rad": -0.78539816339744828,
+          "realized_deg": -45,
+          "clamped": false,
+          "modelRange_rad": [
+            -2.0943951,
+            0.17453293
+          ]
+        },
+        {
+          "index": 7,
+          "coord": "knee_angle_r",
+          "requested_rad": -0.52359877559829882,
+          "requested_deg": -29.999999999999996,
+          "realized_rad": -0.52359877559829882,
+          "realized_deg": -29.999999999999996,
+          "clamped": false,
+          "modelRange_rad": [
+            -2.0943951,
+            0.17453293
+          ]
+        },
+        {
+          "index": 8,
+          "coord": "knee_angle_r",
+          "requested_rad": -0.26179938779914941,
+          "requested_deg": -14.999999999999998,
+          "realized_rad": -0.26179938779914941,
+          "realized_deg": -14.999999999999998,
+          "clamped": false,
+          "modelRange_rad": [
+            -2.0943951,
+            0.17453293
+          ]
+        },
+        {
+          "index": 9,
+          "coord": "knee_angle_r",
+          "requested_rad": 0,
+          "requested_deg": 0,
+          "realized_rad": 0,
+          "realized_deg": 0,
+          "clamped": false,
+          "modelRange_rad": [
+            -2.0943951,
+            0.17453293
+          ]
+        }
+      ],
+      "coordDefaults_rad": {
+        "pelvis_tilt": 0,
+        "pelvis_list": 0,
+        "pelvis_rotation": 0,
+        "pelvis_tx": 0,
+        "pelvis_ty": 0.95,
+        "pelvis_tz": 0,
+        "lumbar_extension": 0,
+        "lumbar_bending": 0,
+        "lumbar_rotation": 0,
+        "hip_flexion_r": 0,
+        "hip_adduction_r": 0,
+        "hip_rotation_r": 0,
+        "knee_angle_r": 0,
+        "ankle_angle_r": 0,
+        "subtalar_angle_r": 0,
+        "mtp_angle_r": 0
+      }
+    },
+    {
+      "group": "semimem",
+      "map_id": 5,
+      "region": "thigh",
+      "stockMuscles": [
+        "semimem_r",
+        "semiten_r"
+      ],
+      "diaStr": "20",
+      "nBPA_seed": 2,
+      "primaryDof": "knee_angle_r",
+      "pass1Name": "knee_sweep",
+      "secondaryDof": "hip_flexion_r",
+      "nCells": 9,
+      "cells": [
+        {
+          "index": 1,
+          "coord": "knee_angle_r",
+          "requested_rad": -2.0943951023931953,
+          "requested_deg": -119.99999999999999,
+          "realized_rad": -2.0943951,
+          "realized_deg": -119.99999986287999,
+          "clamped": true,
+          "modelRange_rad": [
+            -2.0943951,
+            0.17453293
+          ]
+        },
+        {
+          "index": 2,
+          "coord": "knee_angle_r",
+          "requested_rad": -1.8325957145940461,
+          "requested_deg": -105,
+          "realized_rad": -1.8325957145940461,
+          "realized_deg": -105,
+          "clamped": false,
+          "modelRange_rad": [
+            -2.0943951,
+            0.17453293
+          ]
+        },
+        {
+          "index": 3,
+          "coord": "knee_angle_r",
+          "requested_rad": -1.5707963267948966,
+          "requested_deg": -90,
+          "realized_rad": -1.5707963267948966,
+          "realized_deg": -90,
+          "clamped": false,
+          "modelRange_rad": [
+            -2.0943951,
+            0.17453293
+          ]
+        },
+        {
+          "index": 4,
+          "coord": "knee_angle_r",
+          "requested_rad": -1.3089969389957472,
+          "requested_deg": -75.000000000000014,
+          "realized_rad": -1.3089969389957472,
+          "realized_deg": -75.000000000000014,
+          "clamped": false,
+          "modelRange_rad": [
+            -2.0943951,
+            0.17453293
+          ]
+        },
+        {
+          "index": 5,
+          "coord": "knee_angle_r",
+          "requested_rad": -1.0471975511965976,
+          "requested_deg": -59.999999999999993,
+          "realized_rad": -1.0471975511965976,
+          "realized_deg": -59.999999999999993,
+          "clamped": false,
+          "modelRange_rad": [
+            -2.0943951,
+            0.17453293
+          ]
+        },
+        {
+          "index": 6,
+          "coord": "knee_angle_r",
+          "requested_rad": -0.78539816339744828,
+          "requested_deg": -45,
+          "realized_rad": -0.78539816339744828,
+          "realized_deg": -45,
+          "clamped": false,
+          "modelRange_rad": [
+            -2.0943951,
+            0.17453293
+          ]
+        },
+        {
+          "index": 7,
+          "coord": "knee_angle_r",
+          "requested_rad": -0.52359877559829882,
+          "requested_deg": -29.999999999999996,
+          "realized_rad": -0.52359877559829882,
+          "realized_deg": -29.999999999999996,
+          "clamped": false,
+          "modelRange_rad": [
+            -2.0943951,
+            0.17453293
+          ]
+        },
+        {
+          "index": 8,
+          "coord": "knee_angle_r",
+          "requested_rad": -0.26179938779914941,
+          "requested_deg": -14.999999999999998,
+          "realized_rad": -0.26179938779914941,
+          "realized_deg": -14.999999999999998,
+          "clamped": false,
+          "modelRange_rad": [
+            -2.0943951,
+            0.17453293
+          ]
+        },
+        {
+          "index": 9,
+          "coord": "knee_angle_r",
+          "requested_rad": 0,
+          "requested_deg": 0,
+          "realized_rad": 0,
+          "realized_deg": 0,
+          "clamped": false,
+          "modelRange_rad": [
+            -2.0943951,
+            0.17453293
+          ]
+        }
+      ],
+      "coordDefaults_rad": {
+        "pelvis_tilt": 0,
+        "pelvis_list": 0,
+        "pelvis_rotation": 0,
+        "pelvis_tx": 0,
+        "pelvis_ty": 0.95,
+        "pelvis_tz": 0,
+        "lumbar_extension": 0,
+        "lumbar_bending": 0,
+        "lumbar_rotation": 0,
+        "hip_flexion_r": 0,
+        "hip_adduction_r": 0,
+        "hip_rotation_r": 0,
+        "knee_angle_r": 0,
+        "ankle_angle_r": 0,
+        "subtalar_angle_r": 0,
+        "mtp_angle_r": 0
+      }
+    },
+    {
+      "group": "sar",
+      "map_id": 6,
+      "region": "thigh",
+      "stockMuscles": [
+        "sar_r"
+      ],
+      "diaStr": "10",
+      "nBPA_seed": 1,
+      "primaryDof": "knee_angle_r",
+      "pass1Name": "knee_sweep",
+      "secondaryDof": "hip_flexion_r",
+      "nCells": 9,
+      "cells": [
+        {
+          "index": 1,
+          "coord": "knee_angle_r",
+          "requested_rad": -2.0943951023931953,
+          "requested_deg": -119.99999999999999,
+          "realized_rad": -2.0943951,
+          "realized_deg": -119.99999986287999,
+          "clamped": true,
+          "modelRange_rad": [
+            -2.0943951,
+            0.17453293
+          ]
+        },
+        {
+          "index": 2,
+          "coord": "knee_angle_r",
+          "requested_rad": -1.8325957145940461,
+          "requested_deg": -105,
+          "realized_rad": -1.8325957145940461,
+          "realized_deg": -105,
+          "clamped": false,
+          "modelRange_rad": [
+            -2.0943951,
+            0.17453293
+          ]
+        },
+        {
+          "index": 3,
+          "coord": "knee_angle_r",
+          "requested_rad": -1.5707963267948966,
+          "requested_deg": -90,
+          "realized_rad": -1.5707963267948966,
+          "realized_deg": -90,
+          "clamped": false,
+          "modelRange_rad": [
+            -2.0943951,
+            0.17453293
+          ]
+        },
+        {
+          "index": 4,
+          "coord": "knee_angle_r",
+          "requested_rad": -1.3089969389957472,
+          "requested_deg": -75.000000000000014,
+          "realized_rad": -1.3089969389957472,
+          "realized_deg": -75.000000000000014,
+          "clamped": false,
+          "modelRange_rad": [
+            -2.0943951,
+            0.17453293
+          ]
+        },
+        {
+          "index": 5,
+          "coord": "knee_angle_r",
+          "requested_rad": -1.0471975511965976,
+          "requested_deg": -59.999999999999993,
+          "realized_rad": -1.0471975511965976,
+          "realized_deg": -59.999999999999993,
+          "clamped": false,
+          "modelRange_rad": [
+            -2.0943951,
+            0.17453293
+          ]
+        },
+        {
+          "index": 6,
+          "coord": "knee_angle_r",
+          "requested_rad": -0.78539816339744828,
+          "requested_deg": -45,
+          "realized_rad": -0.78539816339744828,
+          "realized_deg": -45,
+          "clamped": false,
+          "modelRange_rad": [
+            -2.0943951,
+            0.17453293
+          ]
+        },
+        {
+          "index": 7,
+          "coord": "knee_angle_r",
+          "requested_rad": -0.52359877559829882,
+          "requested_deg": -29.999999999999996,
+          "realized_rad": -0.52359877559829882,
+          "realized_deg": -29.999999999999996,
+          "clamped": false,
+          "modelRange_rad": [
+            -2.0943951,
+            0.17453293
+          ]
+        },
+        {
+          "index": 8,
+          "coord": "knee_angle_r",
+          "requested_rad": -0.26179938779914941,
+          "requested_deg": -14.999999999999998,
+          "realized_rad": -0.26179938779914941,
+          "realized_deg": -14.999999999999998,
+          "clamped": false,
+          "modelRange_rad": [
+            -2.0943951,
+            0.17453293
+          ]
+        },
+        {
+          "index": 9,
+          "coord": "knee_angle_r",
+          "requested_rad": 0,
+          "requested_deg": 0,
+          "realized_rad": 0,
+          "realized_deg": 0,
+          "clamped": false,
+          "modelRange_rad": [
+            -2.0943951,
+            0.17453293
+          ]
+        }
+      ],
+      "coordDefaults_rad": {
+        "pelvis_tilt": 0,
+        "pelvis_list": 0,
+        "pelvis_rotation": 0,
+        "pelvis_tx": 0,
+        "pelvis_ty": 0.95,
+        "pelvis_tz": 0,
+        "lumbar_extension": 0,
+        "lumbar_bending": 0,
+        "lumbar_rotation": 0,
+        "hip_flexion_r": 0,
+        "hip_adduction_r": 0,
+        "hip_rotation_r": 0,
+        "knee_angle_r": 0,
+        "ankle_angle_r": 0,
+        "subtalar_angle_r": 0,
+        "mtp_angle_r": 0
+      }
+    },
+    {
+      "group": "tfl",
+      "map_id": 7,
+      "region": "thigh",
+      "stockMuscles": [
+        "tfl_r"
+      ],
+      "diaStr": "20",
+      "nBPA_seed": 1,
+      "primaryDof": "knee_angle_r",
+      "pass1Name": "knee_sweep",
+      "secondaryDof": "hip_flexion_r",
+      "nCells": 9,
+      "cells": [
+        {
+          "index": 1,
+          "coord": "knee_angle_r",
+          "requested_rad": -2.0943951023931953,
+          "requested_deg": -119.99999999999999,
+          "realized_rad": -2.0943951,
+          "realized_deg": -119.99999986287999,
+          "clamped": true,
+          "modelRange_rad": [
+            -2.0943951,
+            0.17453293
+          ]
+        },
+        {
+          "index": 2,
+          "coord": "knee_angle_r",
+          "requested_rad": -1.8325957145940461,
+          "requested_deg": -105,
+          "realized_rad": -1.8325957145940461,
+          "realized_deg": -105,
+          "clamped": false,
+          "modelRange_rad": [
+            -2.0943951,
+            0.17453293
+          ]
+        },
+        {
+          "index": 3,
+          "coord": "knee_angle_r",
+          "requested_rad": -1.5707963267948966,
+          "requested_deg": -90,
+          "realized_rad": -1.5707963267948966,
+          "realized_deg": -90,
+          "clamped": false,
+          "modelRange_rad": [
+            -2.0943951,
+            0.17453293
+          ]
+        },
+        {
+          "index": 4,
+          "coord": "knee_angle_r",
+          "requested_rad": -1.3089969389957472,
+          "requested_deg": -75.000000000000014,
+          "realized_rad": -1.3089969389957472,
+          "realized_deg": -75.000000000000014,
+          "clamped": false,
+          "modelRange_rad": [
+            -2.0943951,
+            0.17453293
+          ]
+        },
+        {
+          "index": 5,
+          "coord": "knee_angle_r",
+          "requested_rad": -1.0471975511965976,
+          "requested_deg": -59.999999999999993,
+          "realized_rad": -1.0471975511965976,
+          "realized_deg": -59.999999999999993,
+          "clamped": false,
+          "modelRange_rad": [
+            -2.0943951,
+            0.17453293
+          ]
+        },
+        {
+          "index": 6,
+          "coord": "knee_angle_r",
+          "requested_rad": -0.78539816339744828,
+          "requested_deg": -45,
+          "realized_rad": -0.78539816339744828,
+          "realized_deg": -45,
+          "clamped": false,
+          "modelRange_rad": [
+            -2.0943951,
+            0.17453293
+          ]
+        },
+        {
+          "index": 7,
+          "coord": "knee_angle_r",
+          "requested_rad": -0.52359877559829882,
+          "requested_deg": -29.999999999999996,
+          "realized_rad": -0.52359877559829882,
+          "realized_deg": -29.999999999999996,
+          "clamped": false,
+          "modelRange_rad": [
+            -2.0943951,
+            0.17453293
+          ]
+        },
+        {
+          "index": 8,
+          "coord": "knee_angle_r",
+          "requested_rad": -0.26179938779914941,
+          "requested_deg": -14.999999999999998,
+          "realized_rad": -0.26179938779914941,
+          "realized_deg": -14.999999999999998,
+          "clamped": false,
+          "modelRange_rad": [
+            -2.0943951,
+            0.17453293
+          ]
+        },
+        {
+          "index": 9,
+          "coord": "knee_angle_r",
+          "requested_rad": 0,
+          "requested_deg": 0,
+          "realized_rad": 0,
+          "realized_deg": 0,
+          "clamped": false,
+          "modelRange_rad": [
+            -2.0943951,
+            0.17453293
+          ]
+        }
+      ],
+      "coordDefaults_rad": {
+        "pelvis_tilt": 0,
+        "pelvis_list": 0,
+        "pelvis_rotation": 0,
+        "pelvis_tx": 0,
+        "pelvis_ty": 0.95,
+        "pelvis_tz": 0,
+        "lumbar_extension": 0,
+        "lumbar_bending": 0,
+        "lumbar_rotation": 0,
+        "hip_flexion_r": 0,
+        "hip_adduction_r": 0,
+        "hip_rotation_r": 0,
+        "knee_angle_r": 0,
+        "ankle_angle_r": 0,
+        "subtalar_angle_r": 0,
+        "mtp_angle_r": 0
+      }
+    },
+    {
+      "group": "rect_fem",
+      "map_id": 8,
+      "region": "thigh",
+      "stockMuscles": [
+        "rect_fem_r"
+      ],
+      "diaStr": "20",
+      "nBPA_seed": 1,
+      "primaryDof": "knee_angle_r",
+      "pass1Name": "knee_sweep",
+      "secondaryDof": "hip_flexion_r",
+      "nCells": 9,
+      "cells": [
+        {
+          "index": 1,
+          "coord": "knee_angle_r",
+          "requested_rad": -2.0943951023931953,
+          "requested_deg": -119.99999999999999,
+          "realized_rad": -2.0943951,
+          "realized_deg": -119.99999986287999,
+          "clamped": true,
+          "modelRange_rad": [
+            -2.0943951,
+            0.17453293
+          ]
+        },
+        {
+          "index": 2,
+          "coord": "knee_angle_r",
+          "requested_rad": -1.8325957145940461,
+          "requested_deg": -105,
+          "realized_rad": -1.8325957145940461,
+          "realized_deg": -105,
+          "clamped": false,
+          "modelRange_rad": [
+            -2.0943951,
+            0.17453293
+          ]
+        },
+        {
+          "index": 3,
+          "coord": "knee_angle_r",
+          "requested_rad": -1.5707963267948966,
+          "requested_deg": -90,
+          "realized_rad": -1.5707963267948966,
+          "realized_deg": -90,
+          "clamped": false,
+          "modelRange_rad": [
+            -2.0943951,
+            0.17453293
+          ]
+        },
+        {
+          "index": 4,
+          "coord": "knee_angle_r",
+          "requested_rad": -1.3089969389957472,
+          "requested_deg": -75.000000000000014,
+          "realized_rad": -1.3089969389957472,
+          "realized_deg": -75.000000000000014,
+          "clamped": false,
+          "modelRange_rad": [
+            -2.0943951,
+            0.17453293
+          ]
+        },
+        {
+          "index": 5,
+          "coord": "knee_angle_r",
+          "requested_rad": -1.0471975511965976,
+          "requested_deg": -59.999999999999993,
+          "realized_rad": -1.0471975511965976,
+          "realized_deg": -59.999999999999993,
+          "clamped": false,
+          "modelRange_rad": [
+            -2.0943951,
+            0.17453293
+          ]
+        },
+        {
+          "index": 6,
+          "coord": "knee_angle_r",
+          "requested_rad": -0.78539816339744828,
+          "requested_deg": -45,
+          "realized_rad": -0.78539816339744828,
+          "realized_deg": -45,
+          "clamped": false,
+          "modelRange_rad": [
+            -2.0943951,
+            0.17453293
+          ]
+        },
+        {
+          "index": 7,
+          "coord": "knee_angle_r",
+          "requested_rad": -0.52359877559829882,
+          "requested_deg": -29.999999999999996,
+          "realized_rad": -0.52359877559829882,
+          "realized_deg": -29.999999999999996,
+          "clamped": false,
+          "modelRange_rad": [
+            -2.0943951,
+            0.17453293
+          ]
+        },
+        {
+          "index": 8,
+          "coord": "knee_angle_r",
+          "requested_rad": -0.26179938779914941,
+          "requested_deg": -14.999999999999998,
+          "realized_rad": -0.26179938779914941,
+          "realized_deg": -14.999999999999998,
+          "clamped": false,
+          "modelRange_rad": [
+            -2.0943951,
+            0.17453293
+          ]
+        },
+        {
+          "index": 9,
+          "coord": "knee_angle_r",
+          "requested_rad": 0,
+          "requested_deg": 0,
+          "realized_rad": 0,
+          "realized_deg": 0,
+          "clamped": false,
+          "modelRange_rad": [
+            -2.0943951,
+            0.17453293
+          ]
+        }
+      ],
+      "coordDefaults_rad": {
+        "pelvis_tilt": 0,
+        "pelvis_list": 0,
+        "pelvis_rotation": 0,
+        "pelvis_tx": 0,
+        "pelvis_ty": 0.95,
+        "pelvis_tz": 0,
+        "lumbar_extension": 0,
+        "lumbar_bending": 0,
+        "lumbar_rotation": 0,
+        "hip_flexion_r": 0,
+        "hip_adduction_r": 0,
+        "hip_rotation_r": 0,
+        "knee_angle_r": 0,
+        "ankle_angle_r": 0,
+        "subtalar_angle_r": 0,
+        "mtp_angle_r": 0
+      }
+    },
+    {
+      "group": "grac",
+      "map_id": 9,
+      "region": "thigh",
+      "stockMuscles": [
+        "grac_r"
+      ],
+      "diaStr": "10",
+      "nBPA_seed": 1,
+      "primaryDof": "knee_angle_r",
+      "pass1Name": "knee_sweep",
+      "secondaryDof": "hip_flexion_r",
+      "nCells": 9,
+      "cells": [
+        {
+          "index": 1,
+          "coord": "knee_angle_r",
+          "requested_rad": -2.0943951023931953,
+          "requested_deg": -119.99999999999999,
+          "realized_rad": -2.0943951,
+          "realized_deg": -119.99999986287999,
+          "clamped": true,
+          "modelRange_rad": [
+            -2.0943951,
+            0.17453293
+          ]
+        },
+        {
+          "index": 2,
+          "coord": "knee_angle_r",
+          "requested_rad": -1.8325957145940461,
+          "requested_deg": -105,
+          "realized_rad": -1.8325957145940461,
+          "realized_deg": -105,
+          "clamped": false,
+          "modelRange_rad": [
+            -2.0943951,
+            0.17453293
+          ]
+        },
+        {
+          "index": 3,
+          "coord": "knee_angle_r",
+          "requested_rad": -1.5707963267948966,
+          "requested_deg": -90,
+          "realized_rad": -1.5707963267948966,
+          "realized_deg": -90,
+          "clamped": false,
+          "modelRange_rad": [
+            -2.0943951,
+            0.17453293
+          ]
+        },
+        {
+          "index": 4,
+          "coord": "knee_angle_r",
+          "requested_rad": -1.3089969389957472,
+          "requested_deg": -75.000000000000014,
+          "realized_rad": -1.3089969389957472,
+          "realized_deg": -75.000000000000014,
+          "clamped": false,
+          "modelRange_rad": [
+            -2.0943951,
+            0.17453293
+          ]
+        },
+        {
+          "index": 5,
+          "coord": "knee_angle_r",
+          "requested_rad": -1.0471975511965976,
+          "requested_deg": -59.999999999999993,
+          "realized_rad": -1.0471975511965976,
+          "realized_deg": -59.999999999999993,
+          "clamped": false,
+          "modelRange_rad": [
+            -2.0943951,
+            0.17453293
+          ]
+        },
+        {
+          "index": 6,
+          "coord": "knee_angle_r",
+          "requested_rad": -0.78539816339744828,
+          "requested_deg": -45,
+          "realized_rad": -0.78539816339744828,
+          "realized_deg": -45,
+          "clamped": false,
+          "modelRange_rad": [
+            -2.0943951,
+            0.17453293
+          ]
+        },
+        {
+          "index": 7,
+          "coord": "knee_angle_r",
+          "requested_rad": -0.52359877559829882,
+          "requested_deg": -29.999999999999996,
+          "realized_rad": -0.52359877559829882,
+          "realized_deg": -29.999999999999996,
+          "clamped": false,
+          "modelRange_rad": [
+            -2.0943951,
+            0.17453293
+          ]
+        },
+        {
+          "index": 8,
+          "coord": "knee_angle_r",
+          "requested_rad": -0.26179938779914941,
+          "requested_deg": -14.999999999999998,
+          "realized_rad": -0.26179938779914941,
+          "realized_deg": -14.999999999999998,
+          "clamped": false,
+          "modelRange_rad": [
+            -2.0943951,
+            0.17453293
+          ]
+        },
+        {
+          "index": 9,
+          "coord": "knee_angle_r",
+          "requested_rad": 0,
+          "requested_deg": 0,
+          "realized_rad": 0,
+          "realized_deg": 0,
+          "clamped": false,
+          "modelRange_rad": [
+            -2.0943951,
+            0.17453293
+          ]
+        }
+      ],
+      "coordDefaults_rad": {
+        "pelvis_tilt": 0,
+        "pelvis_list": 0,
+        "pelvis_rotation": 0,
+        "pelvis_tx": 0,
+        "pelvis_ty": 0.95,
+        "pelvis_tz": 0,
+        "lumbar_extension": 0,
+        "lumbar_bending": 0,
+        "lumbar_rotation": 0,
+        "hip_flexion_r": 0,
+        "hip_adduction_r": 0,
+        "hip_rotation_r": 0,
+        "knee_angle_r": 0,
+        "ankle_angle_r": 0,
+        "subtalar_angle_r": 0,
+        "mtp_angle_r": 0
+      }
+    },
+    {
+      "group": "bifemsh",
+      "map_id": 10,
+      "region": "thigh",
+      "stockMuscles": [
+        "bifemsh_r"
+      ],
+      "diaStr": "20",
+      "nBPA_seed": 1,
+      "primaryDof": "knee_angle_r",
+      "pass1Name": "knee_sweep",
+      "secondaryDof": "",
+      "nCells": 9,
+      "cells": [
+        {
+          "index": 1,
+          "coord": "knee_angle_r",
+          "requested_rad": -2.0943951023931953,
+          "requested_deg": -119.99999999999999,
+          "realized_rad": -2.0943951,
+          "realized_deg": -119.99999986287999,
+          "clamped": true,
+          "modelRange_rad": [
+            -2.0943951,
+            0.17453293
+          ]
+        },
+        {
+          "index": 2,
+          "coord": "knee_angle_r",
+          "requested_rad": -1.8325957145940461,
+          "requested_deg": -105,
+          "realized_rad": -1.8325957145940461,
+          "realized_deg": -105,
+          "clamped": false,
+          "modelRange_rad": [
+            -2.0943951,
+            0.17453293
+          ]
+        },
+        {
+          "index": 3,
+          "coord": "knee_angle_r",
+          "requested_rad": -1.5707963267948966,
+          "requested_deg": -90,
+          "realized_rad": -1.5707963267948966,
+          "realized_deg": -90,
+          "clamped": false,
+          "modelRange_rad": [
+            -2.0943951,
+            0.17453293
+          ]
+        },
+        {
+          "index": 4,
+          "coord": "knee_angle_r",
+          "requested_rad": -1.3089969389957472,
+          "requested_deg": -75.000000000000014,
+          "realized_rad": -1.3089969389957472,
+          "realized_deg": -75.000000000000014,
+          "clamped": false,
+          "modelRange_rad": [
+            -2.0943951,
+            0.17453293
+          ]
+        },
+        {
+          "index": 5,
+          "coord": "knee_angle_r",
+          "requested_rad": -1.0471975511965976,
+          "requested_deg": -59.999999999999993,
+          "realized_rad": -1.0471975511965976,
+          "realized_deg": -59.999999999999993,
+          "clamped": false,
+          "modelRange_rad": [
+            -2.0943951,
+            0.17453293
+          ]
+        },
+        {
+          "index": 6,
+          "coord": "knee_angle_r",
+          "requested_rad": -0.78539816339744828,
+          "requested_deg": -45,
+          "realized_rad": -0.78539816339744828,
+          "realized_deg": -45,
+          "clamped": false,
+          "modelRange_rad": [
+            -2.0943951,
+            0.17453293
+          ]
+        },
+        {
+          "index": 7,
+          "coord": "knee_angle_r",
+          "requested_rad": -0.52359877559829882,
+          "requested_deg": -29.999999999999996,
+          "realized_rad": -0.52359877559829882,
+          "realized_deg": -29.999999999999996,
+          "clamped": false,
+          "modelRange_rad": [
+            -2.0943951,
+            0.17453293
+          ]
+        },
+        {
+          "index": 8,
+          "coord": "knee_angle_r",
+          "requested_rad": -0.26179938779914941,
+          "requested_deg": -14.999999999999998,
+          "realized_rad": -0.26179938779914941,
+          "realized_deg": -14.999999999999998,
+          "clamped": false,
+          "modelRange_rad": [
+            -2.0943951,
+            0.17453293
+          ]
+        },
+        {
+          "index": 9,
+          "coord": "knee_angle_r",
+          "requested_rad": 0,
+          "requested_deg": 0,
+          "realized_rad": 0,
+          "realized_deg": 0,
+          "clamped": false,
+          "modelRange_rad": [
+            -2.0943951,
+            0.17453293
+          ]
+        }
+      ],
+      "coordDefaults_rad": {
+        "pelvis_tilt": 0,
+        "pelvis_list": 0,
+        "pelvis_rotation": 0,
+        "pelvis_tx": 0,
+        "pelvis_ty": 0.95,
+        "pelvis_tz": 0,
+        "lumbar_extension": 0,
+        "lumbar_bending": 0,
+        "lumbar_rotation": 0,
+        "hip_flexion_r": 0,
+        "hip_adduction_r": 0,
+        "hip_rotation_r": 0,
+        "knee_angle_r": 0,
+        "ankle_angle_r": 0,
+        "subtalar_angle_r": 0,
+        "mtp_angle_r": 0
+      }
+    },
+    {
+      "group": "vas_int",
+      "map_id": 11,
+      "region": "thigh",
+      "stockMuscles": [
+        "vas_int_r",
+        "vas_lat_r",
+        "vas_med_r"
+      ],
+      "diaStr": "20",
+      "nBPA_seed": 4,
+      "primaryDof": "knee_angle_r",
+      "pass1Name": "knee_sweep",
+      "secondaryDof": "",
+      "nCells": 9,
+      "cells": [
+        {
+          "index": 1,
+          "coord": "knee_angle_r",
+          "requested_rad": -2.0943951023931953,
+          "requested_deg": -119.99999999999999,
+          "realized_rad": -2.0943951,
+          "realized_deg": -119.99999986287999,
+          "clamped": true,
+          "modelRange_rad": [
+            -2.0943951,
+            0.17453293
+          ]
+        },
+        {
+          "index": 2,
+          "coord": "knee_angle_r",
+          "requested_rad": -1.8325957145940461,
+          "requested_deg": -105,
+          "realized_rad": -1.8325957145940461,
+          "realized_deg": -105,
+          "clamped": false,
+          "modelRange_rad": [
+            -2.0943951,
+            0.17453293
+          ]
+        },
+        {
+          "index": 3,
+          "coord": "knee_angle_r",
+          "requested_rad": -1.5707963267948966,
+          "requested_deg": -90,
+          "realized_rad": -1.5707963267948966,
+          "realized_deg": -90,
+          "clamped": false,
+          "modelRange_rad": [
+            -2.0943951,
+            0.17453293
+          ]
+        },
+        {
+          "index": 4,
+          "coord": "knee_angle_r",
+          "requested_rad": -1.3089969389957472,
+          "requested_deg": -75.000000000000014,
+          "realized_rad": -1.3089969389957472,
+          "realized_deg": -75.000000000000014,
+          "clamped": false,
+          "modelRange_rad": [
+            -2.0943951,
+            0.17453293
+          ]
+        },
+        {
+          "index": 5,
+          "coord": "knee_angle_r",
+          "requested_rad": -1.0471975511965976,
+          "requested_deg": -59.999999999999993,
+          "realized_rad": -1.0471975511965976,
+          "realized_deg": -59.999999999999993,
+          "clamped": false,
+          "modelRange_rad": [
+            -2.0943951,
+            0.17453293
+          ]
+        },
+        {
+          "index": 6,
+          "coord": "knee_angle_r",
+          "requested_rad": -0.78539816339744828,
+          "requested_deg": -45,
+          "realized_rad": -0.78539816339744828,
+          "realized_deg": -45,
+          "clamped": false,
+          "modelRange_rad": [
+            -2.0943951,
+            0.17453293
+          ]
+        },
+        {
+          "index": 7,
+          "coord": "knee_angle_r",
+          "requested_rad": -0.52359877559829882,
+          "requested_deg": -29.999999999999996,
+          "realized_rad": -0.52359877559829882,
+          "realized_deg": -29.999999999999996,
+          "clamped": false,
+          "modelRange_rad": [
+            -2.0943951,
+            0.17453293
+          ]
+        },
+        {
+          "index": 8,
+          "coord": "knee_angle_r",
+          "requested_rad": -0.26179938779914941,
+          "requested_deg": -14.999999999999998,
+          "realized_rad": -0.26179938779914941,
+          "realized_deg": -14.999999999999998,
+          "clamped": false,
+          "modelRange_rad": [
+            -2.0943951,
+            0.17453293
+          ]
+        },
+        {
+          "index": 9,
+          "coord": "knee_angle_r",
+          "requested_rad": 0,
+          "requested_deg": 0,
+          "realized_rad": 0,
+          "realized_deg": 0,
+          "clamped": false,
+          "modelRange_rad": [
+            -2.0943951,
+            0.17453293
+          ]
+        }
+      ],
+      "coordDefaults_rad": {
+        "pelvis_tilt": 0,
+        "pelvis_list": 0,
+        "pelvis_rotation": 0,
+        "pelvis_tx": 0,
+        "pelvis_ty": 0.95,
+        "pelvis_tz": 0,
+        "lumbar_extension": 0,
+        "lumbar_bending": 0,
+        "lumbar_rotation": 0,
+        "hip_flexion_r": 0,
+        "hip_adduction_r": 0,
+        "hip_rotation_r": 0,
+        "knee_angle_r": 0,
+        "ankle_angle_r": 0,
+        "subtalar_angle_r": 0,
+        "mtp_angle_r": 0
+      }
+    },
+    {
+      "group": "soleus",
+      "map_id": 12,
+      "region": "lower leg",
+      "stockMuscles": [
+        "soleus_r"
+      ],
+      "diaStr": "20",
+      "nBPA_seed": 3,
+      "primaryDof": "ankle_angle_r",
+      "pass1Name": "ankle_sweep",
+      "secondaryDof": "",
+      "nCells": 9,
+      "cells": [
+        {
+          "index": 1,
+          "coord": "ankle_angle_r",
+          "requested_rad": -0.87266462599716477,
+          "requested_deg": -50,
+          "realized_rad": -0.87266462599716477,
+          "realized_deg": -50,
+          "clamped": false,
+          "modelRange_rad": [
+            -1.57079633,
+            1.57079633
+          ]
+        },
+        {
+          "index": 2,
+          "coord": "ankle_angle_r",
+          "requested_rad": -0.71994831644766089,
+          "requested_deg": -41.249999999999993,
+          "realized_rad": -0.71994831644766089,
+          "realized_deg": -41.249999999999993,
+          "clamped": false,
+          "modelRange_rad": [
+            -1.57079633,
+            1.57079633
+          ]
+        },
+        {
+          "index": 3,
+          "coord": "ankle_angle_r",
+          "requested_rad": -0.56723200689815712,
+          "requested_deg": -32.5,
+          "realized_rad": -0.56723200689815712,
+          "realized_deg": -32.5,
+          "clamped": false,
+          "modelRange_rad": [
+            -1.57079633,
+            1.57079633
+          ]
+        },
+        {
+          "index": 4,
+          "coord": "ankle_angle_r",
+          "requested_rad": -0.41451569734865329,
+          "requested_deg": -23.75,
+          "realized_rad": -0.41451569734865329,
+          "realized_deg": -23.75,
+          "clamped": false,
+          "modelRange_rad": [
+            -1.57079633,
+            1.57079633
+          ]
+        },
+        {
+          "index": 5,
+          "coord": "ankle_angle_r",
+          "requested_rad": -0.26179938779914941,
+          "requested_deg": -14.999999999999998,
+          "realized_rad": -0.26179938779914941,
+          "realized_deg": -14.999999999999998,
+          "clamped": false,
+          "modelRange_rad": [
+            -1.57079633,
+            1.57079633
+          ]
+        },
+        {
+          "index": 6,
+          "coord": "ankle_angle_r",
+          "requested_rad": -0.1090830782496456,
+          "requested_deg": -6.25,
+          "realized_rad": -0.1090830782496456,
+          "realized_deg": -6.25,
+          "clamped": false,
+          "modelRange_rad": [
+            -1.57079633,
+            1.57079633
+          ]
+        },
+        {
+          "index": 7,
+          "coord": "ankle_angle_r",
+          "requested_rad": 0.043633231299858237,
+          "requested_deg": 2.5,
+          "realized_rad": 0.043633231299858237,
+          "realized_deg": 2.5,
+          "clamped": false,
+          "modelRange_rad": [
+            -1.57079633,
+            1.57079633
+          ]
+        },
+        {
+          "index": 8,
+          "coord": "ankle_angle_r",
+          "requested_rad": 0.19634954084936207,
+          "requested_deg": 11.25,
+          "realized_rad": 0.19634954084936207,
+          "realized_deg": 11.25,
+          "clamped": false,
+          "modelRange_rad": [
+            -1.57079633,
+            1.57079633
+          ]
+        },
+        {
+          "index": 9,
+          "coord": "ankle_angle_r",
+          "requested_rad": 0.3490658503988659,
+          "requested_deg": 20,
+          "realized_rad": 0.3490658503988659,
+          "realized_deg": 20,
+          "clamped": false,
+          "modelRange_rad": [
+            -1.57079633,
+            1.57079633
+          ]
+        }
+      ],
+      "coordDefaults_rad": {
+        "pelvis_tilt": 0,
+        "pelvis_list": 0,
+        "pelvis_rotation": 0,
+        "pelvis_tx": 0,
+        "pelvis_ty": 0.95,
+        "pelvis_tz": 0,
+        "lumbar_extension": 0,
+        "lumbar_bending": 0,
+        "lumbar_rotation": 0,
+        "hip_flexion_r": 0,
+        "hip_adduction_r": 0,
+        "hip_rotation_r": 0,
+        "knee_angle_r": 0,
+        "ankle_angle_r": 0,
+        "subtalar_angle_r": 0,
+        "mtp_angle_r": 0
+      }
+    },
+    {
+      "group": "med_gas",
+      "map_id": 13,
+      "region": "lower leg",
+      "stockMuscles": [
+        "med_gas_r"
+      ],
+      "diaStr": "20",
+      "nBPA_seed": 2,
+      "primaryDof": "ankle_angle_r",
+      "pass1Name": "ankle_sweep",
+      "secondaryDof": "knee_angle_r",
+      "nCells": 9,
+      "cells": [
+        {
+          "index": 1,
+          "coord": "ankle_angle_r",
+          "requested_rad": -0.87266462599716477,
+          "requested_deg": -50,
+          "realized_rad": -0.87266462599716477,
+          "realized_deg": -50,
+          "clamped": false,
+          "modelRange_rad": [
+            -1.57079633,
+            1.57079633
+          ]
+        },
+        {
+          "index": 2,
+          "coord": "ankle_angle_r",
+          "requested_rad": -0.71994831644766089,
+          "requested_deg": -41.249999999999993,
+          "realized_rad": -0.71994831644766089,
+          "realized_deg": -41.249999999999993,
+          "clamped": false,
+          "modelRange_rad": [
+            -1.57079633,
+            1.57079633
+          ]
+        },
+        {
+          "index": 3,
+          "coord": "ankle_angle_r",
+          "requested_rad": -0.56723200689815712,
+          "requested_deg": -32.5,
+          "realized_rad": -0.56723200689815712,
+          "realized_deg": -32.5,
+          "clamped": false,
+          "modelRange_rad": [
+            -1.57079633,
+            1.57079633
+          ]
+        },
+        {
+          "index": 4,
+          "coord": "ankle_angle_r",
+          "requested_rad": -0.41451569734865329,
+          "requested_deg": -23.75,
+          "realized_rad": -0.41451569734865329,
+          "realized_deg": -23.75,
+          "clamped": false,
+          "modelRange_rad": [
+            -1.57079633,
+            1.57079633
+          ]
+        },
+        {
+          "index": 5,
+          "coord": "ankle_angle_r",
+          "requested_rad": -0.26179938779914941,
+          "requested_deg": -14.999999999999998,
+          "realized_rad": -0.26179938779914941,
+          "realized_deg": -14.999999999999998,
+          "clamped": false,
+          "modelRange_rad": [
+            -1.57079633,
+            1.57079633
+          ]
+        },
+        {
+          "index": 6,
+          "coord": "ankle_angle_r",
+          "requested_rad": -0.1090830782496456,
+          "requested_deg": -6.25,
+          "realized_rad": -0.1090830782496456,
+          "realized_deg": -6.25,
+          "clamped": false,
+          "modelRange_rad": [
+            -1.57079633,
+            1.57079633
+          ]
+        },
+        {
+          "index": 7,
+          "coord": "ankle_angle_r",
+          "requested_rad": 0.043633231299858237,
+          "requested_deg": 2.5,
+          "realized_rad": 0.043633231299858237,
+          "realized_deg": 2.5,
+          "clamped": false,
+          "modelRange_rad": [
+            -1.57079633,
+            1.57079633
+          ]
+        },
+        {
+          "index": 8,
+          "coord": "ankle_angle_r",
+          "requested_rad": 0.19634954084936207,
+          "requested_deg": 11.25,
+          "realized_rad": 0.19634954084936207,
+          "realized_deg": 11.25,
+          "clamped": false,
+          "modelRange_rad": [
+            -1.57079633,
+            1.57079633
+          ]
+        },
+        {
+          "index": 9,
+          "coord": "ankle_angle_r",
+          "requested_rad": 0.3490658503988659,
+          "requested_deg": 20,
+          "realized_rad": 0.3490658503988659,
+          "realized_deg": 20,
+          "clamped": false,
+          "modelRange_rad": [
+            -1.57079633,
+            1.57079633
+          ]
+        }
+      ],
+      "coordDefaults_rad": {
+        "pelvis_tilt": 0,
+        "pelvis_list": 0,
+        "pelvis_rotation": 0,
+        "pelvis_tx": 0,
+        "pelvis_ty": 0.95,
+        "pelvis_tz": 0,
+        "lumbar_extension": 0,
+        "lumbar_bending": 0,
+        "lumbar_rotation": 0,
+        "hip_flexion_r": 0,
+        "hip_adduction_r": 0,
+        "hip_rotation_r": 0,
+        "knee_angle_r": 0,
+        "ankle_angle_r": 0,
+        "subtalar_angle_r": 0,
+        "mtp_angle_r": 0
+      }
+    },
+    {
+      "group": "lat_gas",
+      "map_id": 14,
+      "region": "lower leg",
+      "stockMuscles": [
+        "lat_gas_r"
+      ],
+      "diaStr": "20",
+      "nBPA_seed": 1,
+      "primaryDof": "ankle_angle_r",
+      "pass1Name": "ankle_sweep",
+      "secondaryDof": "knee_angle_r",
+      "nCells": 9,
+      "cells": [
+        {
+          "index": 1,
+          "coord": "ankle_angle_r",
+          "requested_rad": -0.87266462599716477,
+          "requested_deg": -50,
+          "realized_rad": -0.87266462599716477,
+          "realized_deg": -50,
+          "clamped": false,
+          "modelRange_rad": [
+            -1.57079633,
+            1.57079633
+          ]
+        },
+        {
+          "index": 2,
+          "coord": "ankle_angle_r",
+          "requested_rad": -0.71994831644766089,
+          "requested_deg": -41.249999999999993,
+          "realized_rad": -0.71994831644766089,
+          "realized_deg": -41.249999999999993,
+          "clamped": false,
+          "modelRange_rad": [
+            -1.57079633,
+            1.57079633
+          ]
+        },
+        {
+          "index": 3,
+          "coord": "ankle_angle_r",
+          "requested_rad": -0.56723200689815712,
+          "requested_deg": -32.5,
+          "realized_rad": -0.56723200689815712,
+          "realized_deg": -32.5,
+          "clamped": false,
+          "modelRange_rad": [
+            -1.57079633,
+            1.57079633
+          ]
+        },
+        {
+          "index": 4,
+          "coord": "ankle_angle_r",
+          "requested_rad": -0.41451569734865329,
+          "requested_deg": -23.75,
+          "realized_rad": -0.41451569734865329,
+          "realized_deg": -23.75,
+          "clamped": false,
+          "modelRange_rad": [
+            -1.57079633,
+            1.57079633
+          ]
+        },
+        {
+          "index": 5,
+          "coord": "ankle_angle_r",
+          "requested_rad": -0.26179938779914941,
+          "requested_deg": -14.999999999999998,
+          "realized_rad": -0.26179938779914941,
+          "realized_deg": -14.999999999999998,
+          "clamped": false,
+          "modelRange_rad": [
+            -1.57079633,
+            1.57079633
+          ]
+        },
+        {
+          "index": 6,
+          "coord": "ankle_angle_r",
+          "requested_rad": -0.1090830782496456,
+          "requested_deg": -6.25,
+          "realized_rad": -0.1090830782496456,
+          "realized_deg": -6.25,
+          "clamped": false,
+          "modelRange_rad": [
+            -1.57079633,
+            1.57079633
+          ]
+        },
+        {
+          "index": 7,
+          "coord": "ankle_angle_r",
+          "requested_rad": 0.043633231299858237,
+          "requested_deg": 2.5,
+          "realized_rad": 0.043633231299858237,
+          "realized_deg": 2.5,
+          "clamped": false,
+          "modelRange_rad": [
+            -1.57079633,
+            1.57079633
+          ]
+        },
+        {
+          "index": 8,
+          "coord": "ankle_angle_r",
+          "requested_rad": 0.19634954084936207,
+          "requested_deg": 11.25,
+          "realized_rad": 0.19634954084936207,
+          "realized_deg": 11.25,
+          "clamped": false,
+          "modelRange_rad": [
+            -1.57079633,
+            1.57079633
+          ]
+        },
+        {
+          "index": 9,
+          "coord": "ankle_angle_r",
+          "requested_rad": 0.3490658503988659,
+          "requested_deg": 20,
+          "realized_rad": 0.3490658503988659,
+          "realized_deg": 20,
+          "clamped": false,
+          "modelRange_rad": [
+            -1.57079633,
+            1.57079633
+          ]
+        }
+      ],
+      "coordDefaults_rad": {
+        "pelvis_tilt": 0,
+        "pelvis_list": 0,
+        "pelvis_rotation": 0,
+        "pelvis_tx": 0,
+        "pelvis_ty": 0.95,
+        "pelvis_tz": 0,
+        "lumbar_extension": 0,
+        "lumbar_bending": 0,
+        "lumbar_rotation": 0,
+        "hip_flexion_r": 0,
+        "hip_adduction_r": 0,
+        "hip_rotation_r": 0,
+        "knee_angle_r": 0,
+        "ankle_angle_r": 0,
+        "subtalar_angle_r": 0,
+        "mtp_angle_r": 0
+      }
+    },
+    {
+      "group": "tib_post",
+      "map_id": 15,
+      "region": "lower leg",
+      "stockMuscles": [
+        "tib_post_r"
+      ],
+      "diaStr": "20",
+      "nBPA_seed": 2,
+      "primaryDof": "subtalar_angle_r",
+      "pass1Name": "subtalar_sweep",
+      "secondaryDof": "ankle_angle_r",
+      "nCells": 9,
+      "cells": [
+        {
+          "index": 1,
+          "coord": "subtalar_angle_r",
+          "requested_rad": -0.43633231299858238,
+          "requested_deg": -25,
+          "realized_rad": -0.43633231299858238,
+          "realized_deg": -25,
+          "clamped": false,
+          "modelRange_rad": [
+            -1.57079633,
+            1.57079633
+          ]
+        },
+        {
+          "index": 2,
+          "coord": "subtalar_angle_r",
+          "requested_rad": -0.30543261909900765,
+          "requested_deg": -17.5,
+          "realized_rad": -0.30543261909900765,
+          "realized_deg": -17.5,
+          "clamped": false,
+          "modelRange_rad": [
+            -1.57079633,
+            1.57079633
+          ]
+        },
+        {
+          "index": 3,
+          "coord": "subtalar_angle_r",
+          "requested_rad": -0.17453292519943295,
+          "requested_deg": -10,
+          "realized_rad": -0.17453292519943295,
+          "realized_deg": -10,
+          "clamped": false,
+          "modelRange_rad": [
+            -1.57079633,
+            1.57079633
+          ]
+        },
+        {
+          "index": 4,
+          "coord": "subtalar_angle_r",
+          "requested_rad": -0.043633231299858237,
+          "requested_deg": -2.5,
+          "realized_rad": -0.043633231299858237,
+          "realized_deg": -2.5,
+          "clamped": false,
+          "modelRange_rad": [
+            -1.57079633,
+            1.57079633
+          ]
+        },
+        {
+          "index": 5,
+          "coord": "subtalar_angle_r",
+          "requested_rad": 0.087266462599716474,
+          "requested_deg": 5,
+          "realized_rad": 0.087266462599716474,
+          "realized_deg": 5,
+          "clamped": false,
+          "modelRange_rad": [
+            -1.57079633,
+            1.57079633
+          ]
+        },
+        {
+          "index": 6,
+          "coord": "subtalar_angle_r",
+          "requested_rad": 0.21816615649929119,
+          "requested_deg": 12.5,
+          "realized_rad": 0.21816615649929119,
+          "realized_deg": 12.5,
+          "clamped": false,
+          "modelRange_rad": [
+            -1.57079633,
+            1.57079633
+          ]
+        },
+        {
+          "index": 7,
+          "coord": "subtalar_angle_r",
+          "requested_rad": 0.3490658503988659,
+          "requested_deg": 20,
+          "realized_rad": 0.3490658503988659,
+          "realized_deg": 20,
+          "clamped": false,
+          "modelRange_rad": [
+            -1.57079633,
+            1.57079633
+          ]
+        },
+        {
+          "index": 8,
+          "coord": "subtalar_angle_r",
+          "requested_rad": 0.47996554429844063,
+          "requested_deg": 27.5,
+          "realized_rad": 0.47996554429844063,
+          "realized_deg": 27.5,
+          "clamped": false,
+          "modelRange_rad": [
+            -1.57079633,
+            1.57079633
+          ]
+        },
+        {
+          "index": 9,
+          "coord": "subtalar_angle_r",
+          "requested_rad": 0.6108652381980153,
+          "requested_deg": 35,
+          "realized_rad": 0.6108652381980153,
+          "realized_deg": 35,
+          "clamped": false,
+          "modelRange_rad": [
+            -1.57079633,
+            1.57079633
+          ]
+        }
+      ],
+      "coordDefaults_rad": {
+        "pelvis_tilt": 0,
+        "pelvis_list": 0,
+        "pelvis_rotation": 0,
+        "pelvis_tx": 0,
+        "pelvis_ty": 0.95,
+        "pelvis_tz": 0,
+        "lumbar_extension": 0,
+        "lumbar_bending": 0,
+        "lumbar_rotation": 0,
+        "hip_flexion_r": 0,
+        "hip_adduction_r": 0,
+        "hip_rotation_r": 0,
+        "knee_angle_r": 0,
+        "ankle_angle_r": 0,
+        "subtalar_angle_r": 0,
+        "mtp_angle_r": 0
+      }
+    },
+    {
+      "group": "tib_ant",
+      "map_id": 16,
+      "region": "lower leg",
+      "stockMuscles": [
+        "tib_ant_r"
+      ],
+      "diaStr": "20",
+      "nBPA_seed": 1,
+      "primaryDof": "ankle_angle_r",
+      "pass1Name": "ankle_sweep",
+      "secondaryDof": "",
+      "nCells": 9,
+      "cells": [
+        {
+          "index": 1,
+          "coord": "ankle_angle_r",
+          "requested_rad": -0.87266462599716477,
+          "requested_deg": -50,
+          "realized_rad": -0.87266462599716477,
+          "realized_deg": -50,
+          "clamped": false,
+          "modelRange_rad": [
+            -1.57079633,
+            1.57079633
+          ]
+        },
+        {
+          "index": 2,
+          "coord": "ankle_angle_r",
+          "requested_rad": -0.71994831644766089,
+          "requested_deg": -41.249999999999993,
+          "realized_rad": -0.71994831644766089,
+          "realized_deg": -41.249999999999993,
+          "clamped": false,
+          "modelRange_rad": [
+            -1.57079633,
+            1.57079633
+          ]
+        },
+        {
+          "index": 3,
+          "coord": "ankle_angle_r",
+          "requested_rad": -0.56723200689815712,
+          "requested_deg": -32.5,
+          "realized_rad": -0.56723200689815712,
+          "realized_deg": -32.5,
+          "clamped": false,
+          "modelRange_rad": [
+            -1.57079633,
+            1.57079633
+          ]
+        },
+        {
+          "index": 4,
+          "coord": "ankle_angle_r",
+          "requested_rad": -0.41451569734865329,
+          "requested_deg": -23.75,
+          "realized_rad": -0.41451569734865329,
+          "realized_deg": -23.75,
+          "clamped": false,
+          "modelRange_rad": [
+            -1.57079633,
+            1.57079633
+          ]
+        },
+        {
+          "index": 5,
+          "coord": "ankle_angle_r",
+          "requested_rad": -0.26179938779914941,
+          "requested_deg": -14.999999999999998,
+          "realized_rad": -0.26179938779914941,
+          "realized_deg": -14.999999999999998,
+          "clamped": false,
+          "modelRange_rad": [
+            -1.57079633,
+            1.57079633
+          ]
+        },
+        {
+          "index": 6,
+          "coord": "ankle_angle_r",
+          "requested_rad": -0.1090830782496456,
+          "requested_deg": -6.25,
+          "realized_rad": -0.1090830782496456,
+          "realized_deg": -6.25,
+          "clamped": false,
+          "modelRange_rad": [
+            -1.57079633,
+            1.57079633
+          ]
+        },
+        {
+          "index": 7,
+          "coord": "ankle_angle_r",
+          "requested_rad": 0.043633231299858237,
+          "requested_deg": 2.5,
+          "realized_rad": 0.043633231299858237,
+          "realized_deg": 2.5,
+          "clamped": false,
+          "modelRange_rad": [
+            -1.57079633,
+            1.57079633
+          ]
+        },
+        {
+          "index": 8,
+          "coord": "ankle_angle_r",
+          "requested_rad": 0.19634954084936207,
+          "requested_deg": 11.25,
+          "realized_rad": 0.19634954084936207,
+          "realized_deg": 11.25,
+          "clamped": false,
+          "modelRange_rad": [
+            -1.57079633,
+            1.57079633
+          ]
+        },
+        {
+          "index": 9,
+          "coord": "ankle_angle_r",
+          "requested_rad": 0.3490658503988659,
+          "requested_deg": 20,
+          "realized_rad": 0.3490658503988659,
+          "realized_deg": 20,
+          "clamped": false,
+          "modelRange_rad": [
+            -1.57079633,
+            1.57079633
+          ]
+        }
+      ],
+      "coordDefaults_rad": {
+        "pelvis_tilt": 0,
+        "pelvis_list": 0,
+        "pelvis_rotation": 0,
+        "pelvis_tx": 0,
+        "pelvis_ty": 0.95,
+        "pelvis_tz": 0,
+        "lumbar_extension": 0,
+        "lumbar_bending": 0,
+        "lumbar_rotation": 0,
+        "hip_flexion_r": 0,
+        "hip_adduction_r": 0,
+        "hip_rotation_r": 0,
+        "knee_angle_r": 0,
+        "ankle_angle_r": 0,
+        "subtalar_angle_r": 0,
+        "mtp_angle_r": 0
+      }
+    },
+    {
+      "group": "per_brev",
+      "map_id": 17,
+      "region": "lower leg",
+      "stockMuscles": [
+        "per_brev_r"
+      ],
+      "diaStr": "20",
+      "nBPA_seed": 1,
+      "primaryDof": "subtalar_angle_r",
+      "pass1Name": "subtalar_sweep",
+      "secondaryDof": "ankle_angle_r",
+      "nCells": 9,
+      "cells": [
+        {
+          "index": 1,
+          "coord": "subtalar_angle_r",
+          "requested_rad": -0.43633231299858238,
+          "requested_deg": -25,
+          "realized_rad": -0.43633231299858238,
+          "realized_deg": -25,
+          "clamped": false,
+          "modelRange_rad": [
+            -1.57079633,
+            1.57079633
+          ]
+        },
+        {
+          "index": 2,
+          "coord": "subtalar_angle_r",
+          "requested_rad": -0.30543261909900765,
+          "requested_deg": -17.5,
+          "realized_rad": -0.30543261909900765,
+          "realized_deg": -17.5,
+          "clamped": false,
+          "modelRange_rad": [
+            -1.57079633,
+            1.57079633
+          ]
+        },
+        {
+          "index": 3,
+          "coord": "subtalar_angle_r",
+          "requested_rad": -0.17453292519943295,
+          "requested_deg": -10,
+          "realized_rad": -0.17453292519943295,
+          "realized_deg": -10,
+          "clamped": false,
+          "modelRange_rad": [
+            -1.57079633,
+            1.57079633
+          ]
+        },
+        {
+          "index": 4,
+          "coord": "subtalar_angle_r",
+          "requested_rad": -0.043633231299858237,
+          "requested_deg": -2.5,
+          "realized_rad": -0.043633231299858237,
+          "realized_deg": -2.5,
+          "clamped": false,
+          "modelRange_rad": [
+            -1.57079633,
+            1.57079633
+          ]
+        },
+        {
+          "index": 5,
+          "coord": "subtalar_angle_r",
+          "requested_rad": 0.087266462599716474,
+          "requested_deg": 5,
+          "realized_rad": 0.087266462599716474,
+          "realized_deg": 5,
+          "clamped": false,
+          "modelRange_rad": [
+            -1.57079633,
+            1.57079633
+          ]
+        },
+        {
+          "index": 6,
+          "coord": "subtalar_angle_r",
+          "requested_rad": 0.21816615649929119,
+          "requested_deg": 12.5,
+          "realized_rad": 0.21816615649929119,
+          "realized_deg": 12.5,
+          "clamped": false,
+          "modelRange_rad": [
+            -1.57079633,
+            1.57079633
+          ]
+        },
+        {
+          "index": 7,
+          "coord": "subtalar_angle_r",
+          "requested_rad": 0.3490658503988659,
+          "requested_deg": 20,
+          "realized_rad": 0.3490658503988659,
+          "realized_deg": 20,
+          "clamped": false,
+          "modelRange_rad": [
+            -1.57079633,
+            1.57079633
+          ]
+        },
+        {
+          "index": 8,
+          "coord": "subtalar_angle_r",
+          "requested_rad": 0.47996554429844063,
+          "requested_deg": 27.5,
+          "realized_rad": 0.47996554429844063,
+          "realized_deg": 27.5,
+          "clamped": false,
+          "modelRange_rad": [
+            -1.57079633,
+            1.57079633
+          ]
+        },
+        {
+          "index": 9,
+          "coord": "subtalar_angle_r",
+          "requested_rad": 0.6108652381980153,
+          "requested_deg": 35,
+          "realized_rad": 0.6108652381980153,
+          "realized_deg": 35,
+          "clamped": false,
+          "modelRange_rad": [
+            -1.57079633,
+            1.57079633
+          ]
+        }
+      ],
+      "coordDefaults_rad": {
+        "pelvis_tilt": 0,
+        "pelvis_list": 0,
+        "pelvis_rotation": 0,
+        "pelvis_tx": 0,
+        "pelvis_ty": 0.95,
+        "pelvis_tz": 0,
+        "lumbar_extension": 0,
+        "lumbar_bending": 0,
+        "lumbar_rotation": 0,
+        "hip_flexion_r": 0,
+        "hip_adduction_r": 0,
+        "hip_rotation_r": 0,
+        "knee_angle_r": 0,
+        "ankle_angle_r": 0,
+        "subtalar_angle_r": 0,
+        "mtp_angle_r": 0
+      }
+    },
+    {
+      "group": "per_long",
+      "map_id": 18,
+      "region": "lower leg",
+      "stockMuscles": [
+        "per_long_r"
+      ],
+      "diaStr": "20",
+      "nBPA_seed": 1,
+      "primaryDof": "subtalar_angle_r",
+      "pass1Name": "subtalar_sweep",
+      "secondaryDof": "ankle_angle_r",
+      "nCells": 9,
+      "cells": [
+        {
+          "index": 1,
+          "coord": "subtalar_angle_r",
+          "requested_rad": -0.43633231299858238,
+          "requested_deg": -25,
+          "realized_rad": -0.43633231299858238,
+          "realized_deg": -25,
+          "clamped": false,
+          "modelRange_rad": [
+            -1.57079633,
+            1.57079633
+          ]
+        },
+        {
+          "index": 2,
+          "coord": "subtalar_angle_r",
+          "requested_rad": -0.30543261909900765,
+          "requested_deg": -17.5,
+          "realized_rad": -0.30543261909900765,
+          "realized_deg": -17.5,
+          "clamped": false,
+          "modelRange_rad": [
+            -1.57079633,
+            1.57079633
+          ]
+        },
+        {
+          "index": 3,
+          "coord": "subtalar_angle_r",
+          "requested_rad": -0.17453292519943295,
+          "requested_deg": -10,
+          "realized_rad": -0.17453292519943295,
+          "realized_deg": -10,
+          "clamped": false,
+          "modelRange_rad": [
+            -1.57079633,
+            1.57079633
+          ]
+        },
+        {
+          "index": 4,
+          "coord": "subtalar_angle_r",
+          "requested_rad": -0.043633231299858237,
+          "requested_deg": -2.5,
+          "realized_rad": -0.043633231299858237,
+          "realized_deg": -2.5,
+          "clamped": false,
+          "modelRange_rad": [
+            -1.57079633,
+            1.57079633
+          ]
+        },
+        {
+          "index": 5,
+          "coord": "subtalar_angle_r",
+          "requested_rad": 0.087266462599716474,
+          "requested_deg": 5,
+          "realized_rad": 0.087266462599716474,
+          "realized_deg": 5,
+          "clamped": false,
+          "modelRange_rad": [
+            -1.57079633,
+            1.57079633
+          ]
+        },
+        {
+          "index": 6,
+          "coord": "subtalar_angle_r",
+          "requested_rad": 0.21816615649929119,
+          "requested_deg": 12.5,
+          "realized_rad": 0.21816615649929119,
+          "realized_deg": 12.5,
+          "clamped": false,
+          "modelRange_rad": [
+            -1.57079633,
+            1.57079633
+          ]
+        },
+        {
+          "index": 7,
+          "coord": "subtalar_angle_r",
+          "requested_rad": 0.3490658503988659,
+          "requested_deg": 20,
+          "realized_rad": 0.3490658503988659,
+          "realized_deg": 20,
+          "clamped": false,
+          "modelRange_rad": [
+            -1.57079633,
+            1.57079633
+          ]
+        },
+        {
+          "index": 8,
+          "coord": "subtalar_angle_r",
+          "requested_rad": 0.47996554429844063,
+          "requested_deg": 27.5,
+          "realized_rad": 0.47996554429844063,
+          "realized_deg": 27.5,
+          "clamped": false,
+          "modelRange_rad": [
+            -1.57079633,
+            1.57079633
+          ]
+        },
+        {
+          "index": 9,
+          "coord": "subtalar_angle_r",
+          "requested_rad": 0.6108652381980153,
+          "requested_deg": 35,
+          "realized_rad": 0.6108652381980153,
+          "realized_deg": 35,
+          "clamped": false,
+          "modelRange_rad": [
+            -1.57079633,
+            1.57079633
+          ]
+        }
+      ],
+      "coordDefaults_rad": {
+        "pelvis_tilt": 0,
+        "pelvis_list": 0,
+        "pelvis_rotation": 0,
+        "pelvis_tx": 0,
+        "pelvis_ty": 0.95,
+        "pelvis_tz": 0,
+        "lumbar_extension": 0,
+        "lumbar_bending": 0,
+        "lumbar_rotation": 0,
+        "hip_flexion_r": 0,
+        "hip_adduction_r": 0,
+        "hip_rotation_r": 0,
+        "knee_angle_r": 0,
+        "ankle_angle_r": 0,
+        "subtalar_angle_r": 0,
+        "mtp_angle_r": 0
+      }
+    },
+    {
+      "group": "per_tert",
+      "map_id": 19,
+      "region": "lower leg",
+      "stockMuscles": [
+        "per_tert_r"
+      ],
+      "diaStr": "10",
+      "nBPA_seed": 1,
+      "primaryDof": "subtalar_angle_r",
+      "pass1Name": "subtalar_sweep",
+      "secondaryDof": "ankle_angle_r",
+      "nCells": 9,
+      "cells": [
+        {
+          "index": 1,
+          "coord": "subtalar_angle_r",
+          "requested_rad": -0.43633231299858238,
+          "requested_deg": -25,
+          "realized_rad": -0.43633231299858238,
+          "realized_deg": -25,
+          "clamped": false,
+          "modelRange_rad": [
+            -1.57079633,
+            1.57079633
+          ]
+        },
+        {
+          "index": 2,
+          "coord": "subtalar_angle_r",
+          "requested_rad": -0.30543261909900765,
+          "requested_deg": -17.5,
+          "realized_rad": -0.30543261909900765,
+          "realized_deg": -17.5,
+          "clamped": false,
+          "modelRange_rad": [
+            -1.57079633,
+            1.57079633
+          ]
+        },
+        {
+          "index": 3,
+          "coord": "subtalar_angle_r",
+          "requested_rad": -0.17453292519943295,
+          "requested_deg": -10,
+          "realized_rad": -0.17453292519943295,
+          "realized_deg": -10,
+          "clamped": false,
+          "modelRange_rad": [
+            -1.57079633,
+            1.57079633
+          ]
+        },
+        {
+          "index": 4,
+          "coord": "subtalar_angle_r",
+          "requested_rad": -0.043633231299858237,
+          "requested_deg": -2.5,
+          "realized_rad": -0.043633231299858237,
+          "realized_deg": -2.5,
+          "clamped": false,
+          "modelRange_rad": [
+            -1.57079633,
+            1.57079633
+          ]
+        },
+        {
+          "index": 5,
+          "coord": "subtalar_angle_r",
+          "requested_rad": 0.087266462599716474,
+          "requested_deg": 5,
+          "realized_rad": 0.087266462599716474,
+          "realized_deg": 5,
+          "clamped": false,
+          "modelRange_rad": [
+            -1.57079633,
+            1.57079633
+          ]
+        },
+        {
+          "index": 6,
+          "coord": "subtalar_angle_r",
+          "requested_rad": 0.21816615649929119,
+          "requested_deg": 12.5,
+          "realized_rad": 0.21816615649929119,
+          "realized_deg": 12.5,
+          "clamped": false,
+          "modelRange_rad": [
+            -1.57079633,
+            1.57079633
+          ]
+        },
+        {
+          "index": 7,
+          "coord": "subtalar_angle_r",
+          "requested_rad": 0.3490658503988659,
+          "requested_deg": 20,
+          "realized_rad": 0.3490658503988659,
+          "realized_deg": 20,
+          "clamped": false,
+          "modelRange_rad": [
+            -1.57079633,
+            1.57079633
+          ]
+        },
+        {
+          "index": 8,
+          "coord": "subtalar_angle_r",
+          "requested_rad": 0.47996554429844063,
+          "requested_deg": 27.5,
+          "realized_rad": 0.47996554429844063,
+          "realized_deg": 27.5,
+          "clamped": false,
+          "modelRange_rad": [
+            -1.57079633,
+            1.57079633
+          ]
+        },
+        {
+          "index": 9,
+          "coord": "subtalar_angle_r",
+          "requested_rad": 0.6108652381980153,
+          "requested_deg": 35,
+          "realized_rad": 0.6108652381980153,
+          "realized_deg": 35,
+          "clamped": false,
+          "modelRange_rad": [
+            -1.57079633,
+            1.57079633
+          ]
+        }
+      ],
+      "coordDefaults_rad": {
+        "pelvis_tilt": 0,
+        "pelvis_list": 0,
+        "pelvis_rotation": 0,
+        "pelvis_tx": 0,
+        "pelvis_ty": 0.95,
+        "pelvis_tz": 0,
+        "lumbar_extension": 0,
+        "lumbar_bending": 0,
+        "lumbar_rotation": 0,
+        "hip_flexion_r": 0,
+        "hip_adduction_r": 0,
+        "hip_rotation_r": 0,
+        "knee_angle_r": 0,
+        "ankle_angle_r": 0,
+        "subtalar_angle_r": 0,
+        "mtp_angle_r": 0
+      }
+    },
+    {
+      "group": "flex_dig",
+      "map_id": 20,
+      "region": "lower leg",
+      "stockMuscles": [
+        "flex_dig_r"
+      ],
+      "diaStr": "20",
+      "nBPA_seed": 1,
+      "primaryDof": "mtp_angle_r",
+      "pass1Name": "mtp_sweep",
+      "secondaryDof": "ankle_angle_r",
+      "nCells": 9,
+      "cells": [
+        {
+          "index": 1,
+          "coord": "mtp_angle_r",
+          "requested_rad": -0.69813170079773179,
+          "requested_deg": -40,
+          "realized_rad": -0.69813170079773179,
+          "realized_deg": -40,
+          "clamped": false,
+          "modelRange_rad": [
+            -1.57079633,
+            1.57079633
+          ]
+        },
+        {
+          "index": 2,
+          "coord": "mtp_angle_r",
+          "requested_rad": -0.52359877559829882,
+          "requested_deg": -29.999999999999996,
+          "realized_rad": -0.52359877559829882,
+          "realized_deg": -29.999999999999996,
+          "clamped": false,
+          "modelRange_rad": [
+            -1.57079633,
+            1.57079633
+          ]
+        },
+        {
+          "index": 3,
+          "coord": "mtp_angle_r",
+          "requested_rad": -0.3490658503988659,
+          "requested_deg": -20,
+          "realized_rad": -0.3490658503988659,
+          "realized_deg": -20,
+          "clamped": false,
+          "modelRange_rad": [
+            -1.57079633,
+            1.57079633
+          ]
+        },
+        {
+          "index": 4,
+          "coord": "mtp_angle_r",
+          "requested_rad": -0.17453292519943295,
+          "requested_deg": -10,
+          "realized_rad": -0.17453292519943295,
+          "realized_deg": -10,
+          "clamped": false,
+          "modelRange_rad": [
+            -1.57079633,
+            1.57079633
+          ]
+        },
+        {
+          "index": 5,
+          "coord": "mtp_angle_r",
+          "requested_rad": 0,
+          "requested_deg": 0,
+          "realized_rad": 0,
+          "realized_deg": 0,
+          "clamped": false,
+          "modelRange_rad": [
+            -1.57079633,
+            1.57079633
+          ]
+        },
+        {
+          "index": 6,
+          "coord": "mtp_angle_r",
+          "requested_rad": 0.17453292519943295,
+          "requested_deg": 10,
+          "realized_rad": 0.17453292519943295,
+          "realized_deg": 10,
+          "clamped": false,
+          "modelRange_rad": [
+            -1.57079633,
+            1.57079633
+          ]
+        },
+        {
+          "index": 7,
+          "coord": "mtp_angle_r",
+          "requested_rad": 0.3490658503988659,
+          "requested_deg": 20,
+          "realized_rad": 0.3490658503988659,
+          "realized_deg": 20,
+          "clamped": false,
+          "modelRange_rad": [
+            -1.57079633,
+            1.57079633
+          ]
+        },
+        {
+          "index": 8,
+          "coord": "mtp_angle_r",
+          "requested_rad": 0.52359877559829882,
+          "requested_deg": 29.999999999999996,
+          "realized_rad": 0.52359877559829882,
+          "realized_deg": 29.999999999999996,
+          "clamped": false,
+          "modelRange_rad": [
+            -1.57079633,
+            1.57079633
+          ]
+        },
+        {
+          "index": 9,
+          "coord": "mtp_angle_r",
+          "requested_rad": 0.69813170079773179,
+          "requested_deg": 40,
+          "realized_rad": 0.69813170079773179,
+          "realized_deg": 40,
+          "clamped": false,
+          "modelRange_rad": [
+            -1.57079633,
+            1.57079633
+          ]
+        }
+      ],
+      "coordDefaults_rad": {
+        "pelvis_tilt": 0,
+        "pelvis_list": 0,
+        "pelvis_rotation": 0,
+        "pelvis_tx": 0,
+        "pelvis_ty": 0.95,
+        "pelvis_tz": 0,
+        "lumbar_extension": 0,
+        "lumbar_bending": 0,
+        "lumbar_rotation": 0,
+        "hip_flexion_r": 0,
+        "hip_adduction_r": 0,
+        "hip_rotation_r": 0,
+        "knee_angle_r": 0,
+        "ankle_angle_r": 0,
+        "subtalar_angle_r": 0,
+        "mtp_angle_r": 0
+      }
+    },
+    {
+      "group": "flex_hal",
+      "map_id": 21,
+      "region": "lower leg",
+      "stockMuscles": [
+        "flex_hal_r"
+      ],
+      "diaStr": "20",
+      "nBPA_seed": 1,
+      "primaryDof": "mtp_angle_r",
+      "pass1Name": "mtp_sweep",
+      "secondaryDof": "ankle_angle_r",
+      "nCells": 9,
+      "cells": [
+        {
+          "index": 1,
+          "coord": "mtp_angle_r",
+          "requested_rad": -0.69813170079773179,
+          "requested_deg": -40,
+          "realized_rad": -0.69813170079773179,
+          "realized_deg": -40,
+          "clamped": false,
+          "modelRange_rad": [
+            -1.57079633,
+            1.57079633
+          ]
+        },
+        {
+          "index": 2,
+          "coord": "mtp_angle_r",
+          "requested_rad": -0.52359877559829882,
+          "requested_deg": -29.999999999999996,
+          "realized_rad": -0.52359877559829882,
+          "realized_deg": -29.999999999999996,
+          "clamped": false,
+          "modelRange_rad": [
+            -1.57079633,
+            1.57079633
+          ]
+        },
+        {
+          "index": 3,
+          "coord": "mtp_angle_r",
+          "requested_rad": -0.3490658503988659,
+          "requested_deg": -20,
+          "realized_rad": -0.3490658503988659,
+          "realized_deg": -20,
+          "clamped": false,
+          "modelRange_rad": [
+            -1.57079633,
+            1.57079633
+          ]
+        },
+        {
+          "index": 4,
+          "coord": "mtp_angle_r",
+          "requested_rad": -0.17453292519943295,
+          "requested_deg": -10,
+          "realized_rad": -0.17453292519943295,
+          "realized_deg": -10,
+          "clamped": false,
+          "modelRange_rad": [
+            -1.57079633,
+            1.57079633
+          ]
+        },
+        {
+          "index": 5,
+          "coord": "mtp_angle_r",
+          "requested_rad": 0,
+          "requested_deg": 0,
+          "realized_rad": 0,
+          "realized_deg": 0,
+          "clamped": false,
+          "modelRange_rad": [
+            -1.57079633,
+            1.57079633
+          ]
+        },
+        {
+          "index": 6,
+          "coord": "mtp_angle_r",
+          "requested_rad": 0.17453292519943295,
+          "requested_deg": 10,
+          "realized_rad": 0.17453292519943295,
+          "realized_deg": 10,
+          "clamped": false,
+          "modelRange_rad": [
+            -1.57079633,
+            1.57079633
+          ]
+        },
+        {
+          "index": 7,
+          "coord": "mtp_angle_r",
+          "requested_rad": 0.3490658503988659,
+          "requested_deg": 20,
+          "realized_rad": 0.3490658503988659,
+          "realized_deg": 20,
+          "clamped": false,
+          "modelRange_rad": [
+            -1.57079633,
+            1.57079633
+          ]
+        },
+        {
+          "index": 8,
+          "coord": "mtp_angle_r",
+          "requested_rad": 0.52359877559829882,
+          "requested_deg": 29.999999999999996,
+          "realized_rad": 0.52359877559829882,
+          "realized_deg": 29.999999999999996,
+          "clamped": false,
+          "modelRange_rad": [
+            -1.57079633,
+            1.57079633
+          ]
+        },
+        {
+          "index": 9,
+          "coord": "mtp_angle_r",
+          "requested_rad": 0.69813170079773179,
+          "requested_deg": 40,
+          "realized_rad": 0.69813170079773179,
+          "realized_deg": 40,
+          "clamped": false,
+          "modelRange_rad": [
+            -1.57079633,
+            1.57079633
+          ]
+        }
+      ],
+      "coordDefaults_rad": {
+        "pelvis_tilt": 0,
+        "pelvis_list": 0,
+        "pelvis_rotation": 0,
+        "pelvis_tx": 0,
+        "pelvis_ty": 0.95,
+        "pelvis_tz": 0,
+        "lumbar_extension": 0,
+        "lumbar_bending": 0,
+        "lumbar_rotation": 0,
+        "hip_flexion_r": 0,
+        "hip_adduction_r": 0,
+        "hip_rotation_r": 0,
+        "knee_angle_r": 0,
+        "ankle_angle_r": 0,
+        "subtalar_angle_r": 0,
+        "mtp_angle_r": 0
+      }
+    },
+    {
+      "group": "ext_dig",
+      "map_id": 22,
+      "region": "lower leg",
+      "stockMuscles": [
+        "ext_dig_r"
+      ],
+      "diaStr": "20",
+      "nBPA_seed": 1,
+      "primaryDof": "mtp_angle_r",
+      "pass1Name": "mtp_sweep",
+      "secondaryDof": "ankle_angle_r",
+      "nCells": 9,
+      "cells": [
+        {
+          "index": 1,
+          "coord": "mtp_angle_r",
+          "requested_rad": -0.69813170079773179,
+          "requested_deg": -40,
+          "realized_rad": -0.69813170079773179,
+          "realized_deg": -40,
+          "clamped": false,
+          "modelRange_rad": [
+            -1.57079633,
+            1.57079633
+          ]
+        },
+        {
+          "index": 2,
+          "coord": "mtp_angle_r",
+          "requested_rad": -0.52359877559829882,
+          "requested_deg": -29.999999999999996,
+          "realized_rad": -0.52359877559829882,
+          "realized_deg": -29.999999999999996,
+          "clamped": false,
+          "modelRange_rad": [
+            -1.57079633,
+            1.57079633
+          ]
+        },
+        {
+          "index": 3,
+          "coord": "mtp_angle_r",
+          "requested_rad": -0.3490658503988659,
+          "requested_deg": -20,
+          "realized_rad": -0.3490658503988659,
+          "realized_deg": -20,
+          "clamped": false,
+          "modelRange_rad": [
+            -1.57079633,
+            1.57079633
+          ]
+        },
+        {
+          "index": 4,
+          "coord": "mtp_angle_r",
+          "requested_rad": -0.17453292519943295,
+          "requested_deg": -10,
+          "realized_rad": -0.17453292519943295,
+          "realized_deg": -10,
+          "clamped": false,
+          "modelRange_rad": [
+            -1.57079633,
+            1.57079633
+          ]
+        },
+        {
+          "index": 5,
+          "coord": "mtp_angle_r",
+          "requested_rad": 0,
+          "requested_deg": 0,
+          "realized_rad": 0,
+          "realized_deg": 0,
+          "clamped": false,
+          "modelRange_rad": [
+            -1.57079633,
+            1.57079633
+          ]
+        },
+        {
+          "index": 6,
+          "coord": "mtp_angle_r",
+          "requested_rad": 0.17453292519943295,
+          "requested_deg": 10,
+          "realized_rad": 0.17453292519943295,
+          "realized_deg": 10,
+          "clamped": false,
+          "modelRange_rad": [
+            -1.57079633,
+            1.57079633
+          ]
+        },
+        {
+          "index": 7,
+          "coord": "mtp_angle_r",
+          "requested_rad": 0.3490658503988659,
+          "requested_deg": 20,
+          "realized_rad": 0.3490658503988659,
+          "realized_deg": 20,
+          "clamped": false,
+          "modelRange_rad": [
+            -1.57079633,
+            1.57079633
+          ]
+        },
+        {
+          "index": 8,
+          "coord": "mtp_angle_r",
+          "requested_rad": 0.52359877559829882,
+          "requested_deg": 29.999999999999996,
+          "realized_rad": 0.52359877559829882,
+          "realized_deg": 29.999999999999996,
+          "clamped": false,
+          "modelRange_rad": [
+            -1.57079633,
+            1.57079633
+          ]
+        },
+        {
+          "index": 9,
+          "coord": "mtp_angle_r",
+          "requested_rad": 0.69813170079773179,
+          "requested_deg": 40,
+          "realized_rad": 0.69813170079773179,
+          "realized_deg": 40,
+          "clamped": false,
+          "modelRange_rad": [
+            -1.57079633,
+            1.57079633
+          ]
+        }
+      ],
+      "coordDefaults_rad": {
+        "pelvis_tilt": 0,
+        "pelvis_list": 0,
+        "pelvis_rotation": 0,
+        "pelvis_tx": 0,
+        "pelvis_ty": 0.95,
+        "pelvis_tz": 0,
+        "lumbar_extension": 0,
+        "lumbar_bending": 0,
+        "lumbar_rotation": 0,
+        "hip_flexion_r": 0,
+        "hip_adduction_r": 0,
+        "hip_rotation_r": 0,
+        "knee_angle_r": 0,
+        "ankle_angle_r": 0,
+        "subtalar_angle_r": 0,
+        "mtp_angle_r": 0
+      }
+    },
+    {
+      "group": "ext_hal",
+      "map_id": 23,
+      "region": "lower leg",
+      "stockMuscles": [
+        "ext_hal_r"
+      ],
+      "diaStr": "10",
+      "nBPA_seed": 1,
+      "primaryDof": "mtp_angle_r",
+      "pass1Name": "mtp_sweep",
+      "secondaryDof": "ankle_angle_r",
+      "nCells": 9,
+      "cells": [
+        {
+          "index": 1,
+          "coord": "mtp_angle_r",
+          "requested_rad": -0.69813170079773179,
+          "requested_deg": -40,
+          "realized_rad": -0.69813170079773179,
+          "realized_deg": -40,
+          "clamped": false,
+          "modelRange_rad": [
+            -1.57079633,
+            1.57079633
+          ]
+        },
+        {
+          "index": 2,
+          "coord": "mtp_angle_r",
+          "requested_rad": -0.52359877559829882,
+          "requested_deg": -29.999999999999996,
+          "realized_rad": -0.52359877559829882,
+          "realized_deg": -29.999999999999996,
+          "clamped": false,
+          "modelRange_rad": [
+            -1.57079633,
+            1.57079633
+          ]
+        },
+        {
+          "index": 3,
+          "coord": "mtp_angle_r",
+          "requested_rad": -0.3490658503988659,
+          "requested_deg": -20,
+          "realized_rad": -0.3490658503988659,
+          "realized_deg": -20,
+          "clamped": false,
+          "modelRange_rad": [
+            -1.57079633,
+            1.57079633
+          ]
+        },
+        {
+          "index": 4,
+          "coord": "mtp_angle_r",
+          "requested_rad": -0.17453292519943295,
+          "requested_deg": -10,
+          "realized_rad": -0.17453292519943295,
+          "realized_deg": -10,
+          "clamped": false,
+          "modelRange_rad": [
+            -1.57079633,
+            1.57079633
+          ]
+        },
+        {
+          "index": 5,
+          "coord": "mtp_angle_r",
+          "requested_rad": 0,
+          "requested_deg": 0,
+          "realized_rad": 0,
+          "realized_deg": 0,
+          "clamped": false,
+          "modelRange_rad": [
+            -1.57079633,
+            1.57079633
+          ]
+        },
+        {
+          "index": 6,
+          "coord": "mtp_angle_r",
+          "requested_rad": 0.17453292519943295,
+          "requested_deg": 10,
+          "realized_rad": 0.17453292519943295,
+          "realized_deg": 10,
+          "clamped": false,
+          "modelRange_rad": [
+            -1.57079633,
+            1.57079633
+          ]
+        },
+        {
+          "index": 7,
+          "coord": "mtp_angle_r",
+          "requested_rad": 0.3490658503988659,
+          "requested_deg": 20,
+          "realized_rad": 0.3490658503988659,
+          "realized_deg": 20,
+          "clamped": false,
+          "modelRange_rad": [
+            -1.57079633,
+            1.57079633
+          ]
+        },
+        {
+          "index": 8,
+          "coord": "mtp_angle_r",
+          "requested_rad": 0.52359877559829882,
+          "requested_deg": 29.999999999999996,
+          "realized_rad": 0.52359877559829882,
+          "realized_deg": 29.999999999999996,
+          "clamped": false,
+          "modelRange_rad": [
+            -1.57079633,
+            1.57079633
+          ]
+        },
+        {
+          "index": 9,
+          "coord": "mtp_angle_r",
+          "requested_rad": 0.69813170079773179,
+          "requested_deg": 40,
+          "realized_rad": 0.69813170079773179,
+          "realized_deg": 40,
+          "clamped": false,
+          "modelRange_rad": [
+            -1.57079633,
+            1.57079633
+          ]
+        }
+      ],
+      "coordDefaults_rad": {
+        "pelvis_tilt": 0,
+        "pelvis_list": 0,
+        "pelvis_rotation": 0,
+        "pelvis_tx": 0,
+        "pelvis_ty": 0.95,
+        "pelvis_tz": 0,
+        "lumbar_extension": 0,
+        "lumbar_bending": 0,
+        "lumbar_rotation": 0,
+        "hip_flexion_r": 0,
+        "hip_adduction_r": 0,
+        "hip_rotation_r": 0,
+        "knee_angle_r": 0,
+        "ankle_angle_r": 0,
+        "subtalar_angle_r": 0,
+        "mtp_angle_r": 0
+      }
+    },
+    {
+      "group": "glut_max3",
+      "map_id": 24,
+      "region": "thigh",
+      "stockMuscles": [
+        "glut_max1_r",
+        "glut_max2_r",
+        "glut_max3_r",
+        "glut_med1_r",
+        "glut_med2_r",
+        "glut_med3_r",
+        "glut_min1_r",
+        "glut_min2_r",
+        "glut_min3_r"
+      ],
+      "diaStr": "20",
+      "nBPA_seed": 4,
+      "primaryDof": "hip_flexion_r",
+      "pass1Name": "hip_sweep",
+      "secondaryDof": "",
+      "nCells": 9,
+      "cells": [
+        {
+          "index": 1,
+          "coord": "hip_flexion_r",
+          "requested_rad": -0.26179938779914941,
+          "requested_deg": -14.999999999999998,
+          "realized_rad": -0.26179938779914941,
+          "realized_deg": -14.999999999999998,
+          "clamped": false,
+          "modelRange_rad": [
+            -2.0943951,
+            2.0943951
+          ]
+        },
+        {
+          "index": 2,
+          "coord": "hip_flexion_r",
+          "requested_rad": 0.010908307824964559,
+          "requested_deg": 0.625,
+          "realized_rad": 0.010908307824964559,
+          "realized_deg": 0.625,
+          "clamped": false,
+          "modelRange_rad": [
+            -2.0943951,
+            2.0943951
+          ]
+        },
+        {
+          "index": 3,
+          "coord": "hip_flexion_r",
+          "requested_rad": 0.28361600344907856,
+          "requested_deg": 16.25,
+          "realized_rad": 0.28361600344907856,
+          "realized_deg": 16.25,
+          "clamped": false,
+          "modelRange_rad": [
+            -2.0943951,
+            2.0943951
+          ]
+        },
+        {
+          "index": 4,
+          "coord": "hip_flexion_r",
+          "requested_rad": 0.55632369907319257,
+          "requested_deg": 31.875,
+          "realized_rad": 0.55632369907319257,
+          "realized_deg": 31.875,
+          "clamped": false,
+          "modelRange_rad": [
+            -2.0943951,
+            2.0943951
+          ]
+        },
+        {
+          "index": 5,
+          "coord": "hip_flexion_r",
+          "requested_rad": 0.82903139469730658,
+          "requested_deg": 47.5,
+          "realized_rad": 0.82903139469730658,
+          "realized_deg": 47.5,
+          "clamped": false,
+          "modelRange_rad": [
+            -2.0943951,
+            2.0943951
+          ]
+        },
+        {
+          "index": 6,
+          "coord": "hip_flexion_r",
+          "requested_rad": 1.1017390903214204,
+          "requested_deg": 63.124999999999993,
+          "realized_rad": 1.1017390903214204,
+          "realized_deg": 63.124999999999993,
+          "clamped": false,
+          "modelRange_rad": [
+            -2.0943951,
+            2.0943951
+          ]
+        },
+        {
+          "index": 7,
+          "coord": "hip_flexion_r",
+          "requested_rad": 1.3744467859455345,
+          "requested_deg": 78.75,
+          "realized_rad": 1.3744467859455345,
+          "realized_deg": 78.75,
+          "clamped": false,
+          "modelRange_rad": [
+            -2.0943951,
+            2.0943951
+          ]
+        },
+        {
+          "index": 8,
+          "coord": "hip_flexion_r",
+          "requested_rad": 1.6471544815696484,
+          "requested_deg": 94.374999999999986,
+          "realized_rad": 1.6471544815696484,
+          "realized_deg": 94.374999999999986,
+          "clamped": false,
+          "modelRange_rad": [
+            -2.0943951,
+            2.0943951
+          ]
+        },
+        {
+          "index": 9,
+          "coord": "hip_flexion_r",
+          "requested_rad": 1.9198621771937625,
+          "requested_deg": 110,
+          "realized_rad": 1.9198621771937625,
+          "realized_deg": 110,
+          "clamped": false,
+          "modelRange_rad": [
+            -2.0943951,
+            2.0943951
+          ]
+        }
+      ],
+      "coordDefaults_rad": {
+        "pelvis_tilt": 0,
+        "pelvis_list": 0,
+        "pelvis_rotation": 0,
+        "pelvis_tx": 0,
+        "pelvis_ty": 0.95,
+        "pelvis_tz": 0,
+        "lumbar_extension": 0,
+        "lumbar_bending": 0,
+        "lumbar_rotation": 0,
+        "hip_flexion_r": 0,
+        "hip_adduction_r": 0,
+        "hip_rotation_r": 0,
+        "knee_angle_r": 0,
+        "ankle_angle_r": 0,
+        "subtalar_angle_r": 0,
+        "mtp_angle_r": 0
+      }
+    },
+    {
+      "group": "add_mag3",
+      "map_id": 25,
+      "region": "thigh",
+      "stockMuscles": [
+        "add_mag1_r",
+        "add_mag2_r",
+        "add_mag3_r",
+        "add_long_r",
+        "add_brev_r"
+      ],
+      "diaStr": "20",
+      "nBPA_seed": 2,
+      "primaryDof": "hip_adduction_r",
+      "pass1Name": "hip_sweep",
+      "secondaryDof": "",
+      "nCells": 9,
+      "cells": [
+        {
+          "index": 1,
+          "coord": "hip_adduction_r",
+          "requested_rad": -0.78539816339744828,
+          "requested_deg": -45,
+          "realized_rad": -0.78539816339744828,
+          "realized_deg": -45,
+          "clamped": false,
+          "modelRange_rad": [
+            -2.0943951,
+            2.0943951
+          ]
+        },
+        {
+          "index": 2,
+          "coord": "hip_adduction_r",
+          "requested_rad": -0.64359016167290906,
+          "requested_deg": -36.875,
+          "realized_rad": -0.64359016167290906,
+          "realized_deg": -36.875,
+          "clamped": false,
+          "modelRange_rad": [
+            -2.0943951,
+            2.0943951
+          ]
+        },
+        {
+          "index": 3,
+          "coord": "hip_adduction_r",
+          "requested_rad": -0.50178215994836972,
+          "requested_deg": -28.749999999999996,
+          "realized_rad": -0.50178215994836972,
+          "realized_deg": -28.749999999999996,
+          "clamped": false,
+          "modelRange_rad": [
+            -2.0943951,
+            2.0943951
+          ]
+        },
+        {
+          "index": 4,
+          "coord": "hip_adduction_r",
+          "requested_rad": -0.35997415822383044,
+          "requested_deg": -20.624999999999996,
+          "realized_rad": -0.35997415822383044,
+          "realized_deg": -20.624999999999996,
+          "clamped": false,
+          "modelRange_rad": [
+            -2.0943951,
+            2.0943951
+          ]
+        },
+        {
+          "index": 5,
+          "coord": "hip_adduction_r",
+          "requested_rad": -0.21816615649929119,
+          "requested_deg": -12.5,
+          "realized_rad": -0.21816615649929119,
+          "realized_deg": -12.5,
+          "clamped": false,
+          "modelRange_rad": [
+            -2.0943951,
+            2.0943951
+          ]
+        },
+        {
+          "index": 6,
+          "coord": "hip_adduction_r",
+          "requested_rad": -0.076358154774751913,
+          "requested_deg": -4.375,
+          "realized_rad": -0.076358154774751913,
+          "realized_deg": -4.375,
+          "clamped": false,
+          "modelRange_rad": [
+            -2.0943951,
+            2.0943951
+          ]
+        },
+        {
+          "index": 7,
+          "coord": "hip_adduction_r",
+          "requested_rad": 0.065449846949787352,
+          "requested_deg": 3.7499999999999996,
+          "realized_rad": 0.065449846949787352,
+          "realized_deg": 3.7499999999999996,
+          "clamped": false,
+          "modelRange_rad": [
+            -2.0943951,
+            2.0943951
+          ]
+        },
+        {
+          "index": 8,
+          "coord": "hip_adduction_r",
+          "requested_rad": 0.20725784867432664,
+          "requested_deg": 11.875,
+          "realized_rad": 0.20725784867432664,
+          "realized_deg": 11.875,
+          "clamped": false,
+          "modelRange_rad": [
+            -2.0943951,
+            2.0943951
+          ]
+        },
+        {
+          "index": 9,
+          "coord": "hip_adduction_r",
+          "requested_rad": 0.3490658503988659,
+          "requested_deg": 20,
+          "realized_rad": 0.3490658503988659,
+          "realized_deg": 20,
+          "clamped": false,
+          "modelRange_rad": [
+            -2.0943951,
+            2.0943951
+          ]
+        }
+      ],
+      "coordDefaults_rad": {
+        "pelvis_tilt": 0,
+        "pelvis_list": 0,
+        "pelvis_rotation": 0,
+        "pelvis_tx": 0,
+        "pelvis_ty": 0.95,
+        "pelvis_tz": 0,
+        "lumbar_extension": 0,
+        "lumbar_bending": 0,
+        "lumbar_rotation": 0,
+        "hip_flexion_r": 0,
+        "hip_adduction_r": 0,
+        "hip_rotation_r": 0,
+        "knee_angle_r": 0,
+        "ankle_angle_r": 0,
+        "subtalar_angle_r": 0,
+        "mtp_angle_r": 0
+      }
+    },
+    {
+      "group": "iliacus",
+      "map_id": 26,
+      "region": "trunk/deep hip",
+      "stockMuscles": [
+        "iliacus_r"
+      ],
+      "diaStr": "20",
+      "nBPA_seed": 1,
+      "primaryDof": "hip_flexion_r",
+      "pass1Name": "hip_sweep",
+      "secondaryDof": "",
+      "nCells": 9,
+      "cells": [
+        {
+          "index": 1,
+          "coord": "hip_flexion_r",
+          "requested_rad": -0.26179938779914941,
+          "requested_deg": -14.999999999999998,
+          "realized_rad": -0.26179938779914941,
+          "realized_deg": -14.999999999999998,
+          "clamped": false,
+          "modelRange_rad": [
+            -2.0943951,
+            2.0943951
+          ]
+        },
+        {
+          "index": 2,
+          "coord": "hip_flexion_r",
+          "requested_rad": 0.010908307824964559,
+          "requested_deg": 0.625,
+          "realized_rad": 0.010908307824964559,
+          "realized_deg": 0.625,
+          "clamped": false,
+          "modelRange_rad": [
+            -2.0943951,
+            2.0943951
+          ]
+        },
+        {
+          "index": 3,
+          "coord": "hip_flexion_r",
+          "requested_rad": 0.28361600344907856,
+          "requested_deg": 16.25,
+          "realized_rad": 0.28361600344907856,
+          "realized_deg": 16.25,
+          "clamped": false,
+          "modelRange_rad": [
+            -2.0943951,
+            2.0943951
+          ]
+        },
+        {
+          "index": 4,
+          "coord": "hip_flexion_r",
+          "requested_rad": 0.55632369907319257,
+          "requested_deg": 31.875,
+          "realized_rad": 0.55632369907319257,
+          "realized_deg": 31.875,
+          "clamped": false,
+          "modelRange_rad": [
+            -2.0943951,
+            2.0943951
+          ]
+        },
+        {
+          "index": 5,
+          "coord": "hip_flexion_r",
+          "requested_rad": 0.82903139469730658,
+          "requested_deg": 47.5,
+          "realized_rad": 0.82903139469730658,
+          "realized_deg": 47.5,
+          "clamped": false,
+          "modelRange_rad": [
+            -2.0943951,
+            2.0943951
+          ]
+        },
+        {
+          "index": 6,
+          "coord": "hip_flexion_r",
+          "requested_rad": 1.1017390903214204,
+          "requested_deg": 63.124999999999993,
+          "realized_rad": 1.1017390903214204,
+          "realized_deg": 63.124999999999993,
+          "clamped": false,
+          "modelRange_rad": [
+            -2.0943951,
+            2.0943951
+          ]
+        },
+        {
+          "index": 7,
+          "coord": "hip_flexion_r",
+          "requested_rad": 1.3744467859455345,
+          "requested_deg": 78.75,
+          "realized_rad": 1.3744467859455345,
+          "realized_deg": 78.75,
+          "clamped": false,
+          "modelRange_rad": [
+            -2.0943951,
+            2.0943951
+          ]
+        },
+        {
+          "index": 8,
+          "coord": "hip_flexion_r",
+          "requested_rad": 1.6471544815696484,
+          "requested_deg": 94.374999999999986,
+          "realized_rad": 1.6471544815696484,
+          "realized_deg": 94.374999999999986,
+          "clamped": false,
+          "modelRange_rad": [
+            -2.0943951,
+            2.0943951
+          ]
+        },
+        {
+          "index": 9,
+          "coord": "hip_flexion_r",
+          "requested_rad": 1.9198621771937625,
+          "requested_deg": 110,
+          "realized_rad": 1.9198621771937625,
+          "realized_deg": 110,
+          "clamped": false,
+          "modelRange_rad": [
+            -2.0943951,
+            2.0943951
+          ]
+        }
+      ],
+      "coordDefaults_rad": {
+        "pelvis_tilt": 0,
+        "pelvis_list": 0,
+        "pelvis_rotation": 0,
+        "pelvis_tx": 0,
+        "pelvis_ty": 0.95,
+        "pelvis_tz": 0,
+        "lumbar_extension": 0,
+        "lumbar_bending": 0,
+        "lumbar_rotation": 0,
+        "hip_flexion_r": 0,
+        "hip_adduction_r": 0,
+        "hip_rotation_r": 0,
+        "knee_angle_r": 0,
+        "ankle_angle_r": 0,
+        "subtalar_angle_r": 0,
+        "mtp_angle_r": 0
+      }
+    },
+    {
+      "group": "psoas",
+      "map_id": 27,
+      "region": "trunk/deep hip",
+      "stockMuscles": [
+        "psoas_r"
+      ],
+      "diaStr": "20",
+      "nBPA_seed": 1,
+      "primaryDof": "hip_flexion_r",
+      "pass1Name": "hip_sweep",
+      "secondaryDof": "",
+      "nCells": 9,
+      "cells": [
+        {
+          "index": 1,
+          "coord": "hip_flexion_r",
+          "requested_rad": -0.26179938779914941,
+          "requested_deg": -14.999999999999998,
+          "realized_rad": -0.26179938779914941,
+          "realized_deg": -14.999999999999998,
+          "clamped": false,
+          "modelRange_rad": [
+            -2.0943951,
+            2.0943951
+          ]
+        },
+        {
+          "index": 2,
+          "coord": "hip_flexion_r",
+          "requested_rad": 0.010908307824964559,
+          "requested_deg": 0.625,
+          "realized_rad": 0.010908307824964559,
+          "realized_deg": 0.625,
+          "clamped": false,
+          "modelRange_rad": [
+            -2.0943951,
+            2.0943951
+          ]
+        },
+        {
+          "index": 3,
+          "coord": "hip_flexion_r",
+          "requested_rad": 0.28361600344907856,
+          "requested_deg": 16.25,
+          "realized_rad": 0.28361600344907856,
+          "realized_deg": 16.25,
+          "clamped": false,
+          "modelRange_rad": [
+            -2.0943951,
+            2.0943951
+          ]
+        },
+        {
+          "index": 4,
+          "coord": "hip_flexion_r",
+          "requested_rad": 0.55632369907319257,
+          "requested_deg": 31.875,
+          "realized_rad": 0.55632369907319257,
+          "realized_deg": 31.875,
+          "clamped": false,
+          "modelRange_rad": [
+            -2.0943951,
+            2.0943951
+          ]
+        },
+        {
+          "index": 5,
+          "coord": "hip_flexion_r",
+          "requested_rad": 0.82903139469730658,
+          "requested_deg": 47.5,
+          "realized_rad": 0.82903139469730658,
+          "realized_deg": 47.5,
+          "clamped": false,
+          "modelRange_rad": [
+            -2.0943951,
+            2.0943951
+          ]
+        },
+        {
+          "index": 6,
+          "coord": "hip_flexion_r",
+          "requested_rad": 1.1017390903214204,
+          "requested_deg": 63.124999999999993,
+          "realized_rad": 1.1017390903214204,
+          "realized_deg": 63.124999999999993,
+          "clamped": false,
+          "modelRange_rad": [
+            -2.0943951,
+            2.0943951
+          ]
+        },
+        {
+          "index": 7,
+          "coord": "hip_flexion_r",
+          "requested_rad": 1.3744467859455345,
+          "requested_deg": 78.75,
+          "realized_rad": 1.3744467859455345,
+          "realized_deg": 78.75,
+          "clamped": false,
+          "modelRange_rad": [
+            -2.0943951,
+            2.0943951
+          ]
+        },
+        {
+          "index": 8,
+          "coord": "hip_flexion_r",
+          "requested_rad": 1.6471544815696484,
+          "requested_deg": 94.374999999999986,
+          "realized_rad": 1.6471544815696484,
+          "realized_deg": 94.374999999999986,
+          "clamped": false,
+          "modelRange_rad": [
+            -2.0943951,
+            2.0943951
+          ]
+        },
+        {
+          "index": 9,
+          "coord": "hip_flexion_r",
+          "requested_rad": 1.9198621771937625,
+          "requested_deg": 110,
+          "realized_rad": 1.9198621771937625,
+          "realized_deg": 110,
+          "clamped": false,
+          "modelRange_rad": [
+            -2.0943951,
+            2.0943951
+          ]
+        }
+      ],
+      "coordDefaults_rad": {
+        "pelvis_tilt": 0,
+        "pelvis_list": 0,
+        "pelvis_rotation": 0,
+        "pelvis_tx": 0,
+        "pelvis_ty": 0.95,
+        "pelvis_tz": 0,
+        "lumbar_extension": 0,
+        "lumbar_bending": 0,
+        "lumbar_rotation": 0,
+        "hip_flexion_r": 0,
+        "hip_adduction_r": 0,
+        "hip_rotation_r": 0,
+        "knee_angle_r": 0,
+        "ankle_angle_r": 0,
+        "subtalar_angle_r": 0,
+        "mtp_angle_r": 0
+      }
+    }
+  ]
+}

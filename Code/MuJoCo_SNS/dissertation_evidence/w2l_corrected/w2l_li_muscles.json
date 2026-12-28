@@ -1,0 +1,342 @@
+{
+ "source": "D:\\GitHub\\Bipedal_Robot\\Neuromechanical_Models\\Li Model\\walk tester rearranged.aproj",
+ "timestep": 0.001,
+ "gravity": -9.8,
+ "label_map": {
+  "L Hip ext": "hip_L_stance",
+  "L Hip flx": "hip_L_swing",
+  "R Hip ext": "hip_R_stance",
+  "R Hip flx": "hip_R_swing",
+  "L_knee extension": "knee_L_stance",
+  "L_knee flexion": "knee_L_swing",
+  "R_knee extension": "knee_R_stance",
+  "R_knee flexion": "knee_R_swing",
+  "L_ankle plantarflexion": "ankle_L_stance",
+  "L_ankle dorsiflexion": "ankle_L_swing",
+  "R_ankle plantarflexion": "ankle_R_stance",
+  "R_ankle dorsiflexion": "ankle_R_swing"
+ },
+ "muscles": [
+  {
+   "name": "hip_L_swing",
+   "actuator": 0,
+   "tendon": "t_hip_L_swing",
+   "label": "L Hip flx",
+   "attachments": [
+    "body_L_f",
+    "femur_L_f"
+   ],
+   "parents": [
+    "Root",
+    "femur_L"
+   ],
+   "Kse": 62850.0,
+   "Kpe": 4000.0,
+   "B": 800.0,
+   "L0": 0.17,
+   "Lwidth": 0.0889,
+   "PeLength": 90.0,
+   "Tmax": 1000.0,
+   "sigmoid_a": -0.05,
+   "sigmoid_b": 1000.0,
+   "sigmoid_c": 200.0,
+   "sigmoid_d": 0.0
+  },
+  {
+   "name": "hip_R_stance",
+   "actuator": 1,
+   "tendon": "t_hip_R_stance",
+   "label": "R Hip ext",
+   "attachments": [
+    "femur_R_b",
+    "Body_R_b"
+   ],
+   "parents": [
+    "femur_R",
+    "Root"
+   ],
+   "Kse": 62000.0,
+   "Kpe": 4000.0,
+   "B": 800.0,
+   "L0": 0.21,
+   "Lwidth": 0.08,
+   "PeLength": 90.0,
+   "Tmax": 1500.0,
+   "sigmoid_a": -0.05,
+   "sigmoid_b": 1500.0,
+   "sigmoid_c": 200.0,
+   "sigmoid_d": 0.0
+  },
+  {
+   "name": "knee_L_swing",
+   "actuator": 2,
+   "tendon": "t_knee_L_swing",
+   "label": "L_knee flexion",
+   "attachments": [
+    "femur_L_b_low",
+    "tibia_L_b"
+   ],
+   "parents": [
+    "femur_L",
+    "tibia_L"
+   ],
+   "Kse": 62500.0,
+   "Kpe": 3770.0,
+   "B": 600.0,
+   "L0": 0.345,
+   "Lwidth": 0.1,
+   "PeLength": 90.0,
+   "Tmax": 1000.0,
+   "sigmoid_a": -0.05,
+   "sigmoid_b": 1000.0,
+   "sigmoid_c": 200.0,
+   "sigmoid_d": 0.0
+  },
+  {
+   "name": "ankle_L_swing",
+   "actuator": 3,
+   "tendon": "t_ankle_L_swing",
+   "label": "L_ankle dorsiflexion",
+   "attachments": [
+    "foot_L_f",
+    "tibia_L_f_low"
+   ],
+   "parents": [
+    "foot_L",
+    "tibia_L"
+   ],
+   "Kse": 31900.0,
+   "Kpe": 4000.0,
+   "B": 400.0,
+   "L0": 0.22464,
+   "Lwidth": 1.0,
+   "PeLength": 90.0,
+   "Tmax": 1000.0,
+   "sigmoid_a": -0.05,
+   "sigmoid_b": 500.0,
+   "sigmoid_c": 200.0,
+   "sigmoid_d": 0.0
+  },
+  {
+   "name": "ankle_L_stance",
+   "actuator": 4,
+   "tendon": "t_ankle_L_stance",
+   "label": "L_ankle plantarflexion",
+   "attachments": [
+    "foot_L_b",
+    "tibia_L_b_low"
+   ],
+   "parents": [
+    "foot_L",
+    "tibia_L"
+   ],
+   "Kse": 74887.0,
+   "Kpe": 4493.0,
+   "B": 400.0,
+   "L0": 0.2475,
+   "Lwidth": 1.0,
+   "PeLength": 90.0,
+   "Tmax": 1500.0,
+   "sigmoid_a": -0.05,
+   "sigmoid_b": 1000.0,
+   "sigmoid_c": 200.0,
+   "sigmoid_d": 0.0
+  },
+  {
+   "name": "knee_L_stance",
+   "actuator": 5,
+   "tendon": "t_knee_L_stance",
+   "label": "L_knee extension",
+   "attachments": [
+    "femur_L_f_low",
+    "knee_L",
+    "tibia_L"
+   ],
+   "parents": [
+    "femur_L",
+    "tibia_L",
+    "tibia_L"
+   ],
+   "Kse": 77193.0,
+   "Kpe": 4632.0,
+   "B": 600.0,
+   "L0": 0.34,
+   "Lwidth": 0.08,
+   "PeLength": 90.0,
+   "Tmax": 1500.0,
+   "sigmoid_a": -0.05,
+   "sigmoid_b": 800.0,
+   "sigmoid_c": 200.0,
+   "sigmoid_d": 0.0
+  },
+  {
+   "name": "knee_R_stance",
+   "actuator": 6,
+   "tendon": "t_knee_R_stance",
+   "label": "R_knee extension",
+   "attachments": [
+    "femur_R-f_low",
+    "knee_R",
+    "tibia_R_f"
+   ],
+   "parents": [
+    "femur_R",
+    "tibia_R",
+    "tibia_R"
+   ],
+   "Kse": 77193.0,
+   "Kpe": 4632.0,
+   "B": 600.0,
+   "L0": 0.34,
+   "Lwidth": 0.08,
+   "PeLength": 90.0,
+   "Tmax": 1500.0,
+   "sigmoid_a": -0.05,
+   "sigmoid_b": 800.0,
+   "sigmoid_c": 200.0,
+   "sigmoid_d": 0.0
+  },
+  {
+   "name": "ankle_R_swing",
+   "actuator": 7,
+   "tendon": "t_ankle_R_swing",
+   "label": "R_ankle dorsiflexion",
+   "attachments": [
+    "tibia_R_f_low",
+    "foot_R_f"
+   ],
+   "parents": [
+    "tibia_R",
+    "foot_R"
+   ],
+   "Kse": 31900.0,
+   "Kpe": 4000.0,
+   "B": 400.0,
+   "L0": 0.22464,
+   "Lwidth": 1.0,
+   "PeLength": 90.0,
+   "Tmax": 1000.0,
+   "sigmoid_a": -0.05,
+   "sigmoid_b": 500.0,
+   "sigmoid_c": 200.0,
+   "sigmoid_d": 0.0
+  },
+  {
+   "name": "knee_R_swing",
+   "actuator": 8,
+   "tendon": "t_knee_R_swing",
+   "label": "R_knee flexion",
+   "attachments": [
+    "femur_R_b_low",
+    "tibia_R_b"
+   ],
+   "parents": [
+    "femur_R",
+    "tibia_R"
+   ],
+   "Kse": 62500.0,
+   "Kpe": 3770.0,
+   "B": 600.0,
+   "L0": 0.345,
+   "Lwidth": 0.1,
+   "PeLength": 90.0,
+   "Tmax": 1000.0,
+   "sigmoid_a": -0.05,
+   "sigmoid_b": 1000.0,
+   "sigmoid_c": 200.0,
+   "sigmoid_d": 0.0
+  },
+  {
+   "name": "ankle_R_stance",
+   "actuator": 9,
+   "tendon": "t_ankle_R_stance",
+   "label": "R_ankle plantarflexion",
+   "attachments": [
+    "tibia_R_b_low",
+    "foot_R_b"
+   ],
+   "parents": [
+    "tibia_R",
+    "foot_R"
+   ],
+   "Kse": 74887.0,
+   "Kpe": 4493.0,
+   "B": 400.0,
+   "L0": 0.2475,
+   "Lwidth": 1.0,
+   "PeLength": 90.0,
+   "Tmax": 1500.0,
+   "sigmoid_a": -0.05,
+   "sigmoid_b": 1000.0,
+   "sigmoid_c": 200.0,
+   "sigmoid_d": 0.0
+  },
+  {
+   "name": "hip_R_swing",
+   "actuator": 10,
+   "tendon": "t_hip_R_swing",
+   "label": "R Hip flx",
+   "attachments": [
+    "body_R_f",
+    "femur_R_f"
+   ],
+   "parents": [
+    "Root",
+    "femur_R"
+   ],
+   "Kse": 62850.0,
+   "Kpe": 4000.0,
+   "B": 800.0,
+   "L0": 0.17,
+   "Lwidth": 0.0889,
+   "PeLength": 90.0,
+   "Tmax": 1000.0,
+   "sigmoid_a": -0.05,
+   "sigmoid_b": 1000.0,
+   "sigmoid_c": 200.0,
+   "sigmoid_d": 0.0
+  },
+  {
+   "name": "hip_L_stance",
+   "actuator": 11,
+   "tendon": "t_hip_L_stance",
+   "label": "L Hip ext",
+   "attachments": [
+    "body_L_b",
+    "femur_L_b"
+   ],
+   "parents": [
+    "Root",
+    "femur_L"
+   ],
+   "Kse": 62000.0,
+   "Kpe": 4000.0,
+   "B": 800.0,
+   "L0": 0.21,
+   "Lwidth": 0.08,
+   "PeLength": 90.0,
+   "Tmax": 1500.0,
+   "sigmoid_a": -0.05,
+   "sigmoid_b": 1500.0,
+   "sigmoid_c": 200.0,
+   "sigmoid_d": 0.0
+  }
+ ],
+ "joint_limit_solref": "0.002 1",
+ "joint_limit_solimp": "0.95 0.999 0.001 0.5 2",
+ "actuator_gear": -1,
+ "springs": [
+  {
+   "name": "Body_11",
+   "stiffness": 16000.0,
+   "natural_length": 0.088,
+   "damping": 20000.0
+  },
+  {
+   "name": "toe_R_spring",
+   "stiffness": 16000.0,
+   "natural_length": 0.088,
+   "damping": 20000.0
+  }
+ ]
+}

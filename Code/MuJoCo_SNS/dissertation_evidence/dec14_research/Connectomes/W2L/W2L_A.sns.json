@@ -1,0 +1,2012 @@
+{
+ "schema": "sns-connectome-project/1",
+ "title": "W2L    /    Rhythm and pattern formation",
+ "clock": {
+  "dt_ms": 2
+ },
+ "source": {
+  "scope": "Selected pathways for illustration. The complete controller defines cell dynamics and other synapses."
+ },
+ "presentation": {
+  "style": "schematic",
+  "paper": {
+   "title": "W2L    /    Rhythm and pattern formation",
+   "subtitle": "Bilateral walker   ·   Left side unless marked right   ·   Selected pathways",
+   "height": 1430,
+   "labels": [
+    [
+     10,
+     972,
+     "Contact and commissural pathways",
+     31,
+     "bold",
+     "left",
+     "#163347"
+    ]
+   ],
+   "notes": [
+    "Repeated afferents represent the same signals. Ankle Ib is the plantarflexor input. Knee PF also drives the ankle. CIN is a commissural interneuron. The heel and Ib interneuron also excites the same-side extensor PF neurons and motor neurons and inhibits the opposite flexor RG. Toe contact excites only the same-side ankle extensor motor neuron."
+   ]
+  }
+ },
+ "nodes": [
+  {
+   "id": "L RG ext",
+   "x": 531,
+   "y": 245,
+   "label": "RG ext.",
+   "type": "HC-RG-E",
+   "role": "RG",
+   "source_id": "L RG ext",
+   "model": {
+    "kind": "unresolved"
+   },
+   "view": {
+    "width": 224,
+    "height": 68,
+    "fill": "#f9cb72",
+    "shape": "box"
+   }
+  },
+  {
+   "id": "L RG ext IN",
+   "x": 299,
+   "y": 245,
+   "label": "Ext. IN",
+   "type": "IN-InE",
+   "role": "IN",
+   "source_id": "L RG ext IN",
+   "model": {
+    "kind": "unresolved"
+   },
+   "view": {
+    "width": 142,
+    "height": 88,
+    "fill": "#b9dcf1",
+    "shape": "box"
+   }
+  },
+  {
+   "id": "L RG flx",
+   "x": 789,
+   "y": 245,
+   "label": "RG flx.",
+   "type": "HC-RG-F",
+   "role": "RG",
+   "source_id": "L RG flx",
+   "model": {
+    "kind": "unresolved"
+   },
+   "view": {
+    "width": 224,
+    "height": 68,
+    "fill": "#f9cb72",
+    "shape": "box"
+   }
+  },
+  {
+   "id": "L RG flx IN",
+   "x": 1021,
+   "y": 245,
+   "label": "Flx. IN",
+   "type": "IN-InF",
+   "role": "IN",
+   "source_id": "L RG flx IN",
+   "model": {
+    "kind": "unresolved"
+   },
+   "view": {
+    "width": 142,
+    "height": 88,
+    "fill": "#b9dcf1",
+    "shape": "box"
+   }
+  },
+  {
+   "id": "L Hip flx Ia IN0",
+   "x": 88,
+   "y": 171,
+   "label": "Hip flx. Ia",
+   "type": "SN-Ia",
+   "role": "sense",
+   "source_id": "L Hip flx Ia IN",
+   "model": {
+    "kind": "unresolved"
+   },
+   "view": {
+    "width": 166,
+    "height": 58,
+    "fill": "#c3e7d5",
+    "shape": "box"
+   }
+  },
+  {
+   "id": "L Hip flx II0",
+   "x": 88,
+   "y": 245,
+   "label": "Hip flx. II",
+   "type": "SN-II",
+   "role": "sense",
+   "source_id": "L Hip flx II",
+   "model": {
+    "kind": "unresolved"
+   },
+   "view": {
+    "width": 166,
+    "height": 58,
+    "fill": "#c3e7d5",
+    "shape": "box"
+   }
+  },
+  {
+   "id": "L Ank ext Ib0",
+   "x": 88,
+   "y": 319,
+   "label": "Ankle Ib",
+   "type": "SN-Ib",
+   "role": "sense",
+   "source_id": "L Ank ext Ib",
+   "model": {
+    "kind": "unresolved"
+   },
+   "view": {
+    "width": 166,
+    "height": 58,
+    "fill": "#c3e7d5",
+    "shape": "box"
+   }
+  },
+  {
+   "id": "HipE0",
+   "x": 1210,
+   "y": 245,
+   "label": "Hip ext. II",
+   "type": "SN-II",
+   "role": "sense",
+   "source_id": "L Hip ext II",
+   "model": {
+    "kind": "unresolved"
+   },
+   "view": {
+    "width": 178,
+    "height": 65,
+    "fill": "#c3e7d5",
+    "shape": "box"
+   }
+  },
+  {
+   "id": "L Hip PF ext",
+   "x": 531,
+   "y": 526,
+   "label": "Hip PF ext.",
+   "type": "HC-PF-E",
+   "role": "PF",
+   "source_id": "L Hip PF ext",
+   "model": {
+    "kind": "unresolved"
+   },
+   "view": {
+    "width": 224,
+    "height": 68,
+    "fill": "#ffe7a4",
+    "shape": "box"
+   }
+  },
+  {
+   "id": "L Hip PF ext IN",
+   "x": 299,
+   "y": 526,
+   "label": "Ext. IN",
+   "type": "IN-PF",
+   "role": "IN",
+   "source_id": "L Hip PF ext IN",
+   "model": {
+    "kind": "unresolved"
+   },
+   "view": {
+    "width": 142,
+    "height": 88,
+    "fill": "#b9dcf1",
+    "shape": "box"
+   }
+  },
+  {
+   "id": "L Hip PF flx",
+   "x": 789,
+   "y": 526,
+   "label": "Hip PF flx.",
+   "type": "HC-PF-F",
+   "role": "PF",
+   "source_id": "L Hip PF flx",
+   "model": {
+    "kind": "unresolved"
+   },
+   "view": {
+    "width": 224,
+    "height": 68,
+    "fill": "#ffe7a4",
+    "shape": "box"
+   }
+  },
+  {
+   "id": "L Hip PF flx IN",
+   "x": 1021,
+   "y": 526,
+   "label": "Flx. IN",
+   "type": "IN-PF",
+   "role": "IN",
+   "source_id": "L Hip PF flx IN",
+   "model": {
+    "kind": "unresolved"
+   },
+   "view": {
+    "width": 142,
+    "height": 88,
+    "fill": "#b9dcf1",
+    "shape": "box"
+   }
+  },
+  {
+   "id": "L Hip flx Ia IN1",
+   "x": 88,
+   "y": 452,
+   "label": "Hip flx. Ia",
+   "type": "SN-Ia",
+   "role": "sense",
+   "source_id": "L Hip flx Ia IN",
+   "model": {
+    "kind": "unresolved"
+   },
+   "view": {
+    "width": 166,
+    "height": 58,
+    "fill": "#c3e7d5",
+    "shape": "box"
+   }
+  },
+  {
+   "id": "L Hip flx II1",
+   "x": 88,
+   "y": 526,
+   "label": "Hip flx. II",
+   "type": "SN-II",
+   "role": "sense",
+   "source_id": "L Hip flx II",
+   "model": {
+    "kind": "unresolved"
+   },
+   "view": {
+    "width": 166,
+    "height": 58,
+    "fill": "#c3e7d5",
+    "shape": "box"
+   }
+  },
+  {
+   "id": "L Ank ext Ib1",
+   "x": 88,
+   "y": 600,
+   "label": "Ankle Ib",
+   "type": "SN-Ib",
+   "role": "sense",
+   "source_id": "L Ank ext Ib",
+   "model": {
+    "kind": "unresolved"
+   },
+   "view": {
+    "width": 166,
+    "height": 58,
+    "fill": "#c3e7d5",
+    "shape": "box"
+   }
+  },
+  {
+   "id": "HipE1",
+   "x": 1210,
+   "y": 526,
+   "label": "Hip ext. II",
+   "type": "SN-II",
+   "role": "sense",
+   "source_id": "L Hip ext II",
+   "model": {
+    "kind": "unresolved"
+   },
+   "view": {
+    "width": 178,
+    "height": 65,
+    "fill": "#c3e7d5",
+    "shape": "box"
+   }
+  },
+  {
+   "id": "L Knee PF ext",
+   "x": 531,
+   "y": 807,
+   "label": "Knee PF ext.",
+   "type": "HC-PF-E",
+   "role": "PF",
+   "source_id": "L Knee PF ext",
+   "model": {
+    "kind": "unresolved"
+   },
+   "view": {
+    "width": 224,
+    "height": 68,
+    "fill": "#ffe7a4",
+    "shape": "box"
+   }
+  },
+  {
+   "id": "L Knee PF ext IN",
+   "x": 299,
+   "y": 807,
+   "label": "Ext. IN",
+   "type": "IN-PF",
+   "role": "IN",
+   "source_id": "L Knee PF ext IN",
+   "model": {
+    "kind": "unresolved"
+   },
+   "view": {
+    "width": 142,
+    "height": 88,
+    "fill": "#b9dcf1",
+    "shape": "box"
+   }
+  },
+  {
+   "id": "L Knee PF flx",
+   "x": 789,
+   "y": 807,
+   "label": "Knee PF flx.",
+   "type": "HC-PF-F",
+   "role": "PF",
+   "source_id": "L Knee PF flx",
+   "model": {
+    "kind": "unresolved"
+   },
+   "view": {
+    "width": 224,
+    "height": 68,
+    "fill": "#ffe7a4",
+    "shape": "box"
+   }
+  },
+  {
+   "id": "L Knee PF flx IN",
+   "x": 1021,
+   "y": 807,
+   "label": "Flx. IN",
+   "type": "IN-PF",
+   "role": "IN",
+   "source_id": "L Knee PF flx IN",
+   "model": {
+    "kind": "unresolved"
+   },
+   "view": {
+    "width": 142,
+    "height": 88,
+    "fill": "#b9dcf1",
+    "shape": "box"
+   }
+  },
+  {
+   "id": "L Hip flx Ia IN2",
+   "x": 88,
+   "y": 733,
+   "label": "Hip flx. Ia",
+   "type": "SN-Ia",
+   "role": "sense",
+   "source_id": "L Hip flx Ia IN",
+   "model": {
+    "kind": "unresolved"
+   },
+   "view": {
+    "width": 166,
+    "height": 58,
+    "fill": "#c3e7d5",
+    "shape": "box"
+   }
+  },
+  {
+   "id": "L Hip flx II2",
+   "x": 88,
+   "y": 807,
+   "label": "Hip flx. II",
+   "type": "SN-II",
+   "role": "sense",
+   "source_id": "L Hip flx II",
+   "model": {
+    "kind": "unresolved"
+   },
+   "view": {
+    "width": 166,
+    "height": 58,
+    "fill": "#c3e7d5",
+    "shape": "box"
+   }
+  },
+  {
+   "id": "L Ank ext Ib2",
+   "x": 88,
+   "y": 881,
+   "label": "Ankle Ib",
+   "type": "SN-Ib",
+   "role": "sense",
+   "source_id": "L Ank ext Ib",
+   "model": {
+    "kind": "unresolved"
+   },
+   "view": {
+    "width": 166,
+    "height": 58,
+    "fill": "#c3e7d5",
+    "shape": "box"
+   }
+  },
+  {
+   "id": "HipE2",
+   "x": 1210,
+   "y": 807,
+   "label": "Hip ext. II",
+   "type": "SN-II",
+   "role": "sense",
+   "source_id": "L Hip ext II",
+   "model": {
+    "kind": "unresolved"
+   },
+   "view": {
+    "width": 178,
+    "height": 65,
+    "fill": "#c3e7d5",
+    "shape": "box"
+   }
+  },
+  {
+   "id": "1045a",
+   "x": 164,
+   "y": 1045,
+   "label": "Heel contact",
+   "type": "SN-heel",
+   "role": "sense",
+   "source_id": "L heel contact",
+   "model": {
+    "kind": "unresolved"
+   },
+   "view": {
+    "width": 292,
+    "height": 60,
+    "fill": "#c3e7d5",
+    "shape": "box"
+   }
+  },
+  {
+   "id": "1045b",
+   "x": 640,
+   "y": 1045,
+   "label": "Heel and Ib IN",
+   "type": "IN-Ib+",
+   "role": "IN",
+   "source_id": "L heel Ib IN",
+   "model": {
+    "kind": "unresolved"
+   },
+   "view": {
+    "width": 360,
+    "height": 60,
+    "fill": "#b9dcf1",
+    "shape": "box"
+   }
+  },
+  {
+   "id": "1045c",
+   "x": 1130,
+   "y": 1045,
+   "label": "RG ext.",
+   "type": "HC-RG-E",
+   "role": "RG",
+   "source_id": "L RG ext",
+   "model": {
+    "kind": "unresolved"
+   },
+   "view": {
+    "width": 338,
+    "height": 60,
+    "fill": "#f9cb72",
+    "shape": "box"
+   }
+  },
+  {
+   "id": "1124a",
+   "x": 164,
+   "y": 1124,
+   "label": "RG ext.",
+   "type": "HC-RG-E",
+   "role": "RG",
+   "source_id": "L RG ext",
+   "model": {
+    "kind": "unresolved"
+   },
+   "view": {
+    "width": 292,
+    "height": 60,
+    "fill": "#f9cb72",
+    "shape": "box"
+   }
+  },
+  {
+   "id": "1124b",
+   "x": 640,
+   "y": 1124,
+   "label": "Extensor CIN",
+   "type": "IN-C",
+   "role": "IN",
+   "source_id": "L ext CIN",
+   "model": {
+    "kind": "unresolved"
+   },
+   "view": {
+    "width": 360,
+    "height": 60,
+    "fill": "#b9dcf1",
+    "shape": "box"
+   }
+  },
+  {
+   "id": "1124c",
+   "x": 1130,
+   "y": 1124,
+   "label": "Right RG ext. IN",
+   "type": "IN-InE",
+   "role": "IN",
+   "source_id": "R RG ext IN",
+   "model": {
+    "kind": "unresolved"
+   },
+   "view": {
+    "width": 338,
+    "height": 60,
+    "fill": "#b9dcf1",
+    "shape": "box"
+   }
+  },
+  {
+   "id": "1203a",
+   "x": 164,
+   "y": 1203,
+   "label": "RG flx.",
+   "type": "HC-RG-F",
+   "role": "RG",
+   "source_id": "L RG flx",
+   "model": {
+    "kind": "unresolved"
+   },
+   "view": {
+    "width": 292,
+    "height": 60,
+    "fill": "#f9cb72",
+    "shape": "box"
+   }
+  },
+  {
+   "id": "1203b",
+   "x": 640,
+   "y": 1203,
+   "label": "Flexor CIN",
+   "type": "IN-C",
+   "role": "IN",
+   "source_id": "L flx CIN",
+   "model": {
+    "kind": "unresolved"
+   },
+   "view": {
+    "width": 360,
+    "height": 60,
+    "fill": "#b9dcf1",
+    "shape": "box"
+   }
+  },
+  {
+   "id": "1203c",
+   "x": 1130,
+   "y": 1203,
+   "label": "Right RG flx.",
+   "type": "HC-RG-F",
+   "role": "RG",
+   "source_id": "R RG flx",
+   "model": {
+    "kind": "unresolved"
+   },
+   "view": {
+    "width": 338,
+    "height": 60,
+    "fill": "#f9cb72",
+    "shape": "box"
+   }
+  },
+  {
+   "id": "L Ank ext Ib",
+   "x": 164,
+   "y": 1282,
+   "label": "Ankle Ib",
+   "type": "SN-Ib",
+   "role": "sense",
+   "source_id": "L Ank ext Ib",
+   "model": {
+    "kind": "unresolved"
+   },
+   "view": {
+    "width": 292,
+    "height": 60,
+    "fill": "#c3e7d5",
+    "shape": "box"
+   }
+  },
+  {
+   "id": "L heel Ib IN",
+   "x": 640,
+   "y": 1282,
+   "label": "Heel and Ib IN",
+   "type": "IN-Ib+",
+   "role": "IN",
+   "source_id": "L heel Ib IN",
+   "model": {
+    "kind": "unresolved"
+   },
+   "view": {
+    "width": 360,
+    "height": 60,
+    "fill": "#b9dcf1",
+    "shape": "box"
+   }
+  },
+  {
+   "id": "R RG flx",
+   "x": 1130,
+   "y": 1282,
+   "label": "Right RG flx.",
+   "type": "HC-RG-F",
+   "role": "RG",
+   "source_id": "R RG flx",
+   "model": {
+    "kind": "unresolved"
+   },
+   "view": {
+    "width": 338,
+    "height": 60,
+    "fill": "#f9cb72",
+    "shape": "box"
+   }
+  }
+ ],
+ "edges": [
+  {
+   "id": "e1",
+   "fromId": "L RG ext",
+   "toId": "L RG ext IN",
+   "fromPort": {
+    "side": "left",
+    "offset": 0.5
+   },
+   "toPort": {
+    "side": "right",
+    "offset": 0.5
+   },
+   "pts": [],
+   "sign": "exc",
+   "synapse": {
+    "gmax_uS": 4.0,
+    "reversal_mV": 8.0,
+    "threshold_mV": 0.0,
+    "saturation_mV": 5.0
+   },
+   "gain": 4.0,
+   "source_record": {
+    "source": "L RG ext",
+    "destination": "L RG ext IN",
+    "conductance_uS": "4.0",
+    "reversal_mV": "8.0",
+    "threshold_mV": "0.0",
+    "saturation_mV": "5.0",
+    "sign": "exc",
+    "setting": "inherited"
+   },
+   "from": "RG ext.",
+   "to": "Ext. IN"
+  },
+  {
+   "id": "e2",
+   "fromId": "L RG flx",
+   "toId": "L RG flx IN",
+   "fromPort": {
+    "side": "right",
+    "offset": 0.5
+   },
+   "toPort": {
+    "side": "left",
+    "offset": 0.5
+   },
+   "pts": [],
+   "sign": "exc",
+   "synapse": {
+    "gmax_uS": 4.0,
+    "reversal_mV": 8.0,
+    "threshold_mV": 0.0,
+    "saturation_mV": 5.0
+   },
+   "gain": 4.0,
+   "source_record": {
+    "source": "L RG flx",
+    "destination": "L RG flx IN",
+    "conductance_uS": "4.0",
+    "reversal_mV": "8.0",
+    "threshold_mV": "0.0",
+    "saturation_mV": "5.0",
+    "sign": "exc",
+    "setting": "inherited"
+   },
+   "from": "RG flx.",
+   "to": "Flx. IN"
+  },
+  {
+   "id": "e3",
+   "fromId": "L RG ext IN",
+   "toId": "L RG flx",
+   "fromPort": {
+    "side": "bottom",
+    "offset": 0.5
+   },
+   "toPort": {
+    "side": "bottom",
+    "offset": 0.76
+   },
+   "pts": [
+    {
+     "x": 299.0,
+     "y": 341
+    },
+    {
+     "x": 847.24,
+     "y": 341
+    }
+   ],
+   "sign": "inh",
+   "synapse": {
+    "gmax_uS": 4.0,
+    "reversal_mV": -5.0,
+    "threshold_mV": 0.0,
+    "saturation_mV": 5.0
+   },
+   "gain": 4.0,
+   "source_record": {
+    "source": "L RG ext IN",
+    "destination": "L RG flx",
+    "conductance_uS": "4.0",
+    "reversal_mV": "-5.0",
+    "threshold_mV": "0.0",
+    "saturation_mV": "5.0",
+    "sign": "inh",
+    "setting": "inherited"
+   },
+   "from": "Ext. IN",
+   "to": "RG flx."
+  },
+  {
+   "id": "e4",
+   "fromId": "L RG flx IN",
+   "toId": "L RG ext",
+   "fromPort": {
+    "side": "top",
+    "offset": 0.5
+   },
+   "toPort": {
+    "side": "top",
+    "offset": 0.25
+   },
+   "pts": [
+    {
+     "x": 1021.0,
+     "y": 149
+    },
+    {
+     "x": 475.0,
+     "y": 149
+    }
+   ],
+   "sign": "inh",
+   "synapse": {
+    "gmax_uS": 4.0,
+    "reversal_mV": -5.0,
+    "threshold_mV": 0.0,
+    "saturation_mV": 5.0
+   },
+   "gain": 4.0,
+   "source_record": {
+    "source": "L RG flx IN",
+    "destination": "L RG ext",
+    "conductance_uS": "4.0",
+    "reversal_mV": "-5.0",
+    "threshold_mV": "0.0",
+    "saturation_mV": "5.0",
+    "sign": "inh",
+    "setting": "inherited"
+   },
+   "from": "Flx. IN",
+   "to": "RG ext."
+  },
+  {
+   "id": "e5",
+   "fromId": "L Hip flx Ia IN0",
+   "toId": "L RG ext IN",
+   "fromPort": {
+    "side": "right",
+    "offset": 0.5
+   },
+   "toPort": {
+    "side": "left",
+    "offset": 0.17
+   },
+   "pts": [],
+   "sign": "inh",
+   "synapse": {
+    "gmax_uS": 0.02,
+    "reversal_mV": -5.0,
+    "threshold_mV": 0.0,
+    "saturation_mV": 5.0
+   },
+   "gain": 0.02,
+   "source_record": {
+    "source": "L Hip flx Ia IN",
+    "destination": "L RG ext IN",
+    "conductance_uS": "0.02",
+    "reversal_mV": "-5.0",
+    "threshold_mV": "0.0",
+    "saturation_mV": "5.0",
+    "sign": "inh",
+    "setting": "hip_flx_ia_rg_in"
+   },
+   "from": "Hip flx. Ia",
+   "to": "Ext. IN"
+  },
+  {
+   "id": "e6",
+   "fromId": "L Hip flx II0",
+   "toId": "L RG ext IN",
+   "fromPort": {
+    "side": "right",
+    "offset": 0.5
+   },
+   "toPort": {
+    "side": "left",
+    "offset": 0.5
+   },
+   "pts": [],
+   "sign": "inh",
+   "synapse": {
+    "gmax_uS": 0.02,
+    "reversal_mV": -5.0,
+    "threshold_mV": 0.0,
+    "saturation_mV": 5.0
+   },
+   "gain": 0.02,
+   "source_record": {
+    "source": "L Hip flx II",
+    "destination": "L RG ext IN",
+    "conductance_uS": "0.02",
+    "reversal_mV": "-5.0",
+    "threshold_mV": "0.0",
+    "saturation_mV": "5.0",
+    "sign": "inh",
+    "setting": "hip_flx_ii_rg_in"
+   },
+   "from": "Hip flx. II",
+   "to": "Ext. IN"
+  },
+  {
+   "id": "e7",
+   "fromId": "L Ank ext Ib0",
+   "toId": "L RG ext IN",
+   "fromPort": {
+    "side": "right",
+    "offset": 0.5
+   },
+   "toPort": {
+    "side": "left",
+    "offset": 0.8300000000000001
+   },
+   "pts": [
+    {
+     "x": 200.0,
+     "y": 274.04
+    }
+   ],
+   "sign": "exc",
+   "synapse": {
+    "gmax_uS": 0.024733030611597324,
+    "reversal_mV": 8.0,
+    "threshold_mV": 0.0,
+    "saturation_mV": 5.0
+   },
+   "gain": 0.024733030611597324,
+   "source_record": {
+    "source": "L Ank ext Ib",
+    "destination": "L RG ext IN",
+    "conductance_uS": "0.024733030611597324",
+    "reversal_mV": "8.0",
+    "threshold_mV": "0.0",
+    "saturation_mV": "5.0",
+    "sign": "exc",
+    "setting": "ank_ext_ib_rg_in"
+   },
+   "from": "Ankle Ib",
+   "to": "Ext. IN"
+  },
+  {
+   "id": "e8",
+   "fromId": "HipE0",
+   "toId": "L RG flx IN",
+   "fromPort": {
+    "side": "left",
+    "offset": 0.5
+   },
+   "toPort": {
+    "side": "right",
+    "offset": 0.5
+   },
+   "pts": [],
+   "sign": "inh",
+   "synapse": {
+    "gmax_uS": 0.02,
+    "reversal_mV": -5.0,
+    "threshold_mV": 0.0,
+    "saturation_mV": 5.0
+   },
+   "gain": 0.02,
+   "source_record": {
+    "source": "L Hip ext II",
+    "destination": "L RG flx IN",
+    "conductance_uS": "0.02",
+    "reversal_mV": "-5.0",
+    "threshold_mV": "0.0",
+    "saturation_mV": "5.0",
+    "sign": "inh",
+    "setting": "hip_ext_ii_rg_in"
+   },
+   "from": "Hip ext. II",
+   "to": "Flx. IN"
+  },
+  {
+   "id": "e9",
+   "fromId": "L Hip PF ext",
+   "toId": "L Hip PF ext IN",
+   "fromPort": {
+    "side": "left",
+    "offset": 0.5
+   },
+   "toPort": {
+    "side": "right",
+    "offset": 0.5
+   },
+   "pts": [],
+   "sign": "exc",
+   "synapse": {
+    "gmax_uS": 4.0,
+    "reversal_mV": 8.0,
+    "threshold_mV": 0.0,
+    "saturation_mV": 5.0
+   },
+   "gain": 4.0,
+   "source_record": {
+    "source": "L Hip PF ext",
+    "destination": "L Hip PF ext IN",
+    "conductance_uS": "4.0",
+    "reversal_mV": "8.0",
+    "threshold_mV": "0.0",
+    "saturation_mV": "5.0",
+    "sign": "exc",
+    "setting": "inherited"
+   },
+   "from": "Hip PF ext.",
+   "to": "Ext. IN"
+  },
+  {
+   "id": "e10",
+   "fromId": "L RG ext",
+   "toId": "L Hip PF ext",
+   "fromPort": {
+    "side": "bottom",
+    "offset": 0.36
+   },
+   "toPort": {
+    "side": "top",
+    "offset": 0.36
+   },
+   "pts": [],
+   "sign": "exc",
+   "synapse": {
+    "gmax_uS": 2.4,
+    "reversal_mV": 8.0,
+    "threshold_mV": 0.0,
+    "saturation_mV": 5.0
+   },
+   "gain": 2.4,
+   "source_record": {
+    "source": "L RG ext",
+    "destination": "L Hip PF ext",
+    "conductance_uS": "2.4",
+    "reversal_mV": "8.0",
+    "threshold_mV": "0.0",
+    "saturation_mV": "5.0",
+    "sign": "exc",
+    "setting": "inherited"
+   },
+   "from": "RG ext.",
+   "to": "Hip PF ext."
+  },
+  {
+   "id": "e11",
+   "fromId": "L Hip PF flx",
+   "toId": "L Hip PF flx IN",
+   "fromPort": {
+    "side": "right",
+    "offset": 0.5
+   },
+   "toPort": {
+    "side": "left",
+    "offset": 0.5
+   },
+   "pts": [],
+   "sign": "exc",
+   "synapse": {
+    "gmax_uS": 4.0,
+    "reversal_mV": 8.0,
+    "threshold_mV": 0.0,
+    "saturation_mV": 5.0
+   },
+   "gain": 4.0,
+   "source_record": {
+    "source": "L Hip PF flx",
+    "destination": "L Hip PF flx IN",
+    "conductance_uS": "4.0",
+    "reversal_mV": "8.0",
+    "threshold_mV": "0.0",
+    "saturation_mV": "5.0",
+    "sign": "exc",
+    "setting": "inherited"
+   },
+   "from": "Hip PF flx.",
+   "to": "Flx. IN"
+  },
+  {
+   "id": "e12",
+   "fromId": "L RG flx",
+   "toId": "L Hip PF flx",
+   "fromPort": {
+    "side": "bottom",
+    "offset": 0.64
+   },
+   "toPort": {
+    "side": "top",
+    "offset": 0.64
+   },
+   "pts": [],
+   "sign": "exc",
+   "synapse": {
+    "gmax_uS": 2.4,
+    "reversal_mV": 8.0,
+    "threshold_mV": 0.0,
+    "saturation_mV": 5.0
+   },
+   "gain": 2.4,
+   "source_record": {
+    "source": "L RG flx",
+    "destination": "L Hip PF flx",
+    "conductance_uS": "2.4",
+    "reversal_mV": "8.0",
+    "threshold_mV": "0.0",
+    "saturation_mV": "5.0",
+    "sign": "exc",
+    "setting": "inherited"
+   },
+   "from": "RG flx.",
+   "to": "Hip PF flx."
+  },
+  {
+   "id": "e13",
+   "fromId": "L Hip PF ext IN",
+   "toId": "L Hip PF flx",
+   "fromPort": {
+    "side": "bottom",
+    "offset": 0.5
+   },
+   "toPort": {
+    "side": "bottom",
+    "offset": 0.76
+   },
+   "pts": [
+    {
+     "x": 299.0,
+     "y": 622
+    },
+    {
+     "x": 847.24,
+     "y": 622
+    }
+   ],
+   "sign": "inh",
+   "synapse": {
+    "gmax_uS": 4.0,
+    "reversal_mV": -5.0,
+    "threshold_mV": 0.0,
+    "saturation_mV": 5.0
+   },
+   "gain": 4.0,
+   "source_record": {
+    "source": "L Hip PF ext IN",
+    "destination": "L Hip PF flx",
+    "conductance_uS": "4.0",
+    "reversal_mV": "-5.0",
+    "threshold_mV": "0.0",
+    "saturation_mV": "5.0",
+    "sign": "inh",
+    "setting": "inherited"
+   },
+   "from": "Ext. IN",
+   "to": "Hip PF flx."
+  },
+  {
+   "id": "e14",
+   "fromId": "L Hip PF flx IN",
+   "toId": "L Hip PF ext",
+   "fromPort": {
+    "side": "top",
+    "offset": 0.5
+   },
+   "toPort": {
+    "side": "top",
+    "offset": 0.25
+   },
+   "pts": [
+    {
+     "x": 1021.0,
+     "y": 430
+    },
+    {
+     "x": 475.0,
+     "y": 430
+    }
+   ],
+   "sign": "inh",
+   "synapse": {
+    "gmax_uS": 4.0,
+    "reversal_mV": -5.0,
+    "threshold_mV": 0.0,
+    "saturation_mV": 5.0
+   },
+   "gain": 4.0,
+   "source_record": {
+    "source": "L Hip PF flx IN",
+    "destination": "L Hip PF ext",
+    "conductance_uS": "4.0",
+    "reversal_mV": "-5.0",
+    "threshold_mV": "0.0",
+    "saturation_mV": "5.0",
+    "sign": "inh",
+    "setting": "inherited"
+   },
+   "from": "Flx. IN",
+   "to": "Hip PF ext."
+  },
+  {
+   "id": "e15",
+   "fromId": "L Hip flx Ia IN1",
+   "toId": "L Hip PF ext IN",
+   "fromPort": {
+    "side": "right",
+    "offset": 0.5
+   },
+   "toPort": {
+    "side": "left",
+    "offset": 0.17
+   },
+   "pts": [],
+   "sign": "inh",
+   "synapse": {
+    "gmax_uS": 0.08,
+    "reversal_mV": -5.0,
+    "threshold_mV": 0.0,
+    "saturation_mV": 5.0
+   },
+   "gain": 0.08,
+   "source_record": {
+    "source": "L Hip flx Ia IN",
+    "destination": "L Hip PF ext IN",
+    "conductance_uS": "0.08",
+    "reversal_mV": "-5.0",
+    "threshold_mV": "0.0",
+    "saturation_mV": "5.0",
+    "sign": "inh",
+    "setting": "hip_flx_ia_pf_in"
+   },
+   "from": "Hip flx. Ia",
+   "to": "Ext. IN"
+  },
+  {
+   "id": "e16",
+   "fromId": "L Hip flx II1",
+   "toId": "L Hip PF ext IN",
+   "fromPort": {
+    "side": "right",
+    "offset": 0.5
+   },
+   "toPort": {
+    "side": "left",
+    "offset": 0.5
+   },
+   "pts": [],
+   "sign": "inh",
+   "synapse": {
+    "gmax_uS": 0.08,
+    "reversal_mV": -5.0,
+    "threshold_mV": 0.0,
+    "saturation_mV": 5.0
+   },
+   "gain": 0.08,
+   "source_record": {
+    "source": "L Hip flx II",
+    "destination": "L Hip PF ext IN",
+    "conductance_uS": "0.08",
+    "reversal_mV": "-5.0",
+    "threshold_mV": "0.0",
+    "saturation_mV": "5.0",
+    "sign": "inh",
+    "setting": "hip_flx_ii_pf_in"
+   },
+   "from": "Hip flx. II",
+   "to": "Ext. IN"
+  },
+  {
+   "id": "e17",
+   "fromId": "L Ank ext Ib1",
+   "toId": "L Hip PF ext IN",
+   "fromPort": {
+    "side": "right",
+    "offset": 0.5
+   },
+   "toPort": {
+    "side": "left",
+    "offset": 0.8300000000000001
+   },
+   "pts": [
+    {
+     "x": 200.0,
+     "y": 555.04
+    }
+   ],
+   "sign": "exc",
+   "synapse": {
+    "gmax_uS": 0.011118079388840478,
+    "reversal_mV": 8.0,
+    "threshold_mV": 0.0,
+    "saturation_mV": 5.0
+   },
+   "gain": 0.011118079388840478,
+   "source_record": {
+    "source": "L Ank ext Ib",
+    "destination": "L Hip PF ext IN",
+    "conductance_uS": "0.011118079388840478",
+    "reversal_mV": "8.0",
+    "threshold_mV": "0.0",
+    "saturation_mV": "5.0",
+    "sign": "exc",
+    "setting": "ank_ext_ib_pf_in"
+   },
+   "from": "Ankle Ib",
+   "to": "Ext. IN"
+  },
+  {
+   "id": "e18",
+   "fromId": "HipE1",
+   "toId": "L Hip PF flx IN",
+   "fromPort": {
+    "side": "left",
+    "offset": 0.5
+   },
+   "toPort": {
+    "side": "right",
+    "offset": 0.5
+   },
+   "pts": [],
+   "sign": "inh",
+   "synapse": {
+    "gmax_uS": 0.08,
+    "reversal_mV": -5.0,
+    "threshold_mV": 0.0,
+    "saturation_mV": 5.0
+   },
+   "gain": 0.08,
+   "source_record": {
+    "source": "L Hip ext II",
+    "destination": "L Hip PF flx IN",
+    "conductance_uS": "0.08",
+    "reversal_mV": "-5.0",
+    "threshold_mV": "0.0",
+    "saturation_mV": "5.0",
+    "sign": "inh",
+    "setting": "hip_ext_ii_pf_in"
+   },
+   "from": "Hip ext. II",
+   "to": "Flx. IN"
+  },
+  {
+   "id": "e19",
+   "fromId": "L Knee PF ext",
+   "toId": "L Knee PF ext IN",
+   "fromPort": {
+    "side": "left",
+    "offset": 0.5
+   },
+   "toPort": {
+    "side": "right",
+    "offset": 0.5
+   },
+   "pts": [],
+   "sign": "exc",
+   "synapse": {
+    "gmax_uS": 4.0,
+    "reversal_mV": 8.0,
+    "threshold_mV": 0.0,
+    "saturation_mV": 5.0
+   },
+   "gain": 4.0,
+   "source_record": {
+    "source": "L Knee PF ext",
+    "destination": "L Knee PF ext IN",
+    "conductance_uS": "4.0",
+    "reversal_mV": "8.0",
+    "threshold_mV": "0.0",
+    "saturation_mV": "5.0",
+    "sign": "exc",
+    "setting": "inherited"
+   },
+   "from": "Knee PF ext.",
+   "to": "Ext. IN"
+  },
+  {
+   "id": "e20",
+   "fromId": "L RG ext",
+   "toId": "L Knee PF ext",
+   "fromPort": {
+    "side": "bottom",
+    "offset": 0.74
+   },
+   "toPort": {
+    "side": "top",
+    "offset": 0.74
+   },
+   "pts": [
+    {
+     "x": 584.76,
+     "y": 321.0
+    },
+    {
+     "x": 647,
+     "y": 321.0
+    },
+    {
+     "x": 647,
+     "y": 729.0
+    },
+    {
+     "x": 584.76,
+     "y": 729.0
+    }
+   ],
+   "sign": "exc",
+   "synapse": {
+    "gmax_uS": 2.4,
+    "reversal_mV": 8.0,
+    "threshold_mV": 0.0,
+    "saturation_mV": 5.0
+   },
+   "gain": 2.4,
+   "source_record": {
+    "source": "L RG ext",
+    "destination": "L Knee PF ext",
+    "conductance_uS": "2.4",
+    "reversal_mV": "8.0",
+    "threshold_mV": "0.0",
+    "saturation_mV": "5.0",
+    "sign": "exc",
+    "setting": "inherited"
+   },
+   "from": "RG ext.",
+   "to": "Knee PF ext."
+  },
+  {
+   "id": "e21",
+   "fromId": "L Knee PF flx",
+   "toId": "L Knee PF flx IN",
+   "fromPort": {
+    "side": "right",
+    "offset": 0.5
+   },
+   "toPort": {
+    "side": "left",
+    "offset": 0.5
+   },
+   "pts": [],
+   "sign": "exc",
+   "synapse": {
+    "gmax_uS": 4.0,
+    "reversal_mV": 8.0,
+    "threshold_mV": 0.0,
+    "saturation_mV": 5.0
+   },
+   "gain": 4.0,
+   "source_record": {
+    "source": "L Knee PF flx",
+    "destination": "L Knee PF flx IN",
+    "conductance_uS": "4.0",
+    "reversal_mV": "8.0",
+    "threshold_mV": "0.0",
+    "saturation_mV": "5.0",
+    "sign": "exc",
+    "setting": "inherited"
+   },
+   "from": "Knee PF flx.",
+   "to": "Flx. IN"
+  },
+  {
+   "id": "e22",
+   "fromId": "L RG flx",
+   "toId": "L Knee PF flx",
+   "fromPort": {
+    "side": "bottom",
+    "offset": 0.26
+   },
+   "toPort": {
+    "side": "top",
+    "offset": 0.26
+   },
+   "pts": [
+    {
+     "x": 735.24,
+     "y": 321.0
+    },
+    {
+     "x": 673,
+     "y": 321.0
+    },
+    {
+     "x": 673,
+     "y": 729.0
+    },
+    {
+     "x": 735.24,
+     "y": 729.0
+    }
+   ],
+   "sign": "exc",
+   "synapse": {
+    "gmax_uS": 2.4,
+    "reversal_mV": 8.0,
+    "threshold_mV": 0.0,
+    "saturation_mV": 5.0
+   },
+   "gain": 2.4,
+   "source_record": {
+    "source": "L RG flx",
+    "destination": "L Knee PF flx",
+    "conductance_uS": "2.4",
+    "reversal_mV": "8.0",
+    "threshold_mV": "0.0",
+    "saturation_mV": "5.0",
+    "sign": "exc",
+    "setting": "inherited"
+   },
+   "from": "RG flx.",
+   "to": "Knee PF flx."
+  },
+  {
+   "id": "e23",
+   "fromId": "L Knee PF ext IN",
+   "toId": "L Knee PF flx",
+   "fromPort": {
+    "side": "bottom",
+    "offset": 0.5
+   },
+   "toPort": {
+    "side": "bottom",
+    "offset": 0.76
+   },
+   "pts": [
+    {
+     "x": 299.0,
+     "y": 903
+    },
+    {
+     "x": 847.24,
+     "y": 903
+    }
+   ],
+   "sign": "inh",
+   "synapse": {
+    "gmax_uS": 4.0,
+    "reversal_mV": -5.0,
+    "threshold_mV": 0.0,
+    "saturation_mV": 5.0
+   },
+   "gain": 4.0,
+   "source_record": {
+    "source": "L Knee PF ext IN",
+    "destination": "L Knee PF flx",
+    "conductance_uS": "4.0",
+    "reversal_mV": "-5.0",
+    "threshold_mV": "0.0",
+    "saturation_mV": "5.0",
+    "sign": "inh",
+    "setting": "inherited"
+   },
+   "from": "Ext. IN",
+   "to": "Knee PF flx."
+  },
+  {
+   "id": "e24",
+   "fromId": "L Knee PF flx IN",
+   "toId": "L Knee PF ext",
+   "fromPort": {
+    "side": "top",
+    "offset": 0.5
+   },
+   "toPort": {
+    "side": "top",
+    "offset": 0.25
+   },
+   "pts": [
+    {
+     "x": 1021.0,
+     "y": 711
+    },
+    {
+     "x": 475.0,
+     "y": 711
+    }
+   ],
+   "sign": "inh",
+   "synapse": {
+    "gmax_uS": 4.0,
+    "reversal_mV": -5.0,
+    "threshold_mV": 0.0,
+    "saturation_mV": 5.0
+   },
+   "gain": 4.0,
+   "source_record": {
+    "source": "L Knee PF flx IN",
+    "destination": "L Knee PF ext",
+    "conductance_uS": "4.0",
+    "reversal_mV": "-5.0",
+    "threshold_mV": "0.0",
+    "saturation_mV": "5.0",
+    "sign": "inh",
+    "setting": "inherited"
+   },
+   "from": "Flx. IN",
+   "to": "Knee PF ext."
+  },
+  {
+   "id": "e25",
+   "fromId": "L Hip flx Ia IN2",
+   "toId": "L Knee PF ext IN",
+   "fromPort": {
+    "side": "right",
+    "offset": 0.5
+   },
+   "toPort": {
+    "side": "left",
+    "offset": 0.17
+   },
+   "pts": [],
+   "sign": "inh",
+   "synapse": {
+    "gmax_uS": 0.08,
+    "reversal_mV": -5.0,
+    "threshold_mV": 0.0,
+    "saturation_mV": 5.0
+   },
+   "gain": 0.08,
+   "source_record": {
+    "source": "L Hip flx Ia IN",
+    "destination": "L Knee PF ext IN",
+    "conductance_uS": "0.08",
+    "reversal_mV": "-5.0",
+    "threshold_mV": "0.0",
+    "saturation_mV": "5.0",
+    "sign": "inh",
+    "setting": "hip_flx_ia_pf_in"
+   },
+   "from": "Hip flx. Ia",
+   "to": "Ext. IN"
+  },
+  {
+   "id": "e26",
+   "fromId": "L Hip flx II2",
+   "toId": "L Knee PF ext IN",
+   "fromPort": {
+    "side": "right",
+    "offset": 0.5
+   },
+   "toPort": {
+    "side": "left",
+    "offset": 0.5
+   },
+   "pts": [],
+   "sign": "inh",
+   "synapse": {
+    "gmax_uS": 0.08,
+    "reversal_mV": -5.0,
+    "threshold_mV": 0.0,
+    "saturation_mV": 5.0
+   },
+   "gain": 0.08,
+   "source_record": {
+    "source": "L Hip flx II",
+    "destination": "L Knee PF ext IN",
+    "conductance_uS": "0.08",
+    "reversal_mV": "-5.0",
+    "threshold_mV": "0.0",
+    "saturation_mV": "5.0",
+    "sign": "inh",
+    "setting": "hip_flx_ii_pf_in"
+   },
+   "from": "Hip flx. II",
+   "to": "Ext. IN"
+  },
+  {
+   "id": "e27",
+   "fromId": "L Ank ext Ib2",
+   "toId": "L Knee PF ext IN",
+   "fromPort": {
+    "side": "right",
+    "offset": 0.5
+   },
+   "toPort": {
+    "side": "left",
+    "offset": 0.8300000000000001
+   },
+   "pts": [
+    {
+     "x": 200.0,
+     "y": 836.04
+    }
+   ],
+   "sign": "exc",
+   "synapse": {
+    "gmax_uS": 0.011118079388840478,
+    "reversal_mV": 8.0,
+    "threshold_mV": 0.0,
+    "saturation_mV": 5.0
+   },
+   "gain": 0.011118079388840478,
+   "source_record": {
+    "source": "L Ank ext Ib",
+    "destination": "L Knee PF ext IN",
+    "conductance_uS": "0.011118079388840478",
+    "reversal_mV": "8.0",
+    "threshold_mV": "0.0",
+    "saturation_mV": "5.0",
+    "sign": "exc",
+    "setting": "ank_ext_ib_pf_in"
+   },
+   "from": "Ankle Ib",
+   "to": "Ext. IN"
+  },
+  {
+   "id": "e28",
+   "fromId": "HipE2",
+   "toId": "L Knee PF flx IN",
+   "fromPort": {
+    "side": "left",
+    "offset": 0.5
+   },
+   "toPort": {
+    "side": "right",
+    "offset": 0.5
+   },
+   "pts": [],
+   "sign": "inh",
+   "synapse": {
+    "gmax_uS": 0.08,
+    "reversal_mV": -5.0,
+    "threshold_mV": 0.0,
+    "saturation_mV": 5.0
+   },
+   "gain": 0.08,
+   "source_record": {
+    "source": "L Hip ext II",
+    "destination": "L Knee PF flx IN",
+    "conductance_uS": "0.08",
+    "reversal_mV": "-5.0",
+    "threshold_mV": "0.0",
+    "saturation_mV": "5.0",
+    "sign": "inh",
+    "setting": "hip_ext_ii_pf_in"
+   },
+   "from": "Hip ext. II",
+   "to": "Flx. IN"
+  },
+  {
+   "id": "e29",
+   "fromId": "1045a",
+   "toId": "1045b",
+   "fromPort": {
+    "side": "right",
+    "offset": 0.5
+   },
+   "toPort": {
+    "side": "left",
+    "offset": 0.5
+   },
+   "pts": [],
+   "sign": "exc",
+   "synapse": {
+    "gmax_uS": 0.585121832801152,
+    "reversal_mV": 8.0,
+    "threshold_mV": 0.0,
+    "saturation_mV": 5.0
+   },
+   "gain": 0.585121832801152,
+   "source_record": {
+    "source": "L heel contact",
+    "destination": "L heel Ib IN",
+    "conductance_uS": "0.585121832801152",
+    "reversal_mV": "8.0",
+    "threshold_mV": "0.0",
+    "saturation_mV": "5.0",
+    "sign": "exc",
+    "setting": "heel_ib_in"
+   },
+   "from": "Heel contact",
+   "to": "Heel and Ib IN"
+  },
+  {
+   "id": "e30",
+   "fromId": "1045b",
+   "toId": "1045c",
+   "fromPort": {
+    "side": "right",
+    "offset": 0.5
+   },
+   "toPort": {
+    "side": "left",
+    "offset": 0.5
+   },
+   "pts": [],
+   "sign": "exc",
+   "synapse": {
+    "gmax_uS": 0.12570695264462725,
+    "reversal_mV": 8.0,
+    "threshold_mV": 0.0,
+    "saturation_mV": 5.0
+   },
+   "gain": 0.12570695264462725,
+   "source_record": {
+    "source": "L heel Ib IN",
+    "destination": "L RG ext",
+    "conductance_uS": "0.12570695264462725",
+    "reversal_mV": "8.0",
+    "threshold_mV": "0.0",
+    "saturation_mV": "5.0",
+    "sign": "exc",
+    "setting": "heel_ib_rg"
+   },
+   "from": "Heel and Ib IN",
+   "to": "RG ext."
+  },
+  {
+   "id": "e31",
+   "fromId": "1124a",
+   "toId": "1124b",
+   "fromPort": {
+    "side": "right",
+    "offset": 0.5
+   },
+   "toPort": {
+    "side": "left",
+    "offset": 0.5
+   },
+   "pts": [],
+   "sign": "exc",
+   "synapse": {
+    "gmax_uS": 1.0,
+    "reversal_mV": 8.0,
+    "threshold_mV": 0.0,
+    "saturation_mV": 5.0
+   },
+   "gain": 1.0,
+   "source_record": {
+    "source": "L RG ext",
+    "destination": "L ext CIN",
+    "conductance_uS": "1.0",
+    "reversal_mV": "8.0",
+    "threshold_mV": "0.0",
+    "saturation_mV": "5.0",
+    "sign": "exc",
+    "setting": "inherited"
+   },
+   "from": "RG ext.",
+   "to": "Extensor CIN"
+  },
+  {
+   "id": "e32",
+   "fromId": "1124b",
+   "toId": "1124c",
+   "fromPort": {
+    "side": "right",
+    "offset": 0.5
+   },
+   "toPort": {
+    "side": "left",
+    "offset": 0.5
+   },
+   "pts": [],
+   "sign": "exc",
+   "synapse": {
+    "gmax_uS": 0.08,
+    "reversal_mV": 8.0,
+    "threshold_mV": 0.0,
+    "saturation_mV": 5.0
+   },
+   "gain": 0.08,
+   "source_record": {
+    "source": "L ext CIN",
+    "destination": "R RG ext IN",
+    "conductance_uS": "0.08",
+    "reversal_mV": "8.0",
+    "threshold_mV": "0.0",
+    "saturation_mV": "5.0",
+    "sign": "exc",
+    "setting": "c_ext"
+   },
+   "from": "Extensor CIN",
+   "to": "Right RG ext. IN"
+  },
+  {
+   "id": "e33",
+   "fromId": "1203a",
+   "toId": "1203b",
+   "fromPort": {
+    "side": "right",
+    "offset": 0.5
+   },
+   "toPort": {
+    "side": "left",
+    "offset": 0.5
+   },
+   "pts": [],
+   "sign": "exc",
+   "synapse": {
+    "gmax_uS": 1.0,
+    "reversal_mV": 8.0,
+    "threshold_mV": 0.0,
+    "saturation_mV": 5.0
+   },
+   "gain": 1.0,
+   "source_record": {
+    "source": "L RG flx",
+    "destination": "L flx CIN",
+    "conductance_uS": "1.0",
+    "reversal_mV": "8.0",
+    "threshold_mV": "0.0",
+    "saturation_mV": "5.0",
+    "sign": "exc",
+    "setting": "inherited"
+   },
+   "from": "RG flx.",
+   "to": "Flexor CIN"
+  },
+  {
+   "id": "e34",
+   "fromId": "1203b",
+   "toId": "1203c",
+   "fromPort": {
+    "side": "right",
+    "offset": 0.5
+   },
+   "toPort": {
+    "side": "left",
+    "offset": 0.5
+   },
+   "pts": [],
+   "sign": "inh",
+   "synapse": {
+    "gmax_uS": 3.0,
+    "reversal_mV": -5.0,
+    "threshold_mV": 0.0,
+    "saturation_mV": 5.0
+   },
+   "gain": 3.0,
+   "source_record": {
+    "source": "L flx CIN",
+    "destination": "R RG flx",
+    "conductance_uS": "3.0",
+    "reversal_mV": "-5.0",
+    "threshold_mV": "0.0",
+    "saturation_mV": "5.0",
+    "sign": "inh",
+    "setting": "inherited"
+   },
+   "from": "Flexor CIN",
+   "to": "Right RG flx."
+  },
+  {
+   "id": "e35",
+   "fromId": "L Ank ext Ib",
+   "toId": "L heel Ib IN",
+   "fromPort": {
+    "side": "right",
+    "offset": 0.5
+   },
+   "toPort": {
+    "side": "left",
+    "offset": 0.5
+   },
+   "pts": [],
+   "sign": "exc",
+   "synapse": {
+    "gmax_uS": 0.3014065284190356,
+    "reversal_mV": 8.0,
+    "threshold_mV": 0.0,
+    "saturation_mV": 5.0
+   },
+   "gain": 0.3014065284190356,
+   "source_record": {
+    "source": "L Ank ext Ib",
+    "destination": "L heel Ib IN",
+    "conductance_uS": "0.3014065284190356",
+    "reversal_mV": "8.0",
+    "threshold_mV": "0.0",
+    "saturation_mV": "5.0",
+    "sign": "exc",
+    "setting": "plantar_ib_in"
+   },
+   "from": "Ankle Ib",
+   "to": "Heel and Ib IN"
+  },
+  {
+   "id": "e36",
+   "fromId": "L heel Ib IN",
+   "toId": "R RG flx",
+   "fromPort": {
+    "side": "right",
+    "offset": 0.5
+   },
+   "toPort": {
+    "side": "left",
+    "offset": 0.5
+   },
+   "pts": [],
+   "sign": "inh",
+   "synapse": {
+    "gmax_uS": 0.11867708336438637,
+    "reversal_mV": -5.0,
+    "threshold_mV": 0.0,
+    "saturation_mV": 5.0
+   },
+   "gain": 0.11867708336438637,
+   "source_record": {
+    "source": "L heel Ib IN",
+    "destination": "R RG flx",
+    "conductance_uS": "0.11867708336438637",
+    "reversal_mV": "-5.0",
+    "threshold_mV": "0.0",
+    "saturation_mV": "5.0",
+    "sign": "inh",
+    "setting": "heel_cross"
+   },
+   "from": "Heel and Ib IN",
+   "to": "Right RG flx."
+  }
+ ],
+ "groups": {}
+}

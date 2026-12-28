@@ -253,22 +253,29 @@ methods
         ys = src.y; ye = dst.y;
         xs = src.x + 2.8;
         xe = dst.x - 6.0;
+        esyn = app.paramValue(e.params, 'Esyn', -72);
+        isCurrent = ~strcmp(src.type, 'NonSpikingNeuron');
+        if ~isCurrent && esyn >= 0
+            % The incoming line ends at the apex. The base touches the neuron.
+            xs = src.x + 2.4;
+            baseX = dst.x - 2.4;
+            xe = baseX - 2.8;
+        end
         lane = dst.x - 9.0 - 2.5 * mod(k - 1, 4);
         lane = min(lane, xe - 1.5);
         poly = [xs ys; lane ys; lane ye; xe ye];
         plot(app.ax, poly(:, 1), poly(:, 2), '-', ...
             'Color', [0.25 0.25 0.25], 'LineWidth', lw, 'HitTest', 'off');
         mx = xe + 0.6; my = ye;   % marker just before the target
-        esyn = app.paramValue(e.params, 'Esyn', -72);
-        isCurrent = ~strcmp(src.type, 'NonSpikingNeuron');
         if isCurrent
             % afferent-current edge: plain line, small injection dot
             plot(app.ax, mx, my, 'o', 'MarkerSize', 3, ...
                 'MarkerEdgeColor', [0.25 0.25 0.25], 'MarkerFaceColor', ...
                 [0.25 0.25 0.25], 'HitTest', 'off');
         elseif esyn >= 0    % excitatory: white triangle, black edge
+            mx = (xe + baseX) / 2;
             patch(app.ax, 'Faces', 1:3, 'Vertices', ...
-                [mx-1.6 my-1.4; mx+1.2 my; mx-1.6 my+1.4], ...
+                [xe my; baseX my-1.4; baseX my+1.4], ...
                 'FaceColor', 'w', 'EdgeColor', 'k', 'LineWidth', 1.0, ...
                 'HitTest', 'off');
         else            % inhibitory: solid black dot
@@ -327,7 +334,7 @@ methods
                 plot(app.ax, [x-1.6 x+0.6], [y y], 'k-', ...
                     'LineWidth', 1.6, 'HitTest', 'off');
                 patch(app.ax, 'Faces', 1:3, 'Vertices', ...
-                    [x+0.6 y-1.0; x+2.2 y; x+0.6 y+1.0], ...
+                    [x+0.6 y; x+2.2 y-1.0; x+2.2 y+1.0], ...
                     'FaceColor', 'w', 'EdgeColor', 'k', 'HitTest', 'off');
         end
         if sel

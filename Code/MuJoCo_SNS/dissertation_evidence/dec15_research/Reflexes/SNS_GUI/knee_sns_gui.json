@@ -1,0 +1,411 @@
+{
+  "meta": {
+    "source": "SNSGui canvas circuit",
+    "app": "SNSGui"
+  },
+  "neurons": [
+    {
+      "name": "MN_VM",
+      "Vrest_mV": -52,
+      "Gm_uS": 0.5,
+      "Cm_nF": 2.5,
+      "Thr_mV": -45,
+      "Slope_mV": 10
+    },
+    {
+      "name": "MN_VL",
+      "Vrest_mV": -52,
+      "Gm_uS": 0.5,
+      "Cm_nF": 2.5,
+      "Thr_mV": -45,
+      "Slope_mV": 10
+    },
+    {
+      "name": "MN_VI",
+      "Vrest_mV": -52,
+      "Gm_uS": 0.5,
+      "Cm_nF": 2.5,
+      "Thr_mV": -45,
+      "Slope_mV": 10
+    },
+    {
+      "name": "MN_flex",
+      "Vrest_mV": -52,
+      "Gm_uS": 0.5,
+      "Cm_nF": 2.5,
+      "Thr_mV": -45,
+      "Slope_mV": 10
+    },
+    {
+      "name": "SN_Ia_ext",
+      "Vrest_mV": -52,
+      "Gm_uS": 0.4,
+      "Cm_nF": 2,
+      "Thr_mV": -55,
+      "Slope_mV": 1
+    },
+    {
+      "name": "SN_Ia_flex",
+      "Vrest_mV": -52,
+      "Gm_uS": 0.4,
+      "Cm_nF": 2,
+      "Thr_mV": -55,
+      "Slope_mV": 1
+    },
+    {
+      "name": "SN_Ib_ext",
+      "Vrest_mV": -52,
+      "Gm_uS": 0.4,
+      "Cm_nF": 2,
+      "Thr_mV": -55,
+      "Slope_mV": 1
+    },
+    {
+      "name": "SN_Ib_flex",
+      "Vrest_mV": -52,
+      "Gm_uS": 0.4,
+      "Cm_nF": 2,
+      "Thr_mV": -55,
+      "Slope_mV": 1
+    },
+    {
+      "name": "SN_II_ext",
+      "Vrest_mV": -52,
+      "Gm_uS": 0.4,
+      "Cm_nF": 2,
+      "Thr_mV": -55,
+      "Slope_mV": 1
+    },
+    {
+      "name": "IaIN_ext",
+      "Vrest_mV": -44.9804,
+      "Gm_uS": 0.4,
+      "Cm_nF": 2,
+      "Thr_mV": -55,
+      "Slope_mV": 1
+    },
+    {
+      "name": "II_E_ext",
+      "Vrest_mV": -45.0057,
+      "Gm_uS": 0.4,
+      "Cm_nF": 2,
+      "Thr_mV": -55,
+      "Slope_mV": 1
+    },
+    {
+      "name": "II_I_ext",
+      "Vrest_mV": -45.0057,
+      "Gm_uS": 0.4,
+      "Cm_nF": 2,
+      "Thr_mV": -55,
+      "Slope_mV": 1
+    },
+    {
+      "name": "IbIN_ext",
+      "Vrest_mV": -44.9804,
+      "Gm_uS": 0.4,
+      "Cm_nF": 2,
+      "Thr_mV": -55,
+      "Slope_mV": 1
+    },
+    {
+      "name": "SN_II_flex",
+      "Vrest_mV": -52,
+      "Gm_uS": 0.4,
+      "Cm_nF": 2,
+      "Thr_mV": -55,
+      "Slope_mV": 1
+    },
+    {
+      "name": "IaIN_flex",
+      "Vrest_mV": -44.9804,
+      "Gm_uS": 0.4,
+      "Cm_nF": 2,
+      "Thr_mV": -55,
+      "Slope_mV": 1
+    },
+    {
+      "name": "II_E_flex",
+      "Vrest_mV": -45.0057,
+      "Gm_uS": 0.4,
+      "Cm_nF": 2,
+      "Thr_mV": -55,
+      "Slope_mV": 1
+    },
+    {
+      "name": "II_I_flex",
+      "Vrest_mV": -45.0057,
+      "Gm_uS": 0.4,
+      "Cm_nF": 2,
+      "Thr_mV": -55,
+      "Slope_mV": 1
+    },
+    {
+      "name": "IbIN_flex",
+      "Vrest_mV": -44.9804,
+      "Gm_uS": 0.4,
+      "Cm_nF": 2,
+      "Thr_mV": -55,
+      "Slope_mV": 1
+    }
+  ],
+  "synapses": [
+    {
+      "src": "SN_Ia_ext",
+      "dst": "IaIN_ext",
+      "g_uS": 0.09099431818181819,
+      "Esyn_mV": 0,
+      "ThrPre_mV": -45,
+      "SlopePre_mV": 10
+    },
+    {
+      "src": "IaIN_ext",
+      "dst": "IaIN_flex",
+      "g_uS": 0.0075,
+      "Esyn_mV": -72,
+      "ThrPre_mV": -45,
+      "SlopePre_mV": 10
+    },
+    {
+      "src": "SN_II_ext",
+      "dst": "II_E_ext",
+      "g_uS": 0.090909090909090912,
+      "Esyn_mV": 0,
+      "ThrPre_mV": -45,
+      "SlopePre_mV": 10
+    },
+    {
+      "src": "SN_II_ext",
+      "dst": "II_I_ext",
+      "g_uS": 0.090909090909090912,
+      "Esyn_mV": 0,
+      "ThrPre_mV": -45,
+      "SlopePre_mV": 10
+    },
+    {
+      "src": "SN_Ib_ext",
+      "dst": "IbIN_ext",
+      "g_uS": 0.09099431818181819,
+      "Esyn_mV": 0,
+      "ThrPre_mV": -43.6348348533518,
+      "SlopePre_mV": 10
+    },
+    {
+      "src": "IbIN_ext",
+      "dst": "IbIN_flex",
+      "g_uS": 0.0075,
+      "Esyn_mV": -72,
+      "ThrPre_mV": -45,
+      "SlopePre_mV": 10
+    },
+    {
+      "src": "SN_Ia_ext",
+      "dst": "MN_VM",
+      "g_uS": 0.009,
+      "Esyn_mV": 0,
+      "ThrPre_mV": -45,
+      "SlopePre_mV": 10
+    },
+    {
+      "src": "SN_Ia_ext",
+      "dst": "MN_VL",
+      "g_uS": 0.009,
+      "Esyn_mV": 0,
+      "ThrPre_mV": -45,
+      "SlopePre_mV": 10
+    },
+    {
+      "src": "SN_Ia_ext",
+      "dst": "MN_VI",
+      "g_uS": 0.009,
+      "Esyn_mV": 0,
+      "ThrPre_mV": -45,
+      "SlopePre_mV": 10
+    },
+    {
+      "src": "IaIN_ext",
+      "dst": "MN_flex",
+      "g_uS": 0.0075,
+      "Esyn_mV": -72,
+      "ThrPre_mV": -45,
+      "SlopePre_mV": 10
+    },
+    {
+      "src": "II_E_ext",
+      "dst": "MN_VM",
+      "g_uS": 0.009,
+      "Esyn_mV": 0,
+      "ThrPre_mV": -45,
+      "SlopePre_mV": 10
+    },
+    {
+      "src": "II_E_ext",
+      "dst": "MN_VL",
+      "g_uS": 0.009,
+      "Esyn_mV": 0,
+      "ThrPre_mV": -45,
+      "SlopePre_mV": 10
+    },
+    {
+      "src": "II_E_ext",
+      "dst": "MN_VI",
+      "g_uS": 0.009,
+      "Esyn_mV": 0,
+      "ThrPre_mV": -45,
+      "SlopePre_mV": 10
+    },
+    {
+      "src": "II_I_ext",
+      "dst": "MN_flex",
+      "g_uS": 0.0075,
+      "Esyn_mV": -72,
+      "ThrPre_mV": -45,
+      "SlopePre_mV": 10
+    },
+    {
+      "src": "IbIN_ext",
+      "dst": "MN_VM",
+      "g_uS": 0.01,
+      "Esyn_mV": -72,
+      "ThrPre_mV": -45,
+      "SlopePre_mV": 10
+    },
+    {
+      "src": "IbIN_ext",
+      "dst": "MN_VL",
+      "g_uS": 0.01,
+      "Esyn_mV": -72,
+      "ThrPre_mV": -45,
+      "SlopePre_mV": 10
+    },
+    {
+      "src": "IbIN_ext",
+      "dst": "MN_VI",
+      "g_uS": 0.01,
+      "Esyn_mV": -72,
+      "ThrPre_mV": -45,
+      "SlopePre_mV": 10
+    },
+    {
+      "src": "SN_Ia_flex",
+      "dst": "IaIN_flex",
+      "g_uS": 0.09099431818181819,
+      "Esyn_mV": 0,
+      "ThrPre_mV": -45,
+      "SlopePre_mV": 10
+    },
+    {
+      "src": "IaIN_flex",
+      "dst": "IaIN_ext",
+      "g_uS": 0.0075,
+      "Esyn_mV": -72,
+      "ThrPre_mV": -45,
+      "SlopePre_mV": 10
+    },
+    {
+      "src": "SN_II_flex",
+      "dst": "II_E_flex",
+      "g_uS": 0.090909090909090912,
+      "Esyn_mV": 0,
+      "ThrPre_mV": -45,
+      "SlopePre_mV": 10
+    },
+    {
+      "src": "SN_II_flex",
+      "dst": "II_I_flex",
+      "g_uS": 0.090909090909090912,
+      "Esyn_mV": 0,
+      "ThrPre_mV": -45,
+      "SlopePre_mV": 10
+    },
+    {
+      "src": "SN_Ib_flex",
+      "dst": "IbIN_flex",
+      "g_uS": 0.09099431818181819,
+      "Esyn_mV": 0,
+      "ThrPre_mV": -47.906426700155542,
+      "SlopePre_mV": 10
+    },
+    {
+      "src": "IbIN_flex",
+      "dst": "IbIN_ext",
+      "g_uS": 0.0075,
+      "Esyn_mV": -72,
+      "ThrPre_mV": -45,
+      "SlopePre_mV": 10
+    },
+    {
+      "src": "SN_Ia_flex",
+      "dst": "MN_flex",
+      "g_uS": 0.009,
+      "Esyn_mV": 0,
+      "ThrPre_mV": -45,
+      "SlopePre_mV": 10
+    },
+    {
+      "src": "IaIN_flex",
+      "dst": "MN_VM",
+      "g_uS": 0.0075,
+      "Esyn_mV": -72,
+      "ThrPre_mV": -45,
+      "SlopePre_mV": 10
+    },
+    {
+      "src": "IaIN_flex",
+      "dst": "MN_VL",
+      "g_uS": 0.0075,
+      "Esyn_mV": -72,
+      "ThrPre_mV": -45,
+      "SlopePre_mV": 10
+    },
+    {
+      "src": "IaIN_flex",
+      "dst": "MN_VI",
+      "g_uS": 0.0075,
+      "Esyn_mV": -72,
+      "ThrPre_mV": -45,
+      "SlopePre_mV": 10
+    },
+    {
+      "src": "II_E_flex",
+      "dst": "MN_flex",
+      "g_uS": 0.009,
+      "Esyn_mV": 0,
+      "ThrPre_mV": -45,
+      "SlopePre_mV": 10
+    },
+    {
+      "src": "II_I_flex",
+      "dst": "MN_VM",
+      "g_uS": 0.0075,
+      "Esyn_mV": -72,
+      "ThrPre_mV": -45,
+      "SlopePre_mV": 10
+    },
+    {
+      "src": "II_I_flex",
+      "dst": "MN_VL",
+      "g_uS": 0.0075,
+      "Esyn_mV": -72,
+      "ThrPre_mV": -45,
+      "SlopePre_mV": 10
+    },
+    {
+      "src": "II_I_flex",
+      "dst": "MN_VI",
+      "g_uS": 0.0075,
+      "Esyn_mV": -72,
+      "ThrPre_mV": -45,
+      "SlopePre_mV": 10
+    },
+    {
+      "src": "IbIN_flex",
+      "dst": "MN_flex",
+      "g_uS": 0.01,
+      "Esyn_mV": -72,
+      "ThrPre_mV": -45,
+      "SlopePre_mV": 10
+    }
+  ],
+  "inputs": []
+}

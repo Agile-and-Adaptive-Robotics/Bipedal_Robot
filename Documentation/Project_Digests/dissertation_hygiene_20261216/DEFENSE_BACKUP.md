@@ -1,0 +1,7 @@
+# Defense deck backup
+
+The user-named defense deck is [Bolen_PhD_Defense_v34a.pptx](<C:/Users/Ben Bolen/Documents/Bolen_PhD_Defense_v34a.pptx>). It is 207.78 MiB. Its SHA-256 is 41148e668782eff05166cebff340045e80f9844e61ee25a5a577441417710386. The original v34a deck is permanently retained at Ben's direction. The two review copies have different hashes and were retained too. A verified cloud backup is an additional copy and is not permission to delete the original.
+
+Upload the original PPTX through Google Drive → Shared drives → the AARL drive → the appropriate defense folder → New → File upload. After upload, compare its displayed size, download a verification copy if needed, and compare SHA-256. Keep the full PPTX so embedded videos and speaker notes remain available. Record the resulting Drive link in the repository. No Shared Drive upload was performed in this cleanup.
+
+A plain GitHub upload cannot accept a file this large. Git Large File Storage can store the binary separately while Git tracks a small pointer. If you choose that approach, create a dedicated delivery location, track the exact PPTX path with git lfs track, and commit both .gitattributes and the deck through GitHub Desktop. Tracking future files does not remove existing binaries from history. [GitHub file limit](https://docs.github.com/en/repositories/working-with-files/managing-files/adding-a-file-to-a-repository?platform=windows) · [Google Shared Drive upload](https://support.google.com/a/users/answer/9310154?rd=1)

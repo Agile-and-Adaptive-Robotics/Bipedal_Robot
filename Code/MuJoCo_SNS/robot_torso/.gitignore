@@ -4,3 +4,7 @@ meshes/
 verification_fixtures/
 *.log
 runs/*.npz
+
+# Packaging research dependency retention: keep the registered CAD mesh inputs.
+!meshes/
+!meshes/**

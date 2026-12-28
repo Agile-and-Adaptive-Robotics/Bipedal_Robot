@@ -1,0 +1,79 @@
+model of this run: w2l_li.xml (Li's file converted with every local coordinate kept); analysis code: li_statics.py
+BODY {"total_mass_kg": 41.943, "weight_N": 411.0414, "trunk_mass_kg": 30.991, "one_leg_mass_kg": 5.476, "hip_to_knee_m": 0.42045919039318697, "knee_to_ankle_m": 0.44697534453631144, "ankle_axis_height_m": 0.050029928619983434, "support_rear_of_ankle_m": 0.0049786042125432375, "support_front_of_ankle_m": 0.1543138595585178, "support_length_m": 0.14933525534597458, "support_mid_of_ankle_m": 0.07964623188553052, "foot_width_m": 0.0800199661391743, "left_foot_y_m": [-0.0999986806401145, -0.0199787145009402], "right_foot_y_m": [0.02000127277862159, 0.10001592908695764], "hip_lateral_m": [-0.06000000000000004, 0.059999999999999984], "ankle_lateral_m": [-0.059999910483011454, 0.06000008951698857], "joint_ranges_deg": {"hip_L": [-15.000000000048734, 23.000000002366555], "knee_L": [0.0, 59.99999998873578], "ankle_L": [-20.00000000006498, -5.000000000016245], "hip_R": [-15.000000000048734, 23.000000002366555], "knee_R": [0.0, 59.99999998873578], "ankle_R": [-20.00000000006498, -5.000000000016245]}, "sign_conventions_deg_per_deg": {"hip": 0.9999999786691665, "knee": 0.999999939566789, "ankle": 0.9999998310106227, "trunk_hip": 0.9999999753228668, "trunk_ankle": 0.9999998788699713}, "toe_alignment_angle_deg": {"toe_L": -2.00002317487391, "toe_R": -2.0000230599484836}, "trunk_com_offset_from_root_m": [0.02, 0.0, 0.0], "spawn_attitude_level": {"com_ahead_of_ankle_m": -0.05428059944827839, "anat": {"trunk_pitch": -10.499790224530742, "hip_flex": -1.4308121823313862, "knee_flex": 9.083929674110118
+inverse check worst over the grid (N m): 2.2737367544323206e-13
+JRANGE {'hip_L': (-15.0, 23.0), 'knee_L': (0.0, 60.0), 'ankle_L': (-20.0, -5.0), 'hip_R': (-15.0, 23.0), 'knee_R': (0.0, 60.0), 'ankle_R': (-20.0, -5.0)} grid total 31992
+REFERENCE {"knee_flex_deg": 2.5, "ankle_dorsi_deg": 6.514951581223518, "q_ankle_deg": -6.000000000064979, "trunk_pitch_deg": 9.17863754124098e-16, "hip_flex_deg": 5.068978511899488, "q_hip_deg": 6.499790839279649, "hip_in_range": true, "hip_converged": true, "inside_limits_1deg": true, "com_ahead_of_ankle_m": 0.025559894159489744, "rear_margin_m": 0.020581289946946506, "front_margin_m": 0.12875396539902806, "com_over_support": true, "com_height_m": 0.8563118886262512, "hip_height_m": 0.9129354454173177, "right_sole_offset_m": 8.952505035943192e-07, "dbl_all_within": true, "dbl_min_ratio": 6.925757994078014, "dbl_hip_need_Nm": 1.3707202518503694, "dbl_hip_cap_Nm": 79.9875361940296, "dbl_knee_need_Nm": 5.1050872005968975, "dbl_knee_cap_Nm": 44.71402723400496, "dbl_ankle_need_Nm": 4.968770205592327, "dbl_ankle_cap_Nm": 34.412499972117715, "dbl_ankle_dir": "plantarflexion", "hip_cap_flexion_Nm": 69.33275668032194, "hip_cap_extension_Nm": 79.9875361940296, "hip_stance_length_m": 0.1677947599744999, "sgl_all_within": true, "sgl_min_ratio": 3.3655832798335634, "sgl_hip_need_Nm": 3.8383739388351974, "sgl_hip_cap_Nm": 79.9875361940296, "sgl_knee_need_Nm": 10.272342212344112, "sgl_knee_cap_Nm": 44.71402723400496, "sgl_ankle_need_Nm": 10.224824974118453, "sgl_ankle_cap_Nm": 34.412499972117715, "inverse_check_Nm": 4.440892098500626e-15}
+reference q {'hip_L': 6.499790839279649, 'knee_L': 2.5000001510830363, 'ankle_L': -6.000000000064979, 'toe_L': -2.00002317487391, 'hip_R': 6.499790839279649, 'knee_R': 2.5000001510830363, 'ankle_R': -6.000000000064979, 'toe_R': -2.0000230599484836} 
+reference anat {'trunk_pitch': 9.17863754124098e-16, 'hip_flex': 5.068978511899488, 'knee_flex': 11.583929680803891, 'ankle_dorsi': 6.514951581223518}
+DOUBLE {'hip_L': (1.37, 79.99, 'extension'), 'hip_R': (1.37, 79.6, 'extension'), 'knee_L': (5.11, 44.71, 'extension'), 'knee_R': (5.11, 44.71, 'extension'), 'ankle_L': (4.97, 34.41, 'plantarflexion'), 'ankle_R': (4.96, 34.41, 'plantarflexion')}
+SINGLE {'hip_L': (3.84, 79.99, 'extension'), 'hip_R': (1.1, 69.33, 'flexion'), 'knee_L': (10.27, 44.71, 'extension'), 'knee_R': (0.06, 44.23, 'flexion'), 'ankle_L': (10.22, 34.41, 'plantarflexion'), 'ankle_R': (0.29, 37.94, 'dorsiflexion')}
+travel knee [0.0, 7.5] ankle [-9.50000000006498, -5.000000000064979] trunk [-22.499999999625643, 20.0] com [0.004999414237290832, 0.0687686255919119] upright knee [0.0, 7.5] upright ankle [-8.50000000006498, -5.000000000064979] pitch at ref leg [-19.999999999447077, 14.999999999999986]
+LEAN forward {"binding": ["ankle_joint_limit"], "stopped_by_ankle_joint_limit": true, "ankle_travel_deg": 1.0000000000487343, "trunk_pitch_reached_deg": 0.9999999084832261, "com_ahead_of_ankle_reached_m": 0.03964378467532154, "front_margin_reached_m": 0.11467007488319628, "rear_margin_reached_m": 0.034665180462778306, "hip_extensor_slack_after_deg": null, "hip_flexor_slack_after_deg": null} {'com_over_support': None, 'dbl_all_within': None, 'sgl_all_within': None, 'ankle_joint_limit': -5.0}
+LEAN backward {"binding": ["com_over_support"], "stopped_by_ankle_joint_limit": false, "ankle_travel_deg": 1.4999999999998224, "trunk_pitch_reached_deg": -1.4999998564282813, "com_ahead_of_ankle_reached_m": 0.004421600003370526, "front_margin_reached_m": 0.1498922595551473, "rear_margin_reached_m": -0.000557004209172712, "hip_extensor_slack_after_deg": null, "hip_flexor_slack_after_deg": null} {'com_over_support': -7.5, 'dbl_all_within': None, 'sgl_all_within': -14.8, 'ankle_joint_limit': -20.0}
+LATERAL {"com_height_m": 0.8563118886262512, "com_y_m": 9.89913523733386e-07, "fall_time_constant_s": 0.29559899212537216, "double_support_y_m": [-0.09998048202523052, 0.10000778562340587], "left_foot_y_m": [-0.09998048202523052, -0.019971122506337924], "right_foot_y_m": [0.019996211684502357, 0.10000778562340587], "double_margin_m": [0.09998147193875426, 0.10000679570988213], "double_margin_deg": [6.659601495137386, 6.661273113132132], "single_left_margin_m": [0.09998147193875426, -0.019972112419861656], "single_left_margin_deg": [6.659601495137386, -1.33609066585796], "tendon_change_under_rigid_sideways_tilt_5deg_m": 2.498001805406602e-16, "toe_dof_moment_under_tilt_Nm": 0.0, "time_for_an_unchecked_lean_to_reach_the_edge_s": {"0.5": 0.9698430847713271, "1.0": 0.7636863862991993, "2.0": 0.5535707889750169, "3.0": 0.4243318041447192}}
+LI DEFAULT {"mass_kg": 41.943, "com_x_al_m": -3.420067359940872, "com_height_al_m": 0.907471682898219, "support_x_al_m": [-3.34878179, -3.206976495], "com_behind_heel_m": 0.07128556994087232, "ankle_x_al_m": -3.36525, "com_minus_ankle_m": -0.05481735994087211}
+T1
+   hip_L_swing flexion L 0.152 T 832.1 arm 0.083 torque 69.3 port nan
+   hip_R_stance extension L 0.168 T 854.4 arm -0.093 torque -79.6 port nan
+   knee_L_swing flexion L 0.342 T 930.2 arm 0.048 torque 44.2 port nan
+   ankle_L_swing dorsiflexion L 0.233 T 474.2 arm 0.080 torque 37.9 port nan
+   ankle_L_stance plantarflexion L 0.244 T 927.3 arm -0.037 torque -34.4 port nan
+   knee_L_stance extension L 0.350 T 787.1 arm -0.057 torque -44.7 port nan
+   knee_R_stance extension L 0.350 T 787.1 arm -0.057 torque -44.7 port nan
+   ankle_R_swing dorsiflexion L 0.233 T 474.2 arm 0.080 torque 37.9 port nan
+   knee_R_swing flexion L 0.342 T 930.2 arm 0.048 torque 44.2 port nan
+   ankle_R_stance plantarflexion L 0.244 T 927.3 arm -0.037 torque -34.4 port nan
+   hip_R_swing flexion L 0.152 T 832.1 arm 0.083 torque 69.3 port nan
+   hip_L_stance extension L 0.168 T 858.3 arm -0.093 torque -80.0 port nan
+T5 single
+   admissible one-leg postures (fore-aft plane): 190 of 9610
+   leg inclination [-0.31066199986783877, 3.112118606755487] deg, trunk pitch [-17.499999999268532, 20.0] deg, stance knee [0.0, 5.0] deg, weight ahead of ankle [0.005100462860014518, 0.05245461560898527] m, best ratio 4.86
+      incl 3.1 pitch 20.0 knee 0.0 ankle -5.0 hipfl 21.6 dorsi 7.5 clear 0.119 | hip 1.1/103.7 extension knee 3.4/44.6 extension ankle 20.2/34.2 plantarflexion ratio 1.70
+      incl 3.1 pitch 17.5 knee 0.0 ankle -5.0 hipfl 19.1 dorsi 7.5 clear 0.102 | hip 1.2/102.6 extension knee 3.3/44.6 extension ankle 20.3/34.2 plantarflexion ratio 1.69
+      incl 3.1 pitch 15.0 knee 0.0 ankle -5.0 hipfl 16.6 dorsi 7.5 clear 0.087 | hip 1.3/100.8 extension knee 3.2/44.6 extension ankle 20.4/34.2 plantarflexion ratio 1.68
+      incl 0.6 pitch -12.5 knee 0.0 ankle -7.5 hipfl -8.4 dorsi 5.0 clear 0.021 | hip 2.2/23.2 extension knee 9.2/44.6 extension ankle 6.7/34.6 plantarflexion ratio 4.86
+T6 feet apart
+   step 0.00 tried 324 solved 324 in range 267 over soles 13 every 13 some 13 | best: ratio 5.31 knee rear 9.1 front 9.1 hipfl rear 4.1 front 4.1 pitch -0.0 load rear 0.39
+   step 0.05 tried 324 solved 242 in range 144 over soles 14 every 14 some 14 | best: ratio 4.75 knee rear 14.1 front 13.1 hipfl rear 16.6 front 19.4 pitch 10.0 load rear 0.43
+   step 0.10 tried 324 solved 135 in range 35 over soles 0 every 0 some 0
+   step 0.15 tried 324 solved 39 in range 0 over soles 0 every 0 some 0
+   step 0.20 tried 324 solved 7 in range 0 over soles 0 every 0 some 0
+   step 0.25 tried 324 solved 0 in range 0 over soles 0 every 0 some 0
+   step 0.30 tried 324 solved 0 in range 0 over soles 0 every 0 some 0
+   step 0.35 tried 324 solved 0 in range 0 over soles 0 every 0 some 0
+   step 0.40 tried 324 solved 0 in range 0 over soles 0 every 0 some 0
+   step 0.45 tried 324 solved 0 in range 0 over soles 0 every 0 some 0
+   step 0.50 tried 324 solved 0 in range 0 over soles 0 every 0 some 0
+   step 0.55 tried 324 solved 0 in range 0 over soles 0 every 0 some 0
+   step 0.60 tried 324 solved 0 in range 0 over soles 0 every 0 some 0
+   step 0.65 tried 324 solved 0 in range 0 over soles 0 every 0 some 0
+   step 0.70 tried 324 solved 0 in range 0 over soles 0 every 0 some 0
+   step 0.75 tried 324 solved 0 in range 0 over soles 0 every 0 some 0
+   step 0.80 tried 324 solved 0 in range 0 over soles 0 every 0 some 0
+   step 0.00 best posture, most favorable sharing (ratio 5.31): front_ankle 1.4/34.6 plantarflexion; front_hip 1.6/69.9 flexion; front_knee 8.2/44.6 extension; rear_ankle 6.5/34.6 plantarflexion; rear_hip 4.4/77.1 extension; rear_knee 0.4/41.3 flexion
+   step 0.00 best posture, least favorable sharing (ratio 3.53): front_ankle 6.3/34.6 plantarflexion; front_hip 5.3/76.7 extension; front_knee 4.9/41.3 flexion; rear_ankle 1.6/34.6 plantarflexion; rear_hip 2.5/69.9 flexion; rear_knee 12.6/44.6 extension
+WALKER ASSIGNMENT at the reference: {'hip_L': (1.37, 79.99, 'extension'), 'hip_R': (1.37, 48.12, 'extension'), 'knee_L': (5.11, 44.71, 'extension'), 'knee_R': (5.11, 44.71, 'extension'), 'ankle_L': (4.97, 19.0, 'plantarflexion'), 'ankle_R': (4.96, 19.0, 'plantarflexion')} within True
+PORT at the reference: {'hip': {'flexion': nan, 'extension': nan}, 'knee': {'flexion': nan, 'extension': nan}, 'ankle': {'flexion': nan, 'extension': nan}} ankle ratio nan port over Li per path {'hip_L_swing': nan, 'hip_R_stance': nan, 'knee_L_swing': nan, 'ankle_L_swing': nan, 'ankle_L_stance': nan, 'knee_L_stance': nan, 'knee_R_stance': nan, 'ankle_R_swing': nan, 'knee_R_swing': nan, 'ankle_R_stance': nan, 'hip_R_swing': nan, 'hip_L_stance': nan}
+LATERAL TIMING {"weight_height_m": 0.8563118886262512, "time_constant_s": 0.29559899212537216, "pad_width_m": 0.0800093595188926, "stance_width_m": 0.11997780091973834, "start_offset_m": [0.019972112419861656, 0.019995221770978625], "left_stance": {"inner_edge_s": 0.38929142700252556, "middle_s": 0.6101808528744459, "outer_edge_s": 0.7327637413177915, "velocity_at_inner_edge_mps": 0.11702581662053163, "velocity_at_middle_mps": 0.2618888996643861, "velocity_at_outer_edge_mps": 0.40013408995443034}, "right_stance": {"inner_edge_s": 0.38929142700252556, "middle_s": 0.6100042534817423, "outer_edge_s": 0.7325325513455755, "velocity_at_inner_edge_mps": 0.11716122496538676, "velocity_at_middle_mps": 0.26203020308287395, "velocity_at_outer_edge_mps": 0.4002794551115896}, "li_record": {"source": "Li's recorded walk, DataTool_7.txt, read by li_record_timing.py into tables/T9_li_record_timing.csv", "L": {"stance_s": [0.798, 0.871], "swing_s": [0.4274, 0.505], "step_period_s": [1.283, 1.323], "swings": 6}, "R": {"stance_s": [0.7512, 0.8248], "swing_s": [0.4706, 0.5694], "step_period_s": [1.278, 1.347], "swings": 5}, "double_support_s": [0.1206, 0.217]}, "weight_travel_at_li_swing_m": {"swing_min_s": 0.4274, "swing_max_s": 0.5694, "right_foot_carries_m": [0.024805234607573955, 0.05008275151362757], "left_foot_carries_m": [0.024776566114538424, 0.050024868690276635]}}
+    foot_L_b to tibia_L_b_low ankle_L_stance -> ankle_L_ext | ceiling 1000 to 500; clamp 1500 to 1000; Kse 74887 to 31900; Kpe 4493 to 4000; rest length 0.2475 to 0.22464
+    foot_L_f to tibia_L_f_low ankle_L_swing -> ankle_L_flx | ceiling 500 to 1000; clamp 1000 to 1500; Kse 31900 to 74887; Kpe 4000 to 4493; rest length 0.22464 to 0.2475
+    tibia_R_b_low to foot_R_b ankle_R_stance -> ankle_R_ext | ceiling 1000 to 500; clamp 1500 to 1000; Kse 74887 to 31900; Kpe 4493 to 4000; rest length 0.2475 to 0.22464
+    tibia_R_f_low to foot_R_f ankle_R_swing -> ankle_R_flx | ceiling 500 to 1000; clamp 1000 to 1500; Kse 31900 to 74887; Kpe 4000 to 4493; rest length 0.22464 to 0.2475
+    body_L_b to femur_L_b hip_L_stance -> hip_L_ext | sigmoid a -0.05 to -0.07
+    body_L_f to femur_L_f hip_L_swing -> hip_L_flx | clamp 1000 to 1500; sigmoid a -0.05 to -0.07; sigmoid c 200 to 100
+    femur_R_b to Body_R_b hip_R_stance -> hip_R_flx | ceiling 1500 to 1000; sigmoid a -0.05 to -0.07; sigmoid c 200 to 100
+    body_R_f to femur_R_f hip_R_swing -> hip_R_ext | ceiling 1000 to 1500; clamp 1000 to 1500; sigmoid a -0.05 to -0.07
+    femur_L_f_low to knee_L to tibia_L knee_L_stance -> knee_L_ext | none
+    femur_L_b_low to tibia_L_b knee_L_swing -> knee_L_flx | none
+    femur_R-f_low to knee_R to tibia_R_f knee_R_stance -> knee_R_ext | none
+    femur_R_b_low to tibia_R_b knee_R_swing -> knee_R_flx | none
+T7 swing
+   hip flex -1.4 knee flex 11.1: hip 1.2/57.1 extension knee 0.6/43.7 flexion foot z -0.005 within True ranges True
+   hip flex -1.4 knee flex 39.1: hip 3.7/57.1 extension knee 3.1/58.8 flexion foot z 0.050 within True ranges True
+   hip flex -1.4 knee flex 67.1: hip 5.5/57.1 extension knee 4.9/0.0 flexion foot z 0.208 within False ranges True
+   hip flex 5.6 knee flex 11.1: hip 1.3/69.0 flexion knee 0.0/44.7 extension foot z -0.001 within True ranges True
+   hip flex 5.6 knee flex 39.1: hip 1.3/81.0 extension knee 2.5/58.8 flexion foot z 0.027 within True ranges True
+   hip flex 5.6 knee flex 67.1: hip 3.2/81.0 extension knee 4.5/0.0 flexion foot z 0.162 within False ranges True
+   hip flex 12.6 knee flex 11.1: hip 3.8/62.7 flexion knee 0.7/44.7 extension foot z 0.005 within True ranges True
+   hip flex 12.6 knee flex 39.1: hip 1.2/62.7 flexion knee 1.9/58.8 flexion foot z 0.018 within True ranges True
+   hip flex 12.6 knee flex 67.1: hip 1.0/95.7 extension knee 4.1/0.0 flexion foot z 0.128 within False ranges True

@@ -1,0 +1,113 @@
+{
+  "renderer": "Node.js, actual editor loadSpec, reloadCurrent, renderNode, renderEdge, modelSpec, and supporting functions. In-memory SVG element adapter. No browser, events, or storage.",
+  "segments": [
+    [
+      176,
+      208
+    ],
+    [
+      405,
+      406
+    ],
+    [
+      427,
+      458
+    ],
+    [
+      478,
+      561
+    ],
+    [
+      569,
+      785
+    ],
+    [
+      1620,
+      1671
+    ]
+  ],
+  "tables": {
+    "cells": {
+      "matched": 100,
+      "sha256": "5aaff33dba503b63a254eacf5c3762c4d3a56a93990b9fc6168f631416da465e"
+    },
+    "synapses": {
+      "matched": 208,
+      "sha256": "5342489aa0f141bf16b486dab607ea9c349f6febe06a215a5c5ab1d535478cf4"
+    }
+  },
+  "crossed": [
+    {
+      "source": "L ext CIN",
+      "destination": "R RG ext IN",
+      "conductance_uS": 0.08,
+      "reversal_mV": 8,
+      "threshold_mV": 0,
+      "saturation_mV": 5,
+      "sign": "exc",
+      "setting": "c_ext"
+    },
+    {
+      "source": "R ext CIN",
+      "destination": "L RG ext IN",
+      "conductance_uS": 0.08,
+      "reversal_mV": 8,
+      "threshold_mV": 0,
+      "saturation_mV": 5,
+      "sign": "exc",
+      "setting": "c_ext"
+    }
+  ],
+  "reports": [
+    {
+      "name": "Li_bilateral",
+      "cells": 100,
+      "synapses": 208,
+      "exc": 114,
+      "inh": 94,
+      "roundtrip": "exact except generated identifiers",
+      "svg": true,
+      "sha256": "0f4664002ba2ed686ffde28e93f0facb7a703bab4bff1f4150ef39bb620a99ad"
+    },
+    {
+      "name": "Li_RG_PF_left",
+      "cells": 16,
+      "synapses": 30,
+      "exc": 15,
+      "inh": 15,
+      "roundtrip": "exact except generated identifiers",
+      "svg": true,
+      "sha256": "b05c94e81f30152b80d83334f8dd5ac447ea1808a9fa6dedbdb054e1f188a8c3"
+    },
+    {
+      "name": "Li_RG_PF_right",
+      "cells": 16,
+      "synapses": 30,
+      "exc": 15,
+      "inh": 15,
+      "roundtrip": "exact except generated identifiers",
+      "svg": true,
+      "sha256": "547b770a37eec9378ca5837878f8b25a9601779b94ff4aa0c92b3e9fa7d08ca5"
+    },
+    {
+      "name": "Li_contact_commissural",
+      "cells": 28,
+      "synapses": 50,
+      "exc": 44,
+      "inh": 6,
+      "roundtrip": "exact except generated identifiers",
+      "svg": true,
+      "sha256": "b2acb8abc2c27bc03581b15ca84026a106efd1f5bc0a29f4068dab14fabeeade"
+    },
+    {
+      "name": "Li_crossed_RG",
+      "cells": 12,
+      "synapses": 20,
+      "exc": 14,
+      "inh": 6,
+      "roundtrip": "exact except generated identifiers",
+      "svg": true,
+      "sha256": "5eedca24eab26a994a4082d7bf33e57252314e04cbc07e57172a810c1c5efc54"
+    }
+  ]
+}

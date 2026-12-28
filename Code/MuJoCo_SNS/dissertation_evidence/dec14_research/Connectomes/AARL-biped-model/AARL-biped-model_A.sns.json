@@ -1,0 +1,1113 @@
+{
+ "schema": "sns-connectome-project/1",
+ "title": "AARL biped model    /    Rhythm and pattern formation",
+ "clock": {
+  "dt_ms": 2
+ },
+ "source": {
+  "scope": "Selected pathways for illustration. The complete controller defines cell dynamics and other synapses."
+ },
+ "presentation": {
+  "style": "schematic",
+  "paper": {
+   "title": "AARL biped model    /    Rhythm and pattern formation",
+   "subtitle": "Y7 placement trial   ·   Left side unless marked right   ·   Selected pathways",
+   "height": 1106,
+   "labels": [
+    [
+     660,
+     824,
+     "Contact acts on the RG. The PF neurons receive no direct sensory input.",
+     30,
+     "reg",
+     "center",
+     "#163347"
+    ],
+    [
+     10,
+     908,
+     "Connections to the opposite side",
+     31,
+     "bold",
+     "left",
+     "#163347"
+    ]
+   ],
+   "notes": [
+    "VM denotes vastus medialis. A repeated sensory label denotes the same neuron. The drawing selects positive maximum conductances, which can be modulated during a trial."
+   ]
+  }
+ },
+ "nodes": [
+  {
+   "id": "rE",
+   "x": 380,
+   "y": 239,
+   "label": "RG ext.",
+   "type": "HC-RG-E",
+   "role": "RG",
+   "source_id": "RG_E_l",
+   "model": {
+    "kind": "unresolved"
+   },
+   "view": {
+    "width": 224,
+    "height": 74,
+    "fill": "#f9cb72",
+    "shape": "box"
+   }
+  },
+  {
+   "id": "riE",
+   "x": 660,
+   "y": 185,
+   "label": "Ext. IN",
+   "type": "IN-InE",
+   "role": "IN",
+   "source_id": "InE_l",
+   "model": {
+    "kind": "unresolved"
+   },
+   "view": {
+    "width": 168,
+    "height": 60,
+    "fill": "#b9dcf1",
+    "shape": "box"
+   }
+  },
+  {
+   "id": "rF",
+   "x": 940,
+   "y": 239,
+   "label": "RG flx.",
+   "type": "HC-RG-F",
+   "role": "RG",
+   "source_id": "RG_F_l",
+   "model": {
+    "kind": "unresolved"
+   },
+   "view": {
+    "width": 224,
+    "height": 74,
+    "fill": "#f9cb72",
+    "shape": "box"
+   }
+  },
+  {
+   "id": "riF",
+   "x": 660,
+   "y": 293,
+   "label": "Flx. IN",
+   "type": "IN-InF",
+   "role": "IN",
+   "source_id": "InF_l",
+   "model": {
+    "kind": "unresolved"
+   },
+   "view": {
+    "width": 168,
+    "height": 60,
+    "fill": "#b9dcf1",
+    "shape": "box"
+   }
+  },
+  {
+   "id": "HEEL_l",
+   "x": 108,
+   "y": 198,
+   "label": "Heel",
+   "type": "SN-heel",
+   "role": "sense",
+   "source_id": "HEEL_l",
+   "model": {
+    "kind": "unresolved"
+   },
+   "view": {
+    "width": 181,
+    "height": 60,
+    "fill": "#c3e7d5",
+    "shape": "box"
+   }
+  },
+  {
+   "id": "TOE_l",
+   "x": 108,
+   "y": 290,
+   "label": "Toe",
+   "type": "SN-toe",
+   "role": "sense",
+   "source_id": "TOE_l",
+   "model": {
+    "kind": "unresolved"
+   },
+   "view": {
+    "width": 181,
+    "height": 60,
+    "fill": "#c3e7d5",
+    "shape": "box"
+   }
+  },
+  {
+   "id": "1E",
+   "x": 380,
+   "y": 519,
+   "label": "PF E1",
+   "type": "HC-PF-E",
+   "role": "PF",
+   "source_id": "PF_E1_l",
+   "model": {
+    "kind": "unresolved"
+   },
+   "view": {
+    "width": 220,
+    "height": 69,
+    "fill": "#ffe7a4",
+    "shape": "box"
+   }
+  },
+  {
+   "id": "2E",
+   "x": 380,
+   "y": 728,
+   "label": "PF E2",
+   "type": "HC-PF-E",
+   "role": "PF",
+   "source_id": "PF_E2_l",
+   "model": {
+    "kind": "unresolved"
+   },
+   "view": {
+    "width": 220,
+    "height": 69,
+    "fill": "#ffe7a4",
+    "shape": "box"
+   }
+  },
+  {
+   "id": "iE",
+   "x": 660,
+   "y": 514,
+   "label": "Ext. IN",
+   "type": "IN-PF",
+   "role": "IN",
+   "source_id": "PF_IN_E_l",
+   "model": {
+    "kind": "unresolved"
+   },
+   "view": {
+    "width": 170,
+    "height": 68,
+    "fill": "#b9dcf1",
+    "shape": "box"
+   }
+  },
+  {
+   "id": "1F",
+   "x": 940,
+   "y": 519,
+   "label": "PF F1",
+   "type": "HC-PF-F",
+   "role": "PF",
+   "source_id": "PF_F1_l",
+   "model": {
+    "kind": "unresolved"
+   },
+   "view": {
+    "width": 220,
+    "height": 69,
+    "fill": "#ffe7a4",
+    "shape": "box"
+   }
+  },
+  {
+   "id": "2F",
+   "x": 940,
+   "y": 728,
+   "label": "PF F2",
+   "type": "HC-PF-F",
+   "role": "PF",
+   "source_id": "PF_F2_l",
+   "model": {
+    "kind": "unresolved"
+   },
+   "view": {
+    "width": 220,
+    "height": 69,
+    "fill": "#ffe7a4",
+    "shape": "box"
+   }
+  },
+  {
+   "id": "iF",
+   "x": 660,
+   "y": 729,
+   "label": "Flx. IN",
+   "type": "IN-PF",
+   "role": "IN",
+   "source_id": "PF_IN_F_l",
+   "model": {
+    "kind": "unresolved"
+   },
+   "view": {
+    "width": 170,
+    "height": 68,
+    "fill": "#b9dcf1",
+    "shape": "box"
+   }
+  },
+  {
+   "id": "978a",
+   "x": 164,
+   "y": 978,
+   "label": "RG flx.",
+   "type": "HC-RG-F",
+   "role": "RG",
+   "source_id": "RG_F_l",
+   "model": {
+    "kind": "unresolved"
+   },
+   "view": {
+    "width": 292,
+    "height": 60,
+    "fill": "#f9cb72",
+    "shape": "box"
+   }
+  },
+  {
+   "id": "978b",
+   "x": 640,
+   "y": 978,
+   "label": "Commissural IN",
+   "type": "IN-C",
+   "role": "IN",
+   "source_id": "CIN_F_l",
+   "model": {
+    "kind": "unresolved"
+   },
+   "view": {
+    "width": 360,
+    "height": 60,
+    "fill": "#b9dcf1",
+    "shape": "box"
+   }
+  },
+  {
+   "id": "978c",
+   "x": 1130,
+   "y": 978,
+   "label": "Right RG flx.",
+   "type": "HC-RG-F",
+   "role": "RG",
+   "source_id": "RG_F_r",
+   "model": {
+    "kind": "unresolved"
+   },
+   "view": {
+    "width": 338,
+    "height": 60,
+    "fill": "#f9cb72",
+    "shape": "box"
+   }
+  }
+ ],
+ "edges": [
+  {
+   "id": "e1",
+   "fromId": "rE",
+   "toId": "riE",
+   "fromPort": {
+    "side": "right",
+    "offset": 0.23
+   },
+   "toPort": {
+    "side": "left",
+    "offset": 0.5
+   },
+   "pts": [
+    {
+     "x": 548.0,
+     "y": 185.0
+    }
+   ],
+   "sign": "exc",
+   "synapse": {
+    "gmax_uS": 4.0,
+    "reversal_mV": 8.0,
+    "threshold_mV": 0.0,
+    "saturation_mV": 5.0
+   },
+   "gain": 4.0,
+   "source_record": {
+    "source": "RG_E_l",
+    "target": "InE_l",
+    "sign": "+",
+    "max_uS": "4.0",
+    "reversal_mV": "8.0",
+    "onset_mV": "0.0",
+    "saturation_mV": "5.0",
+    "modulation": "static"
+   },
+   "from": "RG ext.",
+   "to": "Ext. IN"
+  },
+  {
+   "id": "e2",
+   "fromId": "riE",
+   "toId": "rF",
+   "fromPort": {
+    "side": "right",
+    "offset": 0.5
+   },
+   "toPort": {
+    "side": "left",
+    "offset": 0.23
+   },
+   "pts": [],
+   "sign": "inh",
+   "synapse": {
+    "gmax_uS": 4.0,
+    "reversal_mV": -5.0,
+    "threshold_mV": 0.0,
+    "saturation_mV": 5.0
+   },
+   "gain": 4.0,
+   "source_record": {
+    "source": "InE_l",
+    "target": "RG_F_l",
+    "sign": "-",
+    "max_uS": "4.0",
+    "reversal_mV": "-5.0",
+    "onset_mV": "0.0",
+    "saturation_mV": "5.0",
+    "modulation": "static"
+   },
+   "from": "Ext. IN",
+   "to": "RG flx."
+  },
+  {
+   "id": "e3",
+   "fromId": "rF",
+   "toId": "riF",
+   "fromPort": {
+    "side": "left",
+    "offset": 0.77
+   },
+   "toPort": {
+    "side": "right",
+    "offset": 0.5
+   },
+   "pts": [
+    {
+     "x": 772.0,
+     "y": 293.0
+    }
+   ],
+   "sign": "exc",
+   "synapse": {
+    "gmax_uS": 4.0,
+    "reversal_mV": 8.0,
+    "threshold_mV": 0.0,
+    "saturation_mV": 5.0
+   },
+   "gain": 4.0,
+   "source_record": {
+    "source": "RG_F_l",
+    "target": "InF_l",
+    "sign": "+",
+    "max_uS": "4.0",
+    "reversal_mV": "8.0",
+    "onset_mV": "0.0",
+    "saturation_mV": "5.0",
+    "modulation": "static"
+   },
+   "from": "RG flx.",
+   "to": "Flx. IN"
+  },
+  {
+   "id": "e4",
+   "fromId": "riF",
+   "toId": "rE",
+   "fromPort": {
+    "side": "left",
+    "offset": 0.5
+   },
+   "toPort": {
+    "side": "right",
+    "offset": 0.77
+   },
+   "pts": [],
+   "sign": "inh",
+   "synapse": {
+    "gmax_uS": 4.0,
+    "reversal_mV": -5.0,
+    "threshold_mV": 0.0,
+    "saturation_mV": 5.0
+   },
+   "gain": 4.0,
+   "source_record": {
+    "source": "InF_l",
+    "target": "RG_E_l",
+    "sign": "-",
+    "max_uS": "4.0",
+    "reversal_mV": "-5.0",
+    "onset_mV": "0.0",
+    "saturation_mV": "5.0",
+    "modulation": "static"
+   },
+   "from": "Flx. IN",
+   "to": "RG ext."
+  },
+  {
+   "id": "e5",
+   "fromId": "HEEL_l",
+   "toId": "rE",
+   "fromPort": {
+    "side": "right",
+    "offset": 0.5
+   },
+   "toPort": {
+    "side": "left",
+    "offset": 0.28
+   },
+   "pts": [
+    {
+     "x": 240.0,
+     "y": 222.72
+    }
+   ],
+   "sign": "exc",
+   "synapse": {
+    "gmax_uS": 0.15,
+    "reversal_mV": 8.0,
+    "threshold_mV": 0.0,
+    "saturation_mV": 5.0
+   },
+   "gain": 0.15,
+   "source_record": {
+    "source": "HEEL_l",
+    "target": "RG_E_l",
+    "sign": "+",
+    "max_uS": "0.15",
+    "reversal_mV": "8.0",
+    "onset_mV": "0.0",
+    "saturation_mV": "5.0",
+    "modulation": "static"
+   },
+   "from": "Heel",
+   "to": "RG ext."
+  },
+  {
+   "id": "e6",
+   "fromId": "TOE_l",
+   "toId": "rE",
+   "fromPort": {
+    "side": "right",
+    "offset": 0.5
+   },
+   "toPort": {
+    "side": "left",
+    "offset": 0.72
+   },
+   "pts": [
+    {
+     "x": 240.0,
+     "y": 255.28
+    }
+   ],
+   "sign": "exc",
+   "synapse": {
+    "gmax_uS": 0.05,
+    "reversal_mV": 8.0,
+    "threshold_mV": 0.0,
+    "saturation_mV": 5.0
+   },
+   "gain": 0.05,
+   "source_record": {
+    "source": "TOE_l",
+    "target": "RG_E_l",
+    "sign": "+",
+    "max_uS": "0.05",
+    "reversal_mV": "8.0",
+    "onset_mV": "0.0",
+    "saturation_mV": "5.0",
+    "modulation": "static"
+   },
+   "from": "Toe",
+   "to": "RG ext."
+  },
+  {
+   "id": "e7",
+   "fromId": "HEEL_l",
+   "toId": "rF",
+   "fromPort": {
+    "side": "top",
+    "offset": 0.5
+   },
+   "toPort": {
+    "side": "top",
+    "offset": 0.52
+   },
+   "pts": [
+    {
+     "x": 108.0,
+     "y": 132
+    },
+    {
+     "x": 944.48,
+     "y": 132
+    }
+   ],
+   "sign": "inh",
+   "synapse": {
+    "gmax_uS": 0.15,
+    "reversal_mV": -5.0,
+    "threshold_mV": 0.0,
+    "saturation_mV": 5.0
+   },
+   "gain": 0.15,
+   "source_record": {
+    "source": "HEEL_l",
+    "target": "RG_F_l",
+    "sign": "-",
+    "max_uS": "0.15",
+    "reversal_mV": "-5.0",
+    "onset_mV": "0.0",
+    "saturation_mV": "5.0",
+    "modulation": "static"
+   },
+   "from": "Heel",
+   "to": "RG flx."
+  },
+  {
+   "id": "e8",
+   "fromId": "rE",
+   "toId": "1E",
+   "fromPort": {
+    "side": "bottom",
+    "offset": 0.5
+   },
+   "toPort": {
+    "side": "top",
+    "offset": 0.5
+   },
+   "pts": [],
+   "sign": "exc",
+   "synapse": {
+    "gmax_uS": 2.4,
+    "reversal_mV": 8.0,
+    "threshold_mV": 0.0,
+    "saturation_mV": 5.0
+   },
+   "gain": 2.4,
+   "source_record": {
+    "source": "RG_E_l",
+    "target": "PF_E1_l",
+    "sign": "+",
+    "max_uS": "2.4",
+    "reversal_mV": "8.0",
+    "onset_mV": "0.0",
+    "saturation_mV": "5.0",
+    "modulation": "static"
+   },
+   "from": "RG ext.",
+   "to": "PF E1"
+  },
+  {
+   "id": "e9",
+   "fromId": "rE",
+   "toId": "2E",
+   "fromPort": {
+    "side": "bottom",
+    "offset": 0.79
+   },
+   "toPort": {
+    "side": "top",
+    "offset": 0.79
+   },
+   "pts": [
+    {
+     "x": 444.96000000000004,
+     "y": 318.0
+    },
+    {
+     "x": 525,
+     "y": 318.0
+    },
+    {
+     "x": 525,
+     "y": 649.5
+    },
+    {
+     "x": 443.8,
+     "y": 649.5
+    }
+   ],
+   "sign": "exc",
+   "synapse": {
+    "gmax_uS": 2.4,
+    "reversal_mV": 8.0,
+    "threshold_mV": 0.0,
+    "saturation_mV": 5.0
+   },
+   "gain": 2.4,
+   "source_record": {
+    "source": "RG_E_l",
+    "target": "PF_E2_l",
+    "sign": "+",
+    "max_uS": "2.4",
+    "reversal_mV": "8.0",
+    "onset_mV": "0.0",
+    "saturation_mV": "5.0",
+    "modulation": "static"
+   },
+   "from": "RG ext.",
+   "to": "PF E2"
+  },
+  {
+   "id": "e10",
+   "fromId": "rF",
+   "toId": "1F",
+   "fromPort": {
+    "side": "bottom",
+    "offset": 0.5
+   },
+   "toPort": {
+    "side": "top",
+    "offset": 0.5
+   },
+   "pts": [],
+   "sign": "exc",
+   "synapse": {
+    "gmax_uS": 2.4,
+    "reversal_mV": 8.0,
+    "threshold_mV": 0.0,
+    "saturation_mV": 5.0
+   },
+   "gain": 2.4,
+   "source_record": {
+    "source": "RG_F_l",
+    "target": "PF_F1_l",
+    "sign": "+",
+    "max_uS": "2.4",
+    "reversal_mV": "8.0",
+    "onset_mV": "0.0",
+    "saturation_mV": "5.0",
+    "modulation": "static"
+   },
+   "from": "RG flx.",
+   "to": "PF F1"
+  },
+  {
+   "id": "e11",
+   "fromId": "rF",
+   "toId": "2F",
+   "fromPort": {
+    "side": "bottom",
+    "offset": 0.21
+   },
+   "toPort": {
+    "side": "top",
+    "offset": 0.21
+   },
+   "pts": [
+    {
+     "x": 875.04,
+     "y": 318.0
+    },
+    {
+     "x": 795,
+     "y": 318.0
+    },
+    {
+     "x": 795,
+     "y": 649.5
+    },
+    {
+     "x": 876.2,
+     "y": 649.5
+    }
+   ],
+   "sign": "exc",
+   "synapse": {
+    "gmax_uS": 2.4,
+    "reversal_mV": 8.0,
+    "threshold_mV": 0.0,
+    "saturation_mV": 5.0
+   },
+   "gain": 2.4,
+   "source_record": {
+    "source": "RG_F_l",
+    "target": "PF_F2_l",
+    "sign": "+",
+    "max_uS": "2.4",
+    "reversal_mV": "8.0",
+    "onset_mV": "0.0",
+    "saturation_mV": "5.0",
+    "modulation": "static"
+   },
+   "from": "RG flx.",
+   "to": "PF F2"
+  },
+  {
+   "id": "e12",
+   "fromId": "1E",
+   "toId": "iE",
+   "fromPort": {
+    "side": "right",
+    "offset": 0.25
+   },
+   "toPort": {
+    "side": "left",
+    "offset": 0.24
+   },
+   "pts": [
+    {
+     "x": 547.0,
+     "y": 496.32
+    }
+   ],
+   "sign": "exc",
+   "synapse": {
+    "gmax_uS": 4.0,
+    "reversal_mV": 8.0,
+    "threshold_mV": 0.0,
+    "saturation_mV": 5.0
+   },
+   "gain": 4.0,
+   "source_record": {
+    "source": "PF_E1_l",
+    "target": "PF_IN_E_l",
+    "sign": "+",
+    "max_uS": "4.0",
+    "reversal_mV": "8.0",
+    "onset_mV": "0.0",
+    "saturation_mV": "5.0",
+    "modulation": "static"
+   },
+   "from": "PF E1",
+   "to": "Ext. IN"
+  },
+  {
+   "id": "e13",
+   "fromId": "iE",
+   "toId": "1F",
+   "fromPort": {
+    "side": "right",
+    "offset": 0.24
+   },
+   "toPort": {
+    "side": "left",
+    "offset": 0.75
+   },
+   "pts": [],
+   "sign": "inh",
+   "synapse": {
+    "gmax_uS": 4.0,
+    "reversal_mV": -5.0,
+    "threshold_mV": 0.0,
+    "saturation_mV": 5.0
+   },
+   "gain": 4.0,
+   "source_record": {
+    "source": "PF_IN_E_l",
+    "target": "PF_F1_l",
+    "sign": "-",
+    "max_uS": "4.0",
+    "reversal_mV": "-5.0",
+    "onset_mV": "0.0",
+    "saturation_mV": "5.0",
+    "modulation": "static"
+   },
+   "from": "Ext. IN",
+   "to": "PF F1"
+  },
+  {
+   "id": "e14",
+   "fromId": "2E",
+   "toId": "iE",
+   "fromPort": {
+    "side": "right",
+    "offset": 0.25
+   },
+   "toPort": {
+    "side": "left",
+    "offset": 0.76
+   },
+   "pts": [
+    {
+     "x": 547.0,
+     "y": 531.68
+    }
+   ],
+   "sign": "exc",
+   "synapse": {
+    "gmax_uS": 4.0,
+    "reversal_mV": 8.0,
+    "threshold_mV": 0.0,
+    "saturation_mV": 5.0
+   },
+   "gain": 4.0,
+   "source_record": {
+    "source": "PF_E2_l",
+    "target": "PF_IN_E_l",
+    "sign": "+",
+    "max_uS": "4.0",
+    "reversal_mV": "8.0",
+    "onset_mV": "0.0",
+    "saturation_mV": "5.0",
+    "modulation": "static"
+   },
+   "from": "PF E2",
+   "to": "Ext. IN"
+  },
+  {
+   "id": "e15",
+   "fromId": "iE",
+   "toId": "2F",
+   "fromPort": {
+    "side": "right",
+    "offset": 0.76
+   },
+   "toPort": {
+    "side": "left",
+    "offset": 0.75
+   },
+   "pts": [],
+   "sign": "inh",
+   "synapse": {
+    "gmax_uS": 4.0,
+    "reversal_mV": -5.0,
+    "threshold_mV": 0.0,
+    "saturation_mV": 5.0
+   },
+   "gain": 4.0,
+   "source_record": {
+    "source": "PF_IN_E_l",
+    "target": "PF_F2_l",
+    "sign": "-",
+    "max_uS": "4.0",
+    "reversal_mV": "-5.0",
+    "onset_mV": "0.0",
+    "saturation_mV": "5.0",
+    "modulation": "static"
+   },
+   "from": "Ext. IN",
+   "to": "PF F2"
+  },
+  {
+   "id": "e16",
+   "fromId": "1F",
+   "toId": "iF",
+   "fromPort": {
+    "side": "left",
+    "offset": 0.25
+   },
+   "toPort": {
+    "side": "right",
+    "offset": 0.24
+   },
+   "pts": [
+    {
+     "x": 773.0,
+     "y": 711.32
+    }
+   ],
+   "sign": "exc",
+   "synapse": {
+    "gmax_uS": 4.0,
+    "reversal_mV": 8.0,
+    "threshold_mV": 0.0,
+    "saturation_mV": 5.0
+   },
+   "gain": 4.0,
+   "source_record": {
+    "source": "PF_F1_l",
+    "target": "PF_IN_F_l",
+    "sign": "+",
+    "max_uS": "4.0",
+    "reversal_mV": "8.0",
+    "onset_mV": "0.0",
+    "saturation_mV": "5.0",
+    "modulation": "static"
+   },
+   "from": "PF F1",
+   "to": "Flx. IN"
+  },
+  {
+   "id": "e17",
+   "fromId": "iF",
+   "toId": "1E",
+   "fromPort": {
+    "side": "left",
+    "offset": 0.24
+   },
+   "toPort": {
+    "side": "right",
+    "offset": 0.75
+   },
+   "pts": [],
+   "sign": "inh",
+   "synapse": {
+    "gmax_uS": 4.0,
+    "reversal_mV": -5.0,
+    "threshold_mV": 0.0,
+    "saturation_mV": 5.0
+   },
+   "gain": 4.0,
+   "source_record": {
+    "source": "PF_IN_F_l",
+    "target": "PF_E1_l",
+    "sign": "-",
+    "max_uS": "4.0",
+    "reversal_mV": "-5.0",
+    "onset_mV": "0.0",
+    "saturation_mV": "5.0",
+    "modulation": "static"
+   },
+   "from": "Flx. IN",
+   "to": "PF E1"
+  },
+  {
+   "id": "e18",
+   "fromId": "2F",
+   "toId": "iF",
+   "fromPort": {
+    "side": "left",
+    "offset": 0.25
+   },
+   "toPort": {
+    "side": "right",
+    "offset": 0.76
+   },
+   "pts": [
+    {
+     "x": 773.0,
+     "y": 746.68
+    }
+   ],
+   "sign": "exc",
+   "synapse": {
+    "gmax_uS": 4.0,
+    "reversal_mV": 8.0,
+    "threshold_mV": 0.0,
+    "saturation_mV": 5.0
+   },
+   "gain": 4.0,
+   "source_record": {
+    "source": "PF_F2_l",
+    "target": "PF_IN_F_l",
+    "sign": "+",
+    "max_uS": "4.0",
+    "reversal_mV": "8.0",
+    "onset_mV": "0.0",
+    "saturation_mV": "5.0",
+    "modulation": "static"
+   },
+   "from": "PF F2",
+   "to": "Flx. IN"
+  },
+  {
+   "id": "e19",
+   "fromId": "iF",
+   "toId": "2E",
+   "fromPort": {
+    "side": "left",
+    "offset": 0.76
+   },
+   "toPort": {
+    "side": "right",
+    "offset": 0.75
+   },
+   "pts": [],
+   "sign": "inh",
+   "synapse": {
+    "gmax_uS": 4.0,
+    "reversal_mV": -5.0,
+    "threshold_mV": 0.0,
+    "saturation_mV": 5.0
+   },
+   "gain": 4.0,
+   "source_record": {
+    "source": "PF_IN_F_l",
+    "target": "PF_E2_l",
+    "sign": "-",
+    "max_uS": "4.0",
+    "reversal_mV": "-5.0",
+    "onset_mV": "0.0",
+    "saturation_mV": "5.0",
+    "modulation": "static"
+   },
+   "from": "Flx. IN",
+   "to": "PF E2"
+  },
+  {
+   "id": "e20",
+   "fromId": "978a",
+   "toId": "978b",
+   "fromPort": {
+    "side": "right",
+    "offset": 0.5
+   },
+   "toPort": {
+    "side": "left",
+    "offset": 0.5
+   },
+   "pts": [],
+   "sign": "exc",
+   "synapse": {
+    "gmax_uS": 0.6,
+    "reversal_mV": 8.0,
+    "threshold_mV": 0.0,
+    "saturation_mV": 5.0
+   },
+   "gain": 0.6,
+   "source_record": {
+    "source": "RG_F_l",
+    "target": "CIN_F_l",
+    "sign": "+",
+    "max_uS": "0.6",
+    "reversal_mV": "8.0",
+    "onset_mV": "0.0",
+    "saturation_mV": "5.0",
+    "modulation": "static"
+   },
+   "from": "RG flx.",
+   "to": "Commissural IN"
+  },
+  {
+   "id": "e21",
+   "fromId": "978b",
+   "toId": "978c",
+   "fromPort": {
+    "side": "right",
+    "offset": 0.5
+   },
+   "toPort": {
+    "side": "left",
+    "offset": 0.5
+   },
+   "pts": [],
+   "sign": "inh",
+   "synapse": {
+    "gmax_uS": 0.6,
+    "reversal_mV": -5.0,
+    "threshold_mV": 0.0,
+    "saturation_mV": 5.0
+   },
+   "gain": 0.6,
+   "source_record": {
+    "source": "CIN_F_l",
+    "target": "RG_F_r",
+    "sign": "-",
+    "max_uS": "0.6",
+    "reversal_mV": "-5.0",
+    "onset_mV": "0.0",
+    "saturation_mV": "5.0",
+    "modulation": "static"
+   },
+   "from": "Commissural IN",
+   "to": "Right RG flx."
+  }
+ ],
+ "groups": {}
+}

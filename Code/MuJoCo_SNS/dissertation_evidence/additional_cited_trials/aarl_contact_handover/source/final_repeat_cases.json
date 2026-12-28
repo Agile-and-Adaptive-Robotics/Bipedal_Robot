@@ -1,0 +1,24 @@
+[
+  {
+    "name": "clearance77p5_damped_fresh_repeat",
+    "base": "D:\\Users\\Ben Bolen\\CAD3DOF_20261102\\contact_handover_20261103\\runs\\clearance77p5_damped.json",
+    "runner": "control_clearance.py",
+    "overrides": {}
+  },
+  {
+    "name": "clearance77p5_damped_reference",
+    "base": "D:\\Users\\Ben Bolen\\CAD3DOF_20261102\\contact_handover_20261103\\runs\\clearance77p5_damped.json",
+    "runner": "control_clearance.py",
+    "overrides": {
+      "backend": "reference"
+    }
+  },
+  {
+    "name": "clearance77p5_damped_physics1ms",
+    "base": "D:\\Users\\Ben Bolen\\CAD3DOF_20261102\\contact_handover_20261103\\runs\\clearance77p5_damped.json",
+    "runner": "control_clearance.py",
+    "overrides": {
+      "physics_substeps": 2
+    }
+  }
+]

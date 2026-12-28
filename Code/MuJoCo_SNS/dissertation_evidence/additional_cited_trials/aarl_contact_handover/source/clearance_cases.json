@@ -1,0 +1,35 @@
+[
+  {
+    "name": "clearance80",
+    "base": "D:\\Users\\Ben Bolen\\CAD3DOF_20261102\\contact_handover_20261103\\runs\\nominal_full5_tau10.json",
+    "runner": "control_clearance.py",
+    "overrides": {
+      "duration": 28.0,
+      "support_cap_final": 0.8,
+      "support_wean_start": 8.0,
+      "support_wean_duration": 8.0
+    }
+  },
+  {
+    "name": "clearance75",
+    "base": "D:\\Users\\Ben Bolen\\CAD3DOF_20261102\\contact_handover_20261103\\runs\\nominal_full5_tau10.json",
+    "runner": "control_clearance.py",
+    "overrides": {
+      "duration": 28.0,
+      "support_cap_final": 0.75,
+      "support_wean_start": 8.0,
+      "support_wean_duration": 8.0
+    }
+  },
+  {
+    "name": "clearance70",
+    "base": "D:\\Users\\Ben Bolen\\CAD3DOF_20261102\\contact_handover_20261103\\runs\\nominal_full5_tau10.json",
+    "runner": "control_clearance.py",
+    "overrides": {
+      "duration": 28.0,
+      "support_cap_final": 0.7,
+      "support_wean_start": 8.0,
+      "support_wean_duration": 8.0
+    }
+  }
+]

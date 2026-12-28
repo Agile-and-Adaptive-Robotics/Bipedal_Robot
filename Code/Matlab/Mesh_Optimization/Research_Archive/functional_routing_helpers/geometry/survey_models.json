@@ -1,0 +1,3080 @@
+{
+ "robotbody": {
+  "bodies": [
+   "pelvis",
+   "femur_r",
+   "tibia_r",
+   "talus_r",
+   "calcn_r",
+   "toes_r",
+   "femur_l",
+   "tibia_l",
+   "talus_l",
+   "calcn_l",
+   "toes_l",
+   "torso"
+  ],
+  "joints": [
+   {
+    "name": "ground_pelvis",
+    "type": "CustomJoint",
+    "parent": "ground_offset",
+    "child": "pelvis_offset",
+    "coords": [
+     {
+      "name": "pelvis_tilt",
+      "range": [
+       -1.57079633,
+       1.57079633
+      ],
+      "default": 0.0,
+      "clamped": false
+     },
+     {
+      "name": "pelvis_list",
+      "range": [
+       -1.57079633,
+       1.57079633
+      ],
+      "default": 0.0,
+      "clamped": false
+     },
+     {
+      "name": "pelvis_rotation",
+      "range": [
+       -1.57079633,
+       1.57079633
+      ],
+      "default": 0.0,
+      "clamped": false
+     },
+     {
+      "name": "pelvis_tx",
+      "range": [
+       -5.0,
+       5.0
+      ],
+      "default": 0.0,
+      "clamped": false
+     },
+     {
+      "name": "pelvis_ty",
+      "range": [
+       -1.0,
+       2.0
+      ],
+      "default": 0.95,
+      "clamped": false
+     },
+     {
+      "name": "pelvis_tz",
+      "range": [
+       -3.0,
+       3.0
+      ],
+      "default": 0.0,
+      "clamped": false
+     }
+    ]
+   },
+   {
+    "name": "hip_r",
+    "type": "CustomJoint",
+    "parent": "pelvis_offset",
+    "child": "femur_r_offset",
+    "coords": [
+     {
+      "name": "hip_flexion_r",
+      "range": [
+       -2.0943951,
+       2.0943951
+      ],
+      "default": 0.0,
+      "clamped": false
+     },
+     {
+      "name": "hip_adduction_r",
+      "range": [
+       -2.0943951,
+       2.0943951
+      ],
+      "default": 0.0,
+      "clamped": false
+     },
+     {
+      "name": "hip_rotation_r",
+      "range": [
+       -2.0943951,
+       2.0943951
+      ],
+      "default": 0.0,
+      "clamped": false
+     }
+    ]
+   },
+   {
+    "name": "knee_r",
+    "type": "CustomJoint",
+    "parent": "femur_r_offset",
+    "child": "tibia_r_offset",
+    "coords": [
+     {
+      "name": "knee_angle_r",
+      "range": [
+       -2.0943951,
+       0.17453293
+      ],
+      "default": 0.0,
+      "clamped": false
+     }
+    ]
+   },
+   {
+    "name": "ankle_r",
+    "type": "CustomJoint",
+    "parent": "tibia_r_offset",
+    "child": "talus_r_offset",
+    "coords": [
+     {
+      "name": "ankle_angle_r",
+      "range": [
+       -1.57079633,
+       1.57079633
+      ],
+      "default": 0.0,
+      "clamped": false
+     }
+    ]
+   },
+   {
+    "name": "subtalar_r",
+    "type": "CustomJoint",
+    "parent": "talus_r_offset",
+    "child": "calcn_r_offset",
+    "coords": [
+     {
+      "name": "subtalar_angle_r",
+      "range": [
+       -1.57079633,
+       1.57079633
+      ],
+      "default": 0.0,
+      "clamped": false
+     }
+    ]
+   },
+   {
+    "name": "mtp_r",
+    "type": "CustomJoint",
+    "parent": "calcn_r_offset",
+    "child": "toes_r_offset",
+    "coords": [
+     {
+      "name": "mtp_angle_r",
+      "range": [
+       -1.57079633,
+       1.57079633
+      ],
+      "default": 0.0,
+      "clamped": false
+     }
+    ]
+   },
+   {
+    "name": "hip_l",
+    "type": "CustomJoint",
+    "parent": "pelvis_offset",
+    "child": "femur_l_offset",
+    "coords": [
+     {
+      "name": "hip_flexion_l",
+      "range": [
+       -2.0943951,
+       2.0943951
+      ],
+      "default": 0.0,
+      "clamped": false
+     },
+     {
+      "name": "hip_adduction_l",
+      "range": [
+       -2.0943951,
+       2.0943951
+      ],
+      "default": 0.0,
+      "clamped": false
+     },
+     {
+      "name": "hip_rotation_l",
+      "range": [
+       -2.0943951,
+       2.0943951
+      ],
+      "default": 0.0,
+      "clamped": false
+     }
+    ]
+   },
+   {
+    "name": "knee_l",
+    "type": "CustomJoint",
+    "parent": "femur_l_offset",
+    "child": "tibia_l_offset",
+    "coords": [
+     {
+      "name": "knee_angle_l",
+      "range": [
+       -2.0943951,
+       0.17453293
+      ],
+      "default": 0.0,
+      "clamped": false
+     }
+    ]
+   },
+   {
+    "name": "ankle_l",
+    "type": "CustomJoint",
+    "parent": "tibia_l_offset",
+    "child": "talus_l_offset",
+    "coords": [
+     {
+      "name": "ankle_angle_l",
+      "range": [
+       -1.57079633,
+       1.57079633
+      ],
+      "default": 0.0,
+      "clamped": false
+     }
+    ]
+   },
+   {
+    "name": "subtalar_l",
+    "type": "CustomJoint",
+    "parent": "talus_l_offset",
+    "child": "calcn_l_offset",
+    "coords": [
+     {
+      "name": "subtalar_angle_l",
+      "range": [
+       -1.57079633,
+       1.57079633
+      ],
+      "default": 0.0,
+      "clamped": false
+     }
+    ]
+   },
+   {
+    "name": "mtp_l",
+    "type": "CustomJoint",
+    "parent": "calcn_l_offset",
+    "child": "toes_l_offset",
+    "coords": [
+     {
+      "name": "mtp_angle_l",
+      "range": [
+       -1.57079633,
+       1.57079633
+      ],
+      "default": 0.0,
+      "clamped": false
+     }
+    ]
+   },
+   {
+    "name": "back",
+    "type": "CustomJoint",
+    "parent": "pelvis_offset",
+    "child": "torso_offset",
+    "coords": [
+     {
+      "name": "lumbar_extension",
+      "range": [
+       -1.57079633,
+       1.57079633
+      ],
+      "default": 0.0,
+      "clamped": false
+     },
+     {
+      "name": "lumbar_bending",
+      "range": [
+       -1.57079633,
+       1.57079633
+      ],
+      "default": 0.0,
+      "clamped": false
+     },
+     {
+      "name": "lumbar_rotation",
+      "range": [
+       -1.57079633,
+       1.57079633
+      ],
+      "default": 0.0,
+      "clamped": false
+     }
+    ]
+   }
+  ],
+  "coords": [
+   {
+    "name": "pelvis_tilt",
+    "range": [
+     -1.57079633,
+     1.57079633
+    ],
+    "default": 0.0
+   },
+   {
+    "name": "pelvis_list",
+    "range": [
+     -1.57079633,
+     1.57079633
+    ],
+    "default": 0.0
+   },
+   {
+    "name": "pelvis_rotation",
+    "range": [
+     -1.57079633,
+     1.57079633
+    ],
+    "default": 0.0
+   },
+   {
+    "name": "pelvis_tx",
+    "range": [
+     -5.0,
+     5.0
+    ],
+    "default": 0.0
+   },
+   {
+    "name": "pelvis_ty",
+    "range": [
+     -1.0,
+     2.0
+    ],
+    "default": 0.95
+   },
+   {
+    "name": "pelvis_tz",
+    "range": [
+     -3.0,
+     3.0
+    ],
+    "default": 0.0
+   },
+   {
+    "name": "hip_flexion_r",
+    "range": [
+     -2.0943951,
+     2.0943951
+    ],
+    "default": 0.0
+   },
+   {
+    "name": "hip_adduction_r",
+    "range": [
+     -2.0943951,
+     2.0943951
+    ],
+    "default": 0.0
+   },
+   {
+    "name": "hip_rotation_r",
+    "range": [
+     -2.0943951,
+     2.0943951
+    ],
+    "default": 0.0
+   },
+   {
+    "name": "knee_angle_r",
+    "range": [
+     -2.0943951,
+     0.17453293
+    ],
+    "default": 0.0
+   },
+   {
+    "name": "ankle_angle_r",
+    "range": [
+     -1.57079633,
+     1.57079633
+    ],
+    "default": 0.0
+   },
+   {
+    "name": "subtalar_angle_r",
+    "range": [
+     -1.57079633,
+     1.57079633
+    ],
+    "default": 0.0
+   },
+   {
+    "name": "mtp_angle_r",
+    "range": [
+     -1.57079633,
+     1.57079633
+    ],
+    "default": 0.0
+   },
+   {
+    "name": "hip_flexion_l",
+    "range": [
+     -2.0943951,
+     2.0943951
+    ],
+    "default": 0.0
+   },
+   {
+    "name": "hip_adduction_l",
+    "range": [
+     -2.0943951,
+     2.0943951
+    ],
+    "default": 0.0
+   },
+   {
+    "name": "hip_rotation_l",
+    "range": [
+     -2.0943951,
+     2.0943951
+    ],
+    "default": 0.0
+   },
+   {
+    "name": "knee_angle_l",
+    "range": [
+     -2.0943951,
+     0.17453293
+    ],
+    "default": 0.0
+   },
+   {
+    "name": "ankle_angle_l",
+    "range": [
+     -1.57079633,
+     1.57079633
+    ],
+    "default": 0.0
+   },
+   {
+    "name": "subtalar_angle_l",
+    "range": [
+     -1.57079633,
+     1.57079633
+    ],
+    "default": 0.0
+   },
+   {
+    "name": "mtp_angle_l",
+    "range": [
+     -1.57079633,
+     1.57079633
+    ],
+    "default": 0.0
+   },
+   {
+    "name": "lumbar_extension",
+    "range": [
+     -1.57079633,
+     1.57079633
+    ],
+    "default": 0.0
+   },
+   {
+    "name": "lumbar_bending",
+    "range": [
+     -1.57079633,
+     1.57079633
+    ],
+    "default": 0.0
+   },
+   {
+    "name": "lumbar_rotation",
+    "range": [
+     -1.57079633,
+     1.57079633
+    ],
+    "default": 0.0
+   }
+  ],
+  "muscles": {
+   "ercspn_r": {
+    "npoints": 9,
+    "points": [
+     {
+      "idx": 0,
+      "name": "ercspn_r-P1",
+      "type": "PathPoint",
+      "body": "pelvis"
+     },
+     {
+      "idx": 1,
+      "name": "ercspn_r-P2",
+      "type": "PathPoint",
+      "body": "pelvis"
+     },
+     {
+      "idx": 2,
+      "name": "ercspn_r-P2_0",
+      "type": "PathPoint",
+      "body": "torso"
+     },
+     {
+      "idx": 3,
+      "name": "ercspn_r-P4",
+      "type": "PathPoint",
+      "body": "torso"
+     },
+     {
+      "idx": 4,
+      "name": "ercspn_r-P5",
+      "type": "PathPoint",
+      "body": "torso"
+     },
+     {
+      "idx": 5,
+      "name": "ercspn_r-P6",
+      "type": "PathPoint",
+      "body": "torso"
+     },
+     {
+      "idx": 6,
+      "name": "ercspn_r-P7",
+      "type": "PathPoint",
+      "body": "torso"
+     },
+     {
+      "idx": 7,
+      "name": "ercspn_r-P8",
+      "type": "PathPoint",
+      "body": "torso"
+     },
+     {
+      "idx": 8,
+      "name": "ercspn_r-P9",
+      "type": "PathPoint",
+      "body": "torso"
+     }
+    ],
+    "nwraps": 0
+   },
+   "intobl_r": {
+    "npoints": 2,
+    "points": [
+     {
+      "idx": 0,
+      "name": "intobl_r-P1",
+      "type": "PathPoint",
+      "body": "pelvis"
+     },
+     {
+      "idx": 1,
+      "name": "intobl_r-P2",
+      "type": "PathPoint",
+      "body": "torso"
+     }
+    ],
+    "nwraps": 0
+   },
+   "extobl_r": {
+    "npoints": 2,
+    "points": [
+     {
+      "idx": 0,
+      "name": "extobl_r-P1",
+      "type": "PathPoint",
+      "body": "pelvis"
+     },
+     {
+      "idx": 1,
+      "name": "extobl_r-P2",
+      "type": "PathPoint",
+      "body": "torso"
+     }
+    ],
+    "nwraps": 0
+   },
+   "tfl_r": {
+    "npoints": 5,
+    "points": [
+     {
+      "idx": 0,
+      "name": "tfl_r-P1",
+      "type": "PathPoint",
+      "body": "pelvis"
+     },
+     {
+      "idx": 1,
+      "name": "tfl_r-P2",
+      "type": "PathPoint",
+      "body": "femur_r"
+     },
+     {
+      "idx": 2,
+      "name": "tfl_r-P3",
+      "type": "PathPoint",
+      "body": "femur_r"
+     },
+     {
+      "idx": 3,
+      "name": "tfl_r-P4",
+      "type": "PathPoint",
+      "body": "tibia_r"
+     },
+     {
+      "idx": 4,
+      "name": "tfl_r-P5",
+      "type": "PathPoint",
+      "body": "tibia_r"
+     }
+    ],
+    "nwraps": 0
+   },
+   "vas_med_r": {
+    "npoints": 5,
+    "points": [
+     {
+      "idx": 0,
+      "name": "vas_med_r-P1",
+      "type": "PathPoint",
+      "body": "femur_r"
+     },
+     {
+      "idx": 1,
+      "name": "vas_med_r-P2",
+      "type": "PathPoint",
+      "body": "femur_r"
+     },
+     {
+      "idx": 2,
+      "name": "vas_med_r-P3",
+      "type": "ConditionalPathPoint",
+      "body": "femur_r"
+     },
+     {
+      "idx": 3,
+      "name": "vas_med_r-P4",
+      "type": "ConditionalPathPoint",
+      "body": "femur_r"
+     },
+     {
+      "idx": 4,
+      "name": "vas_med_r-P5",
+      "type": "MovingPathPoint",
+      "body": "tibia_r"
+     }
+    ],
+    "nwraps": 0
+   },
+   "vas_int_r": {
+    "npoints": 4,
+    "points": [
+     {
+      "idx": 0,
+      "name": "vas_int_r-P1",
+      "type": "PathPoint",
+      "body": "femur_r"
+     },
+     {
+      "idx": 1,
+      "name": "vas_int_r-P2",
+      "type": "PathPoint",
+      "body": "femur_r"
+     },
+     {
+      "idx": 2,
+      "name": "default",
+      "type": "PathPoint",
+      "body": "femur_r"
+     },
+     {
+      "idx": 3,
+      "name": "vas_int_r-P4",
+      "type": "MovingPathPoint",
+      "body": "tibia_r"
+     }
+    ],
+    "nwraps": 0
+   },
+   "vas_lat_r": {
+    "npoints": 5,
+    "points": [
+     {
+      "idx": 0,
+      "name": "vas_lat_r-P1",
+      "type": "PathPoint",
+      "body": "femur_r"
+     },
+     {
+      "idx": 1,
+      "name": "vas_lat_r-P2",
+      "type": "PathPoint",
+      "body": "femur_r"
+     },
+     {
+      "idx": 2,
+      "name": "vas_lat_r-P3",
+      "type": "ConditionalPathPoint",
+      "body": "femur_r"
+     },
+     {
+      "idx": 3,
+      "name": "vas_lat_r-P4",
+      "type": "ConditionalPathPoint",
+      "body": "femur_r"
+     },
+     {
+      "idx": 4,
+      "name": "vas_lat_r-P5",
+      "type": "MovingPathPoint",
+      "body": "tibia_r"
+     }
+    ],
+    "nwraps": 0
+   },
+   "rect_fem_r": {
+    "npoints": 5,
+    "points": [
+     {
+      "idx": 0,
+      "name": "rect_fem_r-P1",
+      "type": "PathPoint",
+      "body": "pelvis"
+     },
+     {
+      "idx": 1,
+      "name": "rect_fem_r-P2",
+      "type": "PathPoint",
+      "body": "femur_r"
+     },
+     {
+      "idx": 2,
+      "name": "rect_fem_r-P3",
+      "type": "PathPoint",
+      "body": "femur_r"
+     },
+     {
+      "idx": 3,
+      "name": "default",
+      "type": "PathPoint",
+      "body": "femur_r"
+     },
+     {
+      "idx": 4,
+      "name": "rect_fem_r-P3_0",
+      "type": "MovingPathPoint",
+      "body": "tibia_r"
+     }
+    ],
+    "nwraps": 0
+   },
+   "soleus_r": {
+    "npoints": 2,
+    "points": [
+     {
+      "idx": 0,
+      "name": "soleus_r-P1",
+      "type": "PathPoint",
+      "body": "tibia_r"
+     },
+     {
+      "idx": 1,
+      "name": "soleus_r-P2",
+      "type": "PathPoint",
+      "body": "calcn_r"
+     }
+    ],
+    "nwraps": 0
+   },
+   "flex_dig_r": {
+    "npoints": 8,
+    "points": [
+     {
+      "idx": 0,
+      "name": "flex_dig_r-P1",
+      "type": "PathPoint",
+      "body": "tibia_r"
+     },
+     {
+      "idx": 1,
+      "name": "flex_dig_r-P2",
+      "type": "PathPoint",
+      "body": "tibia_r"
+     },
+     {
+      "idx": 2,
+      "name": "flex_dig_r-P3",
+      "type": "PathPoint",
+      "body": "calcn_r"
+     },
+     {
+      "idx": 3,
+      "name": "flex_dig_r-P4",
+      "type": "PathPoint",
+      "body": "calcn_r"
+     },
+     {
+      "idx": 4,
+      "name": "flex_dig_r-P5",
+      "type": "PathPoint",
+      "body": "calcn_r"
+     },
+     {
+      "idx": 5,
+      "name": "flex_dig_r-P6",
+      "type": "PathPoint",
+      "body": "toes_r"
+     },
+     {
+      "idx": 6,
+      "name": "flex_dig_r-P7",
+      "type": "PathPoint",
+      "body": "toes_r"
+     },
+     {
+      "idx": 7,
+      "name": "flex_dig_r-P8",
+      "type": "PathPoint",
+      "body": "toes_r"
+     }
+    ],
+    "nwraps": 0
+   },
+   "flex_hal_r": {
+    "npoints": 7,
+    "points": [
+     {
+      "idx": 0,
+      "name": "flex_hal_r-P1",
+      "type": "PathPoint",
+      "body": "tibia_r"
+     },
+     {
+      "idx": 1,
+      "name": "flex_hal_r-P2",
+      "type": "PathPoint",
+      "body": "tibia_r"
+     },
+     {
+      "idx": 2,
+      "name": "flex_hal_r-P3",
+      "type": "PathPoint",
+      "body": "calcn_r"
+     },
+     {
+      "idx": 3,
+      "name": "flex_hal_r-P4",
+      "type": "PathPoint",
+      "body": "calcn_r"
+     },
+     {
+      "idx": 4,
+      "name": "flex_hal_r-P5",
+      "type": "PathPoint",
+      "body": "calcn_r"
+     },
+     {
+      "idx": 5,
+      "name": "flex_hal_r-P6",
+      "type": "PathPoint",
+      "body": "toes_r"
+     },
+     {
+      "idx": 6,
+      "name": "flex_hal_r-P7",
+      "type": "PathPoint",
+      "body": "toes_r"
+     }
+    ],
+    "nwraps": 0
+   },
+   "ext_dig_r": {
+    "npoints": 6,
+    "points": [
+     {
+      "idx": 0,
+      "name": "ext_dig_r-P1",
+      "type": "PathPoint",
+      "body": "tibia_r"
+     },
+     {
+      "idx": 1,
+      "name": "ext_dig_r-P2",
+      "type": "PathPoint",
+      "body": "tibia_r"
+     },
+     {
+      "idx": 2,
+      "name": "ext_dig_r-P3",
+      "type": "PathPoint",
+      "body": "calcn_r"
+     },
+     {
+      "idx": 3,
+      "name": "ext_dig_r-P4",
+      "type": "PathPoint",
+      "body": "calcn_r"
+     },
+     {
+      "idx": 4,
+      "name": "ext_dig_r-P5",
+      "type": "PathPoint",
+      "body": "toes_r"
+     },
+     {
+      "idx": 5,
+      "name": "ext_dig_r-P6",
+      "type": "PathPoint",
+      "body": "toes_r"
+     }
+    ],
+    "nwraps": 0
+   },
+   "ext_hal_r": {
+    "npoints": 7,
+    "points": [
+     {
+      "idx": 0,
+      "name": "ext_hal_r-P1",
+      "type": "PathPoint",
+      "body": "tibia_r"
+     },
+     {
+      "idx": 1,
+      "name": "ext_hal_r-P2",
+      "type": "PathPoint",
+      "body": "tibia_r"
+     },
+     {
+      "idx": 2,
+      "name": "ext_hal_r-P3",
+      "type": "PathPoint",
+      "body": "calcn_r"
+     },
+     {
+      "idx": 3,
+      "name": "ext_hal_r-P4",
+      "type": "PathPoint",
+      "body": "calcn_r"
+     },
+     {
+      "idx": 4,
+      "name": "ext_hal_r-P5",
+      "type": "PathPoint",
+      "body": "calcn_r"
+     },
+     {
+      "idx": 5,
+      "name": "ext_hal_r-P6",
+      "type": "PathPoint",
+      "body": "toes_r"
+     },
+     {
+      "idx": 6,
+      "name": "ext_hal_r-P7",
+      "type": "PathPoint",
+      "body": "toes_r"
+     }
+    ],
+    "nwraps": 0
+   },
+   "per_brev_r": {
+    "npoints": 5,
+    "points": [
+     {
+      "idx": 0,
+      "name": "per_brev_r-P1",
+      "type": "PathPoint",
+      "body": "tibia_r"
+     },
+     {
+      "idx": 1,
+      "name": "per_brev_r-P2",
+      "type": "PathPoint",
+      "body": "tibia_r"
+     },
+     {
+      "idx": 2,
+      "name": "per_brev_r-P3",
+      "type": "PathPoint",
+      "body": "tibia_r"
+     },
+     {
+      "idx": 3,
+      "name": "per_brev_r-P4",
+      "type": "PathPoint",
+      "body": "calcn_r"
+     },
+     {
+      "idx": 4,
+      "name": "per_brev_r-P5",
+      "type": "PathPoint",
+      "body": "calcn_r"
+     }
+    ],
+    "nwraps": 0
+   },
+   "per_long_r": {
+    "npoints": 7,
+    "points": [
+     {
+      "idx": 0,
+      "name": "per_long_r-P1",
+      "type": "PathPoint",
+      "body": "tibia_r"
+     },
+     {
+      "idx": 1,
+      "name": "per_long_r-P2",
+      "type": "PathPoint",
+      "body": "tibia_r"
+     },
+     {
+      "idx": 2,
+      "name": "per_long_r-P3",
+      "type": "PathPoint",
+      "body": "tibia_r"
+     },
+     {
+      "idx": 3,
+      "name": "per_long_r-P4",
+      "type": "PathPoint",
+      "body": "calcn_r"
+     },
+     {
+      "idx": 4,
+      "name": "per_long_r-P5",
+      "type": "PathPoint",
+      "body": "calcn_r"
+     },
+     {
+      "idx": 5,
+      "name": "per_long_r-P6",
+      "type": "PathPoint",
+      "body": "calcn_r"
+     },
+     {
+      "idx": 6,
+      "name": "per_long_r-P7",
+      "type": "PathPoint",
+      "body": "calcn_r"
+     }
+    ],
+    "nwraps": 0
+   },
+   "psoas_r": {
+    "npoints": 3,
+    "points": [
+     {
+      "idx": 0,
+      "name": "psoas_r-P1",
+      "type": "PathPoint",
+      "body": "torso"
+     },
+     {
+      "idx": 1,
+      "name": "psoas_r-P2",
+      "type": "PathPoint",
+      "body": "pelvis"
+     },
+     {
+      "idx": 2,
+      "name": "psoas_r-P4",
+      "type": "PathPoint",
+      "body": "femur_r"
+     }
+    ],
+    "nwraps": 0
+   },
+   "iliacus_r": {
+    "npoints": 3,
+    "points": [
+     {
+      "idx": 0,
+      "name": "iliacus_r-P1",
+      "type": "PathPoint",
+      "body": "pelvis"
+     },
+     {
+      "idx": 1,
+      "name": "iliacus_r-P2",
+      "type": "PathPoint",
+      "body": "pelvis"
+     },
+     {
+      "idx": 2,
+      "name": "iliacus_r-P4",
+      "type": "PathPoint",
+      "body": "femur_r"
+     }
+    ],
+    "nwraps": 0
+   },
+   "glut_max3_r": {
+    "npoints": 5,
+    "points": [
+     {
+      "idx": 0,
+      "name": "glut_max3_r-P1",
+      "type": "PathPoint",
+      "body": "pelvis"
+     },
+     {
+      "idx": 1,
+      "name": "glut_max3_r-P2",
+      "type": "PathPoint",
+      "body": "pelvis"
+     },
+     {
+      "idx": 2,
+      "name": "glut_max3_r-P3",
+      "type": "PathPoint",
+      "body": "femur_r"
+     },
+     {
+      "idx": 3,
+      "name": "glut_max3_r-P3_0",
+      "type": "PathPoint",
+      "body": "femur_r"
+     },
+     {
+      "idx": 4,
+      "name": "glut_max3_r-P4",
+      "type": "PathPoint",
+      "body": "femur_r"
+     }
+    ],
+    "nwraps": 0
+   },
+   "add_mag3_r": {
+    "npoints": 4,
+    "points": [
+     {
+      "idx": 0,
+      "name": "add_mag3_r-P1",
+      "type": "PathPoint",
+      "body": "pelvis"
+     },
+     {
+      "idx": 1,
+      "name": "add_mag3_r-P2",
+      "type": "PathPoint",
+      "body": "pelvis"
+     },
+     {
+      "idx": 2,
+      "name": "add_mag3_r-P2_0",
+      "type": "PathPoint",
+      "body": "femur_r"
+     },
+     {
+      "idx": 3,
+      "name": "add_mag3_r-P2_0_0",
+      "type": "PathPoint",
+      "body": "femur_r"
+     }
+    ],
+    "nwraps": 0
+   },
+   "bifemlh_r": {
+    "npoints": 4,
+    "points": [
+     {
+      "idx": 0,
+      "name": "bifemlh_r-P1",
+      "type": "PathPoint",
+      "body": "pelvis"
+     },
+     {
+      "idx": 1,
+      "name": "bifemlh_r-P2",
+      "type": "PathPoint",
+      "body": "tibia_r"
+     },
+     {
+      "idx": 2,
+      "name": "bifemlh_r-P3",
+      "type": "PathPoint",
+      "body": "tibia_r"
+     },
+     {
+      "idx": 3,
+      "name": "bifemlh_r-P4",
+      "type": "PathPoint",
+      "body": "tibia_r"
+     }
+    ],
+    "nwraps": 0
+   },
+   "semimem_r": {
+    "npoints": 5,
+    "points": [
+     {
+      "idx": 0,
+      "name": "semimem_r-P1",
+      "type": "PathPoint",
+      "body": "pelvis"
+     },
+     {
+      "idx": 1,
+      "name": "default",
+      "type": "PathPoint",
+      "body": "tibia_r"
+     },
+     {
+      "idx": 2,
+      "name": "semimem_r-P3",
+      "type": "PathPoint",
+      "body": "tibia_r"
+     },
+     {
+      "idx": 3,
+      "name": "semimem_r-P4",
+      "type": "PathPoint",
+      "body": "tibia_r"
+     },
+     {
+      "idx": 4,
+      "name": "semimem_r-P5",
+      "type": "PathPoint",
+      "body": "tibia_r"
+     }
+    ],
+    "nwraps": 0
+   },
+   "sar_r": {
+    "npoints": 7,
+    "points": [
+     {
+      "idx": 0,
+      "name": "sar_r-P1",
+      "type": "PathPoint",
+      "body": "pelvis"
+     },
+     {
+      "idx": 1,
+      "name": "sar_r-P2",
+      "type": "PathPoint",
+      "body": "femur_r"
+     },
+     {
+      "idx": 2,
+      "name": "sar_r-P3",
+      "type": "PathPoint",
+      "body": "femur_r"
+     },
+     {
+      "idx": 3,
+      "name": "sar_r-P4",
+      "type": "PathPoint",
+      "body": "femur_r"
+     },
+     {
+      "idx": 4,
+      "name": "sar_r-P3_0",
+      "type": "PathPoint",
+      "body": "tibia_r"
+     },
+     {
+      "idx": 5,
+      "name": "sar_r-P4_0",
+      "type": "PathPoint",
+      "body": "tibia_r"
+     },
+     {
+      "idx": 6,
+      "name": "sar_r-P5",
+      "type": "PathPoint",
+      "body": "tibia_r"
+     }
+    ],
+    "nwraps": 0
+   },
+   "grac_r": {
+    "npoints": 6,
+    "points": [
+     {
+      "idx": 0,
+      "name": "grac_r-P1",
+      "type": "PathPoint",
+      "body": "pelvis"
+     },
+     {
+      "idx": 1,
+      "name": "grac_r-P2",
+      "type": "PathPoint",
+      "body": "femur_r"
+     },
+     {
+      "idx": 2,
+      "name": "grac_r-P2_0",
+      "type": "PathPoint",
+      "body": "femur_r"
+     },
+     {
+      "idx": 3,
+      "name": "default",
+      "type": "PathPoint",
+      "body": "tibia_r"
+     },
+     {
+      "idx": 4,
+      "name": "grac_r-P3",
+      "type": "PathPoint",
+      "body": "tibia_r"
+     },
+     {
+      "idx": 5,
+      "name": "grac_r-P4",
+      "type": "PathPoint",
+      "body": "tibia_r"
+     }
+    ],
+    "nwraps": 0
+   },
+   "bifemsh_r": {
+    "npoints": 3,
+    "points": [
+     {
+      "idx": 0,
+      "name": "bifemsh_r-P1",
+      "type": "PathPoint",
+      "body": "femur_r"
+     },
+     {
+      "idx": 1,
+      "name": "bifemsh_r-P2",
+      "type": "PathPoint",
+      "body": "tibia_r"
+     },
+     {
+      "idx": 2,
+      "name": "bifemsh_r-P3",
+      "type": "PathPoint",
+      "body": "tibia_r"
+     }
+    ],
+    "nwraps": 0
+   },
+   "med_gas_r": {
+    "npoints": 3,
+    "points": [
+     {
+      "idx": 0,
+      "name": "med_gas_r-P1",
+      "type": "PathPoint",
+      "body": "femur_r"
+     },
+     {
+      "idx": 1,
+      "name": "default",
+      "type": "PathPoint",
+      "body": "femur_r"
+     },
+     {
+      "idx": 2,
+      "name": "med_gas_r-P3",
+      "type": "PathPoint",
+      "body": "calcn_r"
+     }
+    ],
+    "nwraps": 0
+   },
+   "lat_gas_r": {
+    "npoints": 3,
+    "points": [
+     {
+      "idx": 0,
+      "name": "lat_gas_r-P1",
+      "type": "PathPoint",
+      "body": "femur_r"
+     },
+     {
+      "idx": 1,
+      "name": "default",
+      "type": "PathPoint",
+      "body": "femur_r"
+     },
+     {
+      "idx": 2,
+      "name": "lat_gas_r-P3",
+      "type": "PathPoint",
+      "body": "calcn_r"
+     }
+    ],
+    "nwraps": 0
+   },
+   "tib_post_r": {
+    "npoints": 4,
+    "points": [
+     {
+      "idx": 0,
+      "name": "tib_post_r-P1",
+      "type": "PathPoint",
+      "body": "tibia_r"
+     },
+     {
+      "idx": 1,
+      "name": "tib_post_r-P2",
+      "type": "PathPoint",
+      "body": "tibia_r"
+     },
+     {
+      "idx": 2,
+      "name": "tib_post_r-P3",
+      "type": "PathPoint",
+      "body": "calcn_r"
+     },
+     {
+      "idx": 3,
+      "name": "tib_post_r-P4",
+      "type": "PathPoint",
+      "body": "calcn_r"
+     }
+    ],
+    "nwraps": 0
+   },
+   "tib_ant_r": {
+    "npoints": 3,
+    "points": [
+     {
+      "idx": 0,
+      "name": "tib_ant_r-P1",
+      "type": "PathPoint",
+      "body": "tibia_r"
+     },
+     {
+      "idx": 1,
+      "name": "tib_ant_r-P2",
+      "type": "PathPoint",
+      "body": "tibia_r"
+     },
+     {
+      "idx": 2,
+      "name": "tib_ant_r-P3",
+      "type": "PathPoint",
+      "body": "calcn_r"
+     }
+    ],
+    "nwraps": 0
+   },
+   "per_tert_r": {
+    "npoints": 3,
+    "points": [
+     {
+      "idx": 0,
+      "name": "per_tert_r-P1",
+      "type": "PathPoint",
+      "body": "tibia_r"
+     },
+     {
+      "idx": 1,
+      "name": "per_tert_r-P2",
+      "type": "PathPoint",
+      "body": "tibia_r"
+     },
+     {
+      "idx": 2,
+      "name": "per_tert_r-P3",
+      "type": "PathPoint",
+      "body": "calcn_r"
+     }
+    ],
+    "nwraps": 0
+   }
+  },
+  "all_muscles": [
+   "add_brev_l",
+   "add_brev_r",
+   "add_long_l",
+   "add_long_r",
+   "add_mag1_l",
+   "add_mag1_r",
+   "add_mag2_l",
+   "add_mag2_r",
+   "add_mag3_l",
+   "add_mag3_r",
+   "bifemlh_l",
+   "bifemlh_r",
+   "bifemsh_l",
+   "bifemsh_r",
+   "ercspn_l",
+   "ercspn_r",
+   "ext_dig_l",
+   "ext_dig_r",
+   "ext_hal_l",
+   "ext_hal_r",
+   "extobl_l",
+   "extobl_r",
+   "flex_dig_l",
+   "flex_dig_r",
+   "flex_hal_l",
+   "flex_hal_r",
+   "gem_l",
+   "gem_r",
+   "glut_max1_l",
+   "glut_max1_r",
+   "glut_max2_l",
+   "glut_max2_r",
+   "glut_max3_l",
+   "glut_max3_r",
+   "glut_med1_l",
+   "glut_med1_r",
+   "glut_med2_l",
+   "glut_med2_r",
+   "glut_med3_l",
+   "glut_med3_r",
+   "glut_min1_l",
+   "glut_min1_r",
+   "glut_min2_l",
+   "glut_min2_r",
+   "glut_min3_l",
+   "glut_min3_r",
+   "grac_l",
+   "grac_r",
+   "iliacus_l",
+   "iliacus_r",
+   "intobl_l",
+   "intobl_r",
+   "lat_gas_l",
+   "lat_gas_r",
+   "med_gas_l",
+   "med_gas_r",
+   "pect_l",
+   "pect_r",
+   "per_brev_l",
+   "per_brev_r",
+   "per_long_l",
+   "per_long_r",
+   "per_tert_l",
+   "per_tert_r",
+   "peri_l",
+   "peri_r",
+   "psoas_l",
+   "psoas_r",
+   "quad_fem_l",
+   "quad_fem_r",
+   "rect_fem_l",
+   "rect_fem_r",
+   "sar_l",
+   "sar_r",
+   "semimem_l",
+   "semimem_r",
+   "semiten_l",
+   "semiten_r",
+   "soleus_l",
+   "soleus_r",
+   "tfl_l",
+   "tfl_r",
+   "tib_ant_l",
+   "tib_ant_r",
+   "tib_post_l",
+   "tib_post_r",
+   "vas_int_l",
+   "vas_int_r",
+   "vas_lat_l",
+   "vas_lat_r",
+   "vas_med_l",
+   "vas_med_r"
+  ]
+ },
+ "simbody": {
+  "bodies": [
+   "pelvis",
+   "femur_r",
+   "tibia_r",
+   "talus_r",
+   "calcn_r",
+   "toes_r",
+   "femur_l",
+   "tibia_l",
+   "talus_l",
+   "calcn_l",
+   "toes_l",
+   "torso"
+  ],
+  "joints": [
+   {
+    "name": "ground_pelvis",
+    "type": "CustomJoint",
+    "parent": "ground_offset",
+    "child": "pelvis_offset",
+    "coords": [
+     {
+      "name": "pelvis_tilt",
+      "range": [
+       -1.57079633,
+       1.57079633
+      ],
+      "default": 0.0,
+      "clamped": false
+     },
+     {
+      "name": "pelvis_list",
+      "range": [
+       -1.57079633,
+       1.57079633
+      ],
+      "default": 0.0,
+      "clamped": false
+     },
+     {
+      "name": "pelvis_rotation",
+      "range": [
+       -1.57079633,
+       1.57079633
+      ],
+      "default": 0.0,
+      "clamped": false
+     },
+     {
+      "name": "pelvis_tx",
+      "range": [
+       -5.0,
+       5.0
+      ],
+      "default": 0.0,
+      "clamped": false
+     },
+     {
+      "name": "pelvis_ty",
+      "range": [
+       -1.0,
+       2.0
+      ],
+      "default": 0.95,
+      "clamped": false
+     },
+     {
+      "name": "pelvis_tz",
+      "range": [
+       -3.0,
+       3.0
+      ],
+      "default": 0.0,
+      "clamped": false
+     }
+    ]
+   },
+   {
+    "name": "hip_r",
+    "type": "CustomJoint",
+    "parent": "pelvis_offset",
+    "child": "femur_r_offset",
+    "coords": [
+     {
+      "name": "hip_flexion_r",
+      "range": [
+       -2.0943951,
+       2.0943951
+      ],
+      "default": 0.0,
+      "clamped": false
+     },
+     {
+      "name": "hip_adduction_r",
+      "range": [
+       -2.0943951,
+       2.0943951
+      ],
+      "default": 0.0,
+      "clamped": false
+     },
+     {
+      "name": "hip_rotation_r",
+      "range": [
+       -2.0943951,
+       2.0943951
+      ],
+      "default": 0.0,
+      "clamped": false
+     }
+    ]
+   },
+   {
+    "name": "knee_r",
+    "type": "CustomJoint",
+    "parent": "femur_r_offset",
+    "child": "tibia_r_offset",
+    "coords": [
+     {
+      "name": "knee_angle_r",
+      "range": [
+       -2.0943951,
+       0.17453293
+      ],
+      "default": 0.0,
+      "clamped": false
+     }
+    ]
+   },
+   {
+    "name": "ankle_r",
+    "type": "CustomJoint",
+    "parent": "tibia_r_offset",
+    "child": "talus_r_offset",
+    "coords": [
+     {
+      "name": "ankle_angle_r",
+      "range": [
+       -1.57079633,
+       1.57079633
+      ],
+      "default": 0.0,
+      "clamped": false
+     }
+    ]
+   },
+   {
+    "name": "subtalar_r",
+    "type": "CustomJoint",
+    "parent": "talus_r_offset",
+    "child": "calcn_r_offset",
+    "coords": [
+     {
+      "name": "subtalar_angle_r",
+      "range": [
+       -1.57079633,
+       1.57079633
+      ],
+      "default": 0.0,
+      "clamped": false
+     }
+    ]
+   },
+   {
+    "name": "mtp_r",
+    "type": "CustomJoint",
+    "parent": "calcn_r_offset",
+    "child": "toes_r_offset",
+    "coords": [
+     {
+      "name": "mtp_angle_r",
+      "range": [
+       -1.57079633,
+       1.57079633
+      ],
+      "default": 0.0,
+      "clamped": false
+     }
+    ]
+   },
+   {
+    "name": "hip_l",
+    "type": "CustomJoint",
+    "parent": "pelvis_offset",
+    "child": "femur_l_offset",
+    "coords": [
+     {
+      "name": "hip_flexion_l",
+      "range": [
+       -2.0943951,
+       2.0943951
+      ],
+      "default": 0.0,
+      "clamped": false
+     },
+     {
+      "name": "hip_adduction_l",
+      "range": [
+       -2.0943951,
+       2.0943951
+      ],
+      "default": 0.0,
+      "clamped": false
+     },
+     {
+      "name": "hip_rotation_l",
+      "range": [
+       -2.0943951,
+       2.0943951
+      ],
+      "default": 0.0,
+      "clamped": false
+     }
+    ]
+   },
+   {
+    "name": "knee_l",
+    "type": "CustomJoint",
+    "parent": "femur_l_offset",
+    "child": "tibia_l_offset",
+    "coords": [
+     {
+      "name": "knee_angle_l",
+      "range": [
+       -2.0943951,
+       0.17453293
+      ],
+      "default": 0.0,
+      "clamped": false
+     }
+    ]
+   },
+   {
+    "name": "ankle_l",
+    "type": "CustomJoint",
+    "parent": "tibia_l_offset",
+    "child": "talus_l_offset",
+    "coords": [
+     {
+      "name": "ankle_angle_l",
+      "range": [
+       -1.57079633,
+       1.57079633
+      ],
+      "default": 0.0,
+      "clamped": false
+     }
+    ]
+   },
+   {
+    "name": "subtalar_l",
+    "type": "CustomJoint",
+    "parent": "talus_l_offset",
+    "child": "calcn_l_offset",
+    "coords": [
+     {
+      "name": "subtalar_angle_l",
+      "range": [
+       -1.57079633,
+       1.57079633
+      ],
+      "default": 0.0,
+      "clamped": false
+     }
+    ]
+   },
+   {
+    "name": "mtp_l",
+    "type": "CustomJoint",
+    "parent": "calcn_l_offset",
+    "child": "toes_l_offset",
+    "coords": [
+     {
+      "name": "mtp_angle_l",
+      "range": [
+       -1.57079633,
+       1.57079633
+      ],
+      "default": 0.0,
+      "clamped": false
+     }
+    ]
+   },
+   {
+    "name": "back",
+    "type": "CustomJoint",
+    "parent": "pelvis_offset",
+    "child": "torso_offset",
+    "coords": [
+     {
+      "name": "lumbar_extension",
+      "range": [
+       -1.57079633,
+       1.57079633
+      ],
+      "default": 0.0,
+      "clamped": false
+     },
+     {
+      "name": "lumbar_bending",
+      "range": [
+       -1.57079633,
+       1.57079633
+      ],
+      "default": 0.0,
+      "clamped": false
+     },
+     {
+      "name": "lumbar_rotation",
+      "range": [
+       -1.57079633,
+       1.57079633
+      ],
+      "default": 0.0,
+      "clamped": false
+     }
+    ]
+   }
+  ],
+  "coords": [
+   {
+    "name": "pelvis_tilt",
+    "range": [
+     -1.57079633,
+     1.57079633
+    ],
+    "default": 0.0
+   },
+   {
+    "name": "pelvis_list",
+    "range": [
+     -1.57079633,
+     1.57079633
+    ],
+    "default": 0.0
+   },
+   {
+    "name": "pelvis_rotation",
+    "range": [
+     -1.57079633,
+     1.57079633
+    ],
+    "default": 0.0
+   },
+   {
+    "name": "pelvis_tx",
+    "range": [
+     -5.0,
+     5.0
+    ],
+    "default": 0.0
+   },
+   {
+    "name": "pelvis_ty",
+    "range": [
+     -1.0,
+     2.0
+    ],
+    "default": 0.95
+   },
+   {
+    "name": "pelvis_tz",
+    "range": [
+     -3.0,
+     3.0
+    ],
+    "default": 0.0
+   },
+   {
+    "name": "hip_flexion_r",
+    "range": [
+     -2.0943951,
+     2.0943951
+    ],
+    "default": 0.0
+   },
+   {
+    "name": "hip_adduction_r",
+    "range": [
+     -2.0943951,
+     2.0943951
+    ],
+    "default": 0.0
+   },
+   {
+    "name": "hip_rotation_r",
+    "range": [
+     -2.0943951,
+     2.0943951
+    ],
+    "default": 0.0
+   },
+   {
+    "name": "knee_angle_r",
+    "range": [
+     -2.0943951,
+     0.17453293
+    ],
+    "default": 0.0
+   },
+   {
+    "name": "ankle_angle_r",
+    "range": [
+     -1.57079633,
+     1.57079633
+    ],
+    "default": 0.0
+   },
+   {
+    "name": "subtalar_angle_r",
+    "range": [
+     -1.57079633,
+     1.57079633
+    ],
+    "default": 0.0
+   },
+   {
+    "name": "mtp_angle_r",
+    "range": [
+     -1.57079633,
+     1.57079633
+    ],
+    "default": 0.0
+   },
+   {
+    "name": "hip_flexion_l",
+    "range": [
+     -2.0943951,
+     2.0943951
+    ],
+    "default": 0.0
+   },
+   {
+    "name": "hip_adduction_l",
+    "range": [
+     -2.0943951,
+     2.0943951
+    ],
+    "default": 0.0
+   },
+   {
+    "name": "hip_rotation_l",
+    "range": [
+     -2.0943951,
+     2.0943951
+    ],
+    "default": 0.0
+   },
+   {
+    "name": "knee_angle_l",
+    "range": [
+     -2.0943951,
+     0.17453293
+    ],
+    "default": 0.0
+   },
+   {
+    "name": "ankle_angle_l",
+    "range": [
+     -1.57079633,
+     1.57079633
+    ],
+    "default": 0.0
+   },
+   {
+    "name": "subtalar_angle_l",
+    "range": [
+     -1.57079633,
+     1.57079633
+    ],
+    "default": 0.0
+   },
+   {
+    "name": "mtp_angle_l",
+    "range": [
+     -1.57079633,
+     1.57079633
+    ],
+    "default": 0.0
+   },
+   {
+    "name": "lumbar_extension",
+    "range": [
+     -1.57079633,
+     1.57079633
+    ],
+    "default": 0.0
+   },
+   {
+    "name": "lumbar_bending",
+    "range": [
+     -1.57079633,
+     1.57079633
+    ],
+    "default": 0.0
+   },
+   {
+    "name": "lumbar_rotation",
+    "range": [
+     -1.57079633,
+     1.57079633
+    ],
+    "default": 0.0
+   }
+  ],
+  "muscles": {
+   "ercspn_r": {
+    "npoints": 2,
+    "points": [
+     {
+      "idx": 0,
+      "name": "ercspn_r-P1",
+      "type": "PathPoint",
+      "body": "pelvis"
+     },
+     {
+      "idx": 1,
+      "name": "ercspn_r-P2",
+      "type": "PathPoint",
+      "body": "torso"
+     }
+    ],
+    "nwraps": 0
+   },
+   "intobl_r": {
+    "npoints": 2,
+    "points": [
+     {
+      "idx": 0,
+      "name": "intobl_r-P1",
+      "type": "PathPoint",
+      "body": "pelvis"
+     },
+     {
+      "idx": 1,
+      "name": "intobl_r-P2",
+      "type": "PathPoint",
+      "body": "torso"
+     }
+    ],
+    "nwraps": 0
+   },
+   "extobl_r": {
+    "npoints": 2,
+    "points": [
+     {
+      "idx": 0,
+      "name": "extobl_r-P1",
+      "type": "PathPoint",
+      "body": "pelvis"
+     },
+     {
+      "idx": 1,
+      "name": "extobl_r-P2",
+      "type": "PathPoint",
+      "body": "torso"
+     }
+    ],
+    "nwraps": 0
+   },
+   "tfl_r": {
+    "npoints": 4,
+    "points": [
+     {
+      "idx": 0,
+      "name": "tfl_r-P1",
+      "type": "PathPoint",
+      "body": "pelvis"
+     },
+     {
+      "idx": 1,
+      "name": "tfl_r-P2",
+      "type": "PathPoint",
+      "body": "femur_r"
+     },
+     {
+      "idx": 2,
+      "name": "tfl_r-P3",
+      "type": "PathPoint",
+      "body": "femur_r"
+     },
+     {
+      "idx": 3,
+      "name": "tfl_r-P4",
+      "type": "PathPoint",
+      "body": "tibia_r"
+     }
+    ],
+    "nwraps": 0
+   },
+   "vas_med_r": {
+    "npoints": 5,
+    "points": [
+     {
+      "idx": 0,
+      "name": "vas_med_r-P1",
+      "type": "PathPoint",
+      "body": "femur_r"
+     },
+     {
+      "idx": 1,
+      "name": "vas_med_r-P2",
+      "type": "PathPoint",
+      "body": "femur_r"
+     },
+     {
+      "idx": 2,
+      "name": "vas_med_r-P3",
+      "type": "ConditionalPathPoint",
+      "body": "femur_r"
+     },
+     {
+      "idx": 3,
+      "name": "vas_med_r-P4",
+      "type": "ConditionalPathPoint",
+      "body": "femur_r"
+     },
+     {
+      "idx": 4,
+      "name": "vas_med_r-P5",
+      "type": "MovingPathPoint",
+      "body": "tibia_r"
+     }
+    ],
+    "nwraps": 0
+   },
+   "vas_int_r": {
+    "npoints": 4,
+    "points": [
+     {
+      "idx": 0,
+      "name": "vas_int_r-P1",
+      "type": "PathPoint",
+      "body": "femur_r"
+     },
+     {
+      "idx": 1,
+      "name": "vas_int_r-P2",
+      "type": "PathPoint",
+      "body": "femur_r"
+     },
+     {
+      "idx": 2,
+      "name": "vas_int_r-P3",
+      "type": "ConditionalPathPoint",
+      "body": "femur_r"
+     },
+     {
+      "idx": 3,
+      "name": "vas_int_r-P4",
+      "type": "MovingPathPoint",
+      "body": "tibia_r"
+     }
+    ],
+    "nwraps": 0
+   },
+   "vas_lat_r": {
+    "npoints": 5,
+    "points": [
+     {
+      "idx": 0,
+      "name": "vas_lat_r-P1",
+      "type": "PathPoint",
+      "body": "femur_r"
+     },
+     {
+      "idx": 1,
+      "name": "vas_lat_r-P2",
+      "type": "PathPoint",
+      "body": "femur_r"
+     },
+     {
+      "idx": 2,
+      "name": "vas_lat_r-P3",
+      "type": "ConditionalPathPoint",
+      "body": "femur_r"
+     },
+     {
+      "idx": 3,
+      "name": "vas_lat_r-P4",
+      "type": "ConditionalPathPoint",
+      "body": "femur_r"
+     },
+     {
+      "idx": 4,
+      "name": "vas_lat_r-P5",
+      "type": "MovingPathPoint",
+      "body": "tibia_r"
+     }
+    ],
+    "nwraps": 0
+   },
+   "rect_fem_r": {
+    "npoints": 3,
+    "points": [
+     {
+      "idx": 0,
+      "name": "rect_fem_r-P1",
+      "type": "PathPoint",
+      "body": "pelvis"
+     },
+     {
+      "idx": 1,
+      "name": "rect_fem_r-P2",
+      "type": "ConditionalPathPoint",
+      "body": "femur_r"
+     },
+     {
+      "idx": 2,
+      "name": "rect_fem_r-P3",
+      "type": "MovingPathPoint",
+      "body": "tibia_r"
+     }
+    ],
+    "nwraps": 0
+   },
+   "soleus_r": {
+    "npoints": 2,
+    "points": [
+     {
+      "idx": 0,
+      "name": "soleus_r-P1",
+      "type": "PathPoint",
+      "body": "tibia_r"
+     },
+     {
+      "idx": 1,
+      "name": "soleus_r-P2",
+      "type": "PathPoint",
+      "body": "calcn_r"
+     }
+    ],
+    "nwraps": 0
+   },
+   "flex_dig_r": {
+    "npoints": 8,
+    "points": [
+     {
+      "idx": 0,
+      "name": "flex_dig_r-P1",
+      "type": "PathPoint",
+      "body": "tibia_r"
+     },
+     {
+      "idx": 1,
+      "name": "flex_dig_r-P2",
+      "type": "PathPoint",
+      "body": "tibia_r"
+     },
+     {
+      "idx": 2,
+      "name": "flex_dig_r-P3",
+      "type": "PathPoint",
+      "body": "calcn_r"
+     },
+     {
+      "idx": 3,
+      "name": "flex_dig_r-P4",
+      "type": "PathPoint",
+      "body": "calcn_r"
+     },
+     {
+      "idx": 4,
+      "name": "flex_dig_r-P5",
+      "type": "PathPoint",
+      "body": "calcn_r"
+     },
+     {
+      "idx": 5,
+      "name": "flex_dig_r-P6",
+      "type": "PathPoint",
+      "body": "toes_r"
+     },
+     {
+      "idx": 6,
+      "name": "flex_dig_r-P7",
+      "type": "PathPoint",
+      "body": "toes_r"
+     },
+     {
+      "idx": 7,
+      "name": "flex_dig_r-P8",
+      "type": "PathPoint",
+      "body": "toes_r"
+     }
+    ],
+    "nwraps": 0
+   },
+   "flex_hal_r": {
+    "npoints": 7,
+    "points": [
+     {
+      "idx": 0,
+      "name": "flex_hal_r-P1",
+      "type": "PathPoint",
+      "body": "tibia_r"
+     },
+     {
+      "idx": 1,
+      "name": "flex_hal_r-P2",
+      "type": "PathPoint",
+      "body": "tibia_r"
+     },
+     {
+      "idx": 2,
+      "name": "flex_hal_r-P3",
+      "type": "PathPoint",
+      "body": "calcn_r"
+     },
+     {
+      "idx": 3,
+      "name": "flex_hal_r-P4",
+      "type": "PathPoint",
+      "body": "calcn_r"
+     },
+     {
+      "idx": 4,
+      "name": "flex_hal_r-P5",
+      "type": "PathPoint",
+      "body": "calcn_r"
+     },
+     {
+      "idx": 5,
+      "name": "flex_hal_r-P6",
+      "type": "PathPoint",
+      "body": "toes_r"
+     },
+     {
+      "idx": 6,
+      "name": "flex_hal_r-P7",
+      "type": "PathPoint",
+      "body": "toes_r"
+     }
+    ],
+    "nwraps": 0
+   },
+   "ext_dig_r": {
+    "npoints": 6,
+    "points": [
+     {
+      "idx": 0,
+      "name": "ext_dig_r-P1",
+      "type": "PathPoint",
+      "body": "tibia_r"
+     },
+     {
+      "idx": 1,
+      "name": "ext_dig_r-P2",
+      "type": "PathPoint",
+      "body": "tibia_r"
+     },
+     {
+      "idx": 2,
+      "name": "ext_dig_r-P3",
+      "type": "PathPoint",
+      "body": "calcn_r"
+     },
+     {
+      "idx": 3,
+      "name": "ext_dig_r-P4",
+      "type": "PathPoint",
+      "body": "calcn_r"
+     },
+     {
+      "idx": 4,
+      "name": "ext_dig_r-P5",
+      "type": "PathPoint",
+      "body": "toes_r"
+     },
+     {
+      "idx": 5,
+      "name": "ext_dig_r-P6",
+      "type": "PathPoint",
+      "body": "toes_r"
+     }
+    ],
+    "nwraps": 0
+   },
+   "ext_hal_r": {
+    "npoints": 7,
+    "points": [
+     {
+      "idx": 0,
+      "name": "ext_hal_r-P1",
+      "type": "PathPoint",
+      "body": "tibia_r"
+     },
+     {
+      "idx": 1,
+      "name": "ext_hal_r-P2",
+      "type": "PathPoint",
+      "body": "tibia_r"
+     },
+     {
+      "idx": 2,
+      "name": "ext_hal_r-P3",
+      "type": "PathPoint",
+      "body": "calcn_r"
+     },
+     {
+      "idx": 3,
+      "name": "ext_hal_r-P4",
+      "type": "PathPoint",
+      "body": "calcn_r"
+     },
+     {
+      "idx": 4,
+      "name": "ext_hal_r-P5",
+      "type": "PathPoint",
+      "body": "calcn_r"
+     },
+     {
+      "idx": 5,
+      "name": "ext_hal_r-P6",
+      "type": "PathPoint",
+      "body": "toes_r"
+     },
+     {
+      "idx": 6,
+      "name": "ext_hal_r-P7",
+      "type": "PathPoint",
+      "body": "toes_r"
+     }
+    ],
+    "nwraps": 0
+   },
+   "per_brev_r": {
+    "npoints": 5,
+    "points": [
+     {
+      "idx": 0,
+      "name": "per_brev_r-P1",
+      "type": "PathPoint",
+      "body": "tibia_r"
+     },
+     {
+      "idx": 1,
+      "name": "per_brev_r-P2",
+      "type": "PathPoint",
+      "body": "tibia_r"
+     },
+     {
+      "idx": 2,
+      "name": "per_brev_r-P3",
+      "type": "PathPoint",
+      "body": "tibia_r"
+     },
+     {
+      "idx": 3,
+      "name": "per_brev_r-P4",
+      "type": "PathPoint",
+      "body": "calcn_r"
+     },
+     {
+      "idx": 4,
+      "name": "per_brev_r-P5",
+      "type": "PathPoint",
+      "body": "calcn_r"
+     }
+    ],
+    "nwraps": 0
+   },
+   "per_long_r": {
+    "npoints": 7,
+    "points": [
+     {
+      "idx": 0,
+      "name": "per_long_r-P1",
+      "type": "PathPoint",
+      "body": "tibia_r"
+     },
+     {
+      "idx": 1,
+      "name": "per_long_r-P2",
+      "type": "PathPoint",
+      "body": "tibia_r"
+     },
+     {
+      "idx": 2,
+      "name": "per_long_r-P3",
+      "type": "PathPoint",
+      "body": "tibia_r"
+     },
+     {
+      "idx": 3,
+      "name": "per_long_r-P4",
+      "type": "PathPoint",
+      "body": "calcn_r"
+     },
+     {
+      "idx": 4,
+      "name": "per_long_r-P5",
+      "type": "PathPoint",
+      "body": "calcn_r"
+     },
+     {
+      "idx": 5,
+      "name": "per_long_r-P6",
+      "type": "PathPoint",
+      "body": "calcn_r"
+     },
+     {
+      "idx": 6,
+      "name": "per_long_r-P7",
+      "type": "PathPoint",
+      "body": "calcn_r"
+     }
+    ],
+    "nwraps": 0
+   },
+   "psoas_r": {
+    "npoints": 5,
+    "points": [
+     {
+      "idx": 0,
+      "name": "psoas_r-P1",
+      "type": "PathPoint",
+      "body": "pelvis"
+     },
+     {
+      "idx": 1,
+      "name": "psoas_r-P2",
+      "type": "PathPoint",
+      "body": "pelvis"
+     },
+     {
+      "idx": 2,
+      "name": "psoas_r-P3",
+      "type": "ConditionalPathPoint",
+      "body": "pelvis"
+     },
+     {
+      "idx": 3,
+      "name": "psoas_r-P4",
+      "type": "PathPoint",
+      "body": "femur_r"
+     },
+     {
+      "idx": 4,
+      "name": "psoas_r-P5",
+      "type": "PathPoint",
+      "body": "femur_r"
+     }
+    ],
+    "nwraps": 0
+   },
+   "iliacus_r": {
+    "npoints": 5,
+    "points": [
+     {
+      "idx": 0,
+      "name": "iliacus_r-P1",
+      "type": "PathPoint",
+      "body": "pelvis"
+     },
+     {
+      "idx": 1,
+      "name": "iliacus_r-P2",
+      "type": "PathPoint",
+      "body": "pelvis"
+     },
+     {
+      "idx": 2,
+      "name": "iliacus_r-P3",
+      "type": "ConditionalPathPoint",
+      "body": "pelvis"
+     },
+     {
+      "idx": 3,
+      "name": "iliacus_r-P4",
+      "type": "PathPoint",
+      "body": "femur_r"
+     },
+     {
+      "idx": 4,
+      "name": "iliacus_r-P5",
+      "type": "PathPoint",
+      "body": "femur_r"
+     }
+    ],
+    "nwraps": 0
+   },
+   "glut_max3_r": {
+    "npoints": 4,
+    "points": [
+     {
+      "idx": 0,
+      "name": "glut_max3_r-P1",
+      "type": "PathPoint",
+      "body": "pelvis"
+     },
+     {
+      "idx": 1,
+      "name": "glut_max3_r-P2",
+      "type": "PathPoint",
+      "body": "pelvis"
+     },
+     {
+      "idx": 2,
+      "name": "glut_max3_r-P3",
+      "type": "PathPoint",
+      "body": "femur_r"
+     },
+     {
+      "idx": 3,
+      "name": "glut_max3_r-P4",
+      "type": "PathPoint",
+      "body": "femur_r"
+     }
+    ],
+    "nwraps": 0
+   },
+   "add_mag3_r": {
+    "npoints": 2,
+    "points": [
+     {
+      "idx": 0,
+      "name": "add_mag3_r-P1",
+      "type": "PathPoint",
+      "body": "pelvis"
+     },
+     {
+      "idx": 1,
+      "name": "add_mag3_r-P2",
+      "type": "PathPoint",
+      "body": "femur_r"
+     }
+    ],
+    "nwraps": 0
+   },
+   "bifemlh_r": {
+    "npoints": 3,
+    "points": [
+     {
+      "idx": 0,
+      "name": "bifemlh_r-P1",
+      "type": "PathPoint",
+      "body": "pelvis"
+     },
+     {
+      "idx": 1,
+      "name": "bifemlh_r-P2",
+      "type": "PathPoint",
+      "body": "tibia_r"
+     },
+     {
+      "idx": 2,
+      "name": "bifemlh_r-P3",
+      "type": "PathPoint",
+      "body": "tibia_r"
+     }
+    ],
+    "nwraps": 0
+   },
+   "semimem_r": {
+    "npoints": 3,
+    "points": [
+     {
+      "idx": 0,
+      "name": "semimem_r-P1",
+      "type": "PathPoint",
+      "body": "pelvis"
+     },
+     {
+      "idx": 1,
+      "name": "semimem_r-P2",
+      "type": "ConditionalPathPoint",
+      "body": "tibia_r"
+     },
+     {
+      "idx": 2,
+      "name": "semimem_r-P3",
+      "type": "PathPoint",
+      "body": "tibia_r"
+     }
+    ],
+    "nwraps": 0
+   },
+   "sar_r": {
+    "npoints": 5,
+    "points": [
+     {
+      "idx": 0,
+      "name": "sar_r-P1",
+      "type": "PathPoint",
+      "body": "pelvis"
+     },
+     {
+      "idx": 1,
+      "name": "sar_r-P2",
+      "type": "PathPoint",
+      "body": "femur_r"
+     },
+     {
+      "idx": 2,
+      "name": "sar_r-P3",
+      "type": "PathPoint",
+      "body": "tibia_r"
+     },
+     {
+      "idx": 3,
+      "name": "sar_r-P4",
+      "type": "PathPoint",
+      "body": "tibia_r"
+     },
+     {
+      "idx": 4,
+      "name": "sar_r-P5",
+      "type": "PathPoint",
+      "body": "tibia_r"
+     }
+    ],
+    "nwraps": 0
+   },
+   "grac_r": {
+    "npoints": 4,
+    "points": [
+     {
+      "idx": 0,
+      "name": "grac_r-P1",
+      "type": "PathPoint",
+      "body": "pelvis"
+     },
+     {
+      "idx": 1,
+      "name": "grac_r-P2",
+      "type": "ConditionalPathPoint",
+      "body": "tibia_r"
+     },
+     {
+      "idx": 2,
+      "name": "grac_r-P3",
+      "type": "PathPoint",
+      "body": "tibia_r"
+     },
+     {
+      "idx": 3,
+      "name": "grac_r-P4",
+      "type": "PathPoint",
+      "body": "tibia_r"
+     }
+    ],
+    "nwraps": 0
+   },
+   "bifemsh_r": {
+    "npoints": 3,
+    "points": [
+     {
+      "idx": 0,
+      "name": "bifemsh_r-P1",
+      "type": "PathPoint",
+      "body": "femur_r"
+     },
+     {
+      "idx": 1,
+      "name": "bifemsh_r-P2",
+      "type": "PathPoint",
+      "body": "tibia_r"
+     },
+     {
+      "idx": 2,
+      "name": "bifemsh_r-P3",
+      "type": "PathPoint",
+      "body": "tibia_r"
+     }
+    ],
+    "nwraps": 0
+   },
+   "med_gas_r": {
+    "npoints": 3,
+    "points": [
+     {
+      "idx": 0,
+      "name": "med_gas_r-P1",
+      "type": "PathPoint",
+      "body": "femur_r"
+     },
+     {
+      "idx": 1,
+      "name": "med_gas_r-P2",
+      "type": "ConditionalPathPoint",
+      "body": "femur_r"
+     },
+     {
+      "idx": 2,
+      "name": "med_gas_r-P3",
+      "type": "PathPoint",
+      "body": "calcn_r"
+     }
+    ],
+    "nwraps": 0
+   },
+   "lat_gas_r": {
+    "npoints": 3,
+    "points": [
+     {
+      "idx": 0,
+      "name": "lat_gas_r-P1",
+      "type": "PathPoint",
+      "body": "femur_r"
+     },
+     {
+      "idx": 1,
+      "name": "lat_gas_r-P2",
+      "type": "ConditionalPathPoint",
+      "body": "femur_r"
+     },
+     {
+      "idx": 2,
+      "name": "lat_gas_r-P3",
+      "type": "PathPoint",
+      "body": "calcn_r"
+     }
+    ],
+    "nwraps": 0
+   },
+   "tib_post_r": {
+    "npoints": 4,
+    "points": [
+     {
+      "idx": 0,
+      "name": "tib_post_r-P1",
+      "type": "PathPoint",
+      "body": "tibia_r"
+     },
+     {
+      "idx": 1,
+      "name": "tib_post_r-P2",
+      "type": "PathPoint",
+      "body": "tibia_r"
+     },
+     {
+      "idx": 2,
+      "name": "tib_post_r-P3",
+      "type": "PathPoint",
+      "body": "calcn_r"
+     },
+     {
+      "idx": 3,
+      "name": "tib_post_r-P4",
+      "type": "PathPoint",
+      "body": "calcn_r"
+     }
+    ],
+    "nwraps": 0
+   },
+   "tib_ant_r": {
+    "npoints": 3,
+    "points": [
+     {
+      "idx": 0,
+      "name": "tib_ant_r-P1",
+      "type": "PathPoint",
+      "body": "tibia_r"
+     },
+     {
+      "idx": 1,
+      "name": "tib_ant_r-P2",
+      "type": "PathPoint",
+      "body": "tibia_r"
+     },
+     {
+      "idx": 2,
+      "name": "tib_ant_r-P3",
+      "type": "PathPoint",
+      "body": "calcn_r"
+     }
+    ],
+    "nwraps": 0
+   },
+   "per_tert_r": {
+    "npoints": 3,
+    "points": [
+     {
+      "idx": 0,
+      "name": "per_tert_r-P1",
+      "type": "PathPoint",
+      "body": "tibia_r"
+     },
+     {
+      "idx": 1,
+      "name": "per_tert_r-P2",
+      "type": "PathPoint",
+      "body": "tibia_r"
+     },
+     {
+      "idx": 2,
+      "name": "per_tert_r-P3",
+      "type": "PathPoint",
+      "body": "calcn_r"
+     }
+    ],
+    "nwraps": 0
+   }
+  },
+  "all_muscles": [
+   "add_brev_l",
+   "add_brev_r",
+   "add_long_l",
+   "add_long_r",
+   "add_mag1_l",
+   "add_mag1_r",
+   "add_mag2_l",
+   "add_mag2_r",
+   "add_mag3_l",
+   "add_mag3_r",
+   "bifemlh_l",
+   "bifemlh_r",
+   "bifemsh_l",
+   "bifemsh_r",
+   "ercspn_l",
+   "ercspn_r",
+   "ext_dig_l",
+   "ext_dig_r",
+   "ext_hal_l",
+   "ext_hal_r",
+   "extobl_l",
+   "extobl_r",
+   "flex_dig_l",
+   "flex_dig_r",
+   "flex_hal_l",
+   "flex_hal_r",
+   "gem_l",
+   "gem_r",
+   "glut_max1_l",
+   "glut_max1_r",
+   "glut_max2_l",
+   "glut_max2_r",
+   "glut_max3_l",
+   "glut_max3_r",
+   "glut_med1_l",
+   "glut_med1_r",
+   "glut_med2_l",
+   "glut_med2_r",
+   "glut_med3_l",
+   "glut_med3_r",
+   "glut_min1_l",
+   "glut_min1_r",
+   "glut_min2_l",
+   "glut_min2_r",
+   "glut_min3_l",
+   "glut_min3_r",
+   "grac_l",
+   "grac_r",
+   "iliacus_l",
+   "iliacus_r",
+   "intobl_l",
+   "intobl_r",
+   "lat_gas_l",
+   "lat_gas_r",
+   "med_gas_l",
+   "med_gas_r",
+   "pect_l",
+   "pect_r",
+   "per_brev_l",
+   "per_brev_r",
+   "per_long_l",
+   "per_long_r",
+   "per_tert_l",
+   "per_tert_r",
+   "peri_l",
+   "peri_r",
+   "psoas_l",
+   "psoas_r",
+   "quad_fem_l",
+   "quad_fem_r",
+   "rect_fem_l",
+   "rect_fem_r",
+   "sar_l",
+   "sar_r",
+   "semimem_l",
+   "semimem_r",
+   "semiten_l",
+   "semiten_r",
+   "soleus_l",
+   "soleus_r",
+   "tfl_l",
+   "tfl_r",
+   "tib_ant_l",
+   "tib_ant_r",
+   "tib_post_l",
+   "tib_post_r",
+   "vas_int_l",
+   "vas_int_r",
+   "vas_lat_l",
+   "vas_lat_r",
+   "vas_med_l",
+   "vas_med_r"
+  ]
+ }
+}

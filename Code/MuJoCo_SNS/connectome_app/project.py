@@ -11,6 +11,45 @@ def fresh(prefix):return prefix+'_'+uuid.uuid4().hex
 def fingerprint(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 def node_model(kind='graded'):
     return {'kind':kind,'capacitance_nF':30.0,'conductance_uS':1.0,'rest_mV':0.0,'bias_nA':0.0}
+
+# GENTLE108 NEURON_NAMES.csv. The archived execution records do not carry
+# physical adapters, so only this exact ledger inherits the native convention.
+W2L108_NEURON_SHA256 = '20b8a1cd698327dbb6527613eb1c37212f0f6b96291c5ce7cb45cc8c2fb4c6a1'
+
+def classify_w2l_ia(nodes, *, adapters=(), neuron_sha256=None):
+    """Use the spindle input to distinguish the two W2L cells called Ia."""
+    physical = {a['target_id'] for a in adapters or () if isinstance(a, dict)
+                and a.get('direction') == 'PhysicalToNode' and a.get('source_data_type') == 'Ia'
+                and a.get('target_id')}
+    ledger = neuron_sha256 == W2L108_NEURON_SHA256
+    if not physical and not ledger:
+        return
+    def cells(items):
+        for n in items:
+            if n.get('sub') is not None:
+                yield from cells(n['sub']['nodes'])
+            else:
+                yield n
+    by_name = {}
+    for n in cells(nodes):
+        record = n.get('source_record') or {}
+        if not isinstance(record, dict):
+            continue
+        name = record.get('NativeName') or record.get('native_name')
+        if name and n['id'] == (record.get('ID') or record.get('native_id')):
+            by_name[name] = n
+    for side in ('L', 'R'):
+        for joint in ('Hip', 'Knee', 'Ank'):
+            for action in ('ext', 'flx'):
+                name = f'{side} {joint} {action} Ia'
+                aff, inhibitory = by_name.get(name+' IN'), by_name.get(name)
+                if aff is None or inhibitory is None:
+                    continue
+                # Here "IN" marks the physical input. The other cell receives
+                # both that input and PF excitation and inhibits the antagonist.
+                if ledger or (aff['id'] in physical and inhibitory['id'] not in physical):
+                    aff.update(type='SN-Ia', layer='Afferents')
+                    inhibitory.update(type='IN-IaIN', layer='Reflex INs')
 def normalize(document):
     """Preserve arbitrary fields; normalize only editable graph identities."""
     doc=clone(document)
@@ -96,7 +135,12 @@ class FileSession:
             doc=read_model(path);self.native_hashes[tab]=dict(doc['native']['source_files'])
             sidecar=path.with_suffix('.editor.json')
             if sidecar.exists():self.native_hashes[tab][str(sidecar)]=fingerprint(sidecar)
-        else:doc=normalize(json.loads(path.read_text(encoding='utf-8-sig')))
+        else:
+            doc=normalize(json.loads(path.read_text(encoding='utf-8-sig')))
+            native, source = doc.get('native'), doc.get('source')
+            classify_w2l_ia(doc['nodes'],
+                            adapters=native.get('adapters') if isinstance(native,dict) else (),
+                            neuron_sha256=source.get('neuron_sha256') if isinstance(source,dict) else None)
         def classify(graph):
             for node in graph['nodes']:
                 if node.get('sub') is not None:classify(node['sub'])

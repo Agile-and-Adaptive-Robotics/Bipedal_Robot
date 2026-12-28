@@ -4,7 +4,11 @@ Launch `Start_Connectome_Editor.cmd`. The desktop app embeds the complete origin
 connectome editor, adds native project files, and uses the schematic symbols in
 the same editable canvas. It does not require the preview web server.
 
-On EB475WS4, projects default to
+On easteregg2 the launcher can use the isolated Qt WebEngine packages in
+`ConnectomeEditorRuntime\isolated_6_8_3` with the myo interpreter. This leaves
+the Python environment used for simulations unchanged.
+
+On EB475WS4 and easteregg2, projects default to
 `D:\Users\Ben Bolen\Connectome_Editor_Projects`. The original HTML editor and
 its browser session are separate. The first launch creates `Paired_MN.sns.json`
 as an editable copy of the included example. Open accepts existing editor JSON
@@ -12,6 +16,15 @@ and `.sns.json` projects, plus native AnimatLab `.aproj` / `.asim` models.
 Compiled audit ledgers require explicit adapters.
 
 ## Editing and files
+
+**File → Saved drawings** lists each `*.sns.json` project in the project
+folder and its immediate subfolders. Reopen the menu to see new files.
+Double-click a module to inspect its neurons and press **F4** to return.
+Use **Ctrl+Shift+S** to work on a separate copy. Chapter 6 panels illustrate
+selected pathways. Choose **Controllers** for the larger networks, including
+W2L108 and Rat134 when installed. The Rat134 hierarchy preserves its own
+left and right naming convention. The paired motor neuron example shows
+spindle inputs, tendon force, and motor output.
 
 To open the prepared controllers, relaunch the desktop app and select **File →
 Open controller**. The menu distinguishes reviewed Syn6, the saved s3k and

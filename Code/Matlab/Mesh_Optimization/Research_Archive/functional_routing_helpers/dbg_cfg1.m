@@ -1,0 +1,14 @@
+addpath('D:/GitHub/Bipedal_Robot/Code/Matlab/Mesh_Optimization/Functional_Routing_20261027/campaign_20261103');
+C = fr_setup();
+kin = fr_kinematics(C.osimStock);
+cases = fr_cases27(C, kin);
+cs = cases(strcmp({cases.name}, 'ercspn')); cs = cs(1);
+cfg = struct('diaStr', '20', 'nBPA', 2, 'family', 'L', 'gain', 2);
+om = containers.Map('KeyType', 'char', 'ValueType', 'any');
+om(cs.name) = cfg;
+csK = fr_cases27(C, kin, om);
+selK = find(strcmp({csK.name}, cs.name), 1);
+fprintf('selK=%d of %d\n', selK, numel(csK));
+so = struct('quiet', true, 'budget', 20, 'envelopes', {{}});
+[~, rep, info] = fr_solveCase(C, csK(selK), kin, 'rigid', so);
+fprintf('config solved f %.3f\n', info.fBest);

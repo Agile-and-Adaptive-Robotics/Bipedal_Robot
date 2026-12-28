@@ -91,17 +91,48 @@ class Window(QMainWindow):
         library=menu.addMenu('Open controller')
         for family in ('syn6','s3k','w2lvar','W2L108'):
             description={'syn6':'syn6 — reviewed final','s3k':'s3k — saved standing','w2lvar':'w2lvar — saved standing','W2L108':'W2L108 — editable native model'}[family]
+            if family=='syn6' and self.use_standing_syn6():
+                description='syn6 — saved standing'
             action=QAction(description,self);action.triggered.connect(lambda checked=False,key=family:self.open_controller(key));library.addAction(action)
+        saved=menu.addMenu('Saved drawings')
+        saved.aboutToShow.connect(lambda:self.populate_drawings(saved))
         folder_action=QAction('Open project folder',self);folder_action.triggered.connect(lambda:QDesktopServices.openUrl(QUrl.fromLocalFile(str(workspace()))));menu.addAction(folder_action)
         helpmenu=self.menuBar().addMenu('&Help');action=QAction('Commands',self);action.triggered.connect(lambda:QMessageBox.information(self,'Editor commands','Original editor commands are retained.\n\nDrag palette → canvas: place\nShift/Alt-drag or Alt-click two cells: connect\nRubber-band / Ctrl-click: select\nDrag selection: group move\nAlt-click wire: bend; drag pink handle\nCtrl+G: pack subnetwork; Ctrl+Shift+G: unpack\nDouble-click module: enter; F4/Esc: leave\nF2/F3: hide/show layers\nCtrl+C/V: copy/paste\nDelete: delete selected graph elements\nCtrl+Z/Y: undo/redo\nCtrl+S: save; Ctrl+Shift+S: save as\nF5: build neural model without running it.'));helpmenu.addAction(action)
+    @staticmethod
+    def use_standing_syn6():
+        folder=workspace()/'Controllers'
+        return ((folder/'syn6_standing_hierarchy.sns.json').is_file()
+                and not (folder/'syn6_reviewed_hierarchy.sns.json').exists()
+                and not (folder/'LIBRARY_INDEX.json').exists())
+    def populate_drawings(self,menu):
+        """Display existing editable projects without loading each circuit at startup."""
+        menu.clear()
+        root=workspace()
+        for folder in [root]+sorted((p for p in root.iterdir() if p.is_dir() and not p.name.startswith('.')),key=lambda p:p.name.lower()):
+            paths=sorted(folder.glob('*.sns.json'),key=lambda p:p.name.lower())
+            if not paths:continue
+            section=menu if folder==root else menu.addMenu(folder.name.replace('_',' ').replace('&','&&'))
+            for path in paths:
+                text=path.name[:-len('.sns.json')].replace('_',' ').replace('&','&&')
+                action=section.addAction(text)
+                action.setToolTip(str(path))
+                action.triggered.connect(lambda checked=False,p=path:self.open_drawing(p))
+        if not menu.actions():menu.addAction('No saved projects in the project folder').setEnabled(False)
+    def open_drawing(self,path):
+        try:self.bridge.open_path(path)
+        except Exception as e:self.bridge.report.emit('Could not open drawing: '+str(e))
     def open_controller(self,family):
         try:
+            if family=='syn6' and self.use_standing_syn6():
+                self.bridge.open_path(workspace()/'Controllers/syn6_standing_hierarchy.sns.json');return
             if family=='W2L108':
                 path=workspace()/'Models/W2L108/W2L108.aproj'
                 if not path.exists():
                     from native_w2l import read_model
                     from native_files import save_model
                     source=HERE.parents[2]/'tmp/functional_subnetwork_remote/W2L108_verified/editable/W2L_VirtualWalker_Newer.aproj'
+                    if not source.exists():
+                        source=HERE.parents[2]/'Neuromechanical_Models/W2L_VirtualWalker_Newer_20261031/W2L_VirtualWalker_Newer.aproj'
                     save_model(read_model(source),path)
                 self.bridge.open_path(path);return
             folder=workspace()/'Controllers';index=folder/'LIBRARY_INDEX.json'

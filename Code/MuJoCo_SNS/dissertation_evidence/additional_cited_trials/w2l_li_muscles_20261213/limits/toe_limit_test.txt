@@ -1,0 +1,34 @@
+Every muscle at its ceiling from the first step for 1 s, trunk welded at standing height plus 0.30 m (air). Largest passage of a joint past its limit:
+
+as built: limit time constant 2 ms, toe damping 20000 N s/m
+  finite: yes
+    hip_L      -15.61 to   +14.50 deg, largest speed    30.5 rad/s; limit -15.0 to 23.0, passed by 0.61 and 0.00 deg
+    knee_L      +2.76 to   +67.18 deg, largest speed   103.7 rad/s; limit 0.0 to 60.0, passed by 0.00 and 7.18 deg
+    ankle_L    -25.50 to    -4.09 deg, largest speed    88.1 rad/s; limit -20.0 to -5.0, passed by 5.50 and 0.91 deg
+    toe_L     -252.55 to    -2.00 deg, largest speed    17.1 rad/s
+    hip_R      -15.82 to   +14.50 deg, largest speed    30.0 rad/s; limit -15.0 to 23.0, passed by 0.82 and 0.00 deg
+    knee_R      +2.76 to   +66.99 deg, largest speed   103.7 rad/s; limit 0.0 to 60.0, passed by 0.00 and 6.99 deg
+    ankle_R    -24.82 to    -4.03 deg, largest speed    82.4 rad/s; limit -20.0 to -5.0, passed by 4.82 and 0.97 deg
+    toe_R     -246.59 to    -2.00 deg, largest speed    16.5 rad/s
+
+MuJoCo default limits, toe damping 20000
+  finite: yes
+    hip_L       +6.56 to   +59.53 deg, largest speed    12.6 rad/s; limit -15.0 to 23.0, passed by 0.00 and 36.53 deg
+    knee_L      +2.76 to  +143.46 deg, largest speed   103.1 rad/s; limit 0.0 to 60.0, passed by 0.00 and 83.46 deg
+    ankle_L    -98.83 to    -3.00 deg, largest speed    83.8 rad/s; limit -20.0 to -5.0, passed by 78.83 and 2.00 deg
+    toe_L      -98.84 to    -2.00 deg, largest speed    13.1 rad/s
+    hip_R       +6.56 to   +59.53 deg, largest speed    12.6 rad/s; limit -15.0 to 23.0, passed by 0.00 and 36.53 deg
+    knee_R      +2.76 to  +143.47 deg, largest speed   103.0 rad/s; limit 0.0 to 60.0, passed by 0.00 and 83.47 deg
+    ankle_R   -100.45 to    -2.81 deg, largest speed    86.6 rad/s; limit -20.0 to -5.0, passed by 80.45 and 2.19 deg
+    toe_R      -99.72 to    -2.00 deg, largest speed    13.1 rad/s
+
+limit time constant 2 ms, toe damping 172 N s/m (the cap of the earlier port)
+  finite: yes
+    hip_L      -15.66 to   +14.50 deg, largest speed    30.7 rad/s; limit -15.0 to 23.0, passed by 0.66 and 0.00 deg
+    knee_L      +2.76 to   +67.22 deg, largest speed   103.8 rad/s; limit 0.0 to 60.0, passed by 0.00 and 7.22 deg
+    ankle_L    -25.49 to    -4.07 deg, largest speed    89.0 rad/s; limit -20.0 to -5.0, passed by 5.49 and 0.93 deg
+    toe_L     -148.66 to    -2.02 deg, largest speed    28.8 rad/s
+    hip_R      -15.69 to   +14.49 deg, largest speed    30.3 rad/s; limit -15.0 to 23.0, passed by 0.69 and 0.00 deg
+    knee_R      +2.76 to   +67.11 deg, largest speed   103.8 rad/s; limit 0.0 to 60.0, passed by 0.00 and 7.11 deg
+    ankle_R    -25.00 to    -4.05 deg, largest speed    84.8 rad/s; limit -20.0 to -5.0, passed by 5.00 and 0.95 deg
+    toe_R     -149.95 to    -2.02 deg, largest speed    28.6 rad/s

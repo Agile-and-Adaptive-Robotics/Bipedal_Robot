@@ -1,0 +1,135 @@
+{
+  "maxAbsDiff_primary_Nm": 6.645393568760483e-09,
+  "gate": 1e-06,
+  "verdict": "VERIFY_PASS",
+  "secondaryRoute": {
+    "method": "printMuscleCurveToCSVFile sampling + quartic interpolation of fl",
+    "maxAbsDiff_Nm": 7.11577236387484e-05,
+    "nodeLevelFlBias_vs_calcValue": 6.867535849219841e-06,
+    "explanation": "the CSV printer evaluates the raw SmoothSegmentedFunction without the curve's domain remapping; its node-level fl bias (measured at the CSV nodes) accounts for the entire secondary residual - it is an approximation with systematic bias, not a faithful independent curve evaluation"
+  },
+  "method": "primary: central FD of Muscle::getLength (h=1e-5 rad), r=-dL/dq, + ActiveForceLengthCurve.calcValue at the same rigid-tendon nce",
+  "samples": [
+    {
+      "group": "vas_int",
+      "cell": 6,
+      "dof": "knee_angle_r",
+      "requested_deg": -45,
+      "stored_tau_Nm": 180.81906826993415,
+      "primary_independent_tau_Nm": 180.8190682697986,
+      "primary_absDiff_Nm": 1.355431322735967e-10,
+      "secondary_csvRoute_tau_Nm": 180.81910232542558,
+      "secondary_absDiff_Nm": 3.4055491425988293e-05,
+      "perMuscle": {
+        "vas_int_r": {
+          "tau_primary_Nm": 55.71270136129377,
+          "tau_secondary_Nm": 55.71271677065087,
+          "r_fd_m": 0.041458511303160694,
+          "fl_primary": 0.9844821859133662,
+          "fl_secondary_csv": 0.9844824582074247
+        },
+        "vas_lat_r": {
+          "tau_primary_Nm": 74.96260140947078,
+          "tau_secondary_Nm": 74.96261816694964,
+          "r_fd_m": 0.040841591010531975,
+          "fl_primary": 0.9809981986116407,
+          "fl_secondary_csv": 0.9809984179084137
+        },
+        "vas_med_r": {
+          "tau_primary_Nm": 50.14376549903407,
+          "tau_secondary_Nm": 50.143767387825086,
+          "r_fd_m": 0.04018028529062523,
+          "fl_primary": 0.9644276464001439,
+          "fl_secondary_csv": 0.9644276827277363
+        }
+      }
+    },
+    {
+      "group": "semimem",
+      "cell": 9,
+      "dof": "knee_angle_r",
+      "requested_deg": 0,
+      "stored_tau_Nm": -46.5329002191692,
+      "primary_independent_tau_Nm": -46.53290022160095,
+      "primary_absDiff_Nm": 2.4317472480106517e-09,
+      "secondary_csvRoute_tau_Nm": -46.5329255933387,
+      "secondary_absDiff_Nm": 2.537416950332272e-05,
+      "perMuscle": {
+        "semimem_r": {
+          "tau_primary_Nm": -30.716438994569632,
+          "tau_secondary_Nm": -30.716454217478887,
+          "r_fd_m": -0.03150640845717145,
+          "fl_primary": 0.7569306718557894,
+          "fl_secondary_csv": 0.7569310469867391
+        },
+        "semiten_r": {
+          "tau_primary_Nm": -15.816461227031315,
+          "tau_secondary_Nm": -15.816471375859813,
+          "r_fd_m": -0.03860799911437063,
+          "fl_primary": 0.9991902088942337,
+          "fl_secondary_csv": 0.999190850037023
+        }
+      }
+    },
+    {
+      "group": "psoas",
+      "cell": 3,
+      "dof": "hip_flexion_r",
+      "requested_deg": 16.25,
+      "stored_tau_Nm": 44.10581442533137,
+      "primary_independent_tau_Nm": 44.10581442260601,
+      "primary_absDiff_Nm": 2.7253577172814403e-09,
+      "secondary_csvRoute_tau_Nm": 44.10578104471526,
+      "secondary_absDiff_Nm": 3.338061610946852e-05,
+      "perMuscle": {
+        "psoas_r": {
+          "tau_primary_Nm": 44.10581442260601,
+          "tau_secondary_Nm": 44.10578104471526,
+          "r_fd_m": 0.04158214525484816,
+          "fl_primary": 0.9530019523028367,
+          "fl_secondary_csv": 0.9530012311009847
+        }
+      }
+    },
+    {
+      "group": "tib_post",
+      "cell": 5,
+      "dof": "subtalar_angle_r",
+      "requested_deg": 5,
+      "stored_tau_Nm": 29.885938258607165,
+      "primary_independent_tau_Nm": 29.885938258304204,
+      "primary_absDiff_Nm": 3.029612116733915e-10,
+      "secondary_csvRoute_tau_Nm": 29.886009416330804,
+      "secondary_absDiff_Nm": 7.11577236387484e-05,
+      "perMuscle": {
+        "tib_post_r": {
+          "tau_primary_Nm": 29.885938258304204,
+          "tau_secondary_Nm": 29.886009416330804,
+          "r_fd_m": 0.019345302462725478,
+          "fl_primary": 0.9728387757407005,
+          "fl_secondary_csv": 0.9728410920570526
+        }
+      }
+    },
+    {
+      "group": "med_gas",
+      "cell": 6,
+      "dof": "ankle_angle_r",
+      "requested_deg": -6.25,
+      "stored_tau_Nm": -71.98798967095286,
+      "primary_independent_tau_Nm": -71.98798967759825,
+      "primary_absDiff_Nm": 6.645393568760483e-09,
+      "secondary_csvRoute_tau_Nm": -71.98799617215055,
+      "secondary_absDiff_Nm": 6.5011976886353295e-06,
+      "perMuscle": {
+        "med_gas_r": {
+          "tau_primary_Nm": -71.98798967759825,
+          "tau_secondary_Nm": -71.98799617215055,
+          "r_fd_m": -0.047193185781502216,
+          "fl_primary": 0.9790689934793885,
+          "fl_secondary_csv": 0.9790690818082167
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,280 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujoco model="W2L_VirtualWalker_Newer">
+  <compiler angle="radian" autolimits="true" inertiafromgeom="false" />
+  <statistic extent="3" center="-3.454 0.53288457192998 0" />
+  <option timestep="0.002" gravity="0 -9.81 0" integrator="implicitfast" iterations="100" tolerance="1e-10" />
+  <visual>
+    <global azimuth="90" elevation="-15" />
+  </visual>
+  <default>
+    <geom friction="1 .005 .0001" solref=".006 1" solimp=".95 .999 .001" condim="3" />
+  </default>
+  <worldbody>
+    <light pos="0 4 2" dir="0 -1 -.2" directional="true" />
+    <body name="Root" pos="-3.454 0.98288457192998 0" quat="1 0 0 0">
+      <freejoint name="root" />
+      <camera name="anatomical_oblique" pos="2 .1 2" xyaxes=".70710678 0 -.70710678 -.134974 .981606 -.134974" mode="trackcom" fovy="35" />
+      <inertial pos="0.02 0 0" mass="30.991" diaginertia="0.30289570366667 0.30289570366667 0.20660666666667" />
+      <geom name="geom_Root" type="box" size="0.1 0.1 0.139" rgba=".9 .65 .15 1" contype="1" conaffinity="1" friction="1 .005 .0001" />
+      <body name="femur_L" pos="-0.036466117310055 -0.26680962813256 -0.06" quat="0.99619469809175 0 0 -0.087155742747658">
+        <joint name="hip_L" type="hinge" pos="0 0.21 0" axis="-0.00020367319898778 4.4593981003946e-12 0.99999997925861" damping="0" armature=".00001" limited="true" range="-0.13962607480057 0.52359892519943" solreflimit=".004 1" solimplimit=".999 .9999 .001" />
+        <inertial pos="0 0 0" mass="3.5" diaginertia="0.052179166666667 0.0014583333333333 0.052179166666667" />
+        <geom name="geom_femur_L" type="box" size="0.025 0.21 0.025" rgba=".1 .5 .8 1" contype="1" conaffinity="1" friction="1 .005 .0001" />
+        <site name="site_femur_L_f_288cd16b" pos="0.0348804 0.0681122 0" size=".002" rgba=".1 .7 .2 1" />
+        <site name="site_femur_L_b_a056d4c3" pos="-0.0348804 0.0722445 0" size=".002" rgba=".1 .7 .2 1" />
+        <site name="site_femur_L_f_low_be39d02d" pos="0.0348804 0 0" size=".002" rgba=".1 .7 .2 1" />
+        <body name="tibia_L" pos="-0.036466117310055 -0.41680962813256 -1.2858791391047e-17" quat="0.70441602640276 -0.70441602640276 0.061628416716219 -0.061628416716219">
+          <joint name="knee_L" type="hinge" pos="0 0 0.21" axis="0.00020367316792627 0.99999990360575 0.00038898037910519" damping="0" armature=".00001" limited="true" range="-0.1221729241154 0.9250270758846" solreflimit=".004 1" solimplimit=".999 .9999 .001" />
+          <inertial pos="0 0 0" mass="1.5" diaginertia="0.0223625 0.0223625 0.000625" />
+          <geom name="geom_tibia_L" type="box" size="0.025 0.025 0.21" rgba=".1 .5 .8 1" contype="1" conaffinity="1" friction="1 .005 .0001" />
+          <site name="site_tibia_L_b_7a174733" pos="-0.0359273 0 0.09" size=".002" rgba=".1 .7 .2 1" />
+          <site name="site_tibia_L_b_low_86b34362" pos="-0.034683 -1.057e-06 0.003379" size=".002" rgba=".1 .7 .2 1" />
+          <body name="foot_L" pos="0.050101 7.231e-06 -0.250024" quat="1 6.1629758220391e-33 9.4370356353805e-18 -5.7785177421541e-34">
+            <joint name="ankle_L" type="hinge" pos="-0.050101 -7.231e-06 0.040024" axis="-0.00020367320369518 -0.99999989629307 0.0004073463904925" damping="0" armature=".00001" limited="true" range="-0.20943600071689 0.052363499283111" solreflimit=".004 1" solimplimit=".999 .9999 .001" />
+            <inertial pos="0 0 0" mass="0.4" diaginertia="0.00022666666666667 0.00049333333333333 0.00069333333333333" />
+            <geom name="geom_foot_L" type="box" size="0.06 0.04 0.01" rgba=".1 .5 .8 1" contype="1" conaffinity="1" friction="1 .005 .0001" />
+            <site name="site_foot_L_f_16ea0a45" pos="0.03 0 0.0299756" size=".002" rgba=".1 .7 .2 1" />
+            <body name="toe_L" pos="0.084196 -1.419e-06 -0.000376" quat="0.70692708078784 -0.7070710775568 -0.012342118315464 -0.012339604812627">
+              <joint name="toe_L" type="hinge" pos="-0.02 0 0" axis="-0.00020367320369518 -0.00020367319947071 -0.99999995851723" damping="0" armature=".00001" limited="false" />
+              <inertial pos="0 0 0" mass="0.064" diaginertia="3.6266666666667e-05 4.2666666666667e-05 1.0666666666667e-05" />
+              <geom name="geom_toe_L" type="box" size="0.02 0.01 0.04" rgba=".1 .5 .8 1" contype="1" conaffinity="1" friction="1 .005 .0001" />
+              <site name="site_toe_L_spring_223b87b7" pos="0.005 -0.02 0" size=".002" rgba=".1 .7 .2 1" />
+              <body name="toe_L_contact" pos="0.008496 0.010623 0" quat="1 0 0 0">
+                <geom name="geom_toe_L_contact" type="box" size="0.0075 0.001 0.04" rgba=".9 .65 .15 1" contype="0" conaffinity="0" friction="1 .005 .0001" />
+              </body>
+            </body>
+            <site name="site_foot_L_spring_673a9b05" pos="0 0 0.02" size=".002" rgba=".1 .7 .2 1" />
+            <site name="site_foot_L_b_720c245f" pos="-0.09 0 0.029976" size=".002" rgba=".1 .7 .2 1" />
+            <body name="foot_L_contact" pos="-0.015118 0 -0.014367" quat="1 0 0 0">
+              <geom name="geom_foot_L_contact" type="box" size="0.03 0.04 0.001" rgba=".9 .65 .15 1" contype="0" conaffinity="0" friction="1 .005 .0001" />
+            </body>
+          </body>
+          <site name="site_tibia_L_f_low_92d66f34" pos="0.0348804 0 0" size=".002" rgba=".1 .7 .2 1" />
+          <site name="site_tibia_L_a92f842d" pos="0.0348804 0 0.09" size=".002" rgba=".1 .7 .2 1" />
+          <site name="site_knee_L_d29f8cfb" pos="0.0567703 0 0.22749" size=".002" rgba=".1 .7 .2 1" />
+        </body>
+        <site name="site_femur_L_b_low_cb3c439f" pos="-0.0348804 0.00538991 0" size=".002" rgba=".1 .7 .2 1" />
+      </body>
+      <site name="site_body_L_f_399da34b" pos="0.1 -0.055 -0.06" size=".002" rgba=".1 .7 .2 1" />
+      <body name="femur_R" pos="0.07182423009839 -0.25733545036504 0.06" quat="0.98480775301221 0 0 0.17364817766693">
+        <joint name="hip_R" type="hinge" pos="0 0.21 0" axis="4.1482773903457e-08 4.2244646903164e-12 1" damping="0" armature=".00001" limited="true" range="-0.66322485039887 1.4960113409179e-07" solreflimit=".004 1" solimplimit=".999 .9999 .001" />
+        <inertial pos="0 0 0" mass="3.5" diaginertia="0.052179166666667 0.0014583333333333 0.052179166666667" />
+        <geom name="geom_femur_R" type="box" size="0.025 0.21 0.025" rgba=".9 .65 .15 1" contype="1" conaffinity="1" friction="1 .005 .0001" />
+        <site name="site_femur_R_f_low_22aa7dd2" pos="0.0348804 0 0" size=".002" rgba=".1 .7 .2 1" />
+        <site name="site_femur_R_b_31967501" pos="-0.03488 0.07244 0" size=".002" rgba=".1 .7 .2 1" />
+        <body name="tibia_R" pos="-0.17202192930069 -0.33045105163372 -1.2858791391047e-17" quat="0.62721137512625 -0.62721137512625 0.32650557562198 -0.32650557562198">
+          <joint name="knee_R" type="hinge" pos="0 0 0.21" axis="0.00020367316792627 0.99999966219045 -0.0007963267065088" damping="0" armature=".00001" limited="true" range="-0.90757108751285 0.13962891248715" solreflimit=".004 1" solimplimit=".999 .9999 .001" />
+          <inertial pos="0 0 0" mass="1.5" diaginertia="0.0223625 0.0223625 0.000625" />
+          <geom name="geom_tibia_R" type="box" size="0.025 0.025 0.21" rgba=".9 .65 .15 1" contype="1" conaffinity="1" friction="1 .005 .0001" />
+          <site name="site_tibia_R_f_low_10abbad6" pos="0.0348804 0 0" size=".002" rgba=".1 .7 .2 1" />
+          <site name="site_tibia_R_b_22981cc5" pos="-0.03593 0 0.09" size=".002" rgba=".1 .7 .2 1" />
+          <site name="site_knee_R_2bd74d02" pos="0.05677 0 0.22749" size=".002" rgba=".1 .7 .2 1" />
+          <body name="foot_R" pos="0.050101 7.231e-06 -0.250024" quat="1 -3.265399203614e-49 -7.3026033698917e-17 4.4715549211903e-33">
+            <joint name="ankle_R" type="hinge" pos="-0.050101 -7.231e-06 0.040024" axis="-0.00020367320369518 -0.99999989629307 0.0004073463904925" damping="0" armature=".00001" limited="true" range="-0.20943600071689 0.052363499283111" solreflimit=".004 1" solimplimit=".999 .9999 .001" />
+            <inertial pos="0 0 0" mass="0.4" diaginertia="0.00022666666666667 0.00049333333333333 0.00069333333333333" />
+            <geom name="geom_foot_R" type="box" size="0.06 0.04 0.01" rgba=".9 .65 .15 1" contype="1" conaffinity="1" friction="1 .005 .0001" />
+            <site name="site_foot_R_f_17ee4ac1" pos="0.03 0 0.02998" size=".002" rgba=".1 .7 .2 1" />
+            <body name="toe_R" pos="0.084196 -1.419e-06 -0.000376" quat="0.70692708078784 0.7070710775568 -0.012342118315464 0.012339604812627">
+              <joint name="toe_R" type="hinge" pos="-0.02 0 0" axis="-0.00020367320369518 -0.00020367319947071 0.99999995851723" damping="0" armature=".00001" limited="false" />
+              <inertial pos="0 0 0" mass="0.064" diaginertia="3.6266666666667e-05 4.2666666666667e-05 1.0666666666667e-05" />
+              <geom name="geom_toe_R" type="box" size="0.02 0.01 0.04" rgba=".9 .65 .15 1" contype="1" conaffinity="1" friction="1 .005 .0001" />
+              <site name="site_toe_R_277271ae" pos="0.005 0.02 0" size=".002" rgba=".1 .7 .2 1" />
+              <body name="toe_R_contact" pos="0.008547 -0.01 0" quat="1 0 0 0">
+                <geom name="geom_toe_R_contact" type="box" size="0.0075 0.001 0.04" rgba=".9 .65 .15 1" contype="0" conaffinity="0" friction="1 .005 .0001" />
+              </body>
+            </body>
+            <body name="foot_R_contact" pos="-0.01346 0 -0.012823" quat="1 0 0 0">
+              <geom name="geom_foot_R_contact" type="box" size="0.03 0.04 0.001" rgba=".9 .65 .15 1" contype="0" conaffinity="0" friction="1 .005 .0001" />
+            </body>
+            <site name="site_foot_R_b_c7e5d460" pos="-0.09 0 0.02998" size=".002" rgba=".1 .7 .2 1" />
+            <site name="site_foot_R_spring_fb949f79" pos="0 0 0.02" size=".002" rgba=".1 .7 .2 1" />
+          </body>
+          <site name="site_tibia_R_b_low_9159ea7c" pos="-0.034683 -1.057e-06 0.003379" size=".002" rgba=".1 .7 .2 1" />
+          <site name="site_tibia_R_f_d94e1693" pos="0.0348804 0 0.09" size=".002" rgba=".1 .7 .2 1" />
+        </body>
+        <site name="site_femur_R_f_c5cb0965" pos="0.03488 0.06811 0" size=".002" rgba=".1 .7 .2 1" />
+        <site name="site_femur_R_b_low_eb4f0ea6" pos="-0.0348804 0.00539 0" size=".002" rgba=".1 .7 .2 1" />
+      </body>
+      <site name="site_body_R_f_98992d88" pos="0.1 -0.055 0.06" size=".002" rgba=".1 .7 .2 1" />
+      <site name="site_Body_R_b_99f17d0e" pos="-0.1 -0.055 0.06" size=".002" rgba=".1 .7 .2 1" />
+      <site name="site_body_L_b_cd0bdd5e" pos="-0.1 -0.055 -0.06" size=".002" rgba=".1 .7 .2 1" />
+      <body name="Left_hip_wing" pos="0 -0.04 -0.25" quat="1 0 0 0">
+        <inertial pos="0 0 0" mass="1e-06" diaginertia="7.5520833333333e-09 8.7e-09 1.2520833333333e-09" />
+        <geom name="geom_Left_hip_wing" type="box" size="0.06 0.0125 0.15" rgba=".2 .8 .85 1" contype="1" conaffinity="1" friction=".05 .005 .0001" />
+      </body>
+      <body name="Right_hip_wing" pos="0 -0.04 0.25" quat="1 0 0 0">
+        <inertial pos="0 0 0" mass="1e-06" diaginertia="7.5520833333333e-09 8.7e-09 1.2520833333333e-09" />
+        <geom name="geom_Right_hip_wing" type="box" size="0.06 0.0125 0.15" rgba=".2 .8 .85 1" contype="1" conaffinity="1" friction=".05 .005 .0001" />
+      </body>
+    </body>
+    <body name="GroundPlane" pos="0 -2 0" quat="0.70703476816784 0.70717878687207 0 0">
+      <geom name="geom_GroundPlane" type="plane" size="10 10 .1" quat="0 1 0 0" rgba=".8 .8 .8 1" />
+    </body>
+    <body name="WalkingPath" pos="-3.454 -0.3 0" quat="1 0 0 0">
+      <geom name="geom_WalkingPath" type="box" size="500 0.045 0.5" rgba=".9 .65 .15 1" contype="1" conaffinity="1" friction="1 .005 .0001" />
+      <body name="Treadmill_Belt" pos="0 0.26 0" quat="1 0 0 0">
+        <joint name="Treadmill_Slide" type="slide" pos="0 0 0" axis="-1 0 0" damping="0" armature=".00001" limited="true" range="-2 2" solreflimit=".004 1" solimplimit=".999 .9999 .001" />
+        <inertial pos="0 0 0" mass="4" diaginertia="0.33603333333333 5.6666666666667 5.3360333333333" />
+        <geom name="geom_Treadmill_Belt" type="box" size="2 0.045 0.5" rgba=".9 .65 .15 1" contype="1" conaffinity="1" friction="1 .005 .0001" />
+      </body>
+    </body>
+    <body name="Left_support_rail" pos="-3.454 0.86838457192998 -0.32" quat="1 0 0 0">
+      <geom name="geom_Left_support_rail" type="box" size="2 0.02 0.09" rgba=".6 .6 .6 .3" contype="1" conaffinity="1" friction=".05 .005 .0001" />
+      <body name="Guide_carriage_cap" pos="0 0.127 0.02" quat="1 0 0 0">
+        <joint name="Passive_guide_X_slider" type="slide" pos="0 0 0" axis="-1 0 0" damping="0" armature=".00001" limited="true" range="-1.9 1.9" solreflimit=".004 1" solimplimit=".999 .9999 .001" />
+        <inertial pos="0 0.043 0.3" mass="2" diaginertia="0.0067333333333333 0.014733333333333 0.0081333333333333" />
+        <geom name="geom_Guide_carriage_cap" type="box" size="0.11 0.01 0.1" rgba=".6 .6 .6 .3" contype="1" conaffinity="1" friction=".05 .005 .0001" />
+        <body name="Guide_side__1" pos="0 0.048 0.74" quat="1 0 0 0">
+          <geom name="geom_Guide_side__1" type="box" size="0.11 0.15 0.01" rgba=".6 .6 .6 .3" contype="1" conaffinity="1" friction=".05 .005 .0001" />
+        </body>
+        <body name="Guide_cap__1" pos="0 0 0.6" quat="1 0 0 0">
+          <geom name="geom_Guide_cap__1" type="box" size="0.11 0.01 0.1" rgba=".6 .6 .6 .3" contype="1" conaffinity="1" friction=".05 .005 .0001" />
+        </body>
+        <body name="Guide_post__1__1" pos="-0.1 0.048 0.6" quat="1 0 0 0">
+          <geom name="geom_Guide_post__1__1" type="box" size="0.01 0.15 0.1" rgba=".6 .6 .6 .3" contype="1" conaffinity="1" friction=".05 .005 .0001" />
+        </body>
+        <body name="Guide_post__1_1" pos="0.1 0.048 0.6" quat="1 0 0 0">
+          <geom name="geom_Guide_post__1_1" type="box" size="0.01 0.15 0.1" rgba=".6 .6 .6 .3" contype="1" conaffinity="1" friction=".05 .005 .0001" />
+        </body>
+        <body name="Guide_side_1" pos="0 0.048 -0.14" quat="1 0 0 0">
+          <geom name="geom_Guide_side_1" type="box" size="0.11 0.15 0.01" rgba=".6 .6 .6 .3" contype="1" conaffinity="1" friction=".05 .005 .0001" />
+        </body>
+        <body name="Guide_post_1__1" pos="-0.1 0.048 0" quat="1 0 0 0">
+          <geom name="geom_Guide_post_1__1" type="box" size="0.01 0.15 0.1" rgba=".6 .6 .6 .3" contype="1" conaffinity="1" friction=".05 .005 .0001" />
+        </body>
+        <body name="Guide_post_1_1" pos="0.1 0.048 0" quat="1 0 0 0">
+          <geom name="geom_Guide_post_1_1" type="box" size="0.01 0.15 0.1" rgba=".6 .6 .6 .3" contype="1" conaffinity="1" friction=".05 .005 .0001" />
+        </body>
+      </body>
+    </body>
+    <body name="Right_support_rail" pos="-3.454 0.86838457192998 0.32" quat="1 0 0 0">
+      <geom name="geom_Right_support_rail" type="box" size="2 0.02 0.09" rgba=".6 .6 .6 .3" contype="1" conaffinity="1" friction=".05 .005 .0001" />
+    </body>
+  </worldbody>
+  <tendon>
+    <spatial name="route_hip_L_flx" width=".0015" rgba=".1 .65 .2 .7">
+      <site site="site_body_L_f_399da34b" />
+      <site site="site_femur_L_f_288cd16b" />
+    </spatial>
+    <spatial name="route_hip_R_flx" width=".0015" rgba=".1 .65 .2 .7">
+      <site site="site_femur_R_b_31967501" />
+      <site site="site_Body_R_b_99f17d0e" />
+    </spatial>
+    <spatial name="route_knee_L_flx" width=".0015" rgba=".1 .65 .2 .7">
+      <site site="site_femur_L_b_low_cb3c439f" />
+      <site site="site_tibia_L_b_7a174733" />
+    </spatial>
+    <spatial name="route_ankle_L_ext" width=".0015" rgba=".1 .65 .2 .7">
+      <site site="site_foot_L_b_720c245f" />
+      <site site="site_tibia_L_b_low_86b34362" />
+    </spatial>
+    <spatial name="route_ankle_L_flx" width=".0015" rgba=".1 .65 .2 .7">
+      <site site="site_foot_L_f_16ea0a45" />
+      <site site="site_tibia_L_f_low_92d66f34" />
+    </spatial>
+    <spatial name="route_knee_L_ext" width=".0015" rgba=".1 .65 .2 .7">
+      <site site="site_femur_L_f_low_be39d02d" />
+      <site site="site_knee_L_d29f8cfb" />
+      <site site="site_tibia_L_a92f842d" />
+    </spatial>
+    <spatial name="route_knee_R_ext" width=".0015" rgba=".1 .65 .2 .7">
+      <site site="site_femur_R_f_low_22aa7dd2" />
+      <site site="site_knee_R_2bd74d02" />
+      <site site="site_tibia_R_f_d94e1693" />
+    </spatial>
+    <spatial name="route_ankle_R_ext" width=".0015" rgba=".1 .65 .2 .7">
+      <site site="site_tibia_R_b_low_9159ea7c" />
+      <site site="site_foot_R_b_c7e5d460" />
+    </spatial>
+    <spatial name="route_knee_R_flx" width=".0015" rgba=".1 .65 .2 .7">
+      <site site="site_femur_R_b_low_eb4f0ea6" />
+      <site site="site_tibia_R_b_22981cc5" />
+    </spatial>
+    <spatial name="route_ankle_R_flx" width=".0015" rgba=".1 .65 .2 .7">
+      <site site="site_tibia_R_f_low_10abbad6" />
+      <site site="site_foot_R_f_17ee4ac1" />
+    </spatial>
+    <spatial name="route_hip_R_ext" width=".0015" rgba=".1 .65 .2 .7">
+      <site site="site_body_R_f_98992d88" />
+      <site site="site_femur_R_f_c5cb0965" />
+    </spatial>
+    <spatial name="route_hip_L_ext" width=".0015" rgba=".1 .65 .2 .7">
+      <site site="site_body_L_b_cd0bdd5e" />
+      <site site="site_femur_L_b_a056d4c3" />
+    </spatial>
+    <spatial name="route_hip_L_flx_rec" width=".0015" rgba=".1 .65 .2 .7">
+      <site site="site_body_L_b_cd0bdd5e" />
+      <site site="site_femur_L_b_a056d4c3" />
+    </spatial>
+    <spatial name="route_knee_L_ext_rec" width=".0015" rgba=".1 .65 .2 .7">
+      <site site="site_femur_L_f_low_be39d02d" />
+      <site site="site_knee_L_d29f8cfb" />
+      <site site="site_tibia_L_a92f842d" />
+    </spatial>
+    <spatial name="route_knee_L_flx_rec" width=".0015" rgba=".1 .65 .2 .7">
+      <site site="site_femur_L_b_low_cb3c439f" />
+      <site site="site_tibia_L_b_7a174733" />
+    </spatial>
+    <spatial name="route_ankle_L_flx_rec" width=".0015" rgba=".1 .65 .2 .7">
+      <site site="site_foot_L_f_16ea0a45" />
+      <site site="site_tibia_L_f_low_92d66f34" />
+    </spatial>
+    <spatial name="route_ankle_L_ext_rec" width=".0015" rgba=".1 .65 .2 .7">
+      <site site="site_tibia_L_b_low_86b34362" />
+      <site site="site_foot_L_b_720c245f" />
+    </spatial>
+    <spatial name="route_hip_R_ext_rec" width=".0015" rgba=".1 .65 .2 .7">
+      <site site="site_body_R_f_98992d88" />
+      <site site="site_femur_R_f_c5cb0965" />
+    </spatial>
+    <spatial name="route_ankle_R_ext_rec" width=".0015" rgba=".1 .65 .2 .7">
+      <site site="site_foot_R_b_c7e5d460" />
+      <site site="site_tibia_R_b_low_9159ea7c" />
+    </spatial>
+    <spatial name="route_ankle_R_flx_rec" width=".0015" rgba=".1 .65 .2 .7">
+      <site site="site_tibia_R_f_low_10abbad6" />
+      <site site="site_foot_R_f_17ee4ac1" />
+    </spatial>
+    <spatial name="route_knee_R_flx_rec" width=".0015" rgba=".1 .65 .2 .7">
+      <site site="site_femur_R_b_low_eb4f0ea6" />
+      <site site="site_tibia_R_b_22981cc5" />
+    </spatial>
+    <spatial name="route_knee_R_ext_rec" width=".0015" rgba=".1 .65 .2 .7">
+      <site site="site_femur_R_f_low_22aa7dd2" />
+      <site site="site_knee_R_2bd74d02" />
+      <site site="site_tibia_R_f_d94e1693" />
+    </spatial>
+    <spatial name="route_hip_R_flx_rec" width=".0015" rgba=".1 .65 .2 .7">
+      <site site="site_Body_R_b_99f17d0e" />
+      <site site="site_femur_R_b_31967501" />
+    </spatial>
+    <spatial name="route_hip_L_ext_rec" width=".0015" rgba=".1 .65 .2 .7">
+      <site site="site_body_L_f_399da34b" />
+      <site site="site_femur_L_f_288cd16b" />
+    </spatial>
+    <spatial name="spring_Body_11" stiffness="16000.0" damping="20000.0" springlength="0.088">
+      <site site="site_foot_L_spring_673a9b05" />
+      <site site="site_toe_L_spring_223b87b7" />
+    </spatial>
+    <spatial name="spring_toe_R_spring" stiffness="16000.0" damping="20000.0" springlength="0.088">
+      <site site="site_toe_R_277271ae" />
+      <site site="site_foot_R_spring_fb949f79" />
+    </spatial>
+  </tendon>
+  <actuator>
+    <general name="hip_L_flx" tendon="route_hip_L_flx" gear="-1" gainprm="1" gaintype="fixed" biastype="none" dyntype="none" ctrllimited="true" ctrlrange="0 1500" />
+    <general name="hip_R_flx" tendon="route_hip_R_flx" gear="-1" gainprm="1" gaintype="fixed" biastype="none" dyntype="none" ctrllimited="true" ctrlrange="0 1500" />
+    <general name="knee_L_flx" tendon="route_knee_L_flx" gear="-1" gainprm="1" gaintype="fixed" biastype="none" dyntype="none" ctrllimited="true" ctrlrange="0 1000" />
+    <general name="ankle_L_ext" tendon="route_ankle_L_ext" gear="-1" gainprm="1" gaintype="fixed" biastype="none" dyntype="none" ctrllimited="true" ctrlrange="0 1000" />
+    <general name="ankle_L_flx" tendon="route_ankle_L_flx" gear="-1" gainprm="1" gaintype="fixed" biastype="none" dyntype="none" ctrllimited="true" ctrlrange="0 1500" />
+    <general name="knee_L_ext" tendon="route_knee_L_ext" gear="-1" gainprm="1" gaintype="fixed" biastype="none" dyntype="none" ctrllimited="true" ctrlrange="0 1500" />
+    <general name="knee_R_ext" tendon="route_knee_R_ext" gear="-1" gainprm="1" gaintype="fixed" biastype="none" dyntype="none" ctrllimited="true" ctrlrange="0 1500" />
+    <general name="ankle_R_ext" tendon="route_ankle_R_ext" gear="-1" gainprm="1" gaintype="fixed" biastype="none" dyntype="none" ctrllimited="true" ctrlrange="0 1000" />
+    <general name="knee_R_flx" tendon="route_knee_R_flx" gear="-1" gainprm="1" gaintype="fixed" biastype="none" dyntype="none" ctrllimited="true" ctrlrange="0 1000" />
+    <general name="ankle_R_flx" tendon="route_ankle_R_flx" gear="-1" gainprm="1" gaintype="fixed" biastype="none" dyntype="none" ctrllimited="true" ctrlrange="0 1500" />
+    <general name="hip_R_ext" tendon="route_hip_R_ext" gear="-1" gainprm="1" gaintype="fixed" biastype="none" dyntype="none" ctrllimited="true" ctrlrange="0 1500" />
+    <general name="hip_L_ext" tendon="route_hip_L_ext" gear="-1" gainprm="1" gaintype="fixed" biastype="none" dyntype="none" ctrllimited="true" ctrlrange="0 1500" />
+    <velocity name="motor_Treadmill_Slide" joint="Treadmill_Slide" kv="10000" forcelimited="true" forcerange="-10000 10000" />
+  </actuator>
+  <contact />
+</mujoco>

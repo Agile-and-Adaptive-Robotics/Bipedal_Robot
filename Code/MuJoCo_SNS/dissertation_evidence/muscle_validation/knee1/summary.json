@@ -1,0 +1,596 @@
+{
+  "mode": "knee",
+  "opensim": "4.4.1-2023-07-13-710e13be5",
+  "python": "3.10.21 | packaged by conda-forge | (main, Aug 21 2026, 22:38:44) [MSC v.1944 64 bit (AMD64)]",
+  "sha256": {
+    "D:\\temp\\Dec15_editorial\\test_thelen.py": "b54ba18b41a77f6fe5188c05d19f5746948ad4c91920567bc131f0fafdaf72e7",
+    "D:\\GitHub\\Bipedal_Robot\\Code\\MuJoCo_SNS\\spinal\\physics_fidelity\\thelen_dynamic.py": "d9d51e735389f41f222c99eb98667c6e70642aa0a4895ebb8b20a33f675c4abe",
+    "D:\\GitHub\\Bipedal_Robot\\Code\\MuJoCo_SNS\\spinal\\physics_fidelity\\validate_thelen_dynamic.py": "f29240e9227b88fd50c4ad44d542603ecb4cb1a273a7fe1365d0553a4f2d8626",
+    "D:\\GitHub\\Bipedal_Robot\\Code\\MuJoCo_SNS\\spinal\\physics_fidelity\\series_elastic.py": "19b85c4ab2cd9859605df905459150fb5d0e88949d70ba487472a0ba8b21c7d1",
+    "D:\\GitHub\\Bipedal_Robot\\Solid_Models\\OpenSim\\Gait2392_Robotbody\\mjc\\gait2392_simbody\\gait2392_simbody.osim": "6cfc76cfa5af3aed77c13e8cafc28c84b7ef555a916f0a09f19c61442580d9e0",
+    "D:\\GitHub\\Bipedal_Robot\\Solid_Models\\OpenSim\\Gait2392_Robotbody\\mjc\\gait2392_simbody\\gait2392_simbody_cvt3.xml": "a21d3923332ac386775958e273d6938b1c99104bd09216db98213a253590c9ae",
+    "D:\\GitHub\\Bipedal_Robot\\Code\\MuJoCo_SNS\\spinal\\hunt_training\\runs\\ik_audit\\fk_signs.json": "c9bea3b6994cd0c7bc2a6cd3efd38a29baae185ede28c3a32a731cc8b8f96ee2",
+    "D:\\GitHub\\Bipedal_Robot\\Code\\MuJoCo_SNS\\spinal\\functional_gait2392\\mechanics.py": "bbd5a5d8c8d0af3d823106e28d5311784d64f7f86e2b135415fb3e255011868a",
+    "D:\\GitHub\\Bipedal_Robot\\Code\\MuJoCo_SNS\\spinal\\bsolve_ik.py": "11aa97d3fdfa58509f67815b672cc608f78cc8fb0ae19111d706a97d8c2548d5",
+    "D:\\GitHub\\Bipedal_Robot\\Code\\MuJoCo_SNS\\spinal\\runner.py": "a2e0c46f887f54b3be0c4df915a56ab94a446fe496182c446e1b89c6c2b99621"
+  },
+  "calculation_s": 6.84922249999363,
+  "results": [
+    {
+      "muscle": "vas_med_r",
+      "activation": 0.05,
+      "n_poses": 19,
+      "force_only_Nm": {
+        "rmse": 6.37635883198179e-08,
+        "max_abs": 2.2580271741290403e-07,
+        "reference_range": 1.8068213123747887,
+        "rmse_pct_of_range": 3.529047830192487e-06
+      },
+      "arm_only_Nm": {
+        "rmse": 0.2187646731611443,
+        "max_abs": 0.38942246551548854,
+        "reference_range": 1.8068213123747887,
+        "rmse_pct_of_range": 12.107709360236171
+      },
+      "converted_Nm": {
+        "rmse": 0.2656963529840811,
+        "max_abs": 0.46245360302741245,
+        "reference_range": 1.8068213123747887,
+        "rmse_pct_of_range": 14.705181478895891
+      },
+      "opposite_sign_count": 0
+    },
+    {
+      "muscle": "vas_med_r",
+      "activation": 0.3,
+      "n_poses": 19,
+      "force_only_Nm": {
+        "rmse": 6.924487889332593e-08,
+        "max_abs": 2.4325638570132924e-07,
+        "reference_range": 4.458497368603176,
+        "rmse_pct_of_range": 1.5530990189867487e-06
+      },
+      "arm_only_Nm": {
+        "rmse": 1.1830469833766328,
+        "max_abs": 1.9374730838778405,
+        "reference_range": 4.458497368603176,
+        "rmse_pct_of_range": 26.534656983486688
+      },
+      "converted_Nm": {
+        "rmse": 1.2064759147398405,
+        "max_abs": 1.981649225634003,
+        "reference_range": 4.458497368603176,
+        "rmse_pct_of_range": 27.060146390034163
+      },
+      "opposite_sign_count": 0
+    },
+    {
+      "muscle": "vas_med_r",
+      "activation": 0.8,
+      "n_poses": 19,
+      "force_only_Nm": {
+        "rmse": 2.7533663739905804e-08,
+        "max_abs": 1.1486943662930571e-07,
+        "reference_range": 12.046471329492498,
+        "rmse_pct_of_range": 2.285620659096838e-07
+      },
+      "arm_only_Nm": {
+        "rmse": 3.104051163493955,
+        "max_abs": 5.063929686638254,
+        "reference_range": 12.046471329492498,
+        "rmse_pct_of_range": 25.76730628075736
+      },
+      "converted_Nm": {
+        "rmse": 3.122710699414024,
+        "max_abs": 5.068905598448005,
+        "reference_range": 12.046471329492498,
+        "rmse_pct_of_range": 25.922202560420487
+      },
+      "opposite_sign_count": 0
+    },
+    {
+      "muscle": "vas_int_r",
+      "activation": 0.05,
+      "n_poses": 19,
+      "force_only_Nm": {
+        "rmse": 1.1844005557220975e-07,
+        "max_abs": 4.684671677246399e-07,
+        "reference_range": 2.091782253286775,
+        "rmse_pct_of_range": 5.662159882373383e-06
+      },
+      "arm_only_Nm": {
+        "rmse": 0.40876701045532804,
+        "max_abs": 0.8155367292678242,
+        "reference_range": 2.091782253286775,
+        "rmse_pct_of_range": 19.5415660407789
+      },
+      "converted_Nm": {
+        "rmse": 0.4401776710335282,
+        "max_abs": 0.9543343597376008,
+        "reference_range": 2.091782253286775,
+        "rmse_pct_of_range": 21.043187948548944
+      },
+      "opposite_sign_count": 0
+    },
+    {
+      "muscle": "vas_int_r",
+      "activation": 0.3,
+      "n_poses": 19,
+      "force_only_Nm": {
+        "rmse": 1.9689098493579297e-08,
+        "max_abs": 7.903544663179218e-08,
+        "reference_range": 4.5585915235635515,
+        "rmse_pct_of_range": 4.31911883128934e-07
+      },
+      "arm_only_Nm": {
+        "rmse": 1.7863411719354179,
+        "max_abs": 3.0093865036082157,
+        "reference_range": 4.5585915235635515,
+        "rmse_pct_of_range": 39.18625221632044
+      },
+      "converted_Nm": {
+        "rmse": 1.8125996549741883,
+        "max_abs": 3.0312772088869906,
+        "reference_range": 4.5585915235635515,
+        "rmse_pct_of_range": 39.76227406216996
+      },
+      "opposite_sign_count": 0
+    },
+    {
+      "muscle": "vas_int_r",
+      "activation": 0.8,
+      "n_poses": 19,
+      "force_only_Nm": {
+        "rmse": 1.1905033653165355e-08,
+        "max_abs": 3.0164187592163216e-08,
+        "reference_range": 14.43289976881994,
+        "rmse_pct_of_range": 8.248538993449084e-08
+      },
+      "arm_only_Nm": {
+        "rmse": 4.5767888759341435,
+        "max_abs": 7.492318513241429,
+        "reference_range": 14.43289976881994,
+        "rmse_pct_of_range": 31.710806208337925
+      },
+      "converted_Nm": {
+        "rmse": 4.640755676346891,
+        "max_abs": 7.477942432556041,
+        "reference_range": 14.43289976881994,
+        "rmse_pct_of_range": 32.15400751533333
+      },
+      "opposite_sign_count": 0
+    },
+    {
+      "muscle": "vas_lat_r",
+      "activation": 0.05,
+      "n_poses": 19,
+      "force_only_Nm": {
+        "rmse": 7.864146835484865e-08,
+        "max_abs": 3.218667381510443e-07,
+        "reference_range": 3.3265735956436666,
+        "rmse_pct_of_range": 2.364038133947616e-06
+      },
+      "arm_only_Nm": {
+        "rmse": 0.36104206611865775,
+        "max_abs": 0.6155877068499378,
+        "reference_range": 3.3265735956436666,
+        "rmse_pct_of_range": 10.853271564214376
+      },
+      "converted_Nm": {
+        "rmse": 0.4653492907125405,
+        "max_abs": 0.8770893691923809,
+        "reference_range": 3.3265735956436666,
+        "rmse_pct_of_range": 13.988847002271084
+      },
+      "opposite_sign_count": 0
+    },
+    {
+      "muscle": "vas_lat_r",
+      "activation": 0.3,
+      "n_poses": 19,
+      "force_only_Nm": {
+        "rmse": 7.763177715716085e-08,
+        "max_abs": 2.7362336041392155e-07,
+        "reference_range": 8.692828010175111,
+        "rmse_pct_of_range": 8.930554828220628e-07
+      },
+      "arm_only_Nm": {
+        "rmse": 1.873090617679286,
+        "max_abs": 2.851930137950397,
+        "reference_range": 8.692828010175111,
+        "rmse_pct_of_range": 21.54754028823301
+      },
+      "converted_Nm": {
+        "rmse": 1.9317949169825492,
+        "max_abs": 3.373671905285514,
+        "reference_range": 8.692828010175111,
+        "rmse_pct_of_range": 22.22285905946084
+      },
+      "opposite_sign_count": 0
+    },
+    {
+      "muscle": "vas_lat_r",
+      "activation": 0.8,
+      "n_poses": 19,
+      "force_only_Nm": {
+        "rmse": 6.008622283392634e-08,
+        "max_abs": 1.4496420419618516e-07,
+        "reference_range": 23.31014951458465,
+        "rmse_pct_of_range": 2.577685003535979e-07
+      },
+      "arm_only_Nm": {
+        "rmse": 4.879782128934518,
+        "max_abs": 7.395251908573243,
+        "reference_range": 23.31014951458465,
+        "rmse_pct_of_range": 20.93415199195245
+      },
+      "converted_Nm": {
+        "rmse": 4.959721579067972,
+        "max_abs": 8.796400097470332,
+        "reference_range": 23.31014951458465,
+        "rmse_pct_of_range": 21.27709037629631
+      },
+      "opposite_sign_count": 0
+    },
+    {
+      "muscle": "bifemsh_r",
+      "activation": 0.05,
+      "n_poses": 19,
+      "force_only_Nm": {
+        "rmse": 7.352627830671137e-08,
+        "max_abs": 2.0886606444392442e-07,
+        "reference_range": 0.45888089817331923,
+        "rmse_pct_of_range": 1.602295467067808e-05
+      },
+      "arm_only_Nm": {
+        "rmse": 0.026630950775987025,
+        "max_abs": 0.06481821780115848,
+        "reference_range": 0.45888089817331923,
+        "rmse_pct_of_range": 5.80345594728341
+      },
+      "converted_Nm": {
+        "rmse": 0.026704597856881295,
+        "max_abs": 0.06508337629254479,
+        "reference_range": 0.45888089817331923,
+        "rmse_pct_of_range": 5.819505227431579
+      },
+      "opposite_sign_count": 0
+    },
+    {
+      "muscle": "bifemsh_r",
+      "activation": 0.3,
+      "n_poses": 19,
+      "force_only_Nm": {
+        "rmse": 1.5385093299016903e-08,
+        "max_abs": 4.968106903646685e-08,
+        "reference_range": 2.7564693858555662,
+        "rmse_pct_of_range": 5.581449000654003e-07
+      },
+      "arm_only_Nm": {
+        "rmse": 0.15937573144445533,
+        "max_abs": 0.38812416063379285,
+        "reference_range": 2.7564693858555662,
+        "rmse_pct_of_range": 5.781879249676032
+      },
+      "converted_Nm": {
+        "rmse": 0.15983070613797556,
+        "max_abs": 0.3897978200936434,
+        "reference_range": 2.7564693858555662,
+        "rmse_pct_of_range": 5.7983849542506904
+      },
+      "opposite_sign_count": 0
+    },
+    {
+      "muscle": "bifemsh_r",
+      "activation": 0.8,
+      "n_poses": 19,
+      "force_only_Nm": {
+        "rmse": 5.356963835221095e-09,
+        "max_abs": 6.718156697615996e-09,
+        "reference_range": 7.35088683058898,
+        "rmse_pct_of_range": 7.28750688002617e-08
+      },
+      "arm_only_Nm": {
+        "rmse": 0.42405177728935584,
+        "max_abs": 1.0331097107954008,
+        "reference_range": 7.35088683058898,
+        "rmse_pct_of_range": 5.768715898669049
+      },
+      "converted_Nm": {
+        "rmse": 0.42529103029991844,
+        "max_abs": 1.0377554123406636,
+        "reference_range": 7.35088683058898,
+        "rmse_pct_of_range": 5.785574449740816
+      },
+      "opposite_sign_count": 0
+    },
+    {
+      "muscle": "vas_med_l",
+      "activation": 0.05,
+      "n_poses": 19,
+      "force_only_Nm": {
+        "rmse": 6.37635883198179e-08,
+        "max_abs": 2.2580271741290403e-07,
+        "reference_range": 1.8068213123747887,
+        "rmse_pct_of_range": 3.529047830192487e-06
+      },
+      "arm_only_Nm": {
+        "rmse": 0.21876467316114387,
+        "max_abs": 0.38942246551548676,
+        "reference_range": 1.8068213123747887,
+        "rmse_pct_of_range": 12.107709360236147
+      },
+      "converted_Nm": {
+        "rmse": 0.26569635298415195,
+        "max_abs": 0.4624536030275399,
+        "reference_range": 1.8068213123747887,
+        "rmse_pct_of_range": 14.705181478899814
+      },
+      "opposite_sign_count": 0
+    },
+    {
+      "muscle": "vas_med_l",
+      "activation": 0.3,
+      "n_poses": 19,
+      "force_only_Nm": {
+        "rmse": 6.924487889332593e-08,
+        "max_abs": 2.4325638570132924e-07,
+        "reference_range": 4.458497368603176,
+        "rmse_pct_of_range": 1.5530990189867487e-06
+      },
+      "arm_only_Nm": {
+        "rmse": 1.1830469833766313,
+        "max_abs": 1.9374730838778333,
+        "reference_range": 4.458497368603176,
+        "rmse_pct_of_range": 26.534656983486652
+      },
+      "converted_Nm": {
+        "rmse": 1.2064759147398776,
+        "max_abs": 1.9816492256345182,
+        "reference_range": 4.458497368603176,
+        "rmse_pct_of_range": 27.060146390034998
+      },
+      "opposite_sign_count": 0
+    },
+    {
+      "muscle": "vas_med_l",
+      "activation": 0.8,
+      "n_poses": 19,
+      "force_only_Nm": {
+        "rmse": 2.7533663739905804e-08,
+        "max_abs": 1.1486943662930571e-07,
+        "reference_range": 12.046471329492498,
+        "rmse_pct_of_range": 2.285620659096838e-07
+      },
+      "arm_only_Nm": {
+        "rmse": 3.10405116349395,
+        "max_abs": 5.063929686638232,
+        "reference_range": 12.046471329492498,
+        "rmse_pct_of_range": 25.76730628075732
+      },
+      "converted_Nm": {
+        "rmse": 3.122710699415065,
+        "max_abs": 5.068905598447984,
+        "reference_range": 12.046471329492498,
+        "rmse_pct_of_range": 25.922202560429128
+      },
+      "opposite_sign_count": 0
+    },
+    {
+      "muscle": "vas_int_l",
+      "activation": 0.05,
+      "n_poses": 19,
+      "force_only_Nm": {
+        "rmse": 1.1844005557220975e-07,
+        "max_abs": 4.684671677246399e-07,
+        "reference_range": 2.091782253286775,
+        "rmse_pct_of_range": 5.662159882373383e-06
+      },
+      "arm_only_Nm": {
+        "rmse": 0.40877161960377123,
+        "max_abs": 0.815547646405022,
+        "reference_range": 2.091782253286775,
+        "rmse_pct_of_range": 19.54178638629698
+      },
+      "converted_Nm": {
+        "rmse": 0.44016002025595774,
+        "max_abs": 0.9542907292354208,
+        "reference_range": 2.091782253286775,
+        "rmse_pct_of_range": 21.04234413330275
+      },
+      "opposite_sign_count": 0
+    },
+    {
+      "muscle": "vas_int_l",
+      "activation": 0.3,
+      "n_poses": 19,
+      "force_only_Nm": {
+        "rmse": 1.9689098493579297e-08,
+        "max_abs": 7.903544663179218e-08,
+        "reference_range": 4.5585915235635515,
+        "rmse_pct_of_range": 4.31911883128934e-07
+      },
+      "arm_only_Nm": {
+        "rmse": 1.7863533903791435,
+        "max_abs": 3.0094267885937462,
+        "reference_range": 4.5585915235635515,
+        "rmse_pct_of_range": 39.18652024743624
+      },
+      "converted_Nm": {
+        "rmse": 1.8126114476334363,
+        "max_abs": 3.031291849036446,
+        "reference_range": 4.5585915235635515,
+        "rmse_pct_of_range": 39.76253275302188
+      },
+      "opposite_sign_count": 0
+    },
+    {
+      "muscle": "vas_int_l",
+      "activation": 0.8,
+      "n_poses": 19,
+      "force_only_Nm": {
+        "rmse": 1.1905033653165355e-08,
+        "max_abs": 3.0164187592163216e-08,
+        "reference_range": 14.43289976881994,
+        "rmse_pct_of_range": 8.248538993449084e-08
+      },
+      "arm_only_Nm": {
+        "rmse": 4.576817643288795,
+        "max_abs": 7.4924188087476935,
+        "reference_range": 14.43289976881994,
+        "rmse_pct_of_range": 31.71100552625125
+      },
+      "converted_Nm": {
+        "rmse": 4.640819144235403,
+        "max_abs": 7.47805952174555,
+        "reference_range": 14.43289976881994,
+        "rmse_pct_of_range": 32.15444725987205
+      },
+      "opposite_sign_count": 0
+    },
+    {
+      "muscle": "vas_lat_l",
+      "activation": 0.05,
+      "n_poses": 19,
+      "force_only_Nm": {
+        "rmse": 7.864146835484865e-08,
+        "max_abs": 3.218667381510443e-07,
+        "reference_range": 3.3265735956436666,
+        "rmse_pct_of_range": 2.364038133947616e-06
+      },
+      "arm_only_Nm": {
+        "rmse": 0.36104206611865736,
+        "max_abs": 0.6155877068499414,
+        "reference_range": 3.3265735956436666,
+        "rmse_pct_of_range": 10.853271564214364
+      },
+      "converted_Nm": {
+        "rmse": 0.46534929071349485,
+        "max_abs": 0.8770893691967427,
+        "reference_range": 3.3265735956436666,
+        "rmse_pct_of_range": 13.988847002299773
+      },
+      "opposite_sign_count": 0
+    },
+    {
+      "muscle": "vas_lat_l",
+      "activation": 0.3,
+      "n_poses": 19,
+      "force_only_Nm": {
+        "rmse": 7.763177715716085e-08,
+        "max_abs": 2.7362336041392155e-07,
+        "reference_range": 8.692828010175111,
+        "rmse_pct_of_range": 8.930554828220628e-07
+      },
+      "arm_only_Nm": {
+        "rmse": 1.873090617679284,
+        "max_abs": 2.851930137950415,
+        "reference_range": 8.692828010175111,
+        "rmse_pct_of_range": 21.547540288232987
+      },
+      "converted_Nm": {
+        "rmse": 1.9317949169791515,
+        "max_abs": 3.3736719052842457,
+        "reference_range": 8.692828010175111,
+        "rmse_pct_of_range": 22.222859059421754
+      },
+      "opposite_sign_count": 0
+    },
+    {
+      "muscle": "vas_lat_l",
+      "activation": 0.8,
+      "n_poses": 19,
+      "force_only_Nm": {
+        "rmse": 6.008622283392634e-08,
+        "max_abs": 1.4496420419618516e-07,
+        "reference_range": 23.31014951458465,
+        "rmse_pct_of_range": 2.577685003535979e-07
+      },
+      "arm_only_Nm": {
+        "rmse": 4.879782128934513,
+        "max_abs": 7.395251908573286,
+        "reference_range": 23.31014951458465,
+        "rmse_pct_of_range": 20.934151991952433
+      },
+      "converted_Nm": {
+        "rmse": 4.959721579067931,
+        "max_abs": 8.796400097469224,
+        "reference_range": 23.31014951458465,
+        "rmse_pct_of_range": 21.277090376296137
+      },
+      "opposite_sign_count": 0
+    },
+    {
+      "muscle": "bifemsh_l",
+      "activation": 0.05,
+      "n_poses": 19,
+      "force_only_Nm": {
+        "rmse": 7.352627830671137e-08,
+        "max_abs": 2.0886606444392442e-07,
+        "reference_range": 0.45888089817331923,
+        "rmse_pct_of_range": 1.602295467067808e-05
+      },
+      "arm_only_Nm": {
+        "rmse": 0.026630950775987174,
+        "max_abs": 0.06481821780115826,
+        "reference_range": 0.45888089817331923,
+        "rmse_pct_of_range": 5.803455947283443
+      },
+      "converted_Nm": {
+        "rmse": 0.0267045978568767,
+        "max_abs": 0.06508337629249894,
+        "reference_range": 0.45888089817331923,
+        "rmse_pct_of_range": 5.819505227430579
+      },
+      "opposite_sign_count": 0
+    },
+    {
+      "muscle": "bifemsh_l",
+      "activation": 0.3,
+      "n_poses": 19,
+      "force_only_Nm": {
+        "rmse": 1.5385093299016903e-08,
+        "max_abs": 4.968106903646685e-08,
+        "reference_range": 2.7564693858555662,
+        "rmse_pct_of_range": 5.581449000654003e-07
+      },
+      "arm_only_Nm": {
+        "rmse": 0.15937573144445627,
+        "max_abs": 0.38812416063379196,
+        "reference_range": 2.7564693858555662,
+        "rmse_pct_of_range": 5.781879249676066
+      },
+      "converted_Nm": {
+        "rmse": 0.15983070613801015,
+        "max_abs": 0.3897978200934311,
+        "reference_range": 2.7564693858555662,
+        "rmse_pct_of_range": 5.7983849542519454
+      },
+      "opposite_sign_count": 0
+    },
+    {
+      "muscle": "bifemsh_l",
+      "activation": 0.8,
+      "n_poses": 19,
+      "force_only_Nm": {
+        "rmse": 5.356963835221095e-09,
+        "max_abs": 6.718156697615996e-09,
+        "reference_range": 7.35088683058898,
+        "rmse_pct_of_range": 7.28750688002617e-08
+      },
+      "arm_only_Nm": {
+        "rmse": 0.424051777289358,
+        "max_abs": 1.0331097107953973,
+        "reference_range": 7.35088683058898,
+        "rmse_pct_of_range": 5.768715898669078
+      },
+      "converted_Nm": {
+        "rmse": 0.425291030299935,
+        "max_abs": 1.0377554123401556,
+        "reference_range": 7.35088683058898,
+        "rmse_pct_of_range": 5.78557444974104
+      },
+      "opposite_sign_count": 0
+    }
+  ]
+}

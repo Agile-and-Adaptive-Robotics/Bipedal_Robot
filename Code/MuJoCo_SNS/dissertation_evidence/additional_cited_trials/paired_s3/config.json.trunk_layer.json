@@ -1,0 +1,29 @@
+{
+  "options": {
+    "kp": 15.0,
+    "kd": 0.5,
+    "bias": 0.05,
+    "cap": 0.5,
+    "oblique": 0.3,
+    "delay": 0.0,
+    "target_deg": -12.0,
+    "lumbar_scale": 0.0,
+    "post_gain": 6.0,
+    "flex_gain": 0.3
+  },
+  "method": "existing POST_<muscle> inputs of the six trunk muscles, driven by a lumbar angle law",
+  "lumbar_spring_Nm_per_rad": [
+    300.0,
+    0.0
+  ],
+  "erector_spinae_length_change_m_per_0p02rad": -0.0007057194946474832,
+  "sign": 1.0,
+  "maximum_force_N": {
+    "ercspn_r": 2500.0,
+    "ercspn_l": 2500.0,
+    "intobl_r": 900.0,
+    "intobl_l": 900.0,
+    "extobl_r": 900.0,
+    "extobl_l": 900.0
+  }
+}

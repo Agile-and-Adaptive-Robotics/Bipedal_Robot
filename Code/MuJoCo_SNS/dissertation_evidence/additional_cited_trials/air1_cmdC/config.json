@@ -1,0 +1,1276 @@
+{
+  "biarticular_pair_gain": 0.3,
+  "commissural_gain": 0.0,
+  "learn_reciprocal": true,
+  "weights_directory": "D:\\GitHub\\Bipedal_Robot\\Code\\MuJoCo_SNS\\spinal\\hunt_training\\runs\\symmetric_bothcadence_20261030_s1_v2\\tonic_0p02_exact\\aligned_support_ladder_v1\\weights_snapshot",
+  "backend": "sparse",
+  "diagnose_swing": false,
+  "stage": 1,
+  "restriction": 1.0,
+  "height_offset": 0.0,
+  "start_hip_deg": 7.0,
+  "start_knee_deg": -10.0,
+  "start_ankle_deg": 0.0,
+  "balance": null,
+  "force_controlled_support": false,
+  "support_fraction": 0.0,
+  "regional_contacts": false,
+  "cross_contact_gain": 0.0,
+  "cross_contact_event_amplitude": 0.0,
+  "diagnostic_scope": "Same ground9 fitted controller and40%prescribedlift plus explicit FSA-derived autogenicRenshaw repair. Separatecandidate, samephysics; retainedafferent-independent motorcollateral function. Freshcurriculumgatesrequired.",
+  "force_law_parameters_file": "D:\\GitHub\\Bipedal_Robot\\Code\\MuJoCo_SNS\\spinal\\hunt_training\\runs\\symmetric_bothcadence_20261030_s1_v2\\tonic_0p02_exact\\aligned_support_ladder_v1\\shared_force_law_v3.json",
+  "timing_afferents": false,
+  "timing_scale": 0.01,
+  "knee_training_limits_deg": [
+    -90.0,
+    0.0
+  ],
+  "commissural_e_gain": 0.0,
+  "standing_solver": "coupled_symmetric",
+  "vertical_damping_multiplier": 4.2,
+  "harness_lowering_m": 0.0,
+  "harness_lowering_start_s": 2.0,
+  "harness_lowering_duration_s": 2.0,
+  "vertical_stiffness_scale": 0.01,
+  "rg_tonic_current": 1.2,
+  "align_ground_pose": false,
+  "integrated_fsa_profile": {
+    "schema": "aarl_integrated_hunt1033_v1",
+    "condition_file": "D:\\GitHub\\Bipedal_Robot\\Code\\MuJoCo_SNS\\spinal\\hunt_training\\runs\\symmetric_bothcadence_20261030_s1_v2\\tonic_0p02_exact\\aligned_support_ladder_v1\\packaged_configuration.json",
+    "source_sha256": {
+      "D:\\GitHub\\Bipedal_Robot\\Code\\MuJoCo_SNS\\spinal\\hunt_training\\runs\\symmetric_bothcadence_20261030_s1_v2\\tonic_0p02_exact\\aligned_support_ladder_v1\\packaged_configuration.json": "3479d53bc8fe6f930b1c72fe8b562bdd745ed20c8671da9291075d836ac9c7f0",
+      "D:\\GitHub\\Bipedal_Robot\\Solid_Models\\OpenSim\\Gait2392_Robotbody\\mjc\\gait2392_simbody\\gait2392_simbody_cvt3.xml": "a21d3923332ac386775958e273d6938b1c99104bd09216db98213a253590c9ae",
+      "D:\\GitHub\\Bipedal_Robot\\Code\\MuJoCo_SNS\\spinal\\fsa_design_20261101\\integrated_hunt_design.py": "7b433bb19759cd4d3d06ca7fd9f3be368c7cd8dadc6a201ef001ed5ec1a7531e",
+      "D:\\GitHub\\Bipedal_Robot\\Code\\MuJoCo_SNS\\spinal\\fsa_design_20261101\\hunt_pathway_audit.py": "7e8376ec1685b84f0967702f282029198f58f83de4d5419e75440d9b1b26c3ba",
+      "D:\\GitHub\\Bipedal_Robot\\Code\\MuJoCo_SNS\\spinal\\fsa_design_20261101\\hunt_graded_profile.py": "2b949041695791aa3232839b6a0d6bbb3e85f14c5a36728b6bea5fb63022e91f",
+      "D:\\GitHub\\Bipedal_Robot\\Code\\MuJoCo_SNS\\spinal\\fsa_design_20261101\\hunt_timing_profile.py": "ba62808425a8678aa2f0203527f17c194c8013222e7bc97118445a5d0299c020",
+      "D:\\GitHub\\Bipedal_Robot\\Code\\MuJoCo_SNS\\spinal\\fsa_design_20261101\\ibexc_coincidence.py": "03f9313fad58305bf52699130740ba9820539dd2e96e4e9552047c75765a8a55",
+      "D:\\GitHub\\Bipedal_Robot\\Code\\MuJoCo_SNS\\spinal\\fsa_design_20261101\\graded_profile.py": "f3198f3d6fb9c724da15c28a232ab05585b58220328ac3e0cde4022ec8cc87c4",
+      "D:\\GitHub\\Bipedal_Robot\\Code\\MuJoCo_SNS\\spinal\\hunt_training\\controller.py": "9bcb601243c5ba6bf7225db9f0fd766881dd1924afbd24435b1b65cef6da5e94",
+      "D:\\GitHub\\Bipedal_Robot\\Code\\MuJoCo_SNS\\spinal\\hunt_training\\balance.py": "9e06d158475e06aa78d2b3cd6b2ec64bba5d1f2b03dd9460bd8eed0c7a539123",
+      "D:\\GitHub\\Bipedal_Robot\\Code\\MuJoCo_SNS\\spinal\\hunt_training\\runs\\step_A\\winner.json": "7b76918829344eb1a5e47cdb8b4e7c78cc9e86b157977d937a3120e588cd8693",
+      "D:\\GitHub\\Bipedal_Robot\\Code\\MuJoCo_SNS\\spinal\\hunt_training\\runs\\step_B\\winner.json": "2d5196ee57fb27a6dd265c37eb26fd1e6cda2faacbd3714db65414f986c0d2b9",
+      "D:\\GitHub\\Bipedal_Robot\\Code\\MuJoCo_SNS\\spinal\\hunt_training\\runs\\step_B_left\\winner.json": "92f60e8f8b4bf907a3d246a7edc0002274cd5459d8840a1214e3f1076ac28f2f",
+      "D:\\GitHub\\Bipedal_Robot\\Code\\MuJoCo_SNS\\spinal\\hunt_training\\runs\\targets\\targets.npz": "6441b00f35fcabff08fee8a32a3d8c696f15548186c1472d14727d5bf5155438",
+      "D:\\GitHub\\Bipedal_Robot\\Code\\MuJoCo_SNS\\spinal\\hunt_training\\runs\\targets\\metadata.json": "5242020638f99022b717a244b5e1d7c25361793b501c9bbfbc783074465bf44a",
+      "D:\\GitHub\\Bipedal_Robot\\Code\\MuJoCo_SNS\\spinal\\reports_20261028_functional_pf\\routing_audit.json": "5ee057bb4b261fe95144092ea3fdb18c2205a4eda98db80d5d064befa76182af",
+      "D:\\GitHub\\Bipedal_Robot\\Code\\MuJoCo_SNS\\spinal\\reports_20261028_functional_pf\\routing_samples.npz": "318462810b9639aac242b838f39a32f99c7567360dbbea16464e4c7b19ebd716",
+      "D:\\GitHub\\Bipedal_Robot\\Code\\MuJoCo_SNS\\spinal\\joint_pf_weights.json": "d2e9aa05032bf366e392b2580229293a370e86fbb0138ba922e5207380e5a5a1",
+      "D:\\GitHub\\Bipedal_Robot\\Code\\MuJoCo_SNS\\spinal\\hunt_training\\runs\\symmetric_bothcadence_20261030_s1_v2\\tonic_0p02_exact\\aligned_support_ladder_v1\\weights_snapshot\\bi_weights.json": "4825ed4cbb8d7d4e89090a4898cfe5bf627ace95f5ac24d8c78a77e1c178aee9",
+      "D:\\GitHub\\Bipedal_Robot\\Code\\MuJoCo_SNS\\spinal\\hunt_training\\runs\\symmetric_bothcadence_20261030_s1_v2\\tonic_0p02_exact\\aligned_support_ladder_v1\\weights_snapshot\\circuit_options.json": "a25165cf3a8fe74e86961f8711d7f29abfbf575a62316212ac5f9df60b48aefa",
+      "D:\\GitHub\\Bipedal_Robot\\Code\\MuJoCo_SNS\\spinal\\hunt_training\\runs\\symmetric_bothcadence_20261030_s1_v2\\tonic_0p02_exact\\aligned_support_ladder_v1\\weights_snapshot\\mn_weights.json": "f29f1a4b3dbf55604ef45a9c55d4fb8d3c5a46ee37e7c2fd32d8b31e5799956e",
+      "D:\\GitHub\\Bipedal_Robot\\Code\\MuJoCo_SNS\\spinal\\hunt_training\\runs\\symmetric_bothcadence_20261030_s1_v2\\tonic_0p02_exact\\aligned_support_ladder_v1\\weights_snapshot\\neural_validation.json": "acc73b7f9fec0d0df7b0feea4ecb4dca63faf491b3470a232c05fb93d1574658",
+      "D:\\GitHub\\Bipedal_Robot\\Code\\MuJoCo_SNS\\spinal\\hunt_training\\runs\\symmetric_bothcadence_20261030_s1_v2\\tonic_0p02_exact\\aligned_support_ladder_v1\\weights_snapshot\\pf_weights.json": "0d14a576b9b26ee50946e713e0c7861ab36821b15508e7be2df2f217ce5af252",
+      "D:\\GitHub\\Bipedal_Robot\\Code\\MuJoCo_SNS\\spinal\\hunt_training\\runs\\symmetric_bothcadence_20261030_s1_v2\\tonic_0p02_exact\\aligned_support_ladder_v1\\weights_snapshot\\reflex_weights.json": "abb3c8503fa461f67e7174ab83100aa3d160075166b0c914bfc78365c3206f8f",
+      "D:\\GitHub\\Bipedal_Robot\\Code\\MuJoCo_SNS\\spinal\\hunt_training\\runs\\symmetric_bothcadence_20261030_s1_v2\\tonic_0p02_exact\\aligned_support_ladder_v1\\weights_snapshot\\step_C_afferented.json": "68711dc4928a787d92e17a549a4d3d89e7ff46a2e891dec8cae4dec0b33bb3ab",
+      "D:\\GitHub\\Bipedal_Robot\\Code\\MuJoCo_SNS\\spinal\\hunt_training\\runs\\symmetric_bothcadence_20261030_s1_v2\\tonic_0p02_exact\\aligned_support_ladder_v1\\weights_snapshot\\step_C_deafferented.json": "c1bd0b62b2e214eba643de70fdc8978e93caa70fb4c7a0d00740d3722f70cbf3",
+      "D:\\GitHub\\Bipedal_Robot\\Code\\MuJoCo_SNS\\spinal\\hunt_training\\runs\\symmetric_bothcadence_20261030_s1_v2\\tonic_0p02_exact\\aligned_support_ladder_v1\\weights_snapshot\\timing_weights.json": "e52ed454634dca3d35b20c5dce5d9a70eb7f1207ac98128abe192e912269e6b5",
+      "D:\\GitHub\\Bipedal_Robot\\Code\\MuJoCo_SNS\\spinal\\params.py": "a78c8e14011100fb0195c00e22c131fdf77ed6310c1096d38ce9e066f371d142",
+      "D:\\GitHub\\Bipedal_Robot\\Code\\MuJoCo_SNS\\spinal\\muscle_map.py": "ad49ffb6b5e8c7b6e06a16d83f7f2c37128421f7a0e55d9e6af619bd0d629dc7",
+      "D:\\GitHub\\Bipedal_Robot\\Code\\MuJoCo_SNS\\spinal\\build_network.py": "6e1dd353257aa68018a4b7d6904c4dd3ab4d18071df392d4f2bdb6aa288f7ed6",
+      "D:\\GitHub\\Bipedal_Robot\\Code\\MuJoCo_SNS\\spinal\\build_network_w2lvar.py": "2382e3cee11b876e658444d4d227e069fea3f1ea2597ab9adf5bee62759b79d5",
+      "D:\\GitHub\\Bipedal_Robot\\Code\\MuJoCo_SNS\\spinal\\functional_gait2392\\mechanics.py": "bbd5a5d8c8d0af3d823106e28d5311784d64f7f86e2b135415fb3e255011868a",
+      "D:\\GitHub\\Bipedal_Robot\\Code\\MuJoCo_SNS\\spinal\\functional_gait2392\\network.py": "7bc95aca7b64e1bf55cd313d6de19f173399cf79ad54cd5b40ca27d4ba4ef58c",
+      "D:\\GitHub\\Bipedal_Robot\\Code\\MuJoCo_SNS\\spinal\\functional_gait2392\\deng2023_joint_pf.py": "beb65549a5a06110609301a27036edbc96985df51d55a04ec0fc73ac56919a81",
+      "D:\\GitHub\\Bipedal_Robot\\Code\\MuJoCo_SNS\\spinal\\w2l_cpg\\exact_fast_eval.py": "1239cb471056384ecadd58f3c50243821da248c320826923a6a3b6616f3dba91",
+      "D:\\GitHub\\Bipedal_Robot\\Code\\MuJoCo_SNS\\spinal\\w2l_cpg\\preallocated_exact_eval.py": "6e39c182b829ab0a02ef81cde65b309a8f2708781e90426213dad3bfc5d4c6cc",
+      "D:\\GitHub\\Bipedal_Robot\\Code\\MuJoCo_SNS\\spinal\\w2l_cpg\\sparse_pairwise_eval.py": "a1dbb7d06ce68ef064511a57ee75119d3c1cf2bb7a6f3c10d4fee107a30c1bc8",
+      "D:\\GitHub\\Bipedal_Robot\\Code\\MuJoCo_SNS\\spinal\\fsa_design_20261101\\central_afferent_budget.py": "1790f063dccadd9930310bb314e94a08a829885a7bd0c5e60a6543244c793a06",
+      "D:\\GitHub\\Bipedal_Robot\\Code\\MuJoCo_SNS\\spinal\\fsa_design_20261101\\ground_motor_refinement_v2_adapter.py": "684deaaa4efcc7d3f07182d2da915ff199ac79088b7e4b79f91993a0c49f81c1",
+      "D:\\GitHub\\Bipedal_Robot\\Code\\MuJoCo_SNS\\spinal\\fsa_design_20261101\\ankle_motor_checkpoint.py": "e4527b53be5fb9337d6c4ad1af652607b89485a73b4554c0ba95df1daad2b78e",
+      "D:\\GitHub\\Bipedal_Robot\\Code\\MuJoCo_SNS\\spinal\\fsa_design_20261101\\ankle_refinement_adapter.py": "fa8eb4e27fdddc455b8938c6519f4c78331a2e3bcc5b1c6d35daabf2c940037f"
+    },
+    "local_profile": {
+      "schema": "aarl_graded_fsa_profile_v1",
+      "family": "w2lvar",
+      "units": "sns_seconds_microfarad",
+      "context": {
+        "fast_stride_s": 0.559,
+        "kinematic_bandwidth_hz": 7.155635062611806,
+        "phase_budget_deg": 10.0,
+        "interpretation": "Engineering per-encoder budget; angle spectrum is not a measured neural bandwidth"
+      },
+      "probe_current_nA": 1.0,
+      "physical_input_domains_nA": {
+        "Ia_glut_med1_r": [
+          0.0,
+          2.8800000000000003
+        ],
+        "Ia_glut_med2_r": [
+          0.0,
+          2.8800000000000003
+        ],
+        "Ia_glut_med3_r": [
+          0.0,
+          2.8800000000000003
+        ],
+        "Ia_glut_min1_r": [
+          0.0,
+          2.8800000000000003
+        ],
+        "Ia_glut_min2_r": [
+          0.0,
+          2.8800000000000003
+        ],
+        "Ia_glut_min3_r": [
+          0.0,
+          2.8800000000000003
+        ],
+        "Ia_semimem_r": [
+          0.0,
+          2.8800000000000003
+        ],
+        "Ia_semiten_r": [
+          0.0,
+          2.8800000000000003
+        ],
+        "Ia_bifemlh_r": [
+          0.0,
+          2.8800000000000003
+        ],
+        "Ia_bifemsh_r": [
+          0.0,
+          2.8800000000000003
+        ],
+        "Ia_sar_r": [
+          0.0,
+          2.8800000000000003
+        ],
+        "Ia_add_long_r": [
+          0.0,
+          2.8800000000000003
+        ],
+        "Ia_add_brev_r": [
+          0.0,
+          2.8800000000000003
+        ],
+        "Ia_add_mag1_r": [
+          0.0,
+          2.8800000000000003
+        ],
+        "Ia_add_mag2_r": [
+          0.0,
+          2.8800000000000003
+        ],
+        "Ia_add_mag3_r": [
+          0.0,
+          2.8800000000000003
+        ],
+        "Ia_tfl_r": [
+          0.0,
+          2.8800000000000003
+        ],
+        "Ia_pect_r": [
+          0.0,
+          2.8800000000000003
+        ],
+        "Ia_grac_r": [
+          0.0,
+          2.8800000000000003
+        ],
+        "Ia_glut_max1_r": [
+          0.0,
+          2.8800000000000003
+        ],
+        "Ia_glut_max2_r": [
+          0.0,
+          2.8800000000000003
+        ],
+        "Ia_glut_max3_r": [
+          0.0,
+          2.8800000000000003
+        ],
+        "Ia_iliacus_r": [
+          0.0,
+          2.8800000000000003
+        ],
+        "Ia_psoas_r": [
+          0.0,
+          2.8800000000000003
+        ],
+        "Ia_quad_fem_r": [
+          0.0,
+          2.8800000000000003
+        ],
+        "Ia_gem_r": [
+          0.0,
+          2.8800000000000003
+        ],
+        "Ia_peri_r": [
+          0.0,
+          2.8800000000000003
+        ],
+        "Ia_rect_fem_r": [
+          0.0,
+          2.8800000000000003
+        ],
+        "Ia_vas_med_r": [
+          0.0,
+          2.8800000000000003
+        ],
+        "Ia_vas_int_r": [
+          0.0,
+          2.8800000000000003
+        ],
+        "Ia_vas_lat_r": [
+          0.0,
+          2.8800000000000003
+        ],
+        "Ia_med_gas_r": [
+          0.0,
+          2.8800000000000003
+        ],
+        "Ia_lat_gas_r": [
+          0.0,
+          2.8800000000000003
+        ],
+        "Ia_soleus_r": [
+          0.0,
+          2.8800000000000003
+        ],
+        "Ia_tib_post_r": [
+          0.0,
+          2.8800000000000003
+        ],
+        "Ia_flex_dig_r": [
+          0.0,
+          2.8800000000000003
+        ],
+        "Ia_flex_hal_r": [
+          0.0,
+          2.8800000000000003
+        ],
+        "Ia_tib_ant_r": [
+          0.0,
+          2.8800000000000003
+        ],
+        "Ia_per_brev_r": [
+          0.0,
+          2.8800000000000003
+        ],
+        "Ia_per_long_r": [
+          0.0,
+          2.8800000000000003
+        ],
+        "Ia_per_tert_r": [
+          0.0,
+          2.8800000000000003
+        ],
+        "Ia_ext_dig_r": [
+          0.0,
+          2.8800000000000003
+        ],
+        "Ia_ext_hal_r": [
+          0.0,
+          2.8800000000000003
+        ],
+        "Ia_glut_med1_l": [
+          0.0,
+          2.8800000000000003
+        ],
+        "Ia_glut_med2_l": [
+          0.0,
+          2.8800000000000003
+        ],
+        "Ia_glut_med3_l": [
+          0.0,
+          2.8800000000000003
+        ],
+        "Ia_glut_min1_l": [
+          0.0,
+          2.8800000000000003
+        ],
+        "Ia_glut_min2_l": [
+          0.0,
+          2.8800000000000003
+        ],
+        "Ia_glut_min3_l": [
+          0.0,
+          2.8800000000000003
+        ],
+        "Ia_semimem_l": [
+          0.0,
+          2.8800000000000003
+        ],
+        "Ia_semiten_l": [
+          0.0,
+          2.8800000000000003
+        ],
+        "Ia_bifemlh_l": [
+          0.0,
+          2.8800000000000003
+        ],
+        "Ia_bifemsh_l": [
+          0.0,
+          2.8800000000000003
+        ],
+        "Ia_sar_l": [
+          0.0,
+          2.8800000000000003
+        ],
+        "Ia_add_long_l": [
+          0.0,
+          2.8800000000000003
+        ],
+        "Ia_add_brev_l": [
+          0.0,
+          2.8800000000000003
+        ],
+        "Ia_add_mag1_l": [
+          0.0,
+          2.8800000000000003
+        ],
+        "Ia_add_mag2_l": [
+          0.0,
+          2.8800000000000003
+        ],
+        "Ia_add_mag3_l": [
+          0.0,
+          2.8800000000000003
+        ],
+        "Ia_tfl_l": [
+          0.0,
+          2.8800000000000003
+        ],
+        "Ia_pect_l": [
+          0.0,
+          2.8800000000000003
+        ],
+        "Ia_grac_l": [
+          0.0,
+          2.8800000000000003
+        ],
+        "Ia_glut_max1_l": [
+          0.0,
+          2.8800000000000003
+        ],
+        "Ia_glut_max2_l": [
+          0.0,
+          2.8800000000000003
+        ],
+        "Ia_glut_max3_l": [
+          0.0,
+          2.8800000000000003
+        ],
+        "Ia_iliacus_l": [
+          0.0,
+          2.8800000000000003
+        ],
+        "Ia_psoas_l": [
+          0.0,
+          2.8800000000000003
+        ],
+        "Ia_quad_fem_l": [
+          0.0,
+          2.8800000000000003
+        ],
+        "Ia_gem_l": [
+          0.0,
+          2.8800000000000003
+        ],
+        "Ia_peri_l": [
+          0.0,
+          2.8800000000000003
+        ],
+        "Ia_rect_fem_l": [
+          0.0,
+          2.8800000000000003
+        ],
+        "Ia_vas_med_l": [
+          0.0,
+          2.8800000000000003
+        ],
+        "Ia_vas_int_l": [
+          0.0,
+          2.8800000000000003
+        ],
+        "Ia_vas_lat_l": [
+          0.0,
+          2.8800000000000003
+        ],
+        "Ia_med_gas_l": [
+          0.0,
+          2.8800000000000003
+        ],
+        "Ia_lat_gas_l": [
+          0.0,
+          2.8800000000000003
+        ],
+        "Ia_soleus_l": [
+          0.0,
+          2.8800000000000003
+        ],
+        "Ia_tib_post_l": [
+          0.0,
+          2.8800000000000003
+        ],
+        "Ia_flex_dig_l": [
+          0.0,
+          2.8800000000000003
+        ],
+        "Ia_flex_hal_l": [
+          0.0,
+          2.8800000000000003
+        ],
+        "Ia_tib_ant_l": [
+          0.0,
+          2.8800000000000003
+        ],
+        "Ia_per_brev_l": [
+          0.0,
+          2.8800000000000003
+        ],
+        "Ia_per_long_l": [
+          0.0,
+          2.8800000000000003
+        ],
+        "Ia_per_tert_l": [
+          0.0,
+          2.8800000000000003
+        ],
+        "Ia_ext_dig_l": [
+          0.0,
+          2.8800000000000003
+        ],
+        "Ia_ext_hal_l": [
+          0.0,
+          2.8800000000000003
+        ],
+        "Ia_ercspn_r": [
+          0.0,
+          2.8800000000000003
+        ],
+        "Ia_ercspn_l": [
+          0.0,
+          2.8800000000000003
+        ],
+        "Ia_intobl_r": [
+          0.0,
+          2.8800000000000003
+        ],
+        "Ia_intobl_l": [
+          0.0,
+          2.8800000000000003
+        ],
+        "Ia_extobl_r": [
+          0.0,
+          2.8800000000000003
+        ],
+        "Ia_extobl_l": [
+          0.0,
+          2.8800000000000003
+        ],
+        "II_glut_med1_r": [
+          0.0,
+          2.92
+        ],
+        "II_glut_med2_r": [
+          0.0,
+          2.92
+        ],
+        "II_glut_med3_r": [
+          0.0,
+          2.92
+        ],
+        "II_glut_min1_r": [
+          0.0,
+          2.92
+        ],
+        "II_glut_min2_r": [
+          0.0,
+          2.92
+        ],
+        "II_glut_min3_r": [
+          0.0,
+          2.92
+        ],
+        "II_semimem_r": [
+          0.0,
+          2.92
+        ],
+        "II_semiten_r": [
+          0.0,
+          2.92
+        ],
+        "II_bifemlh_r": [
+          0.0,
+          2.92
+        ],
+        "II_bifemsh_r": [
+          0.0,
+          2.92
+        ],
+        "II_sar_r": [
+          0.0,
+          2.92
+        ],
+        "II_add_long_r": [
+          0.0,
+          2.92
+        ],
+        "II_add_brev_r": [
+          0.0,
+          2.92
+        ],
+        "II_add_mag1_r": [
+          0.0,
+          2.92
+        ],
+        "II_add_mag2_r": [
+          0.0,
+          2.92
+        ],
+        "II_add_mag3_r": [
+          0.0,
+          2.92
+        ],
+        "II_tfl_r": [
+          0.0,
+          2.92
+        ],
+        "II_pect_r": [
+          0.0,
+          2.92
+        ],
+        "II_grac_r": [
+          0.0,
+          2.92
+        ],
+        "II_glut_max1_r": [
+          0.0,
+          2.92
+        ],
+        "II_glut_max2_r": [
+          0.0,
+          2.92
+        ],
+        "II_glut_max3_r": [
+          0.0,
+          2.92
+        ],
+        "II_iliacus_r": [
+          0.0,
+          2.92
+        ],
+        "II_psoas_r": [
+          0.0,
+          2.92
+        ],
+        "II_quad_fem_r": [
+          0.0,
+          2.92
+        ],
+        "II_gem_r": [
+          0.0,
+          2.92
+        ],
+        "II_peri_r": [
+          0.0,
+          2.92
+        ],
+        "II_rect_fem_r": [
+          0.0,
+          2.92
+        ],
+        "II_vas_med_r": [
+          0.0,
+          2.92
+        ],
+        "II_vas_int_r": [
+          0.0,
+          2.92
+        ],
+        "II_vas_lat_r": [
+          0.0,
+          2.92
+        ],
+        "II_med_gas_r": [
+          0.0,
+          2.92
+        ],
+        "II_lat_gas_r": [
+          0.0,
+          2.92
+        ],
+        "II_soleus_r": [
+          0.0,
+          2.92
+        ],
+        "II_tib_post_r": [
+          0.0,
+          2.92
+        ],
+        "II_flex_dig_r": [
+          0.0,
+          2.92
+        ],
+        "II_flex_hal_r": [
+          0.0,
+          2.92
+        ],
+        "II_tib_ant_r": [
+          0.0,
+          2.92
+        ],
+        "II_per_brev_r": [
+          0.0,
+          2.92
+        ],
+        "II_per_long_r": [
+          0.0,
+          2.92
+        ],
+        "II_per_tert_r": [
+          0.0,
+          2.92
+        ],
+        "II_ext_dig_r": [
+          0.0,
+          2.92
+        ],
+        "II_ext_hal_r": [
+          0.0,
+          2.92
+        ],
+        "II_glut_med1_l": [
+          0.0,
+          2.92
+        ],
+        "II_glut_med2_l": [
+          0.0,
+          2.92
+        ],
+        "II_glut_med3_l": [
+          0.0,
+          2.92
+        ],
+        "II_glut_min1_l": [
+          0.0,
+          2.92
+        ],
+        "II_glut_min2_l": [
+          0.0,
+          2.92
+        ],
+        "II_glut_min3_l": [
+          0.0,
+          2.92
+        ],
+        "II_semimem_l": [
+          0.0,
+          2.92
+        ],
+        "II_semiten_l": [
+          0.0,
+          2.92
+        ],
+        "II_bifemlh_l": [
+          0.0,
+          2.92
+        ],
+        "II_bifemsh_l": [
+          0.0,
+          2.92
+        ],
+        "II_sar_l": [
+          0.0,
+          2.92
+        ],
+        "II_add_long_l": [
+          0.0,
+          2.92
+        ],
+        "II_add_brev_l": [
+          0.0,
+          2.92
+        ],
+        "II_add_mag1_l": [
+          0.0,
+          2.92
+        ],
+        "II_add_mag2_l": [
+          0.0,
+          2.92
+        ],
+        "II_add_mag3_l": [
+          0.0,
+          2.92
+        ],
+        "II_tfl_l": [
+          0.0,
+          2.92
+        ],
+        "II_pect_l": [
+          0.0,
+          2.92
+        ],
+        "II_grac_l": [
+          0.0,
+          2.92
+        ],
+        "II_glut_max1_l": [
+          0.0,
+          2.92
+        ],
+        "II_glut_max2_l": [
+          0.0,
+          2.92
+        ],
+        "II_glut_max3_l": [
+          0.0,
+          2.92
+        ],
+        "II_iliacus_l": [
+          0.0,
+          2.92
+        ],
+        "II_psoas_l": [
+          0.0,
+          2.92
+        ],
+        "II_quad_fem_l": [
+          0.0,
+          2.92
+        ],
+        "II_gem_l": [
+          0.0,
+          2.92
+        ],
+        "II_peri_l": [
+          0.0,
+          2.92
+        ],
+        "II_rect_fem_l": [
+          0.0,
+          2.92
+        ],
+        "II_vas_med_l": [
+          0.0,
+          2.92
+        ],
+        "II_vas_int_l": [
+          0.0,
+          2.92
+        ],
+        "II_vas_lat_l": [
+          0.0,
+          2.92
+        ],
+        "II_med_gas_l": [
+          0.0,
+          2.92
+        ],
+        "II_lat_gas_l": [
+          0.0,
+          2.92
+        ],
+        "II_soleus_l": [
+          0.0,
+          2.92
+        ],
+        "II_tib_post_l": [
+          0.0,
+          2.92
+        ],
+        "II_flex_dig_l": [
+          0.0,
+          2.92
+        ],
+        "II_flex_hal_l": [
+          0.0,
+          2.92
+        ],
+        "II_tib_ant_l": [
+          0.0,
+          2.92
+        ],
+        "II_per_brev_l": [
+          0.0,
+          2.92
+        ],
+        "II_per_long_l": [
+          0.0,
+          2.92
+        ],
+        "II_per_tert_l": [
+          0.0,
+          2.92
+        ],
+        "II_ext_dig_l": [
+          0.0,
+          2.92
+        ],
+        "II_ext_hal_l": [
+          0.0,
+          2.92
+        ],
+        "II_ercspn_r": [
+          0.0,
+          2.92
+        ],
+        "II_ercspn_l": [
+          0.0,
+          2.92
+        ],
+        "II_intobl_r": [
+          0.0,
+          2.92
+        ],
+        "II_intobl_l": [
+          0.0,
+          2.92
+        ],
+        "II_extobl_r": [
+          0.0,
+          2.92
+        ],
+        "II_extobl_l": [
+          0.0,
+          2.92
+        ],
+        "Ib_glut_med1_r": [
+          0.0,
+          1.125
+        ],
+        "Ib_glut_med2_r": [
+          0.0,
+          1.125
+        ],
+        "Ib_glut_med3_r": [
+          0.0,
+          1.125
+        ],
+        "Ib_glut_min1_r": [
+          0.0,
+          1.125
+        ],
+        "Ib_glut_min2_r": [
+          0.0,
+          1.125
+        ],
+        "Ib_glut_min3_r": [
+          0.0,
+          1.125
+        ],
+        "Ib_semimem_r": [
+          0.0,
+          1.125
+        ],
+        "Ib_semiten_r": [
+          0.0,
+          1.125
+        ],
+        "Ib_bifemlh_r": [
+          0.0,
+          1.125
+        ],
+        "Ib_bifemsh_r": [
+          0.0,
+          1.125
+        ],
+        "Ib_sar_r": [
+          0.0,
+          1.125
+        ],
+        "Ib_add_long_r": [
+          0.0,
+          1.125
+        ],
+        "Ib_add_brev_r": [
+          0.0,
+          1.125
+        ],
+        "Ib_add_mag1_r": [
+          0.0,
+          1.125
+        ],
+        "Ib_add_mag2_r": [
+          0.0,
+          1.125
+        ],
+        "Ib_add_mag3_r": [
+          0.0,
+          1.125
+        ],
+        "Ib_tfl_r": [
+          0.0,
+          1.125
+        ],
+        "Ib_pect_r": [
+          0.0,
+          1.125
+        ],
+        "Ib_grac_r": [
+          0.0,
+          1.125
+        ],
+        "Ib_glut_max1_r": [
+          0.0,
+          1.125
+        ],
+        "Ib_glut_max2_r": [
+          0.0,
+          1.125
+        ],
+        "Ib_glut_max3_r": [
+          0.0,
+          1.125
+        ],
+        "Ib_iliacus_r": [
+          0.0,
+          1.125
+        ],
+        "Ib_psoas_r": [
+          0.0,
+          1.125
+        ],
+        "Ib_quad_fem_r": [
+          0.0,
+          1.125
+        ],
+        "Ib_gem_r": [
+          0.0,
+          1.125
+        ],
+        "Ib_peri_r": [
+          0.0,
+          1.125
+        ],
+        "Ib_rect_fem_r": [
+          0.0,
+          1.125
+        ],
+        "Ib_vas_med_r": [
+          0.0,
+          1.125
+        ],
+        "Ib_vas_int_r": [
+          0.0,
+          1.125
+        ],
+        "Ib_vas_lat_r": [
+          0.0,
+          1.125
+        ],
+        "Ib_med_gas_r": [
+          0.0,
+          1.125
+        ],
+        "Ib_lat_gas_r": [
+          0.0,
+          1.125
+        ],
+        "Ib_soleus_r": [
+          0.0,
+          1.125
+        ],
+        "Ib_tib_post_r": [
+          0.0,
+          1.125
+        ],
+        "Ib_flex_dig_r": [
+          0.0,
+          1.125
+        ],
+        "Ib_flex_hal_r": [
+          0.0,
+          1.125
+        ],
+        "Ib_tib_ant_r": [
+          0.0,
+          1.125
+        ],
+        "Ib_per_brev_r": [
+          0.0,
+          1.125
+        ],
+        "Ib_per_long_r": [
+          0.0,
+          1.125
+        ],
+        "Ib_per_tert_r": [
+          0.0,
+          1.125
+        ],
+        "Ib_ext_dig_r": [
+          0.0,
+          1.125
+        ],
+        "Ib_ext_hal_r": [
+          0.0,
+          1.125
+        ],
+        "Ib_glut_med1_l": [
+          0.0,
+          1.125
+        ],
+        "Ib_glut_med2_l": [
+          0.0,
+          1.125
+        ],
+        "Ib_glut_med3_l": [
+          0.0,
+          1.125
+        ],
+        "Ib_glut_min1_l": [
+          0.0,
+          1.125
+        ],
+        "Ib_glut_min2_l": [
+          0.0,
+          1.125
+        ],
+        "Ib_glut_min3_l": [
+          0.0,
+          1.125
+        ],
+        "Ib_semimem_l": [
+          0.0,
+          1.125
+        ],
+        "Ib_semiten_l": [
+          0.0,
+          1.125
+        ],
+        "Ib_bifemlh_l": [
+          0.0,
+          1.125
+        ],
+        "Ib_bifemsh_l": [
+          0.0,
+          1.125
+        ],
+        "Ib_sar_l": [
+          0.0,
+          1.125
+        ],
+        "Ib_add_long_l": [
+          0.0,
+          1.125
+        ],
+        "Ib_add_brev_l": [
+          0.0,
+          1.125
+        ],
+        "Ib_add_mag1_l": [
+          0.0,
+          1.125
+        ],
+        "Ib_add_mag2_l": [
+          0.0,
+          1.125
+        ],
+        "Ib_add_mag3_l": [
+          0.0,
+          1.125
+        ],
+        "Ib_tfl_l": [
+          0.0,
+          1.125
+        ],
+        "Ib_pect_l": [
+          0.0,
+          1.125
+        ],
+        "Ib_grac_l": [
+          0.0,
+          1.125
+        ],
+        "Ib_glut_max1_l": [
+          0.0,
+          1.125
+        ],
+        "Ib_glut_max2_l": [
+          0.0,
+          1.125
+        ],
+        "Ib_glut_max3_l": [
+          0.0,
+          1.125
+        ],
+        "Ib_iliacus_l": [
+          0.0,
+          1.125
+        ],
+        "Ib_psoas_l": [
+          0.0,
+          1.125
+        ],
+        "Ib_quad_fem_l": [
+          0.0,
+          1.125
+        ],
+        "Ib_gem_l": [
+          0.0,
+          1.125
+        ],
+        "Ib_peri_l": [
+          0.0,
+          1.125
+        ],
+        "Ib_rect_fem_l": [
+          0.0,
+          1.125
+        ],
+        "Ib_vas_med_l": [
+          0.0,
+          1.125
+        ],
+        "Ib_vas_int_l": [
+          0.0,
+          1.125
+        ],
+        "Ib_vas_lat_l": [
+          0.0,
+          1.125
+        ],
+        "Ib_med_gas_l": [
+          0.0,
+          1.125
+        ],
+        "Ib_lat_gas_l": [
+          0.0,
+          1.125
+        ],
+        "Ib_soleus_l": [
+          0.0,
+          1.125
+        ],
+        "Ib_tib_post_l": [
+          0.0,
+          1.125
+        ],
+        "Ib_flex_dig_l": [
+          0.0,
+          1.125
+        ],
+        "Ib_flex_hal_l": [
+          0.0,
+          1.125
+        ],
+        "Ib_tib_ant_l": [
+          0.0,
+          1.125
+        ],
+        "Ib_per_brev_l": [
+          0.0,
+          1.125
+        ],
+        "Ib_per_long_l": [
+          0.0,
+          1.125
+        ],
+        "Ib_per_tert_l": [
+          0.0,
+          1.125
+        ],
+        "Ib_ext_dig_l": [
+          0.0,
+          1.125
+        ],
+        "Ib_ext_hal_l": [
+          0.0,
+          1.125
+        ],
+        "Ib_ercspn_r": [
+          0.0,
+          1.125
+        ],
+        "Ib_ercspn_l": [
+          0.0,
+          1.125
+        ],
+        "Ib_intobl_r": [
+          0.0,
+          1.125
+        ],
+        "Ib_intobl_l": [
+          0.0,
+          1.125
+        ],
+        "Ib_extobl_r": [
+          0.0,
+          1.125
+        ],
+        "Ib_extobl_l": [
+          0.0,
+          1.125
+        ]
+      },
+      "operating_post_mV": 2.5,
+      "contracts": {
+        "Ia_homonymous": 0.07889556510994226,
+        "II_homonymous": 0.008286733725764158,
+        "Ib_autogenic": -0.08409082503870453,
+        "Ia_reciprocal_pool": -0.11314863198665917
+      }
+    },
+    "timing_profile": {
+      "schema": "aarl_hunt_normalized_timing_candidate_v2",
+      "feature_clip_max": 1.5,
+      "reference_side": "r",
+      "mode": "function_equivalent",
+      "relay_timing": "fast_role_budget",
+      "operating_RG_voltage_mV": 2.5,
+      "per_RG_budget_nA": null,
+      "context": {
+        "fast_stride_s": 0.559,
+        "kinematic_bandwidth_hz": 7.155635062611806,
+        "phase_budget_deg": 10.0
+      },
+      "input_policy": "feature/1.5 -> normalized 0..1; actual source outgoing window sets R; I=Gm*R*x",
+      "strength_policy": "Separate existing HF\u2192RG conductance budgets; preserve right-half relative weights and mirror left.",
+      "bandwidth_scope": "Engineering fast-relay budget from fourth harmonic of a .559s stride; not measured afferent bandwidth or an intrinsic RG/PF clock change.",
+      "no_body_or_training": true
+    },
+    "Ib_reference_current_nA": 0.225,
+    "heel_hypothesis": "Preserve actual source contact paths; B requires active inherited heel-IN routes and no stacked direct reset",
+    "parameter_checkpoint": {
+      "path": "D:\\Users\\Ben Bolen\\NeuroCampaign_20261102_9h\\training\\hunt_ground_motor_v2\\trials\\trial_0009_1793630413383856200\\PARAMETERS.npz",
+      "sha256": "ef4fbb77d58d05273b5e096db8b63bb6ce1d6952c0e1ccca74701ac19ad4500c"
+    },
+    "approval_scope": "Neural composition/electrical verification. Body and training require the separately authorized bounded campaign."
+  },
+  "suppress_inherited_posture_mn": true,
+  "renshaw_autogenic_profile": "D:\\Users\\Ben Bolen\\NeuroCampaign_20261102_9h\\integration\\renshaw_autogenic_v1\\PROFILE.json",
+  "central_afferent": {},
+  "support_attachment": "torso",
+  "trace_cells": [],
+  "torso_guide_scale": 1.0,
+  "torso_support_bw": 1.0,
+  "experiment": {
+    "rg_gain": 0.6,
+    "bend_out": 0.015282475455322585,
+    "rotation_out": 0.0196370347837,
+    "phase_on": true,
+    "axial_flexor_pair": true,
+    "lumbar_restraint_scale": 1.0,
+    "hip_restraint_scale": 1.0,
+    "hip_rg": 0.0,
+    "hip_out": 0.0,
+    "sagittal_posture": {
+      "kp": 15.0,
+      "kd": 0.5,
+      "bias": 0.05,
+      "cap": 0.5,
+      "oblique": 0.3,
+      "delay": 0.0,
+      "target_deg": -12.0,
+      "lumbar_scale": 0.0,
+      "post_gain": 6.0,
+      "flex_gain": 0.3
+    },
+    "geometry_fsa": true,
+    "axial_flex_fraction": 0.5,
+    "gate_rhythm": true,
+    "allow_rg_command": true,
+    "strict_stage1": true,
+    "tonic_erector_nA": 1.78,
+    "tonic_oblique_nA": 1.75,
+    "air_tonic_bias": false,
+    "air_axis_feedback": 0.0,
+    "air_axis_damping": 0.6,
+    "walking_tonic_ercspn_nA": 2.08
+  },
+  "start_lumbar_extension_deg": -12.0
+}

@@ -1,0 +1,48 @@
+{
+  "accepted": true,
+  "parameters": {
+    "tau_scale": 1.0,
+    "g_ion_scale": 1.0,
+    "commissural_F": 0.1,
+    "commissural_E": 0.001,
+    "Ia_RG": 0.05,
+    "II_RG": 96.0,
+    "Ib_RG": 0.05
+  },
+  "best": {
+    "trial": 2,
+    "parameters": {
+      "tau_scale": 1.0,
+      "g_ion_scale": 1.0,
+      "commissural_F": 0.1,
+      "commissural_E": 0.001,
+      "Ia_RG": 0.05,
+      "II_RG": 96.0,
+      "Ib_RG": 0.05
+    },
+    "ok": true,
+    "value": 0.14198453943201406,
+    "diagnostics": {
+      "finite": true,
+      "rg_cycles": [
+        9,
+        10
+      ],
+      "rg_period_s": [
+        1.233,
+        1.232
+      ],
+      "target_period_s": 1.233,
+      "relative_period_error": 0.00040551500405516805,
+      "bilateral_phase_error": 0.006693711967545535,
+      "mn_command_rmse": 0.534424337603682,
+      "dynamic_pf_cells": 12,
+      "mn_peak_rmse": 0.6521537648643309,
+      "accepted": true,
+      "wall_s": 5.197099899989553,
+      "scope": "Offline neural replay on expected afferents; no physics integration, joint tracking or curriculum acceptance"
+    }
+  },
+  "fresh_process_matched": true,
+  "scope": "Offline neural block only; body curriculum not yet passed"
+}

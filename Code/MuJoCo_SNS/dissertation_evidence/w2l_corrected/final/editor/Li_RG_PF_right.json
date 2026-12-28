@@ -1,0 +1,500 @@
+{
+  "nodes": [
+    {
+      "type": "HC-PF-F",
+      "label": "R Hip PF flx",
+      "x": 490,
+      "y": 575,
+      "grp": "g0"
+    },
+    {
+      "type": "IN-PF",
+      "label": "R Knee PF flx IN",
+      "x": 490,
+      "y": 745,
+      "grp": "g0"
+    },
+    {
+      "type": "SN-Ia",
+      "label": "R Hip flx Ia IN",
+      "x": 1365,
+      "y": 120,
+      "grp": "g1"
+    },
+    {
+      "type": "HC-PF-E",
+      "label": "R Hip PF ext",
+      "x": 980,
+      "y": 575,
+      "grp": "g0"
+    },
+    {
+      "type": "SN-Ib",
+      "label": "R Ank ext Ib",
+      "x": 1365,
+      "y": 590,
+      "grp": "g1"
+    },
+    {
+      "type": "IN-PF",
+      "label": "R Hip PF flx IN",
+      "x": 490,
+      "y": 430,
+      "grp": "g0"
+    },
+    {
+      "type": "HC-RG-E",
+      "label": "R RG ext",
+      "x": 980,
+      "y": 260,
+      "grp": "g2"
+    },
+    {
+      "type": "IN-InE",
+      "label": "R RG ext IN",
+      "x": 980,
+      "y": 115,
+      "grp": "g2"
+    },
+    {
+      "type": "HC-RG-F",
+      "label": "R RG flx",
+      "x": 490,
+      "y": 260,
+      "grp": "g2"
+    },
+    {
+      "type": "IN-InF",
+      "label": "R RG flx IN",
+      "x": 490,
+      "y": 115,
+      "grp": "g2"
+    },
+    {
+      "type": "SN-II",
+      "label": "R Hip flx II",
+      "x": 1365,
+      "y": 355,
+      "grp": "g1"
+    },
+    {
+      "type": "IN-PF",
+      "label": "R Knee PF ext IN",
+      "x": 980,
+      "y": 745,
+      "grp": "g0"
+    },
+    {
+      "type": "HC-PF-E",
+      "label": "R Knee PF ext",
+      "x": 980,
+      "y": 890,
+      "grp": "g0"
+    },
+    {
+      "type": "IN-PF",
+      "label": "R Hip PF ext IN",
+      "x": 980,
+      "y": 430,
+      "grp": "g0"
+    },
+    {
+      "type": "HC-PF-F",
+      "label": "R Knee PF flx",
+      "x": 490,
+      "y": 890,
+      "grp": "g0"
+    },
+    {
+      "type": "SN-II",
+      "label": "R Hip ext II",
+      "x": 110,
+      "y": 350,
+      "grp": "g1"
+    }
+  ],
+  "edges": [
+    {
+      "from": "R RG flx",
+      "to": "R Hip PF flx",
+      "sign": "exc",
+      "gain": 2.4,
+      "tag": "",
+      "pts": [
+        {
+          "x": 245,
+          "y": 481
+        }
+      ]
+    },
+    {
+      "from": "R Hip PF ext IN",
+      "to": "R Hip PF flx",
+      "sign": "inh",
+      "gain": 4,
+      "tag": "",
+      "pts": [
+        {
+          "x": 646,
+          "y": 562
+        }
+      ]
+    },
+    {
+      "from": "R Knee PF flx",
+      "to": "R Knee PF flx IN",
+      "sign": "exc",
+      "gain": 4,
+      "tag": "",
+      "pts": [
+        {
+          "x": 615,
+          "y": 847
+        }
+      ]
+    },
+    {
+      "from": "R Hip ext II",
+      "to": "R Knee PF flx IN",
+      "sign": "inh",
+      "gain": 0.08,
+      "tag": "I",
+      "pts": [
+        {
+          "x": 314,
+          "y": 686
+        }
+      ]
+    },
+    {
+      "from": "R Hip PF flx IN",
+      "to": "R Hip PF ext",
+      "sign": "inh",
+      "gain": 4,
+      "tag": "",
+      "pts": [
+        {
+          "x": 809,
+          "y": 614
+        }
+      ]
+    },
+    {
+      "from": "R RG ext",
+      "to": "R Hip PF ext",
+      "sign": "exc",
+      "gain": 2.4,
+      "tag": "",
+      "pts": [
+        {
+          "x": 735,
+          "y": 481
+        }
+      ]
+    },
+    {
+      "from": "R Hip PF flx",
+      "to": "R Hip PF flx IN",
+      "sign": "exc",
+      "gain": 4,
+      "tag": "",
+      "pts": [
+        {
+          "x": 576,
+          "y": 532
+        }
+      ]
+    },
+    {
+      "from": "R Hip ext II",
+      "to": "R Hip PF flx IN",
+      "sign": "inh",
+      "gain": 0.08,
+      "tag": "I",
+      "pts": [
+        {
+          "x": 307,
+          "y": 359
+        }
+      ]
+    },
+    {
+      "from": "R RG flx",
+      "to": "R RG ext",
+      "sign": "exc",
+      "gain": 0.5,
+      "tag": "",
+      "pts": []
+    },
+    {
+      "from": "R RG flx IN",
+      "to": "R RG ext",
+      "sign": "inh",
+      "gain": 4,
+      "tag": "",
+      "pts": [
+        {
+          "x": 744,
+          "y": 157
+        }
+      ]
+    },
+    {
+      "from": "R Hip flx Ia IN",
+      "to": "R RG ext IN",
+      "sign": "inh",
+      "gain": 0.02,
+      "tag": "L",
+      "pts": []
+    },
+    {
+      "from": "R Ank ext Ib",
+      "to": "R RG ext IN",
+      "sign": "exc",
+      "gain": 0.024733030611597324,
+      "tag": "B",
+      "pts": [
+        {
+          "x": 1012,
+          "y": 671
+        },
+        {
+          "x": 828,
+          "y": 443
+        }
+      ]
+    },
+    {
+      "from": "R RG ext",
+      "to": "R RG ext IN",
+      "sign": "exc",
+      "gain": 4,
+      "tag": "",
+      "pts": [
+        {
+          "x": 1066,
+          "y": 217
+        }
+      ]
+    },
+    {
+      "from": "R Hip flx II",
+      "to": "R RG ext IN",
+      "sign": "inh",
+      "gain": 0.02,
+      "tag": "N",
+      "pts": [
+        {
+          "x": 1029,
+          "y": 293
+        }
+      ]
+    },
+    {
+      "from": "R RG ext",
+      "to": "R RG flx",
+      "sign": "exc",
+      "gain": 0.5,
+      "tag": "",
+      "pts": [
+        {
+          "x": 637,
+          "y": 315
+        }
+      ]
+    },
+    {
+      "from": "R RG ext IN",
+      "to": "R RG flx",
+      "sign": "inh",
+      "gain": 4,
+      "tag": "",
+      "pts": [
+        {
+          "x": 707,
+          "y": 451
+        }
+      ]
+    },
+    {
+      "from": "R RG flx",
+      "to": "R RG flx IN",
+      "sign": "exc",
+      "gain": 4,
+      "tag": "",
+      "pts": [
+        {
+          "x": 576,
+          "y": 217
+        }
+      ]
+    },
+    {
+      "from": "R Hip ext II",
+      "to": "R RG flx IN",
+      "sign": "inh",
+      "gain": 0.02,
+      "tag": "J",
+      "pts": [
+        {
+          "x": 317,
+          "y": 260
+        }
+      ]
+    },
+    {
+      "from": "R Hip flx Ia IN",
+      "to": "R Knee PF ext IN",
+      "sign": "inh",
+      "gain": 0.08,
+      "tag": "K",
+      "pts": [
+        {
+          "x": 1184,
+          "y": 186
+        },
+        {
+          "x": 900,
+          "y": 382
+        }
+      ]
+    },
+    {
+      "from": "R Ank ext Ib",
+      "to": "R Knee PF ext IN",
+      "sign": "exc",
+      "gain": 0.011118079388840478,
+      "tag": "A",
+      "pts": [
+        {
+          "x": 1184,
+          "y": 697
+        }
+      ]
+    },
+    {
+      "from": "R Hip flx II",
+      "to": "R Knee PF ext IN",
+      "sign": "inh",
+      "gain": 0.08,
+      "tag": "M",
+      "pts": [
+        {
+          "x": 1270,
+          "y": 800
+        }
+      ]
+    },
+    {
+      "from": "R Knee PF ext",
+      "to": "R Knee PF ext IN",
+      "sign": "exc",
+      "gain": 4,
+      "tag": "",
+      "pts": [
+        {
+          "x": 1105,
+          "y": 847
+        }
+      ]
+    },
+    {
+      "from": "R Knee PF flx IN",
+      "to": "R Knee PF ext",
+      "sign": "inh",
+      "gain": 4,
+      "tag": "",
+      "pts": []
+    },
+    {
+      "from": "R RG ext",
+      "to": "R Knee PF ext",
+      "sign": "exc",
+      "gain": 2.4,
+      "tag": "",
+      "pts": [
+        {
+          "x": 1105,
+          "y": 575
+        }
+      ]
+    },
+    {
+      "from": "R Hip flx Ia IN",
+      "to": "R Hip PF ext IN",
+      "sign": "inh",
+      "gain": 0.08,
+      "tag": "K",
+      "pts": [
+        {
+          "x": 1285,
+          "y": 415
+        }
+      ]
+    },
+    {
+      "from": "R Hip PF ext",
+      "to": "R Hip PF ext IN",
+      "sign": "exc",
+      "gain": 4,
+      "tag": "",
+      "pts": [
+        {
+          "x": 1066,
+          "y": 532
+        }
+      ]
+    },
+    {
+      "from": "R Ank ext Ib",
+      "to": "R Hip PF ext IN",
+      "sign": "exc",
+      "gain": 0.011118079388840478,
+      "tag": "A",
+      "pts": []
+    },
+    {
+      "from": "R Hip flx II",
+      "to": "R Hip PF ext IN",
+      "sign": "inh",
+      "gain": 0.08,
+      "tag": "M",
+      "pts": []
+    },
+    {
+      "from": "R RG flx",
+      "to": "R Knee PF flx",
+      "sign": "exc",
+      "gain": 2.4,
+      "tag": "",
+      "pts": [
+        {
+          "x": 165,
+          "y": 348
+        },
+        {
+          "x": 165,
+          "y": 802
+        }
+      ]
+    },
+    {
+      "from": "R Knee PF ext IN",
+      "to": "R Knee PF flx",
+      "sign": "inh",
+      "gain": 4,
+      "tag": "",
+      "pts": [
+        {
+          "x": 653,
+          "y": 899
+        }
+      ]
+    }
+  ],
+  "groups": {
+    "g0": "R · Pattern formation",
+    "g1": "R · Sensory input to RG and PF",
+    "g2": "R · Rhythm generation"
+  }
+}

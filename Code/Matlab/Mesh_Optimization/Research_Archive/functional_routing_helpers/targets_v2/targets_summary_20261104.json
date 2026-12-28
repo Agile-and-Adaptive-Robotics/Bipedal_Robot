@@ -1,0 +1,680 @@
+{
+  "model": "D:\\GitHub\\Bipedal_Robot\\Solid_Models\\OpenSim\\Gait2392_Robotbody\\gait2392_simbody.osim",
+  "convention": "tau_target = SUM_m F_m(q)*r_m(q); r_m = OpenSim Muscle::computeMomentArm about the group's primary dof (verified this ask to return -dL_m/dq, i.e. the torque-convention moment arm; tau = F*r == fr_targets.m's tau = -Fmax*dL/dq). Positive tau drives the coordinate in its positive direction per the model.",
+  "forceLengthTreatment": "F_m(q) = Fmax_m * fl_active(nce(q)); nce = (pathLength(q) - tendonSlackLength_m)/optimalFiberLength_m (rigid-tendon CE approximation); fl_active = the model's own Thelen2003Muscle ActiveForceLengthCurve (class-default curve; the XML overrides no muscle's active_force_length_curve), evaluated at nce; the curve clamps to its min_value 0.1 outside [0.35, 1.6]. Activation 1, zero fiber velocity; passive force-length excluded; pennation NOT applied (consumer fr_targets/fr_objective use the same path-moment-arm convention).",
+  "adductorCensus": {
+    "adductorNamedInModel": [
+      "add_brev_l",
+      "add_brev_r",
+      "add_long_l",
+      "add_long_r",
+      "add_mag1_l",
+      "add_mag1_r",
+      "add_mag2_l",
+      "add_mag2_r",
+      "add_mag3_l",
+      "add_mag3_r"
+    ],
+    "add_mag3Contract": [
+      "add_mag1_r",
+      "add_mag2_r",
+      "add_mag3_r",
+      "add_long_r",
+      "add_brev_r"
+    ],
+    "extraAdductorNamed": [
+      "add_brev_l",
+      "add_long_l",
+      "add_mag1_l",
+      "add_mag2_l",
+      "add_mag3_l"
+    ]
+  },
+  "signCheck": [
+    "SIGN VERIFICATION (mandatory, task step 4)",
+    "convention: tau = F*computeMomentArm; computeMomentArm == -dL/dq (ratio -1.0000 verified against central differences for psoas_r, semimem_r, tib_ant_r, vas_lat_r, add_long_r at neutral)",
+    "coordinate ranges/clamped flags (model):",
+    "  pelvis_tilt        default=+0.000000 range=[-1.5707963 +1.5707963] clamped=False",
+    "  pelvis_list        default=+0.000000 range=[-1.5707963 +1.5707963] clamped=False",
+    "  pelvis_rotation    default=+0.000000 range=[-1.5707963 +1.5707963] clamped=False",
+    "  pelvis_tx          default=+0.000000 range=[-5.0000000 +5.0000000] clamped=False",
+    "  pelvis_ty          default=+0.950000 range=[-1.0000000 +2.0000000] clamped=False",
+    "  pelvis_tz          default=+0.000000 range=[-3.0000000 +3.0000000] clamped=False",
+    "  hip_flexion_r      default=+0.000000 range=[-2.0943951 +2.0943951] clamped=False",
+    "  hip_adduction_r    default=+0.000000 range=[-2.0943951 +2.0943951] clamped=False",
+    "  hip_rotation_r     default=+0.000000 range=[-2.0943951 +2.0943951] clamped=False",
+    "  knee_angle_r       default=+0.000000 range=[-2.0943951 +0.1745329] clamped=False",
+    "  ankle_angle_r      default=+0.000000 range=[-1.5707963 +1.5707963] clamped=False",
+    "  subtalar_angle_r   default=+0.000000 range=[-1.5707963 +1.5707963] clamped=False",
+    "  mtp_angle_r        default=+0.000000 range=[-1.5707963 +1.5707963] clamped=False",
+    "  hip_flexion_l      default=+0.000000 range=[-2.0943951 +2.0943951] clamped=False",
+    "  hip_adduction_l    default=+0.000000 range=[-2.0943951 +2.0943951] clamped=False",
+    "  hip_rotation_l     default=+0.000000 range=[-2.0943951 +2.0943951] clamped=False",
+    "  knee_angle_l       default=+0.000000 range=[-2.0943951 +0.1745329] clamped=False",
+    "  ankle_angle_l      default=+0.000000 range=[-1.5707963 +1.5707963] clamped=False",
+    "  subtalar_angle_l   default=+0.000000 range=[-1.5707963 +1.5707963] clamped=False",
+    "  mtp_angle_l        default=+0.000000 range=[-1.5707963 +1.5707963] clamped=False",
+    "  lumbar_extension   default=+0.000000 range=[-1.5707963 +1.5707963] clamped=False",
+    "  lumbar_bending     default=+0.000000 range=[-1.5707963 +1.5707963] clamped=False",
+    "  lumbar_rotation    default=+0.000000 range=[-1.5707963 +1.5707963] clamped=False",
+    "",
+    "psoas_r    about hip_flexion_r   : tau(neutral)=+42.8830 N.m, tau(+110.0 deg)=-3.3781 N.m",
+    "iliacus_r  about hip_flexion_r   : tau(neutral)=+41.7185 N.m, tau(+110.0 deg)=-2.7754 N.m",
+    "vas_int_r  about knee_angle_r    : tau(neutral)=+13.4493 N.m, tau(-120.0 deg)=+15.5401 N.m",
+    "semimem_r  about knee_angle_r    : tau(neutral)=-30.7164 N.m, tau(-120.0 deg)=-1.4149 N.m",
+    "add_long_r about hip_adduction_r : tau(neutral)=+35.4119 N.m, tau(+20.0 deg)=+18.7027 N.m",
+    "tib_ant_r  about ankle_angle_r   : tau(neutral)=+33.8910 N.m, tau(+20.0 deg)=+27.2950 N.m",
+    "med_gas_r  about ankle_angle_r   : tau(neutral)=-72.1060 N.m, tau(+20.0 deg)=-45.7694 N.m  (knee -120deg, ankle 0: tau=-1.4041 N.m)"
+  ],
+  "groups": [
+    {
+      "group": "ercspn",
+      "primaryDof": "lumbar_extension",
+      "nCells": 9,
+      "peakAbsTau_Nm": 115.85049734129339,
+      "peakAbsTau_at_cell": 9,
+      "peakAbsTau_at_deg": 15.000000000000014,
+      "tau_vec_Nm": [
+        77.53149335810126,
+        85.28685401568042,
+        92.51507670432557,
+        98.62106485906304,
+        103.90521484246555,
+        108.7673140394092,
+        113.06092260327965,
+        115.18609393994724,
+        115.85049734129339
+      ],
+      "stockMuscles": [
+        "ercspn_r"
+      ]
+    },
+    {
+      "group": "intobl",
+      "primaryDof": "lumbar_extension",
+      "nCells": 9,
+      "peakAbsTau_Nm": 47.54135031191773,
+      "peakAbsTau_at_cell": 5,
+      "peakAbsTau_at_deg": -2.5000000000000027,
+      "tau_vec_Nm": [
+        -39.597101745449216,
+        -42.10959286904644,
+        -44.41261646644205,
+        -46.44508985133561,
+        -47.54135031191773,
+        -47.460080415847514,
+        -46.93933140941202,
+        -45.11203421488872,
+        -42.10920743049621
+      ],
+      "stockMuscles": [
+        "intobl_r"
+      ]
+    },
+    {
+      "group": "extobl",
+      "primaryDof": "lumbar_extension",
+      "nCells": 9,
+      "peakAbsTau_Nm": 69.85984502309636,
+      "peakAbsTau_at_cell": 1,
+      "peakAbsTau_at_deg": -20.00000000000002,
+      "tau_vec_Nm": [
+        -69.85984502309636,
+        -69.16034611822806,
+        -65.92440118097022,
+        -62.13717939382742,
+        -56.59845518943877,
+        -50.1335498781215,
+        -43.93776849799217,
+        -38.19154909033621,
+        -32.91470229379812
+      ],
+      "stockMuscles": [
+        "extobl_r"
+      ]
+    },
+    {
+      "group": "bifemlh",
+      "primaryDof": "knee_angle_r",
+      "nCells": 9,
+      "peakAbsTau_Nm": 25.550229415419235,
+      "peakAbsTau_at_cell": 8,
+      "peakAbsTau_at_deg": -15.000000000000014,
+      "tau_vec_Nm": [
+        0.1694388670439342,
+        -0.724600181725647,
+        -1.5568514815326866,
+        -2.2968909296044324,
+        -7.337244405964428,
+        -16.459526540057276,
+        -24.33259190303164,
+        -25.550229415419235,
+        -22.836503631105437
+      ],
+      "stockMuscles": [
+        "bifemlh_r"
+      ]
+    },
+    {
+      "group": "semimem",
+      "primaryDof": "knee_angle_r",
+      "nCells": 9,
+      "peakAbsTau_Nm": 46.5329002191692,
+      "peakAbsTau_at_cell": 9,
+      "peakAbsTau_at_deg": 0.0,
+      "tau_vec_Nm": [
+        -3.876125638297253,
+        -9.010677375519885,
+        -14.702856360474838,
+        -19.186219507220585,
+        -22.065988648380586,
+        -23.449938845064352,
+        -23.35415593216094,
+        -35.8367925141592,
+        -46.5329002191692
+      ],
+      "stockMuscles": [
+        "semimem_r",
+        "semiten_r"
+      ]
+    },
+    {
+      "group": "sar",
+      "primaryDof": "knee_angle_r",
+      "nCells": 9,
+      "peakAbsTau_Nm": 2.8925864294547745,
+      "peakAbsTau_at_cell": 2,
+      "peakAbsTau_at_deg": -105.00000000000011,
+      "tau_vec_Nm": [
+        -2.640199666886281,
+        -2.8925864294547745,
+        -2.8914129690136385,
+        -2.6830059957491637,
+        -2.3537507326871197,
+        -1.8698943214363573,
+        -1.3286176154739344,
+        -0.7994518464985415,
+        0.22957847990933727
+      ],
+      "stockMuscles": [
+        "sar_r"
+      ]
+    },
+    {
+      "group": "tfl",
+      "primaryDof": "knee_angle_r",
+      "nCells": 9,
+      "peakAbsTau_Nm": 2.8333090289063074,
+      "peakAbsTau_at_cell": 9,
+      "peakAbsTau_at_deg": 0.0,
+      "tau_vec_Nm": [
+        0.018211656755320223,
+        0.2162498898609617,
+        0.47616527587960206,
+        0.7971837711122751,
+        1.0902553488234232,
+        1.4979452940919136,
+        1.891789944970416,
+        2.0627333737371574,
+        2.8333090289063074
+      ],
+      "stockMuscles": [
+        "tfl_r"
+      ]
+    },
+    {
+      "group": "rect_fem",
+      "primaryDof": "knee_angle_r",
+      "nCells": 9,
+      "peakAbsTau_Nm": 58.04802712761617,
+      "peakAbsTau_at_cell": 8,
+      "peakAbsTau_at_deg": -15.000000000000014,
+      "tau_vec_Nm": [
+        6.715873347420623,
+        10.007758523875005,
+        14.23100059933808,
+        20.92535778556979,
+        30.908547120074942,
+        42.55228048077036,
+        54.9685038461247,
+        58.04802712761617,
+        54.61636114171421
+      ],
+      "stockMuscles": [
+        "rect_fem_r"
+      ]
+    },
+    {
+      "group": "grac",
+      "primaryDof": "knee_angle_r",
+      "nCells": 9,
+      "peakAbsTau_Nm": 5.414340346136354,
+      "peakAbsTau_at_cell": 5,
+      "peakAbsTau_at_deg": -60.00000000000006,
+      "tau_vec_Nm": [
+        -2.735267075736883,
+        -3.9073405966134755,
+        -4.781895754345104,
+        -5.289703552247416,
+        -5.414340346136354,
+        -5.143504279384597,
+        -4.5284150683487665,
+        -4.108289628462054,
+        -3.1722424257718416
+      ],
+      "stockMuscles": [
+        "grac_r"
+      ]
+    },
+    {
+      "group": "bifemsh",
+      "primaryDof": "knee_angle_r",
+      "nCells": 9,
+      "peakAbsTau_Nm": 23.03810887349092,
+      "peakAbsTau_at_cell": 7,
+      "peakAbsTau_at_deg": -30.00000000000003,
+      "tau_vec_Nm": [
+        -1.496084226949811,
+        -5.669312000625947,
+        -10.929273690723942,
+        -16.95607857551699,
+        -21.28675643200918,
+        -23.02685053604488,
+        -23.03810887349092,
+        -21.705472142030548,
+        -15.786803485862704
+      ],
+      "stockMuscles": [
+        "bifemsh_r"
+      ]
+    },
+    {
+      "group": "vas_int",
+      "primaryDof": "knee_angle_r",
+      "nCells": 9,
+      "peakAbsTau_Nm": 180.81906826993415,
+      "peakAbsTau_at_cell": 6,
+      "peakAbsTau_at_deg": -45.00000000000004,
+      "tau_vec_Nm": [
+        55.556847842533784,
+        73.75905918672117,
+        100.2215675697557,
+        129.7457729564522,
+        162.50847506842499,
+        180.81906826993415,
+        175.95429678807582,
+        133.84760035885722,
+        35.91585858100383
+      ],
+      "stockMuscles": [
+        "vas_int_r",
+        "vas_lat_r",
+        "vas_med_r"
+      ]
+    },
+    {
+      "group": "soleus",
+      "primaryDof": "ankle_angle_r",
+      "nCells": 9,
+      "peakAbsTau_Nm": 147.5626395330271,
+      "peakAbsTau_at_cell": 8,
+      "peakAbsTau_at_deg": 11.25000000000001,
+      "tau_vec_Nm": [
+        -14.732772996624005,
+        -15.97257938440369,
+        -16.760048257572734,
+        -17.111200707013268,
+        -66.17092414118785,
+        -133.50486124619124,
+        -147.0844904880542,
+        -147.5626395330271,
+        -124.93412514952324
+      ],
+      "stockMuscles": [
+        "soleus_r"
+      ]
+    },
+    {
+      "group": "med_gas",
+      "primaryDof": "ankle_angle_r",
+      "nCells": 9,
+      "peakAbsTau_Nm": 71.98798967095286,
+      "peakAbsTau_at_cell": 6,
+      "peakAbsTau_at_deg": -6.250000000000006,
+      "tau_vec_Nm": [
+        -5.857703471428735,
+        -6.519980442628446,
+        -23.781658215336066,
+        -53.697807552494254,
+        -64.89488874259881,
+        -71.98798967095286,
+        -71.14132139723125,
+        -59.494896744542345,
+        -45.7694356377097
+      ],
+      "stockMuscles": [
+        "med_gas_r"
+      ]
+    },
+    {
+      "group": "lat_gas",
+      "primaryDof": "ankle_angle_r",
+      "nCells": 9,
+      "peakAbsTau_Nm": 32.90947373521584,
+      "peakAbsTau_at_cell": 6,
+      "peakAbsTau_at_deg": -6.250000000000006,
+      "tau_vec_Nm": [
+        -2.66741029277763,
+        -4.589043054344001,
+        -16.71245613264933,
+        -26.64780366658741,
+        -30.428071989741643,
+        -32.90947373521584,
+        -31.189994904530405,
+        -25.292012865156952,
+        -19.393195115750288
+      ],
+      "stockMuscles": [
+        "lat_gas_r"
+      ]
+    },
+    {
+      "group": "tib_post",
+      "primaryDof": "subtalar_angle_r",
+      "nCells": 9,
+      "peakAbsTau_Nm": 29.885938258607165,
+      "peakAbsTau_at_cell": 5,
+      "peakAbsTau_at_deg": 5.000000000000005,
+      "tau_vec_Nm": [
+        15.866705634923788,
+        19.936544002414635,
+        23.897301644169985,
+        27.422555660624006,
+        29.885938258607165,
+        28.943110773020972,
+        25.71735921842301,
+        20.544983878113126,
+        14.779173700402298
+      ],
+      "stockMuscles": [
+        "tib_post_r"
+      ]
+    },
+    {
+      "group": "tib_ant",
+      "primaryDof": "ankle_angle_r",
+      "nCells": 9,
+      "peakAbsTau_Nm": 34.526836344201804,
+      "peakAbsTau_at_cell": 5,
+      "peakAbsTau_at_deg": -15.000000000000014,
+      "tau_vec_Nm": [
+        22.266984893192582,
+        26.560585223064578,
+        30.293194998833563,
+        32.88662754356293,
+        34.526836344201804,
+        34.41806674619203,
+        33.58040483310381,
+        31.94877025810567,
+        27.294993810923618
+      ],
+      "stockMuscles": [
+        "tib_ant_r"
+      ]
+    },
+    {
+      "group": "per_brev",
+      "primaryDof": "subtalar_angle_r",
+      "nCells": 9,
+      "peakAbsTau_Nm": 12.50997316638349,
+      "peakAbsTau_at_cell": 4,
+      "peakAbsTau_at_deg": -2.5000000000000027,
+      "tau_vec_Nm": [
+        -10.639002391796673,
+        -11.457773202967145,
+        -12.147566500501616,
+        -12.50997316638349,
+        -12.191286469502703,
+        -11.101913419038105,
+        -9.638559375054307,
+        -8.22239553251082,
+        -6.895693945258973
+      ],
+      "stockMuscles": [
+        "per_brev_r"
+      ]
+    },
+    {
+      "group": "per_long",
+      "primaryDof": "subtalar_angle_r",
+      "nCells": 9,
+      "peakAbsTau_Nm": 26.132195360233737,
+      "peakAbsTau_at_cell": 3,
+      "peakAbsTau_at_deg": -10.00000000000001,
+      "tau_vec_Nm": [
+        -23.005245523921815,
+        -24.753400955798973,
+        -26.132195360233737,
+        -25.966472938481484,
+        -24.68150806312967,
+        -21.759235395243117,
+        -18.75665335922333,
+        -15.898794800310577,
+        -13.23737518149078
+      ],
+      "stockMuscles": [
+        "per_long_r"
+      ]
+    },
+    {
+      "group": "per_tert",
+      "primaryDof": "subtalar_angle_r",
+      "nCells": 9,
+      "peakAbsTau_Nm": 3.5833094296285286,
+      "peakAbsTau_at_cell": 5,
+      "peakAbsTau_at_deg": 5.000000000000005,
+      "tau_vec_Nm": [
+        -2.773919823324507,
+        -3.1299723841153004,
+        -3.4026800052887958,
+        -3.5402006984943,
+        -3.5833094296285286,
+        -3.554804593437028,
+        -3.4232064797442234,
+        -3.1876969466605334,
+        -2.9086055256614554
+      ],
+      "stockMuscles": [
+        "per_tert_r"
+      ]
+    },
+    {
+      "group": "flex_dig",
+      "primaryDof": "mtp_angle_r",
+      "nCells": 9,
+      "peakAbsTau_Nm": 2.0914287885381033,
+      "peakAbsTau_at_cell": 3,
+      "peakAbsTau_at_deg": -20.00000000000002,
+      "tau_vec_Nm": [
+        -1.906754566219784,
+        -2.034579689172116,
+        -2.0914287885381033,
+        -2.089258919748546,
+        -2.0053978370625245,
+        -1.877059884205093,
+        -1.7225081316855222,
+        -1.53624774364951,
+        -1.321433371092825
+      ],
+      "stockMuscles": [
+        "flex_dig_r"
+      ]
+    },
+    {
+      "group": "flex_hal",
+      "primaryDof": "mtp_angle_r",
+      "nCells": 9,
+      "peakAbsTau_Nm": 1.9658473753798744,
+      "peakAbsTau_at_cell": 7,
+      "peakAbsTau_at_deg": 20.00000000000002,
+      "tau_vec_Nm": [
+        -0.7205039011143396,
+        -1.0834070513539735,
+        -1.3953039061378056,
+        -1.6470523333950196,
+        -1.8333013345899416,
+        -1.9431112109389157,
+        -1.9658473753798744,
+        -1.9258551542439117,
+        -1.8343268748063062
+      ],
+      "stockMuscles": [
+        "flex_hal_r"
+      ]
+    },
+    {
+      "group": "ext_dig",
+      "primaryDof": "mtp_angle_r",
+      "nCells": 9,
+      "peakAbsTau_Nm": 3.534089781504497,
+      "peakAbsTau_at_cell": 9,
+      "peakAbsTau_at_deg": 40.00000000000004,
+      "tau_vec_Nm": [
+        1.4373449139122725,
+        1.8352250454538637,
+        2.2119060688659737,
+        2.5602713849723577,
+        2.8699755907119333,
+        3.1300851120082465,
+        3.3335092767118923,
+        3.4722146804774683,
+        3.534089781504497
+      ],
+      "stockMuscles": [
+        "ext_dig_r"
+      ]
+    },
+    {
+      "group": "ext_hal",
+      "primaryDof": "mtp_angle_r",
+      "nCells": 9,
+      "peakAbsTau_Nm": 1.3772197876871306,
+      "peakAbsTau_at_cell": 9,
+      "peakAbsTau_at_deg": 40.00000000000004,
+      "tau_vec_Nm": [
+        0.3738824958261713,
+        0.5635911961674683,
+        0.7441594709218078,
+        0.911447954607697,
+        1.0598840888596464,
+        1.18418001091139,
+        1.2808422912125486,
+        1.3464522268146142,
+        1.3772197876871306
+      ],
+      "stockMuscles": [
+        "ext_hal_r"
+      ]
+    },
+    {
+      "group": "glut_max3",
+      "primaryDof": "hip_flexion_r",
+      "nCells": 9,
+      "peakAbsTau_Nm": 112.60452615471604,
+      "peakAbsTau_at_cell": 3,
+      "peakAbsTau_at_deg": 16.250000000000018,
+      "tau_vec_Nm": [
+        -54.74741502091532,
+        -86.00744990060149,
+        -112.60452615471604,
+        -111.5698384596025,
+        -92.3888110843961,
+        -64.82640603767554,
+        -35.715812511168245,
+        -8.101261565582513,
+        16.37003029464761
+      ],
+      "stockMuscles": [
+        "glut_max1_r",
+        "glut_max2_r",
+        "glut_max3_r",
+        "glut_med1_r",
+        "glut_med2_r",
+        "glut_med3_r",
+        "glut_min1_r",
+        "glut_min2_r",
+        "glut_min3_r"
+      ]
+    },
+    {
+      "group": "add_mag3",
+      "primaryDof": "hip_adduction_r",
+      "nCells": 9,
+      "peakAbsTau_Nm": 130.48104959527407,
+      "peakAbsTau_at_cell": 4,
+      "peakAbsTau_at_deg": -20.625000000000018,
+      "tau_vec_Nm": [
+        109.27066802905117,
+        121.4696511666085,
+        129.03639797988686,
+        130.48104959527407,
+        125.57693602283474,
+        113.41826254376204,
+        88.72026385763381,
+        65.78628441877649,
+        49.50431731767347
+      ],
+      "stockMuscles": [
+        "add_mag1_r",
+        "add_mag2_r",
+        "add_mag3_r",
+        "add_long_r",
+        "add_brev_r"
+      ]
+    },
+    {
+      "group": "iliacus",
+      "primaryDof": "hip_flexion_r",
+      "nCells": 9,
+      "peakAbsTau_Nm": 45.12602740986958,
+      "peakAbsTau_at_cell": 3,
+      "peakAbsTau_at_deg": 16.250000000000018,
+      "tau_vec_Nm": [
+        33.27689558970815,
+        41.97582744266311,
+        45.12602740986958,
+        41.77937370009516,
+        36.611263192541564,
+        20.75182699010604,
+        4.633202152095786,
+        2.72663054188801,
+        -2.7754022304013883
+      ],
+      "stockMuscles": [
+        "iliacus_r"
+      ]
+    },
+    {
+      "group": "psoas",
+      "primaryDof": "hip_flexion_r",
+      "nCells": 9,
+      "peakAbsTau_Nm": 44.10581442533137,
+      "peakAbsTau_at_cell": 3,
+      "peakAbsTau_at_deg": 16.250000000000018,
+      "tau_vec_Nm": [
+        36.87027787410525,
+        43.035734071591655,
+        44.10581442533137,
+        41.020536363421904,
+        31.703685065793326,
+        12.264811754784455,
+        4.470109711708057,
+        1.808341539795308,
+        -3.3781222677744336
+      ],
+      "stockMuscles": [
+        "psoas_r"
+      ]
+    }
+  ]
+}

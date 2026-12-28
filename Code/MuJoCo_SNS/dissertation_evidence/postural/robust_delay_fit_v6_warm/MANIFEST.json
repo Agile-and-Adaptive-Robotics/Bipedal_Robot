@@ -1,0 +1,47 @@
+{
+  "seed": 61200,
+  "space": {
+    "kp": [
+      37.51593179172399,
+      63.51593179172399
+    ],
+    "kd": [
+      9.3395205277982,
+      17.3395205277982
+    ],
+    "reciprocal_scale": [
+      1.0453780609793388,
+      1.725378060979339
+    ],
+    "Ia_scale": [
+      0.3,
+      0.71222462323229
+    ],
+    "II_scale": [
+      1.4825304627531495,
+      2.0
+    ],
+    "Ib_scale": [
+      1.2316856080351475,
+      1.9116856080351476
+    ],
+    "tau_scale": [
+      0.3,
+      0.7390613843971316
+    ]
+  },
+  "trials": 32,
+  "source_sha256": {
+    "D:\\GitHub\\Bipedal_Robot\\Code\\MuJoCo_SNS\\spinal\\postural_pilot_20261104\\model.py": "61157723b2c10fdac250456fe0e147ab40023a892d25ddef71979161d40c2531",
+    "D:\\GitHub\\Bipedal_Robot\\Code\\MuJoCo_SNS\\spinal\\postural_pilot_20261104\\run.py": "77a852d57dd46e6dc12e2ef637ba15b7ea10c4f626fd6d237eced7e52e8a4104",
+    "D:\\GitHub\\Bipedal_Robot\\Code\\MuJoCo_SNS\\spinal\\postural_pilot_20261104\\robust_adapter.py": "525c6e8347fa5f669391ee23fbc127595cb4b6929fad82814f30833918e34627",
+    "D:\\GitHub\\Bipedal_Robot\\Code\\MuJoCo_SNS\\spinal\\postural_pilot_20261104\\robust_fit.py": "1f664170160cf4097ba54716c412719888bb2cab205cac18a6e4e865066a593b"
+  },
+  "training": "Mirrored quiet tests and +/-16 Nm, 30/70ms added delay, declared training_noise_nA, seeds61200/61201",
+  "held_out": "0/30/70 ms added delay, 0.05 nA noise, +/-16 Nm, +/-0.08rad, new seeds61210/61211/61212",
+  "objective": "Mean cost + 0.25 worst cost; each cost=1000*failed_gate+RMS_deg+0.2*max_deg+0.2*settle_s+0.1*mean_squared_excitation",
+  "scope": "PD task gains and mirrored neural gains only; no tendon, damping, actuator, or walker-model changes",
+  "training_noise_nA": 0.05,
+  "warm_start": "D:\\Users\\Ben Bolen\\PosturalPilot_20261104\\robust_delay_fit_v4\\FINAL.json",
+  "budget_s": 360.0
+}

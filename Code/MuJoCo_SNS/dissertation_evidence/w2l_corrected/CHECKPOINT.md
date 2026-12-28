@@ -1,0 +1,602 @@
+# Crossed extensor excitation on the corrected Li body
+- 03:06:38 Only two projections changed. Extensor commissural cells now excite opposite extensor interneurons. 100 neurons, 206/208 synapses and mechanical source identical. Matched pulses at saved times. Stage 3 uses no SNS and is reused.
+- 03:06:39 same_tune_3 stage 1, 8.000 s, completed, 1.16 s wall
+- 03:06:41 same_stage2 stage 2, 8.000 s, completed, 1.61 s wall
+- 03:06:42 same_s2_off stage 1, 8.000 s, completed, 1.20 s wall
+- 03:06:43 same_stage2_R stage 2, 8.000 s, completed, 1.61 s wall
+- 03:06:45 same_s2_off_R stage 1, 8.000 s, completed, 1.18 s wall
+- 03:06:48 same_full stage 4, 12.000 s, completed, 3.03 s wall
+- 03:06:51 same_zero_bias stage 4, 12.000 s, completed, 3.06 s wall
+- 03:06:51 same_stage5 stage 5, 1.578 s, drop, 0.46 s wall
+- 03:06:51 Matched comparisons finished before optimizer.
+- 03:07:29 Timing objective as in previous experiment. Vary only common slow gate time against period 1.315 s, onset separation 0.50 s and bilateral phase 0.5. Maximum 1200 optimization trials including support search. Stop on invalid, pitch above 35 degrees or trunk drop of 0.1 m. Track finalists independently.
+- 03:07:33 time4 stage 1, 8.000 s, completed, 1.58 s wall
+- 03:07:33 time5 stage 1, 8.000 s, completed, 1.61 s wall
+- 03:07:33 time0 stage 1, 8.000 s, completed, 1.64 s wall
+- 03:07:33 time3 stage 1, 8.000 s, completed, 1.64 s wall
+- 03:07:33 time1 stage 1, 8.000 s, completed, 1.74 s wall
+- 03:07:33 time2 stage 1, 8.000 s, completed, 1.77 s wall
+- 03:07:33 fit_air is a copy of time3 for the selected timing; counted only once. Tau=0.21
+- 03:07:34 fit_stage5 stage 5, 1.682 s, drop, 0.64 s wall
+- 03:07:34 fit_pitch stage 4, 2.912 s, drop, 1.16 s wall
+- 03:07:35 fit_off stage 1, 8.000 s, completed, 1.66 s wall
+- 03:07:35 fit_stage2 stage 2, 8.000 s, completed, 2.27 s wall
+- 03:07:37 fit_full stage 4, 12.000 s, completed, 4.04 s wall
+- 03:07:38 fit_zero stage 4, 12.000 s, completed, 4.39 s wall
+- 03:07:38 fit_lift stage 4, 12.000 s, completed, 3.74 s wall
+- 03:07:38 fit_half stage 4, 12.000 s, completed, 3.80 s wall
+- 03:07:39 fit_quarter stage 4, 12.000 s, completed, 3.74 s wall
+- 03:07:40 fit_off_R stage 1, 8.000 s, completed, 1.46 s wall
+- 03:07:41 fit_stage2_R stage 2, 8.000 s, completed, 1.89 s wall
+- 03:07:41 Stage 2 validation and ground guide tests complete
+- 03:08:18 plane5 planar stage 5, 1.682 s, drop, 0.52 s wall
+- 03:08:33 Phase-controlled comparison same_phase_R, ['hip_R', 4.128, 4.188, -7.9596633551762315]
+- 03:08:35 same_phase_R stage 2, 8.000 s, completed, 1.62 s wall
+- 03:08:35 Phase-controlled comparison same_phase_off_R, ['hip_R', 4.146, 4.206, -7.9596633551762315]
+- 03:08:36 same_phase_off_R stage 1, 8.000 s, completed, 1.20 s wall
+- 03:09:11 Parallel sagittal guide only. Search 12 ground-only conductances then 21 including PF to MN and Ia. Log-space Latin hypercube, then selection and mutation. Max 240 in this block.
+- 03:09:16 sens_00_01 planar stage 5, 1.578 s, drop, 0.72 s wall
+- 03:09:16 sens_00_00 planar stage 5, 1.934 s, drop, 0.85 s wall
+- 03:09:16 sens_00_04 planar stage 5, 1.616 s, drop, 0.72 s wall
+- 03:09:16 sens_00_07 planar stage 5, 1.438 s, pitch, 0.68 s wall
+- 03:09:16 sens_00_02 planar stage 5, 1.846 s, drop, 0.82 s wall
+- 03:09:16 sens_00_05 planar stage 5, 1.650 s, drop, 0.75 s wall
+- 03:09:16 sens_00_03 planar stage 5, 1.790 s, drop, 0.82 s wall
+- 03:09:16 sens_00_08 planar stage 5, 1.600 s, drop, 0.77 s wall
+- 03:09:16 sens_00_06 planar stage 5, 1.750 s, drop, 0.82 s wall
+- 03:09:17 sens_00_09 planar stage 5, 1.638 s, drop, 0.68 s wall
+- 03:09:17 sens_00_10 planar stage 5, 1.564 s, drop, 0.69 s wall
+- 03:09:17 sens_00_13 planar stage 5, 1.584 s, drop, 0.67 s wall
+- 03:09:17 sens_00_12 planar stage 5, 1.634 s, drop, 0.70 s wall
+- 03:09:17 sens_00_11 planar stage 5, 1.632 s, drop, 0.73 s wall
+- 03:09:17 sens_00_15 planar stage 5, 1.660 s, drop, 0.72 s wall
+- 03:09:17 sens_00_14 planar stage 5, 1.760 s, drop, 0.73 s wall
+- 03:09:17 sens_00_16 planar stage 5, 1.680 s, drop, 0.73 s wall
+- 03:09:17 sens_00_17 planar stage 5, 1.710 s, drop, 0.73 s wall
+- 03:09:17 Batch through sens_00_17 best sens_00_00 t=1.934
+- 03:09:18 sens_01_05 planar stage 5, 1.760 s, drop, 0.74 s wall
+- 03:09:18 sens_01_01 planar stage 5, 1.774 s, drop, 0.76 s wall
+- 03:09:18 sens_01_07 planar stage 5, 1.770 s, drop, 0.81 s wall
+- 03:09:18 sens_01_08 planar stage 5, 1.944 s, drop, 0.81 s wall
+- 03:09:18 sens_01_00 planar stage 5, 1.904 s, drop, 0.83 s wall
+- 03:09:18 sens_01_02 planar stage 5, 1.928 s, drop, 0.85 s wall
+- 03:09:18 sens_01_03 planar stage 5, 1.914 s, drop, 0.85 s wall
+- 03:09:18 sens_01_06 planar stage 5, 1.936 s, drop, 0.85 s wall
+- 03:09:18 sens_01_04 planar stage 5, 1.936 s, drop, 0.87 s wall
+- 03:09:19 sens_01_09 planar stage 5, 1.942 s, drop, 0.86 s wall
+- 03:09:19 sens_01_13 planar stage 5, 1.762 s, drop, 0.78 s wall
+- 03:09:19 sens_01_10 planar stage 5, 1.920 s, drop, 0.86 s wall
+- 03:09:19 sens_01_17 planar stage 5, 1.770 s, drop, 0.77 s wall
+- 03:09:19 sens_01_12 planar stage 5, 1.936 s, drop, 0.85 s wall
+- 03:09:19 sens_01_11 planar stage 5, 1.932 s, drop, 0.87 s wall
+- 03:09:19 sens_01_16 planar stage 5, 1.904 s, drop, 0.83 s wall
+- 03:09:19 sens_01_15 planar stage 5, 1.942 s, drop, 0.84 s wall
+- 03:09:19 sens_01_14 planar stage 5, 1.940 s, drop, 0.85 s wall
+- 03:09:19 Batch through sens_01_17 best sens_01_08 t=1.944
+- 03:09:19 sens_02_04 planar stage 5, 1.944 s, drop, 0.78 s wall
+- 03:09:19 sens_02_00 planar stage 5, 1.944 s, drop, 0.78 s wall
+- 03:09:19 sens_02_02 planar stage 5, 1.942 s, drop, 0.82 s wall
+- 03:09:19 sens_02_08 planar stage 5, 1.904 s, drop, 0.82 s wall
+- 03:09:19 sens_02_06 planar stage 5, 1.940 s, drop, 0.83 s wall
+- 03:09:19 sens_02_01 planar stage 5, 1.938 s, drop, 0.84 s wall
+- 03:09:19 sens_02_03 planar stage 5, 1.938 s, drop, 0.84 s wall
+- 03:09:19 sens_02_05 planar stage 5, 1.944 s, drop, 0.84 s wall
+- 03:09:20 sens_02_15 planar stage 5, 1.946 s, drop, 0.74 s wall
+- 03:09:20 sens_02_10 planar stage 5, 1.942 s, drop, 0.84 s wall
+- 03:09:20 sens_02_09 planar stage 5, 1.940 s, drop, 0.85 s wall
+- 03:09:20 sens_02_12 planar stage 5, 1.946 s, drop, 0.82 s wall
+- 03:09:20 sens_02_13 planar stage 5, 1.940 s, drop, 0.84 s wall
+- 03:09:20 sens_02_14 planar stage 5, 1.926 s, drop, 0.84 s wall
+- 03:09:20 sens_02_11 planar stage 5, 1.942 s, drop, 0.85 s wall
+- 03:09:20 sens_02_16 planar stage 5, 1.944 s, drop, 0.85 s wall
+- 03:09:20 sens_02_17 planar stage 5, 1.944 s, drop, 0.86 s wall
+- 03:09:20 Batch through sens_02_17 best sens_02_12 t=1.946
+- 03:09:21 sens_03_05 planar stage 5, 1.944 s, drop, 0.82 s wall
+- 03:09:21 sens_03_03 planar stage 5, 1.908 s, drop, 0.83 s wall
+- 03:09:21 sens_03_07 planar stage 5, 1.948 s, drop, 0.84 s wall
+- 03:09:21 sens_03_00 planar stage 5, 1.948 s, drop, 0.84 s wall
+- 03:09:21 sens_03_06 planar stage 5, 1.946 s, drop, 0.84 s wall
+- 03:09:21 sens_03_01 planar stage 5, 1.946 s, drop, 0.86 s wall
+- 03:09:21 sens_03_08 planar stage 5, 1.948 s, drop, 0.86 s wall
+- 03:09:21 sens_03_04 planar stage 5, 1.936 s, drop, 0.87 s wall
+- 03:09:21 sens_03_02 planar stage 5, 1.944 s, drop, 0.90 s wall
+- 03:09:22 sens_03_13 planar stage 5, 1.944 s, drop, 0.75 s wall
+- 03:09:22 sens_03_12 planar stage 5, 1.946 s, drop, 0.75 s wall
+- 03:09:22 sens_03_11 planar stage 5, 1.940 s, drop, 0.75 s wall
+- 03:09:22 sens_03_10 planar stage 5, 1.944 s, drop, 0.77 s wall
+- 03:09:22 sens_03_16 planar stage 5, 1.948 s, drop, 0.74 s wall
+- 03:09:22 sens_03_09 planar stage 5, 1.946 s, drop, 0.82 s wall
+- 03:09:22 sens_03_15 planar stage 5, 1.946 s, drop, 0.78 s wall
+- 03:09:22 sens_03_14 planar stage 5, 1.944 s, drop, 0.78 s wall
+- 03:09:22 sens_03_17 planar stage 5, 1.944 s, drop, 0.76 s wall
+- 03:09:22 Batch through sens_03_17 best sens_03_16 t=1.948
+- 03:09:23 motor_00_01 planar stage 5, 1.186 s, drop, 0.46 s wall
+- 03:09:23 motor_00_04 planar stage 5, 1.226 s, drop, 0.48 s wall
+- 03:09:23 motor_00_05 planar stage 5, 1.410 s, drop, 0.52 s wall
+- 03:09:23 motor_00_06 planar stage 5, 1.432 s, drop, 0.57 s wall
+- 03:09:23 motor_00_03 planar stage 5, 1.686 s, pitch, 0.62 s wall
+- 03:09:23 motor_00_08 planar stage 5, 1.730 s, pitch, 0.68 s wall
+- 03:09:23 motor_00_02 planar stage 5, 1.994 s, pitch, 0.73 s wall
+- 03:09:23 motor_00_00 planar stage 5, 2.212 s, pitch, 0.78 s wall
+- 03:09:23 motor_00_07 planar stage 5, 2.366 s, pitch, 0.81 s wall
+- 03:09:23 motor_00_09 planar stage 5, 1.370 s, drop, 0.46 s wall
+- 03:09:23 motor_00_13 planar stage 5, 1.536 s, drop, 0.52 s wall
+- 03:09:23 motor_00_12 planar stage 5, 1.576 s, drop, 0.59 s wall
+- 03:09:23 motor_00_14 planar stage 5, 1.578 s, pitch, 0.52 s wall
+- 03:09:23 motor_00_15 planar stage 5, 1.590 s, pitch, 0.49 s wall
+- 03:09:23 motor_00_10 planar stage 5, 2.454 s, drop, 0.77 s wall
+- 03:09:23 motor_00_16 planar stage 5, 1.324 s, drop, 0.48 s wall
+- 03:09:24 motor_00_11 planar stage 5, 2.604 s, pitch, 0.87 s wall
+- 03:09:24 motor_00_17 planar stage 5, 2.092 s, pitch, 0.61 s wall
+- 03:09:24 motor_00_18 planar stage 5, 1.464 s, pitch, 0.47 s wall
+- 03:09:24 motor_00_19 planar stage 5, 1.446 s, pitch, 0.43 s wall
+- 03:09:24 motor_00_21 planar stage 5, 1.406 s, pitch, 0.40 s wall
+- 03:09:24 motor_00_23 planar stage 5, 1.442 s, pitch, 0.41 s wall
+- 03:09:24 motor_00_22 planar stage 5, 1.638 s, drop, 0.47 s wall
+- 03:09:24 motor_00_20 planar stage 5, 2.252 s, pitch, 0.62 s wall
+- 03:09:24 Batch through motor_00_23 best motor_00_11 t=2.604
+- 03:09:25 motor_01_01 planar stage 5, 1.992 s, pitch, 0.60 s wall
+- 03:09:25 motor_01_07 planar stage 5, 2.210 s, drop, 0.64 s wall
+- 03:09:25 motor_01_05 planar stage 5, 1.888 s, drop, 0.65 s wall
+- 03:09:25 motor_01_03 planar stage 5, 2.364 s, drop, 0.68 s wall
+- 03:09:25 motor_01_06 planar stage 5, 2.428 s, drop, 0.74 s wall
+- 03:09:25 motor_01_08 planar stage 5, 2.656 s, pitch, 0.80 s wall
+- 03:09:25 motor_01_02 planar stage 5, 2.608 s, pitch, 0.82 s wall
+- 03:09:25 motor_01_00 planar stage 5, 2.520 s, drop, 0.83 s wall
+- 03:09:25 motor_01_04 planar stage 5, 3.042 s, drop, 0.90 s wall
+- 03:09:25 motor_01_13 planar stage 5, 1.982 s, pitch, 0.63 s wall
+- 03:09:25 motor_01_09 planar stage 5, 2.624 s, pitch, 0.78 s wall
+- 03:09:25 motor_01_10 planar stage 5, 2.682 s, pitch, 0.75 s wall
+- 03:09:25 motor_01_12 planar stage 5, 2.636 s, pitch, 0.78 s wall
+- 03:09:25 motor_01_15 planar stage 5, 2.348 s, drop, 0.65 s wall
+- 03:09:25 motor_01_16 planar stage 5, 2.434 s, drop, 0.66 s wall
+- 03:09:26 motor_01_17 planar stage 5, 2.374 s, pitch, 0.68 s wall
+- 03:09:26 motor_01_14 planar stage 5, 2.596 s, pitch, 0.81 s wall
+- 03:09:26 motor_01_21 planar stage 5, 1.556 s, drop, 0.43 s wall
+- 03:09:26 motor_01_23 planar stage 5, 1.656 s, pitch, 0.48 s wall
+- 03:09:26 motor_01_18 planar stage 5, 2.384 s, pitch, 0.68 s wall
+- 03:09:26 motor_01_19 planar stage 5, 2.214 s, pitch, 0.66 s wall
+- 03:09:26 motor_01_20 planar stage 5, 2.636 s, pitch, 0.77 s wall
+- 03:09:26 motor_01_22 planar stage 5, 2.570 s, drop, 0.71 s wall
+- 03:09:28 motor_01_11 planar stage 5, 12.000 s, completed, 2.97 s wall
+- 03:09:28 Batch through motor_01_23 best motor_01_11 t=12.0
+- 03:09:28 motor_02_03 planar stage 5, 2.262 s, drop, 0.65 s wall
+- 03:09:28 motor_02_02 planar stage 5, 2.026 s, drop, 0.67 s wall
+- 03:09:28 motor_02_06 planar stage 5, 2.768 s, pitch, 0.79 s wall
+- 03:09:28 motor_02_04 planar stage 5, 2.928 s, pitch, 0.85 s wall
+- 03:09:29 motor_02_05 planar stage 5, 2.688 s, pitch, 0.90 s wall
+- 03:09:29 motor_02_07 planar stage 5, 2.906 s, pitch, 0.91 s wall
+- 03:09:29 motor_02_00 planar stage 5, 3.406 s, drop, 0.99 s wall
+- 03:09:29 motor_02_01 planar stage 5, 3.192 s, drop, 1.00 s wall
+- 03:09:29 motor_02_09 planar stage 5, 1.918 s, drop, 0.56 s wall
+- 03:09:29 motor_02_11 planar stage 5, 2.294 s, drop, 0.67 s wall
+- 03:09:29 motor_02_10 planar stage 5, 2.926 s, drop, 0.81 s wall
+- 03:09:29 motor_02_12 planar stage 5, 2.324 s, pitch, 0.72 s wall
+- 03:09:29 motor_02_13 planar stage 5, 2.808 s, pitch, 0.78 s wall
+- 03:09:29 motor_02_14 planar stage 5, 2.898 s, pitch, 0.89 s wall
+- 03:09:30 motor_02_15 planar stage 5, 3.016 s, drop, 0.86 s wall
+- 03:09:30 motor_02_16 planar stage 5, 3.022 s, drop, 0.88 s wall
+- 03:09:30 motor_02_17 planar stage 5, 2.642 s, pitch, 0.80 s wall
+- 03:09:30 motor_02_18 planar stage 5, 1.672 s, pitch, 0.56 s wall
+- 03:09:30 motor_02_19 planar stage 5, 2.602 s, pitch, 0.72 s wall
+- 03:09:30 motor_02_20 planar stage 5, 2.760 s, drop, 0.72 s wall
+- 03:09:30 motor_02_21 planar stage 5, 2.968 s, drop, 0.79 s wall
+- 03:09:30 motor_02_23 planar stage 5, 2.756 s, pitch, 0.73 s wall
+- 03:09:31 motor_02_08 planar stage 5, 12.000 s, completed, 3.12 s wall
+- 03:09:31 motor_02_22 planar stage 5, 5.116 s, drop, 1.29 s wall
+- 03:09:31 Batch through motor_02_23 best motor_02_08 t=12.0
+- 03:09:32 motor_03_00 planar stage 5, 2.748 s, drop, 0.80 s wall
+- 03:09:32 motor_03_01 planar stage 5, 2.920 s, drop, 0.86 s wall
+- 03:09:32 motor_03_04 planar stage 5, 3.018 s, drop, 0.87 s wall
+- 03:09:32 motor_03_06 planar stage 5, 2.992 s, pitch, 0.88 s wall
+- 03:09:32 motor_03_08 planar stage 5, 3.242 s, drop, 0.94 s wall
+- 03:09:32 motor_03_03 planar stage 5, 3.240 s, drop, 0.95 s wall
+- 03:09:33 motor_03_11 planar stage 5, 2.912 s, drop, 0.90 s wall
+- 03:09:33 motor_03_14 planar stage 5, 2.934 s, pitch, 0.89 s wall
+- 03:09:33 motor_03_09 planar stage 5, 3.348 s, drop, 1.06 s wall
+- 03:09:33 motor_03_13 planar stage 5, 2.956 s, drop, 0.96 s wall
+- 03:09:33 motor_03_10 planar stage 5, 3.682 s, drop, 1.18 s wall
+- 03:09:33 motor_03_12 planar stage 5, 4.008 s, drop, 1.20 s wall
+- 03:09:33 motor_03_15 planar stage 5, 3.000 s, drop, 0.82 s wall
+- 03:09:33 motor_03_16 planar stage 5, 2.928 s, pitch, 0.83 s wall
+- 03:09:34 motor_03_17 planar stage 5, 3.390 s, drop, 0.92 s wall
+- 03:09:34 motor_03_07 planar stage 5, 12.000 s, completed, 3.23 s wall
+- 03:09:34 motor_03_02 planar stage 5, 12.000 s, completed, 3.24 s wall
+- 03:09:34 motor_03_05 planar stage 5, 12.000 s, completed, 3.37 s wall
+- 03:09:34 motor_03_22 planar stage 5, 2.012 s, pitch, 0.66 s wall
+- 03:09:34 motor_03_21 planar stage 5, 3.014 s, drop, 0.83 s wall
+- 03:09:34 motor_03_23 planar stage 5, 2.086 s, drop, 0.66 s wall
+- 03:09:36 motor_03_18 planar stage 5, 12.000 s, completed, 3.07 s wall
+- 03:09:36 motor_03_19 planar stage 5, 12.000 s, completed, 3.08 s wall
+- 03:09:36 motor_03_20 planar stage 5, 12.000 s, completed, 3.09 s wall
+- 03:09:36 Batch through motor_03_23 best motor_03_18 t=12.0
+- 03:09:37 motor_04_06 planar stage 5, 2.108 s, drop, 0.68 s wall
+- 03:09:37 motor_04_02 planar stage 5, 2.480 s, pitch, 0.79 s wall
+- 03:09:37 motor_04_04 planar stage 5, 2.582 s, drop, 0.80 s wall
+- 03:09:37 motor_04_03 planar stage 5, 3.012 s, drop, 0.90 s wall
+- 03:09:37 motor_04_08 planar stage 5, 3.608 s, drop, 1.04 s wall
+- 03:09:38 motor_04_12 planar stage 5, 3.958 s, drop, 1.18 s wall
+- 03:09:39 motor_04_14 planar stage 5, 2.444 s, pitch, 0.76 s wall
+- 03:09:39 motor_04_07 planar stage 5, 12.000 s, completed, 3.28 s wall
+- 03:09:39 motor_04_01 planar stage 5, 12.000 s, completed, 3.32 s wall
+- 03:09:39 motor_04_05 planar stage 5, 12.000 s, completed, 3.36 s wall
+- 03:09:39 motor_04_00 planar stage 5, 12.000 s, completed, 3.37 s wall
+- 03:09:40 motor_04_15 planar stage 5, 3.198 s, drop, 0.89 s wall
+- 03:09:40 motor_04_09 planar stage 5, 12.000 s, completed, 3.38 s wall
+- 03:09:40 motor_04_11 planar stage 5, 12.000 s, completed, 3.27 s wall
+- 03:09:40 motor_04_10 planar stage 5, 12.000 s, completed, 3.35 s wall
+- 03:09:40 motor_04_18 planar stage 5, 2.778 s, drop, 0.89 s wall
+- 03:09:40 motor_04_19 planar stage 5, 3.066 s, drop, 0.99 s wall
+- 03:09:40 motor_04_13 planar stage 5, 12.000 s, completed, 3.32 s wall
+- 03:09:41 motor_04_16 planar stage 5, 3.908 s, drop, 1.17 s wall
+- 03:09:41 motor_04_20 planar stage 5, 2.834 s, drop, 0.88 s wall
+- 03:09:41 motor_04_21 planar stage 5, 3.258 s, drop, 0.92 s wall
+- 03:09:42 motor_04_17 planar stage 5, 12.000 s, completed, 3.11 s wall
+- 03:09:43 motor_04_22 planar stage 5, 12.000 s, completed, 2.99 s wall
+- 03:09:43 motor_04_23 planar stage 5, 12.000 s, completed, 2.99 s wall
+- 03:09:43 Batch through motor_04_23 best motor_04_05 t=12.0
+- 03:09:44 motor_05_07 planar stage 5, 2.184 s, pitch, 0.68 s wall
+- 03:09:44 motor_05_00 planar stage 5, 2.366 s, pitch, 0.72 s wall
+- 03:09:44 motor_05_02 planar stage 5, 2.212 s, pitch, 0.73 s wall
+- 03:09:45 motor_05_04 planar stage 5, 4.332 s, drop, 1.34 s wall
+- 03:09:47 motor_05_06 planar stage 5, 12.000 s, completed, 3.38 s wall
+- 03:09:47 motor_05_08 planar stage 5, 12.000 s, completed, 3.40 s wall
+- 03:09:47 motor_05_03 planar stage 5, 12.000 s, completed, 3.42 s wall
+- 03:09:47 motor_05_01 planar stage 5, 12.000 s, completed, 3.46 s wall
+- 03:09:47 motor_05_05 planar stage 5, 12.000 s, completed, 3.60 s wall
+- 03:09:47 motor_05_11 planar stage 5, 12.000 s, completed, 3.28 s wall
+- 03:09:47 motor_05_09 planar stage 5, 12.000 s, completed, 3.40 s wall
+- 03:09:47 motor_05_10 planar stage 5, 12.000 s, completed, 3.38 s wall
+- 03:09:48 motor_05_12 planar stage 5, 12.000 s, completed, 3.38 s wall
+- 03:09:48 motor_05_19 planar stage 5, 2.454 s, drop, 0.72 s wall
+- 03:09:48 motor_05_20 planar stage 5, 2.390 s, drop, 0.73 s wall
+- 03:09:49 motor_05_23 planar stage 5, 4.608 s, drop, 1.25 s wall
+- 03:09:50 motor_05_14 planar stage 5, 12.000 s, completed, 3.16 s wall
+- 03:09:50 motor_05_13 planar stage 5, 12.000 s, completed, 3.24 s wall
+- 03:09:50 motor_05_15 planar stage 5, 12.000 s, completed, 3.21 s wall
+- 03:09:50 motor_05_16 planar stage 5, 12.000 s, completed, 3.19 s wall
+- 03:09:50 motor_05_17 planar stage 5, 12.000 s, completed, 3.07 s wall
+- 03:09:50 motor_05_18 planar stage 5, 12.000 s, completed, 3.07 s wall
+- 03:09:51 motor_05_21 planar stage 5, 12.000 s, completed, 3.13 s wall
+- 03:09:51 motor_05_22 planar stage 5, 12.000 s, completed, 3.05 s wall
+- 03:09:51 Batch through motor_05_23 best motor_05_14 t=12.0
+- 03:09:52 motor_06_06 planar stage 5, 2.934 s, drop, 0.87 s wall
+- 03:09:52 motor_06_03 planar stage 5, 3.084 s, drop, 0.95 s wall
+- 03:09:52 motor_06_04 planar stage 5, 3.524 s, drop, 1.02 s wall
+- 03:09:53 motor_06_10 planar stage 5, 3.356 s, drop, 1.02 s wall
+- 03:09:54 motor_06_12 planar stage 5, 2.944 s, drop, 0.87 s wall
+- 03:09:54 motor_06_00 planar stage 5, 12.000 s, completed, 3.23 s wall
+- 03:09:54 motor_06_05 planar stage 5, 12.000 s, completed, 3.25 s wall
+- 03:09:54 motor_06_01 planar stage 5, 12.000 s, completed, 3.29 s wall
+- 03:09:55 motor_06_07 planar stage 5, 12.000 s, completed, 3.33 s wall
+- 03:09:55 motor_06_08 planar stage 5, 12.000 s, completed, 3.36 s wall
+- 03:09:55 motor_06_02 planar stage 5, 12.000 s, completed, 3.48 s wall
+- 03:09:55 motor_06_14 planar stage 5, 2.344 s, drop, 0.70 s wall
+- 03:09:55 motor_06_15 planar stage 5, 2.276 s, pitch, 0.74 s wall
+- 03:09:55 motor_06_09 planar stage 5, 12.000 s, completed, 3.33 s wall
+- 03:09:55 motor_06_11 planar stage 5, 12.000 s, completed, 3.26 s wall
+- 03:09:56 motor_06_16 planar stage 5, 4.682 s, drop, 1.27 s wall
+- 03:09:56 motor_06_23 planar stage 5, 1.974 s, pitch, 0.56 s wall
+- 03:09:57 motor_06_13 planar stage 5, 12.000 s, completed, 3.18 s wall
+- 03:09:58 motor_06_17 planar stage 5, 12.000 s, completed, 3.09 s wall
+- 03:09:58 motor_06_18 planar stage 5, 12.000 s, completed, 3.09 s wall
+- 03:09:58 motor_06_19 planar stage 5, 12.000 s, completed, 3.02 s wall
+- 03:09:58 motor_06_20 planar stage 5, 12.000 s, completed, 3.03 s wall
+- 03:09:58 motor_06_21 planar stage 5, 12.000 s, completed, 3.03 s wall
+- 03:09:58 motor_06_22 planar stage 5, 12.000 s, completed, 2.99 s wall
+- 03:09:58 Batch through motor_06_23 best motor_06_08 t=12.0
+- 03:10:18 The first batch reached 12s but some MN signals missed 2 mV. Refine using 2.08 mV peak margin and hip/knee/ankle ranges. Test previous soft lateral rail on top settings separately.
+- 03:10:23 rail_motor_06_00 stage 5, 3.404 s, drop, 0.98 s wall
+- 03:10:23 rail_motor_06_21 stage 5, 3.282 s, drop, 0.90 s wall
+- 03:10:23 rail_motor_05_14 stage 5, 3.386 s, drop, 0.96 s wall
+- 03:10:23 rail_motor_05_21 stage 5, 3.596 s, drop, 0.99 s wall
+- 03:10:23 rail_motor_03_18 stage 5, 5.860 s, drop, 1.67 s wall
+- 03:10:25 rail_motor_06_18 stage 5, 12.000 s, completed, 3.11 s wall
+- 03:10:25 rail_motor_06_08 stage 5, 12.000 s, completed, 3.25 s wall
+- 03:10:25 rail_motor_06_22 stage 5, 12.000 s, completed, 3.21 s wall
+- 03:10:25 Batch through rail_motor_03_18 best rail_motor_06_22 t=12.0
+- 03:10:26 thresh_0_04 planar stage 5, 2.944 s, drop, 0.86 s wall
+- 03:10:26 thresh_0_00 planar stage 5, 2.718 s, drop, 0.87 s wall
+- 03:10:26 thresh_0_06 planar stage 5, 2.904 s, drop, 0.87 s wall
+- 03:10:26 thresh_0_03 planar stage 5, 2.826 s, drop, 0.91 s wall
+- 03:10:26 thresh_0_07 planar stage 5, 3.062 s, drop, 0.92 s wall
+- 03:10:26 thresh_0_01 planar stage 5, 2.952 s, drop, 0.99 s wall
+- 03:10:27 thresh_0_09 planar stage 5, 2.946 s, drop, 0.84 s wall
+- 03:10:27 thresh_0_11 planar stage 5, 2.808 s, drop, 0.88 s wall
+- 03:10:28 thresh_0_12 planar stage 5, 3.842 s, drop, 1.15 s wall
+- 03:10:28 thresh_0_15 planar stage 5, 2.950 s, drop, 0.90 s wall
+- 03:10:29 thresh_0_16 planar stage 5, 3.236 s, drop, 1.02 s wall
+- 03:10:29 thresh_0_05 planar stage 5, 12.000 s, completed, 3.30 s wall
+- 03:10:29 thresh_0_02 planar stage 5, 12.000 s, completed, 3.46 s wall
+- 03:10:29 thresh_0_17 planar stage 5, 3.462 s, drop, 0.97 s wall
+- 03:10:30 thresh_0_08 planar stage 5, 12.000 s, completed, 3.24 s wall
+- 03:10:30 thresh_0_10 planar stage 5, 12.000 s, completed, 3.27 s wall
+- 03:10:30 thresh_0_13 planar stage 5, 12.000 s, completed, 3.28 s wall
+- 03:10:30 thresh_0_14 planar stage 5, 12.000 s, completed, 3.14 s wall
+- 03:10:30 Batch through thresh_0_17 best thresh_0_14 t=12.0
+- 03:10:31 thresh_1_04 planar stage 5, 2.314 s, drop, 0.76 s wall
+- 03:10:31 thresh_1_01 planar stage 5, 2.552 s, drop, 0.84 s wall
+- 03:10:31 thresh_1_06 planar stage 5, 2.666 s, drop, 0.85 s wall
+- 03:10:31 thresh_1_07 planar stage 5, 2.968 s, drop, 0.87 s wall
+- 03:10:31 thresh_1_03 planar stage 5, 2.866 s, drop, 0.95 s wall
+- 03:10:31 thresh_1_00 planar stage 5, 2.868 s, drop, 0.95 s wall
+- 03:10:32 thresh_1_02 planar stage 5, 3.090 s, drop, 0.98 s wall
+- 03:10:32 thresh_1_09 planar stage 5, 2.870 s, drop, 0.93 s wall
+- 03:10:32 thresh_1_13 planar stage 5, 2.362 s, drop, 0.77 s wall
+- 03:10:32 thresh_1_15 planar stage 5, 2.734 s, drop, 0.83 s wall
+- 03:10:32 thresh_1_12 planar stage 5, 3.150 s, drop, 1.02 s wall
+- 03:10:33 thresh_1_14 planar stage 5, 3.444 s, drop, 1.08 s wall
+- 03:10:33 thresh_1_10 planar stage 5, 4.336 s, drop, 1.27 s wall
+- 03:10:33 thresh_1_16 planar stage 5, 2.848 s, drop, 0.79 s wall
+- 03:10:34 thresh_1_08 planar stage 5, 12.000 s, completed, 3.24 s wall
+- 03:10:34 thresh_1_05 planar stage 5, 12.000 s, completed, 3.29 s wall
+- 03:10:34 thresh_1_11 planar stage 5, 12.000 s, completed, 3.09 s wall
+- 03:10:35 thresh_1_17 planar stage 5, 12.000 s, completed, 2.95 s wall
+- 03:10:35 Batch through thresh_1_17 best thresh_1_11 t=12.0
+- 03:10:36 thresh_2_04 planar stage 5, 2.972 s, drop, 0.84 s wall
+- 03:10:36 thresh_2_06 planar stage 5, 2.926 s, drop, 0.92 s wall
+- 03:10:36 thresh_2_01 planar stage 5, 3.136 s, drop, 0.95 s wall
+- 03:10:36 thresh_2_03 planar stage 5, 3.012 s, drop, 0.97 s wall
+- 03:10:36 thresh_2_00 planar stage 5, 3.030 s, drop, 1.00 s wall
+- 03:10:36 thresh_2_07 planar stage 5, 3.170 s, drop, 1.01 s wall
+- 03:10:36 thresh_2_05 planar stage 5, 3.564 s, drop, 1.06 s wall
+- 03:10:36 thresh_2_08 planar stage 5, 3.634 s, drop, 1.11 s wall
+- 03:10:37 thresh_2_09 planar stage 5, 2.648 s, drop, 0.85 s wall
+- 03:10:37 thresh_2_10 planar stage 5, 2.694 s, drop, 0.85 s wall
+- 03:10:37 thresh_2_13 planar stage 5, 3.094 s, drop, 0.88 s wall
+- 03:10:37 thresh_2_12 planar stage 5, 3.000 s, drop, 0.96 s wall
+- 03:10:37 thresh_2_16 planar stage 5, 2.932 s, drop, 0.85 s wall
+- 03:10:37 thresh_2_15 planar stage 5, 3.164 s, drop, 0.94 s wall
+- 03:10:38 thresh_2_17 planar stage 5, 3.008 s, drop, 0.86 s wall
+- 03:10:39 thresh_2_02 planar stage 5, 12.000 s, completed, 3.24 s wall
+- 03:10:39 thresh_2_14 planar stage 5, 12.000 s, completed, 3.05 s wall
+- 03:10:39 thresh_2_11 planar stage 5, 12.000 s, completed, 3.11 s wall
+- 03:10:39 Batch through thresh_2_17 best thresh_2_02 t=12.0
+- 03:10:40 thresh_3_07 planar stage 5, 2.678 s, drop, 0.76 s wall
+- 03:10:40 thresh_3_04 planar stage 5, 2.472 s, drop, 0.79 s wall
+- 03:10:40 thresh_3_00 planar stage 5, 2.912 s, drop, 0.86 s wall
+- 03:10:41 thresh_3_06 planar stage 5, 2.930 s, drop, 0.92 s wall
+- 03:10:41 thresh_3_09 planar stage 5, 2.534 s, drop, 0.71 s wall
+- 03:10:41 thresh_3_10 planar stage 5, 2.550 s, drop, 0.75 s wall
+- 03:10:42 thresh_3_12 planar stage 5, 3.458 s, drop, 0.99 s wall
+- 03:10:42 thresh_3_13 planar stage 5, 2.760 s, drop, 0.79 s wall
+- 03:10:42 thresh_3_15 planar stage 5, 2.952 s, drop, 0.93 s wall
+- 03:10:43 thresh_3_16 planar stage 5, 3.000 s, drop, 0.99 s wall
+- 03:10:43 thresh_3_02 planar stage 5, 12.000 s, completed, 3.40 s wall
+- 03:10:43 thresh_3_03 planar stage 5, 12.000 s, completed, 3.40 s wall
+- 03:10:43 thresh_3_08 planar stage 5, 12.000 s, completed, 3.48 s wall
+- 03:10:43 thresh_3_01 planar stage 5, 12.000 s, completed, 3.48 s wall
+- 03:10:43 thresh_3_05 planar stage 5, 12.000 s, completed, 3.50 s wall
+- 03:10:44 thresh_3_17 planar stage 5, 4.336 s, drop, 1.29 s wall
+- 03:10:44 thresh_3_11 planar stage 5, 12.000 s, completed, 3.33 s wall
+- 03:10:44 thresh_3_14 planar stage 5, 12.000 s, completed, 3.23 s wall
+- 03:10:44 Batch through thresh_3_17 best thresh_3_08 t=12.0
+- 03:10:45 thresh_4_00 planar stage 5, 2.520 s, drop, 0.79 s wall
+- 03:10:45 thresh_4_04 planar stage 5, 2.898 s, drop, 0.91 s wall
+- 03:10:46 thresh_4_01 planar stage 5, 2.860 s, drop, 0.96 s wall
+- 03:10:46 thresh_4_03 planar stage 5, 3.066 s, drop, 0.97 s wall
+- 03:10:46 thresh_4_06 planar stage 5, 3.116 s, drop, 1.00 s wall
+- 03:10:46 thresh_4_07 planar stage 5, 3.296 s, drop, 1.07 s wall
+- 03:10:46 thresh_4_09 planar stage 5, 3.428 s, drop, 0.95 s wall
+- 03:10:46 thresh_4_10 planar stage 5, 2.974 s, drop, 0.90 s wall
+- 03:10:46 thresh_4_13 planar stage 5, 2.976 s, drop, 0.88 s wall
+- 03:10:47 thresh_4_12 planar stage 5, 3.148 s, drop, 1.03 s wall
+- 03:10:47 thresh_4_15 planar stage 5, 2.658 s, drop, 0.81 s wall
+- 03:10:47 thresh_4_16 planar stage 5, 2.644 s, drop, 0.77 s wall
+- 03:10:48 thresh_4_02 planar stage 5, 12.000 s, completed, 3.38 s wall
+- 03:10:48 thresh_4_08 planar stage 5, 12.000 s, completed, 3.39 s wall
+- 03:10:48 thresh_4_05 planar stage 5, 12.000 s, completed, 3.47 s wall
+- 03:10:49 thresh_4_11 planar stage 5, 12.000 s, completed, 3.27 s wall
+- 03:10:49 thresh_4_14 planar stage 5, 12.000 s, completed, 3.20 s wall
+- 03:10:50 thresh_4_17 planar stage 5, 12.000 s, completed, 3.22 s wall
+- 03:10:50 Batch through thresh_4_17 best thresh_4_11 t=12.0
+- 03:10:51 thresh_5_04 planar stage 5, 2.722 s, drop, 1.04 s wall
+- 03:10:51 thresh_5_00 planar stage 5, 2.960 s, drop, 1.14 s wall
+- 03:10:51 thresh_5_06 planar stage 5, 3.010 s, drop, 1.17 s wall
+- 03:10:51 thresh_5_01 planar stage 5, 3.268 s, drop, 1.17 s wall
+- 03:10:51 thresh_5_03 planar stage 5, 2.984 s, drop, 1.19 s wall
+- 03:10:51 thresh_5_07 planar stage 5, 3.096 s, drop, 1.19 s wall
+- 03:10:51 thresh_5_08 planar stage 5, 3.348 s, drop, 1.23 s wall
+- 03:10:51 thresh_5_05 planar stage 5, 3.044 s, drop, 1.23 s wall
+- 03:10:52 thresh_5_10 planar stage 5, 2.622 s, drop, 0.83 s wall
+- 03:10:52 thresh_5_12 planar stage 5, 2.862 s, drop, 0.92 s wall
+- 03:10:52 thresh_5_11 planar stage 5, 3.002 s, drop, 0.93 s wall
+- 03:10:52 thresh_5_09 planar stage 5, 3.590 s, drop, 1.07 s wall
+- 03:10:52 thresh_5_13 planar stage 5, 2.822 s, drop, 0.92 s wall
+- 03:10:52 thresh_5_16 planar stage 5, 2.960 s, drop, 0.91 s wall
+- 03:10:52 thresh_5_15 planar stage 5, 2.956 s, drop, 0.95 s wall
+- 03:10:53 thresh_5_02 planar stage 5, 12.000 s, completed, 3.45 s wall
+- 03:10:54 thresh_5_14 planar stage 5, 12.000 s, completed, 3.13 s wall
+- 03:10:55 thresh_5_17 planar stage 5, 12.000 s, completed, 2.97 s wall
+- 03:10:55 Batch through thresh_5_17 best thresh_5_02 t=12.0
+- 03:10:56 thresh_6_08 planar stage 5, 2.370 s, pitch, 0.75 s wall
+- 03:10:56 thresh_6_03 planar stage 5, 2.820 s, drop, 0.82 s wall
+- 03:10:56 thresh_6_01 planar stage 5, 2.778 s, drop, 0.86 s wall
+- 03:10:56 thresh_6_07 planar stage 5, 2.936 s, drop, 0.88 s wall
+- 03:10:56 thresh_6_06 planar stage 5, 2.984 s, drop, 0.92 s wall
+- 03:10:56 thresh_6_05 planar stage 5, 3.030 s, drop, 0.96 s wall
+- 03:10:56 thresh_6_00 planar stage 5, 3.174 s, drop, 0.99 s wall
+- 03:10:57 thresh_6_09 planar stage 5, 2.538 s, drop, 0.90 s wall
+- 03:10:57 thresh_6_12 planar stage 5, 2.990 s, drop, 1.17 s wall
+- 03:10:57 thresh_6_11 planar stage 5, 3.372 s, drop, 1.30 s wall
+- 03:10:57 thresh_6_14 planar stage 5, 3.024 s, drop, 1.22 s wall
+- 03:10:57 thresh_6_15 planar stage 5, 3.320 s, drop, 1.35 s wall
+- 03:10:58 thresh_6_13 planar stage 5, 4.608 s, drop, 1.74 s wall
+- 03:10:58 thresh_6_16 planar stage 5, 3.122 s, drop, 1.25 s wall
+- 03:10:58 thresh_6_17 planar stage 5, 3.130 s, drop, 1.10 s wall
+- 03:10:59 thresh_6_04 planar stage 5, 12.000 s, completed, 3.89 s wall
+- 03:10:59 thresh_6_02 planar stage 5, 12.000 s, completed, 3.96 s wall
+- 03:11:00 thresh_6_10 planar stage 5, 12.000 s, completed, 3.82 s wall
+- 03:11:00 Batch through thresh_6_17 best thresh_6_04 t=12.0
+- 03:11:01 verify_same_tune_3 stage 1, 8.000 s, completed, 1.50 s wall
+- 03:11:01 Fresh same_tune_3 exact = True differing []
+- 03:11:01 verify_same_s2_off stage 1, 8.000 s, completed, 1.50 s wall
+- 03:11:01 Fresh same_s2_off exact = True differing []
+- 03:11:01 verify_same_phase_off_R stage 1, 8.000 s, completed, 1.61 s wall
+- 03:11:01 verify_same_s2_off_R stage 1, 8.000 s, completed, 1.62 s wall
+- 03:11:01 Fresh same_phase_off_R exact = True differing []
+- 03:11:01 Fresh same_s2_off_R exact = True differing []
+- 03:11:02 verify_same_stage2_R stage 2, 8.000 s, completed, 1.95 s wall
+- 03:11:02 Fresh same_stage2_R exact = True differing []
+- 03:11:02 verify_same_stage2 stage 2, 8.000 s, completed, 2.08 s wall
+- 03:11:02 Fresh same_stage2 exact = True differing []
+- 03:11:05 verify_same_stage5 stage 5, 1.578 s, drop, 0.59 s wall
+- 03:11:05 Fresh same_stage5 exact = True differing []
+- 03:11:06 verify_same_phase_R stage 2, 8.000 s, completed, 1.87 s wall
+- 03:11:06 Fresh same_phase_R exact = True differing []
+- 03:11:06 verify_fit_air stage 1, 8.000 s, completed, 1.38 s wall
+- 03:11:06 Fresh fit_air exact = True differing []
+- 03:11:06 verify_fit_stage2 stage 2, 8.000 s, completed, 1.74 s wall
+- 03:11:07 Fresh fit_stage2 exact = True differing []
+- 03:11:07 verify_same_full stage 4, 12.000 s, completed, 3.27 s wall
+- 03:11:07 Fresh same_full exact = True differing []
+- 03:11:08 verify_same_zero_bias stage 4, 12.000 s, completed, 3.45 s wall
+- 03:11:08 Fresh same_zero_bias exact = True differing []
+- 03:11:09 verify_fit_off stage 1, 8.000 s, completed, 1.28 s wall
+- 03:11:09 Fresh fit_off exact = True differing []
+- 03:11:10 verify_fit_stage5 stage 5, 1.682 s, drop, 0.51 s wall
+- 03:11:10 Fresh fit_stage5 exact = True differing []
+- 03:11:10 verify_fit_off_R stage 1, 8.000 s, completed, 1.25 s wall
+- 03:11:10 Fresh fit_off_R exact = True differing []
+- 03:11:11 verify_fit_stage2_R stage 2, 8.000 s, completed, 1.73 s wall
+- 03:11:11 Fresh fit_stage2_R exact = True differing []
+- 03:11:13 verify_plane5 planar stage 5, 1.682 s, drop, 0.51 s wall
+- 03:11:13 Fresh plane5 exact = True differing []
+- 03:11:13 verify_fit_full stage 4, 12.000 s, completed, 3.20 s wall
+- 03:11:13 Fresh fit_full exact = True differing []
+- 03:11:14 verify_fit_zero stage 4, 12.000 s, completed, 3.34 s wall
+- 03:11:14 Fresh fit_zero exact = True differing []
+- 03:11:15 verify_fit_quarter stage 4, 12.000 s, completed, 3.08 s wall
+- 03:11:15 Fresh fit_quarter exact = True differing []
+- 03:11:23 30 second tests, compliant lateral guide vs planar joints for five candidates. Reject failure, poor progression and double landings. Rank survivors by gait period and loading, separately check original MN definition.
+- 03:11:28 long_free_thresh_6_10 stage 5, 5.718 s, drop, 1.64 s wall
+- 03:11:34 long_free_motor_06_22 stage 5, 30.000 s, completed, 8.14 s wall
+- 03:11:34 long_free_motor_06_18 stage 5, 30.000 s, completed, 8.15 s wall
+- 03:11:35 long_plane_motor_06_22 planar stage 5, 30.000 s, completed, 8.38 s wall
+- 03:11:35 long_plane_motor_06_18 planar stage 5, 30.000 s, completed, 8.60 s wall
+- 03:11:35 long_plane_thresh_6_10 planar stage 5, 30.000 s, completed, 8.65 s wall
+- 03:11:35 long_plane_motor_06_08 planar stage 5, 30.000 s, completed, 9.04 s wall
+- 03:11:35 long_plane_thresh_3_08 planar stage 5, 30.000 s, completed, 8.83 s wall
+- 03:11:35 long_free_motor_06_08 stage 5, 30.000 s, completed, 9.06 s wall
+- 03:11:36 long_free_thresh_3_08 stage 5, 30.000 s, completed, 7.83 s wall
+- 03:11:36 Batch through long_free_thresh_3_08 best long_plane_thresh_6_10 t=30.0
+- 03:12:10 verify_fit_pitch stage 4, 2.912 s, drop, 0.96 s wall
+- 03:12:10 Fresh fit_pitch exact = True differing []
+- 03:12:12 verify_fit_lift stage 4, 12.000 s, completed, 3.02 s wall
+- 03:12:12 Fresh fit_lift exact = True differing []
+- 03:12:12 verify_thresh_3_08 planar stage 5, 12.000 s, completed, 3.16 s wall
+- 03:12:13 Fresh thresh_3_08 exact = True differing []
+- 03:12:13 verify_fit_half stage 4, 12.000 s, completed, 3.31 s wall
+- 03:12:13 Fresh fit_half exact = True differing []
+- 03:12:17 verify_long_plane_thresh_3_08 planar stage 5, 30.000 s, completed, 7.46 s wall
+- 03:12:17 Fresh long_plane_thresh_3_08 exact = True differing []
+- 03:12:17 verify_long_free_thresh_3_08 stage 5, 30.000 s, completed, 7.61 s wall
+- 03:12:17 Fresh long_free_thresh_3_08 exact = True differing []
+- 03:12:31 Basin test: 88 one-at-a-time 1% variations of all explicit conductances, adaptation, drives, sensor scales, contact conversion and normalization factors. Twelve seconds per trial.
+- 03:12:37 basin_000 planar stage 5, 12.000 s, completed, 3.42 s wall
+- 03:12:38 basin_002 planar stage 5, 12.000 s, completed, 3.43 s wall
+- 03:12:38 basin_001 planar stage 5, 12.000 s, completed, 3.47 s wall
+- 03:12:38 basin_003 planar stage 5, 12.000 s, completed, 3.51 s wall
+- 03:12:38 basin_006 planar stage 5, 12.000 s, completed, 3.50 s wall
+- 03:12:38 basin_005 planar stage 5, 12.000 s, completed, 3.50 s wall
+- 03:12:38 basin_008 planar stage 5, 12.000 s, completed, 3.56 s wall
+- 03:12:38 basin_007 planar stage 5, 12.000 s, completed, 3.59 s wall
+- 03:12:38 basin_004 planar stage 5, 12.000 s, completed, 3.82 s wall
+- 03:12:41 basin_011 planar stage 5, 12.000 s, completed, 3.49 s wall
+- 03:12:41 basin_009 planar stage 5, 12.000 s, completed, 3.61 s wall
+- 03:12:41 basin_010 planar stage 5, 12.000 s, completed, 3.55 s wall
+- 03:12:41 basin_012 planar stage 5, 12.000 s, completed, 3.45 s wall
+- 03:12:41 basin_016 planar stage 5, 12.000 s, completed, 3.36 s wall
+- 03:12:41 basin_015 planar stage 5, 12.000 s, completed, 3.52 s wall
+- 03:12:41 basin_017 planar stage 5, 12.000 s, completed, 3.31 s wall
+- 03:12:41 basin_014 planar stage 5, 12.000 s, completed, 3.62 s wall
+- 03:12:41 basin_013 planar stage 5, 12.000 s, completed, 3.71 s wall
+- 03:12:44 basin_018 planar stage 5, 12.000 s, completed, 3.30 s wall
+- 03:12:44 basin_022 planar stage 5, 12.000 s, completed, 3.20 s wall
+- 03:12:44 basin_019 planar stage 5, 12.000 s, completed, 3.35 s wall
+- 03:12:45 basin_020 planar stage 5, 12.000 s, completed, 3.35 s wall
+- 03:12:45 basin_021 planar stage 5, 12.000 s, completed, 3.32 s wall
+- 03:12:45 basin_023 planar stage 5, 12.000 s, completed, 3.28 s wall
+- 03:12:45 basin_024 planar stage 5, 12.000 s, completed, 3.30 s wall
+- 03:12:45 basin_025 planar stage 5, 12.000 s, completed, 3.35 s wall
+- 03:12:45 basin_026 planar stage 5, 12.000 s, completed, 3.29 s wall
+- 03:12:48 basin_027 planar stage 5, 12.000 s, completed, 3.20 s wall
+- 03:12:48 basin_028 planar stage 5, 12.000 s, completed, 3.22 s wall
+- 03:12:48 basin_030 planar stage 5, 12.000 s, completed, 3.21 s wall
+- 03:12:48 basin_031 planar stage 5, 12.000 s, completed, 3.20 s wall
+- 03:12:48 basin_029 planar stage 5, 12.000 s, completed, 3.29 s wall
+- 03:12:48 basin_034 planar stage 5, 12.000 s, completed, 3.10 s wall
+- 03:12:48 basin_032 planar stage 5, 12.000 s, completed, 3.25 s wall
+- 03:12:48 basin_033 planar stage 5, 12.000 s, completed, 3.30 s wall
+- 03:12:48 basin_035 planar stage 5, 12.000 s, completed, 3.27 s wall
+- 03:12:51 basin_036 planar stage 5, 12.000 s, completed, 3.22 s wall
+- 03:12:51 basin_037 planar stage 5, 12.000 s, completed, 3.16 s wall
+- 03:12:51 basin_040 planar stage 5, 12.000 s, completed, 3.10 s wall
+- 03:12:51 basin_038 planar stage 5, 12.000 s, completed, 3.22 s wall
+- 03:12:51 basin_039 planar stage 5, 12.000 s, completed, 3.28 s wall
+- 03:12:51 basin_041 planar stage 5, 12.000 s, completed, 3.23 s wall
+- 03:12:51 basin_042 planar stage 5, 12.000 s, completed, 3.29 s wall
+- 03:12:51 basin_043 planar stage 5, 12.000 s, completed, 3.32 s wall
+- 03:12:51 basin_044 planar stage 5, 12.000 s, completed, 3.27 s wall
+- 03:12:54 basin_045 planar stage 5, 12.000 s, completed, 3.13 s wall
+- 03:12:54 basin_046 planar stage 5, 12.000 s, completed, 3.12 s wall
+- 03:12:54 basin_047 planar stage 5, 12.000 s, completed, 3.19 s wall
+- 03:12:54 basin_048 planar stage 5, 12.000 s, completed, 3.21 s wall
+- 03:12:54 basin_049 planar stage 5, 12.000 s, completed, 3.15 s wall
+- 03:12:54 basin_050 planar stage 5, 12.000 s, completed, 3.28 s wall
+- 03:12:54 basin_051 planar stage 5, 12.000 s, completed, 3.16 s wall
+- 03:12:55 basin_052 planar stage 5, 12.000 s, completed, 3.14 s wall
+- 03:12:55 basin_053 planar stage 5, 12.000 s, completed, 3.17 s wall
+- 03:12:58 basin_055 planar stage 5, 12.000 s, completed, 3.78 s wall
+- 03:12:58 basin_058 planar stage 5, 12.000 s, completed, 3.57 s wall
+- 03:12:58 basin_059 planar stage 5, 12.000 s, completed, 3.37 s wall
+- 03:12:58 basin_061 planar stage 5, 12.000 s, completed, 3.27 s wall
+- 03:12:58 basin_057 planar stage 5, 12.000 s, completed, 3.59 s wall
+- 03:12:58 basin_054 planar stage 5, 12.000 s, completed, 3.79 s wall
+- 03:12:58 basin_056 planar stage 5, 12.000 s, completed, 3.68 s wall
+- 03:12:58 basin_060 planar stage 5, 12.000 s, completed, 3.37 s wall
+- 03:12:58 basin_062 planar stage 5, 12.000 s, completed, 3.28 s wall
+- 03:13:01 basin_063 planar stage 5, 12.000 s, completed, 3.31 s wall
+- 03:13:01 basin_070 planar stage 5, 12.000 s, completed, 3.37 s wall
+- 03:13:01 basin_064 planar stage 5, 12.000 s, completed, 3.40 s wall
+- 03:13:01 basin_067 planar stage 5, 12.000 s, completed, 3.40 s wall
+- 03:13:01 basin_071 planar stage 5, 12.000 s, completed, 3.41 s wall
+- 03:13:01 basin_068 planar stage 5, 12.000 s, completed, 3.45 s wall
+- 03:13:01 basin_069 planar stage 5, 12.000 s, completed, 3.49 s wall
+- 03:13:01 basin_065 planar stage 5, 12.000 s, completed, 3.51 s wall
+- 03:13:02 basin_066 planar stage 5, 12.000 s, completed, 3.67 s wall
+- 03:13:05 basin_072 planar stage 5, 12.000 s, completed, 3.40 s wall
+- 03:13:05 basin_077 planar stage 5, 12.000 s, completed, 3.41 s wall
+- 03:13:05 basin_073 planar stage 5, 12.000 s, completed, 3.51 s wall
+- 03:13:05 basin_075 planar stage 5, 12.000 s, completed, 3.49 s wall
+- 03:13:05 basin_074 planar stage 5, 12.000 s, completed, 3.54 s wall
+- 03:13:05 basin_076 planar stage 5, 12.000 s, completed, 3.55 s wall
+- 03:13:05 basin_079 planar stage 5, 12.000 s, completed, 3.51 s wall
+- 03:13:05 basin_078 planar stage 5, 12.000 s, completed, 3.53 s wall
+- 03:13:05 basin_080 planar stage 5, 12.000 s, completed, 3.37 s wall
+- 03:13:08 basin_081 planar stage 5, 12.000 s, completed, 3.02 s wall
+- 03:13:08 basin_082 planar stage 5, 12.000 s, completed, 3.05 s wall
+- 03:13:08 basin_083 planar stage 5, 12.000 s, completed, 3.09 s wall
+- 03:13:08 basin_084 planar stage 5, 12.000 s, completed, 3.11 s wall
+- 03:13:08 basin_085 planar stage 5, 12.000 s, completed, 3.05 s wall
+- 03:13:08 basin_086 planar stage 5, 12.000 s, completed, 3.04 s wall
+- 03:13:08 basin_087 planar stage 5, 12.000 s, completed, 3.03 s wall
+- 03:13:08 Batch through basin_087 best basin_013 t=12.0
+- 03:13:36 ground_air stage 1, 8.000 s, completed, 1.20 s wall
+- 03:13:37 ground_air_R stage 1, 8.000 s, completed, 1.16 s wall
+- 03:13:37 Ground gains in suspension, stage 1, validation pulse ['hip_R', 4.364, 4.424, -7.9596633551762315]
+- 03:13:38 ground_sensory stage 2, 8.000 s, completed, 1.59 s wall
+- 03:13:40 ground_sensory_R stage 2, 8.000 s, completed, 1.54 s wall
+- 03:13:40 Ground gains in suspension, stage 2, validation pulse ['hip_R', 4.352, 4.412, -7.9596633551762315]
+- 03:13:45 verify_ground_air_R stage 1, 8.000 s, completed, 1.64 s wall
+- 03:13:45 verify_ground_sensory stage 2, 8.000 s, completed, 1.66 s wall
+- 03:13:45 verify_ground_air stage 1, 8.000 s, completed, 1.64 s wall
+- 03:13:45 verify_ground_sensory_R stage 2, 8.000 s, completed, 1.64 s wall
+- 03:13:45 Fresh ground_sensory exact = True differing []
+- 03:13:45 Fresh ground_air exact = True differing []
+- 03:13:45 Fresh ground_air_R exact = True differing []
+- 03:13:45 Fresh ground_sensory_R exact = True differing []
+- 03:17:26 Saved motion.gif from recorded kinematics, checked 750 arrays in 30 distinct repeat processes, and indexed 472 optimizer and sensitivity trials. Updated replay.py to select the archived model by its planar flag.
+- 03:19:25 Archived static inputs, source hashes, transfer results, layout, contact, and force checks. The Stage 5 plot is progress.png.
+- 03:21:12 RESULTS.md includes the previous and corrected circuits, timing fit, actual guide loads, ground search, suspension transfer, and precise limits. Staged all 472 optimizer and sensitivity traces in the Dec14_Review handoff.
+- 03:21:56 Verified 1,739 archive files against the working directory by SHA-256. Source hashes matched. All eight matched trial configurations differ from the prior version only by label. Both long tests have identical settings except labels and use different trunk constraints. Checked 865 local links with none missing. Repository clean.

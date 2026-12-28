@@ -1,0 +1,48 @@
+[
+  {
+    "name": "forcecap20_80",
+    "base": "D:\\Users\\Ben Bolen\\CAD3DOF_20261102\\contact_handover_20261103\\runs\\nominal_full5_tau10.json",
+    "runner": "control_forcecap.py",
+    "overrides": {
+      "duration": 28.0,
+      "support_cap_final": 0.8,
+      "support_wean_start": 8.0,
+      "support_wean_duration": 8.0,
+      "contact_force_allowance": 20.0
+    }
+  },
+  {
+    "name": "forcecap20_70",
+    "base": "D:\\Users\\Ben Bolen\\CAD3DOF_20261102\\contact_handover_20261103\\runs\\nominal_full5_tau10.json",
+    "runner": "control_forcecap.py",
+    "overrides": {
+      "duration": 28.0,
+      "support_cap_final": 0.7,
+      "support_wean_start": 8.0,
+      "support_wean_duration": 8.0,
+      "contact_force_allowance": 20.0
+    }
+  },
+  {
+    "name": "forcecap40_70",
+    "base": "D:\\Users\\Ben Bolen\\CAD3DOF_20261102\\contact_handover_20261103\\runs\\nominal_full5_tau10.json",
+    "runner": "control_forcecap.py",
+    "overrides": {
+      "duration": 28.0,
+      "support_cap_final": 0.7,
+      "support_wean_start": 8.0,
+      "support_wean_duration": 8.0,
+      "contact_force_allowance": 40.0
+    }
+  },
+  {
+    "name": "smooth77p5",
+    "base": "D:\\Users\\Ben Bolen\\CAD3DOF_20261102\\contact_handover_20261103\\runs\\nominal_full5_tau10.json",
+    "overrides": {
+      "duration": 28.0,
+      "support_cap_final": 0.775,
+      "support_wean_start": 8.0,
+      "support_wean_duration": 8.0
+    }
+  }
+]

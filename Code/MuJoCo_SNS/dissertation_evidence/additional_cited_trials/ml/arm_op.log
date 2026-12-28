@@ -1,0 +1,62 @@
+TOP Act_triceps                  SubSystem    SNS_Library/MuscleActivation
+TOP BPA_biceps                   SubSystem    SNS_Library/BPA_20mm
+TOP BPA_triceps                  SubSystem    SNS_Library/BPA_20mm
+TOP ElbowModel                   SubSystem    
+TOP Ia_biceps                    SubSystem    SNS_Library/IaMuscleSpindle
+TOP Ia_triceps                   SubSystem    SNS_Library/IaMuscleSpindle
+TOP Ib_biceps                    SubSystem    SNS_Library/IbGolgiTendon
+TOP Ib_triceps                   SubSystem    SNS_Library/IbGolgiTendon
+TOP MN_biceps                    SubSystem    SNS_Library/NonSpikingNeuron
+TOP MN_triceps                   SubSystem    SNS_Library/NonSpikingNeuron
+TOP P2kPa_bi                     Gain         
+TOP P2kPa_tri                    Gain         
+TOP SN_Ia_bi                     SubSystem    SNS_Library/NonSpikingNeuron
+TOP SN_Ia_tri                    SubSystem    SNS_Library/NonSpikingNeuron
+TOP SN_Ib_bi                     SubSystem    SNS_Library/NonSpikingNeuron
+TOP SN_Ib_tri                    SubSystem    SNS_Library/NonSpikingNeuron
+TOP desc_bi_c                    Constant     
+TOP desc_tri_c                   Constant     
+TOP log_A_bi                     ToWorkspace  
+TOP log_A_tri                    ToWorkspace  
+TOP log_F_bi                     ToWorkspace  
+TOP log_F_tri                    ToWorkspace  
+TOP log_P_bi                     ToWorkspace  
+TOP log_V_MN_bi                  ToWorkspace  
+TOP log_V_MN_tri                 ToWorkspace  
+TOP log_mCup                     ToWorkspace  
+TOP log_th                       ToWorkspace  
+TOP rBi                          Gain         
+TOP rTri                         Gain         
+TOP syn_1_SN_Ia_bi_to_MN_biceps  SubSystem    SNS_Library/NonSpikingSynapse
+TOP syn_2_SN_Ia_bi_to_MN_triceps SubSystem    SNS_Library/NonSpikingSynapse
+TOP syn_3_SN_Ia_tri_to_MN_triceps SubSystem    SNS_Library/NonSpikingSynapse
+TOP syn_4_SN_Ia_tri_to_MN_biceps SubSystem    SNS_Library/NonSpikingSynapse
+TOP syn_5_SN_Ib_bi_to_MN_biceps  SubSystem    SNS_Library/NonSpikingSynapse
+TOP syn_6_SN_Ib_tri_to_MN_triceps SubSystem    SNS_Library/NonSpikingSynapse
+TOP thScl                        Gain         
+TOP thSclT                       Gain         
+TOP thdScl                       Gain         
+TOP thdSclT                      Gain         
+Input of Ia_biceps/1 comes from Ia_biceps/1 (SubSystem)
+   Wl = 24
+   Wv = 8
+   Imax = 10
+Input of Ia_triceps/1 comes from Ia_triceps/1 (SubSystem)
+   Wl = 24
+   Wv = 8
+   Imax = 10
+Input of MN_biceps comes from desc_bi_c
+Input of MN_triceps comes from desc_tri_c
+SN_Ia_bi     t=0: -52.00000  t=0.5: -14.92590  t=5: -6.65205  t=9.99: -11.34208  min -52.00000  max +31.14480
+SN_Ia_tri    t=0: -52.00000  t=0.5: -50.85791  t=5: -51.07231  t=9.99: -51.95126  min -52.00000  max +12.69482
+SN_Ib_bi     t=0: -52.00000  t=0.5: -50.60587  t=5: -50.34238  t=9.99: -49.86758  min -52.00000  max -49.77014
+SN_Ib_tri    t=0: -52.00000  t=0.5: -50.56757  t=5: -50.91484  t=9.99: -51.78487  min -52.00632  max -50.26218
+Ia_biceps    t=0: +0.00000  t=0.5: +5.04052  t=5: +6.39059  t=9.99: +3.66223  min +0.00000  max +10.00000
+Ia_triceps   t=0: +0.00000  t=0.5: +0.00000  t=5: +0.00000  t=9.99: +0.00000  min +0.00000  max +8.55094
+Ib_biceps    t=0: +0.60691  t=0.5: +0.57124  t=5: +0.67427  t=9.99: +0.86043  min +0.05639  max +0.89312
+Ib_triceps   t=0: +0.66185  t=0.5: +0.54649  t=5: +0.41117  t=9.99: +0.06766  min +0.00000  max +0.70250
+V_MN_bi      t=0: -52.00000  t=0.5: -44.56678  t=5: -44.56598  t=9.99: -44.56312  min -52.00000  max -44.56306
+V_MN_tri     t=0: -52.00000  t=0.5: -44.72721  t=5: -44.72907  t=9.99: -44.73616  min -52.00000  max -44.51098
+A_bi         t=0: +0.39238  t=0.5: +0.38341  t=5: +0.39648  t=9.99: +0.41560  min +0.31359  max +0.42100
+A_tri        t=0: +0.40000  t=0.5: +0.38500  t=5: +0.36645  t=9.99: +0.32000  min +0.27947  max +0.40551
+ARM_OPERATING_POINT_DONE

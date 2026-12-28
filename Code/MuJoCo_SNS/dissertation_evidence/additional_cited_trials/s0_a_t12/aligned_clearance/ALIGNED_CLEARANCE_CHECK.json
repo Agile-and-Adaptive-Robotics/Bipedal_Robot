@@ -1,0 +1,294 @@
+{
+  "machine": "easteregg2",
+  "source": "D:\\temp\\biw2lvar_ground_20261208\\spring0\\s0_a_t12\\aligned_trace.npz",
+  "source_sha256": "a19123d50aac9455b5fd8dd9c5e74ac8d2f3e13bd3a62863dfef6fa6c1f33090",
+  "model": "D:\\temp\\biw2lvar_ground_20261208\\spring0\\s0_a_t12\\model.mjb",
+  "model_sha256": "c388f5f83d8858bdbc11d279be4f67319abf80df784ca3f02cea59ef8db21d46",
+  "samples": 7700,
+  "stage": 4,
+  "accepted": true,
+  "applicable_to_supported_ground_stepping": true,
+  "timing_gate": true,
+  "protected_knee_gate": true,
+  "knees": [
+    {
+      "side": "r",
+      "maximum_native_coordinate_deg": -1.4217815866072356,
+      "hyperextension": false
+    },
+    {
+      "side": "l",
+      "maximum_native_coordinate_deg": -1.4491299883032083,
+      "hyperextension": false
+    }
+  ],
+  "clearance_gate": true,
+  "feet": [
+    {
+      "side": "r",
+      "sustained_clear_unloaded_swings": 5,
+      "episodes": [
+        {
+          "interval_start_s": 5.236,
+          "interval_end_s": 5.582,
+          "duration_s": 0.3460000000000001,
+          "conservative_peak_clearance_m": 0.030687065207611934,
+          "maximum_abs_load_bw": 0.0,
+          "intervals": 173
+        },
+        {
+          "interval_start_s": 7.064,
+          "interval_end_s": 7.406,
+          "duration_s": 0.34199999999999964,
+          "conservative_peak_clearance_m": 0.03724956668140126,
+          "maximum_abs_load_bw": 0.0,
+          "intervals": 171
+        },
+        {
+          "interval_start_s": 8.848,
+          "interval_end_s": 9.118,
+          "duration_s": 0.2699999999999996,
+          "conservative_peak_clearance_m": 0.03726870288423921,
+          "maximum_abs_load_bw": 0.0,
+          "intervals": 135
+        },
+        {
+          "interval_start_s": 10.618,
+          "interval_end_s": 10.934000000000001,
+          "duration_s": 0.3160000000000007,
+          "conservative_peak_clearance_m": 0.04092586852862327,
+          "maximum_abs_load_bw": 0.0,
+          "intervals": 158
+        },
+        {
+          "interval_start_s": 12.398,
+          "interval_end_s": 12.682,
+          "duration_s": 0.2840000000000007,
+          "conservative_peak_clearance_m": 0.03767562289793389,
+          "maximum_abs_load_bw": 0.0,
+          "intervals": 142
+        }
+      ],
+      "minimum_mesh_height_m": -0.003964331279064728,
+      "maximum_mesh_height_m": 0.04093565582616296
+    },
+    {
+      "side": "l",
+      "sustained_clear_unloaded_swings": 4,
+      "episodes": [
+        {
+          "interval_start_s": 6.184,
+          "interval_end_s": 6.45,
+          "duration_s": 0.266,
+          "conservative_peak_clearance_m": 0.026380981096532377,
+          "maximum_abs_load_bw": 0.0,
+          "intervals": 133
+        },
+        {
+          "interval_start_s": 7.968,
+          "interval_end_s": 8.32,
+          "duration_s": 0.3520000000000003,
+          "conservative_peak_clearance_m": 0.047033195055172755,
+          "maximum_abs_load_bw": 0.0,
+          "intervals": 176
+        },
+        {
+          "interval_start_s": 9.77,
+          "interval_end_s": 9.968000000000002,
+          "duration_s": 0.19800000000000217,
+          "conservative_peak_clearance_m": 0.011603143774428004,
+          "maximum_abs_load_bw": 0.0,
+          "intervals": 99
+        },
+        {
+          "interval_start_s": 11.524000000000001,
+          "interval_end_s": 11.836,
+          "duration_s": 0.3119999999999994,
+          "conservative_peak_clearance_m": 0.03892252652651799,
+          "maximum_abs_load_bw": 0.0,
+          "intervals": 156
+        }
+      ],
+      "minimum_mesh_height_m": -0.003975132121045662,
+      "maximum_mesh_height_m": 0.047040276519160235
+    }
+  ],
+  "independent_once_counted_contact_gate": {
+    "accepted": true,
+    "onsets_s": [
+      [
+        5.792,
+        7.526,
+        9.326,
+        11.084000000000001,
+        12.872000000000002
+      ],
+      [
+        6.6979999999999995,
+        8.46,
+        10.218000000000002,
+        12.000000000000002
+      ]
+    ],
+    "cycles": [
+      5,
+      4
+    ],
+    "duty": [
+      0.5985,
+      0.6635
+    ],
+    "phase_error": 0.016083236907205884,
+    "coverage": [
+      1.0,
+      1.0
+    ],
+    "mean_foot_bw": [
+      0.2982520920978707,
+      0.3177992753969512
+    ],
+    "loaded": true,
+    "mean_harness_vertical_bw": 0.3845844462759474,
+    "scope": "Once-counted vertical GRF; 5-13 s window, 0.05/0.025 BW hysteresis, >=80 ms preceding swing and >=100 ms stance. Requires separate movement and frontal gates."
+  },
+  "original_assessment_preserved": {
+    "path": "D:\\temp\\biw2lvar_ground_20261208\\spring0\\s0_a_t12.result.json",
+    "assessment": {
+      "score": 95.7479209646265,
+      "accepted": true,
+      "finite": true,
+      "complete": true,
+      "knee_cycles": [
+        5,
+        5
+      ],
+      "knee_ranges_deg": [
+        76.36013967172268,
+        72.29758865593031
+      ],
+      "hip_ranges_deg": [
+        40.35168644775183,
+        41.60940103851087
+      ],
+      "cycle_phase_error": 0.008415205905403352,
+      "cycle_coverage": 1.0,
+      "period_s": 1.7840000000000007,
+      "period_cv": 0.02119760690874559,
+      "left_right_phases": [
+        0.5080558539205154,
+        0.5164212910532271,
+        0.49107142857142805,
+        0.5101809954751125,
+        0.5010940919037202,
+        0.4925028835063443,
+        0.5027563395810368,
+        0.48761261261261296
+      ],
+      "contact_cycles": [
+        7,
+        7
+      ],
+      "contact_duty": [
+        0.7078571428571429,
+        0.7032857142857143
+      ],
+      "kine_score": -160.16281785837126,
+      "dx_m": 0.014168393204301119,
+      "contact_gate": true,
+      "frontal_gate": true,
+      "minimum_ankle_width_m": 0.2014988490368323,
+      "minimum_knee_width_m": 0.1819547519886587,
+      "crossed_ankle_fraction": 0.0,
+      "pelvis_local_right_axis": [
+        0.0,
+        4.547414961947327e-16,
+        1.0
+      ],
+      "anatomical_axis_verified_from_hip_anchors": true,
+      "frontal_scope": "Pelvis-frame calcaneus/tibia origins; not foot-edge clearance or full self-collision.",
+      "maximum_knee_extension_deg": [
+        -1.4217815866072356,
+        -1.4491299883032083
+      ],
+      "knee_extension_gate": true,
+      "ground_load_verified": true,
+      "legacy_contact_gate": true,
+      "measured_contact_gate": true,
+      "movement_gate": true,
+      "ground_tilt_gate": true,
+      "force_movement_gates_without_clearance": true,
+      "foot_clearance_gate": true
+    }
+  },
+  "protocol": {
+    "window_s": [
+      5.0,
+      13.0
+    ],
+    "unload_bw": 0.025,
+    "minimum_clearance_m": 0.001,
+    "peak_clearance_m": 0.01,
+    "minimum_duration_s": 0.08,
+    "minimum_swings_per_side": 3,
+    "geometry_sample_interval_s": 0.002
+  },
+  "geometry": [
+    {
+      "side": "r",
+      "geom_index": 7,
+      "geom_name": "talus_r_geom_1",
+      "vertices": 99,
+      "mesh_index": 6,
+      "includes_visual_noncolliding_meshes": true
+    },
+    {
+      "side": "r",
+      "geom_index": 8,
+      "geom_name": "calcn_r_geom_1",
+      "vertices": 1002,
+      "mesh_index": 7,
+      "includes_visual_noncolliding_meshes": true
+    },
+    {
+      "side": "r",
+      "geom_index": 9,
+      "geom_name": "toes_r_geom_1",
+      "vertices": 958,
+      "mesh_index": 8,
+      "includes_visual_noncolliding_meshes": true
+    },
+    {
+      "side": "l",
+      "geom_index": 27,
+      "geom_name": "talus_l_geom_1",
+      "vertices": 99,
+      "mesh_index": 12,
+      "includes_visual_noncolliding_meshes": true
+    },
+    {
+      "side": "l",
+      "geom_index": 28,
+      "geom_name": "calcn_l_geom_1",
+      "vertices": 1000,
+      "mesh_index": 13,
+      "includes_visual_noncolliding_meshes": true
+    },
+    {
+      "side": "l",
+      "geom_index": 29,
+      "geom_name": "toes_l_geom_1",
+      "vertices": 958,
+      "mesh_index": 14,
+      "includes_visual_noncolliding_meshes": true
+    }
+  ],
+  "frame": "x anterior, y superior, z right",
+  "body_weight_N": 768.756726,
+  "timing_scope": "Final qpos at each interval end. Accepted-interval forces are the last solver evaluation, not recomputed at the final pose. Both adjacent endpoint clearances AND both adjacent force observations must qualify; no interpolation or one-step shifted pairing.",
+  "conservatism": "Endpoint minimum and unfiltered absolute superior loads prevent a one-sample load/height transition from granting clearance. This is a discrete engineering gate, not a continuous-collision proof.",
+  "scope": "Independent load/whole-foot-mesh/knee check; original movement/frontal/controller criteria remain separately required. Air or standing protocols do not receive an alternating-ground pass.",
+  "force_recomputed": false,
+  "physics_steps": 0,
+  "neural_steps": 0,
+  "kinematics_evaluations": 7700
+}

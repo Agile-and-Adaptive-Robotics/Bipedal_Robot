@@ -1,0 +1,841 @@
+{
+  "nodes": [
+    {
+      "type": "HC-RG-E",
+      "label": "L RG ext",
+      "x": 830,
+      "y": 130,
+      "grp": "g0"
+    },
+    {
+      "type": "MN",
+      "label": "R Ank MN ext",
+      "x": 2175,
+      "y": 660,
+      "grp": "g1"
+    },
+    {
+      "type": "SN-Ib",
+      "label": "L Ank ext Ib",
+      "x": 100,
+      "y": 350,
+      "grp": "g2"
+    },
+    {
+      "type": "MN",
+      "label": "R Hip MN ext",
+      "x": 1895,
+      "y": 660,
+      "grp": "g1"
+    },
+    {
+      "type": "HC-PF-E",
+      "label": "L Hip PF ext",
+      "x": 565,
+      "y": 435,
+      "grp": "g3"
+    },
+    {
+      "type": "MN",
+      "label": "L Hip MN ext",
+      "x": 565,
+      "y": 660,
+      "grp": "g4"
+    },
+    {
+      "type": "MN",
+      "label": "L Ank MN ext",
+      "x": 285,
+      "y": 660,
+      "grp": "g4"
+    },
+    {
+      "type": "IN-InE",
+      "label": "L RG ext IN",
+      "x": 575,
+      "y": 85,
+      "grp": "g0"
+    },
+    {
+      "type": "HC-RG-F",
+      "label": "L RG flx",
+      "x": 830,
+      "y": 290,
+      "grp": "g0"
+    },
+    {
+      "type": "HC-PF-E",
+      "label": "R Hip PF ext",
+      "x": 1895,
+      "y": 435,
+      "grp": "g5"
+    },
+    {
+      "type": "SN-Ib",
+      "label": "R Ank ext Ib",
+      "x": 2360,
+      "y": 350,
+      "grp": "g6"
+    },
+    {
+      "type": "MN",
+      "label": "L Knee MN ext",
+      "x": 845,
+      "y": 660,
+      "grp": "g4"
+    },
+    {
+      "type": "MN",
+      "label": "R Knee MN ext",
+      "x": 1615,
+      "y": 660,
+      "grp": "g1"
+    },
+    {
+      "type": "HC-RG-E",
+      "label": "R RG ext",
+      "x": 1630,
+      "y": 130,
+      "grp": "g7"
+    },
+    {
+      "type": "IN-InE",
+      "label": "R RG ext IN",
+      "x": 1885,
+      "y": 85,
+      "grp": "g7"
+    },
+    {
+      "type": "HC-RG-F",
+      "label": "R RG flx",
+      "x": 1630,
+      "y": 290,
+      "grp": "g7"
+    },
+    {
+      "type": "IN-C",
+      "label": "L flx CIN",
+      "x": 1090,
+      "y": 330,
+      "grp": "g8"
+    },
+    {
+      "type": "IN-C",
+      "label": "R flx CIN",
+      "x": 1370,
+      "y": 330,
+      "grp": "g9"
+    },
+    {
+      "type": "IN-C",
+      "label": "L ext CIN",
+      "x": 1090,
+      "y": 90,
+      "grp": "g8"
+    },
+    {
+      "type": "IN-C",
+      "label": "R ext CIN",
+      "x": 1370,
+      "y": 90,
+      "grp": "g9"
+    },
+    {
+      "type": "SN-heel",
+      "label": "L heel contact",
+      "x": 100,
+      "y": 125,
+      "grp": "g10"
+    },
+    {
+      "type": "SN-toe",
+      "label": "L toe contact",
+      "x": 100,
+      "y": 590,
+      "grp": "g10"
+    },
+    {
+      "type": "SN-heel",
+      "label": "R heel contact",
+      "x": 2360,
+      "y": 125,
+      "grp": "g11"
+    },
+    {
+      "type": "SN-toe",
+      "label": "R toe contact",
+      "x": 2360,
+      "y": 590,
+      "grp": "g11"
+    },
+    {
+      "type": "HC-PF-E",
+      "label": "R Knee PF ext",
+      "x": 1615,
+      "y": 435,
+      "grp": "g5"
+    },
+    {
+      "type": "HC-PF-E",
+      "label": "L Knee PF ext",
+      "x": 845,
+      "y": 435,
+      "grp": "g3"
+    },
+    {
+      "type": "IN-IbIN",
+      "label": "L heel Ib IN",
+      "x": 355,
+      "y": 225,
+      "grp": "g10"
+    },
+    {
+      "type": "IN-IbIN",
+      "label": "R heel Ib IN",
+      "x": 2105,
+      "y": 225,
+      "grp": "g11"
+    }
+  ],
+  "edges": [
+    {
+      "from": "L RG flx",
+      "to": "L RG ext",
+      "sign": "exc",
+      "gain": 0.5,
+      "tag": "",
+      "pts": [
+        {
+          "x": 916,
+          "y": 242
+        }
+      ]
+    },
+    {
+      "from": "L heel Ib IN",
+      "to": "L RG ext",
+      "sign": "exc",
+      "gain": 0.12570695264462725,
+      "tag": "H",
+      "pts": [
+        {
+          "x": 457,
+          "y": 189
+        },
+        {
+          "x": 826,
+          "y": 207
+        }
+      ]
+    },
+    {
+      "from": "R Ank ext Ib",
+      "to": "R Ank MN ext",
+      "sign": "exc",
+      "gain": 0.28761884206377386,
+      "tag": "",
+      "pts": [
+        {
+          "x": 1955,
+          "y": 570
+        }
+      ]
+    },
+    {
+      "from": "R toe contact",
+      "to": "R Ank MN ext",
+      "sign": "exc",
+      "gain": 0.5449747696938038,
+      "tag": "P",
+      "pts": []
+    },
+    {
+      "from": "R Knee PF ext",
+      "to": "R Ank MN ext",
+      "sign": "exc",
+      "gain": 0.5068841825333177,
+      "tag": "",
+      "pts": [
+        {
+          "x": 1874,
+          "y": 599
+        }
+      ]
+    },
+    {
+      "from": "R heel Ib IN",
+      "to": "R Ank MN ext",
+      "sign": "exc",
+      "gain": 0.1649210930307154,
+      "tag": "F",
+      "pts": [
+        {
+          "x": 2060,
+          "y": 705
+        }
+      ]
+    },
+    {
+      "from": "R Hip PF ext",
+      "to": "R Hip MN ext",
+      "sign": "exc",
+      "gain": 0.5001793097074216,
+      "tag": "",
+      "pts": [
+        {
+          "x": 1715,
+          "y": 593
+        }
+      ]
+    },
+    {
+      "from": "R heel Ib IN",
+      "to": "R Hip MN ext",
+      "sign": "exc",
+      "gain": 0.1649210930307154,
+      "tag": "F",
+      "pts": [
+        {
+          "x": 2221,
+          "y": 549
+        }
+      ]
+    },
+    {
+      "from": "L RG ext",
+      "to": "L Hip PF ext",
+      "sign": "exc",
+      "gain": 2.4,
+      "tag": "",
+      "pts": [
+        {
+          "x": 886,
+          "y": 340
+        }
+      ]
+    },
+    {
+      "from": "L heel Ib IN",
+      "to": "L Hip PF ext",
+      "sign": "exc",
+      "gain": 0.19801160073167245,
+      "tag": "G",
+      "pts": [
+        {
+          "x": 479,
+          "y": 395
+        }
+      ]
+    },
+    {
+      "from": "L Hip PF ext",
+      "to": "L Hip MN ext",
+      "sign": "exc",
+      "gain": 0.5001793097074216,
+      "tag": "",
+      "pts": [
+        {
+          "x": 385,
+          "y": 593
+        }
+      ]
+    },
+    {
+      "from": "L heel Ib IN",
+      "to": "L Hip MN ext",
+      "sign": "exc",
+      "gain": 0.1649210930307154,
+      "tag": "F",
+      "pts": [
+        {
+          "x": 303,
+          "y": 325
+        },
+        {
+          "x": 455,
+          "y": 638
+        }
+      ]
+    },
+    {
+      "from": "L Ank ext Ib",
+      "to": "L Ank MN ext",
+      "sign": "exc",
+      "gain": 0.28761884206377386,
+      "tag": "",
+      "pts": []
+    },
+    {
+      "from": "L toe contact",
+      "to": "L Ank MN ext",
+      "sign": "exc",
+      "gain": 0.5449747696938038,
+      "tag": "P",
+      "pts": []
+    },
+    {
+      "from": "L Knee PF ext",
+      "to": "L Ank MN ext",
+      "sign": "exc",
+      "gain": 0.5068841825333177,
+      "tag": "",
+      "pts": [
+        {
+          "x": 722,
+          "y": 695
+        },
+        {
+          "x": 445,
+          "y": 701
+        }
+      ]
+    },
+    {
+      "from": "L heel Ib IN",
+      "to": "L Ank MN ext",
+      "sign": "exc",
+      "gain": 0.1649210930307154,
+      "tag": "F",
+      "pts": [
+        {
+          "x": 658,
+          "y": 390
+        },
+        {
+          "x": 624,
+          "y": 599
+        }
+      ]
+    },
+    {
+      "from": "L RG ext",
+      "to": "L RG ext IN",
+      "sign": "exc",
+      "gain": 4,
+      "tag": "",
+      "pts": []
+    },
+    {
+      "from": "L Ank ext Ib",
+      "to": "L RG ext IN",
+      "sign": "exc",
+      "gain": 0.024733030611597324,
+      "tag": "B",
+      "pts": [
+        {
+          "x": 520,
+          "y": 322
+        }
+      ]
+    },
+    {
+      "from": "R ext CIN",
+      "to": "L RG ext IN",
+      "sign": "exc",
+      "gain": 0.08,
+      "tag": "C",
+      "pts": [
+        {
+          "x": 813,
+          "y": 172
+        }
+      ]
+    },
+    {
+      "from": "L RG ext",
+      "to": "L RG flx",
+      "sign": "exc",
+      "gain": 0.5,
+      "tag": "",
+      "pts": [
+        {
+          "x": 744,
+          "y": 242
+        }
+      ]
+    },
+    {
+      "from": "L RG ext IN",
+      "to": "L RG flx",
+      "sign": "inh",
+      "gain": 4,
+      "tag": "",
+      "pts": [
+        {
+          "x": 624,
+          "y": 285
+        }
+      ]
+    },
+    {
+      "from": "R flx CIN",
+      "to": "L RG flx",
+      "sign": "inh",
+      "gain": 3,
+      "tag": "",
+      "pts": [
+        {
+          "x": 986,
+          "y": 388
+        }
+      ]
+    },
+    {
+      "from": "R heel Ib IN",
+      "to": "L RG flx",
+      "sign": "inh",
+      "gain": 0.11867708336438637,
+      "tag": "D",
+      "pts": [
+        {
+          "x": 1206,
+          "y": 146
+        }
+      ]
+    },
+    {
+      "from": "R RG ext",
+      "to": "R Hip PF ext",
+      "sign": "exc",
+      "gain": 2.4,
+      "tag": "",
+      "pts": [
+        {
+          "x": 1574,
+          "y": 340
+        }
+      ]
+    },
+    {
+      "from": "R heel Ib IN",
+      "to": "R Hip PF ext",
+      "sign": "exc",
+      "gain": 0.19801160073167245,
+      "tag": "G",
+      "pts": [
+        {
+          "x": 1981,
+          "y": 395
+        }
+      ]
+    },
+    {
+      "from": "L Knee PF ext",
+      "to": "L Knee MN ext",
+      "sign": "exc",
+      "gain": 1.0008090129865614,
+      "tag": "",
+      "pts": [
+        {
+          "x": 665,
+          "y": 593
+        }
+      ]
+    },
+    {
+      "from": "L heel Ib IN",
+      "to": "L Knee MN ext",
+      "sign": "exc",
+      "gain": 0.1649210930307154,
+      "tag": "F",
+      "pts": [
+        {
+          "x": 445,
+          "y": 570
+        }
+      ]
+    },
+    {
+      "from": "R Knee PF ext",
+      "to": "R Knee MN ext",
+      "sign": "exc",
+      "gain": 1.0008090129865614,
+      "tag": "",
+      "pts": [
+        {
+          "x": 1435,
+          "y": 593
+        }
+      ]
+    },
+    {
+      "from": "R heel Ib IN",
+      "to": "R Knee MN ext",
+      "sign": "exc",
+      "gain": 0.1649210930307154,
+      "tag": "F",
+      "pts": [
+        {
+          "x": 2052,
+          "y": 382
+        },
+        {
+          "x": 1807,
+          "y": 590
+        }
+      ]
+    },
+    {
+      "from": "R RG flx",
+      "to": "R RG ext",
+      "sign": "exc",
+      "gain": 0.5,
+      "tag": "",
+      "pts": [
+        {
+          "x": 1716,
+          "y": 242
+        }
+      ]
+    },
+    {
+      "from": "R heel Ib IN",
+      "to": "R RG ext",
+      "sign": "exc",
+      "gain": 0.12570695264462725,
+      "tag": "H",
+      "pts": [
+        {
+          "x": 2015,
+          "y": 133
+        },
+        {
+          "x": 1759,
+          "y": 523
+        }
+      ]
+    },
+    {
+      "from": "R Ank ext Ib",
+      "to": "R RG ext IN",
+      "sign": "exc",
+      "gain": 0.024733030611597324,
+      "tag": "B",
+      "pts": [
+        {
+          "x": 1940,
+          "y": 322
+        }
+      ]
+    },
+    {
+      "from": "R RG ext",
+      "to": "R RG ext IN",
+      "sign": "exc",
+      "gain": 4,
+      "tag": "",
+      "pts": []
+    },
+    {
+      "from": "L ext CIN",
+      "to": "R RG ext IN",
+      "sign": "exc",
+      "gain": 0.08,
+      "tag": "C",
+      "pts": [
+        {
+          "x": 1647,
+          "y": 172
+        }
+      ]
+    },
+    {
+      "from": "R RG ext",
+      "to": "R RG flx",
+      "sign": "exc",
+      "gain": 0.5,
+      "tag": "",
+      "pts": [
+        {
+          "x": 1544,
+          "y": 242
+        }
+      ]
+    },
+    {
+      "from": "R RG ext IN",
+      "to": "R RG flx",
+      "sign": "inh",
+      "gain": 4,
+      "tag": "",
+      "pts": [
+        {
+          "x": 1836,
+          "y": 285
+        }
+      ]
+    },
+    {
+      "from": "L flx CIN",
+      "to": "R RG flx",
+      "sign": "inh",
+      "gain": 3,
+      "tag": "",
+      "pts": [
+        {
+          "x": 1474,
+          "y": 388
+        }
+      ]
+    },
+    {
+      "from": "L heel Ib IN",
+      "to": "R RG flx",
+      "sign": "inh",
+      "gain": 0.11867708336438637,
+      "tag": "D",
+      "pts": [
+        {
+          "x": 665,
+          "y": 166
+        },
+        {
+          "x": 1354,
+          "y": 193
+        }
+      ]
+    },
+    {
+      "from": "L RG flx",
+      "to": "L flx CIN",
+      "sign": "exc",
+      "gain": 1,
+      "tag": "",
+      "pts": []
+    },
+    {
+      "from": "R RG flx",
+      "to": "R flx CIN",
+      "sign": "exc",
+      "gain": 1,
+      "tag": "",
+      "pts": []
+    },
+    {
+      "from": "L RG ext",
+      "to": "L ext CIN",
+      "sign": "exc",
+      "gain": 1,
+      "tag": "",
+      "pts": []
+    },
+    {
+      "from": "R RG ext",
+      "to": "R ext CIN",
+      "sign": "exc",
+      "gain": 1,
+      "tag": "",
+      "pts": []
+    },
+    {
+      "from": "R RG ext",
+      "to": "R Knee PF ext",
+      "sign": "exc",
+      "gain": 2.4,
+      "tag": "",
+      "pts": [
+        {
+          "x": 1776,
+          "y": 217
+        },
+        {
+          "x": 1769,
+          "y": 363
+        }
+      ]
+    },
+    {
+      "from": "R heel Ib IN",
+      "to": "R Knee PF ext",
+      "sign": "exc",
+      "gain": 0.19801160073167245,
+      "tag": "G",
+      "pts": [
+        {
+          "x": 1290,
+          "y": 550
+        }
+      ]
+    },
+    {
+      "from": "L RG ext",
+      "to": "L Knee PF ext",
+      "sign": "exc",
+      "gain": 2.4,
+      "tag": "",
+      "pts": [
+        {
+          "x": 684,
+          "y": 217
+        },
+        {
+          "x": 691,
+          "y": 363
+        }
+      ]
+    },
+    {
+      "from": "L heel Ib IN",
+      "to": "L Knee PF ext",
+      "sign": "exc",
+      "gain": 0.19801160073167245,
+      "tag": "G",
+      "pts": [
+        {
+          "x": 378,
+          "y": 468
+        },
+        {
+          "x": 562,
+          "y": 526
+        }
+      ]
+    },
+    {
+      "from": "L Ank ext Ib",
+      "to": "L heel Ib IN",
+      "sign": "exc",
+      "gain": 0.3014065284190356,
+      "tag": "O",
+      "pts": []
+    },
+    {
+      "from": "L heel contact",
+      "to": "L heel Ib IN",
+      "sign": "exc",
+      "gain": 0.585121832801152,
+      "tag": "E",
+      "pts": []
+    },
+    {
+      "from": "R Ank ext Ib",
+      "to": "R heel Ib IN",
+      "sign": "exc",
+      "gain": 0.3014065284190356,
+      "tag": "O",
+      "pts": []
+    },
+    {
+      "from": "R heel contact",
+      "to": "R heel Ib IN",
+      "sign": "exc",
+      "gain": 0.585121832801152,
+      "tag": "E",
+      "pts": []
+    }
+  ],
+  "groups": {
+    "g0": "L · Rhythm generation",
+    "g1": "R · Motor neurons",
+    "g2": "L · Sensory input to RG and PF",
+    "g3": "L · Pattern formation",
+    "g4": "L · Motor neurons",
+    "g5": "R · Pattern formation",
+    "g6": "R · Sensory input to RG and PF",
+    "g7": "R · Rhythm generation",
+    "g8": "L · Commissural interneurons",
+    "g9": "R · Commissural interneurons",
+    "g10": "L · Contact and Ib relay",
+    "g11": "R · Contact and Ib relay"
+  }
+}

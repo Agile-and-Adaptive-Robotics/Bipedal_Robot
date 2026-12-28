@@ -1,0 +1,257 @@
+{
+ "stage": 1,
+ "model": "D:/temp/w2l_li_muscles_20261213/smoke\\w2l_li_air.xml",
+ "circuit": "bilateralrg2 (96 neurons, 204 synapses) with 12 group Ib ports",
+ "map": "affine",
+ "knobs": {
+  "stage": 1,
+  "out": "D:/temp/w2l_li_muscles_20261213/smoke",
+  "dur": 1.0,
+  "map": "affine",
+  "te": 3.0,
+  "tf": 4.0,
+  "kick": 1,
+  "ctn_amp": 4.0,
+  "cref": 50.0,
+  "ibnA": 1.0,
+  "support": 0.0,
+  "hold": 0.0,
+  "static": "D:/temp/zcode_pass_20261212/li_statics_w2l_li"
+ },
+ "mass_kg": 41.943,
+ "weight_N": 411.0414,
+ "duration_asked_s": 1.0,
+ "duration_completed_s": 0.99,
+ "ended_by": null,
+ "trunk_height_start_m": null,
+ "trunk_height_end_m": null,
+ "trunk_travel_m": null,
+ "ground_contacts_logged": 0,
+ "harness_force_N": 0.0,
+ "rail_lateral_N_per_m": 0.0,
+ "joint_limits_deg": {
+  "hip_L": [
+   -15.000000000048734,
+   23.000000002366555
+  ],
+  "knee_L": [
+   0.0,
+   59.99999998873578
+  ],
+  "ankle_L": [
+   -20.00000000006498,
+   -5.000000000016245
+  ],
+  "hip_R": [
+   -15.000000000048734,
+   23.000000002366555
+  ],
+  "knee_R": [
+   0.0,
+   59.99999998873578
+  ],
+  "ankle_R": [
+   -20.00000000006498,
+   -5.000000000016245
+  ]
+ },
+ "joint_readings_deg": {
+  "hip_L": {
+   "min": 2.0656426203462734,
+   "max": 9.795258036843316,
+   "end": 6.168220408151187
+  },
+  "knee_L": {
+   "min": -13.44125169577017,
+   "max": 71.36702758463488,
+   "end": 60.2514844454171
+  },
+  "ankle_L": {
+   "min": -113.578417768164,
+   "max": 87.94567842208296,
+   "end": 85.73895287633736
+  },
+  "toe_L": {
+   "min": -117.18451257168678,
+   "max": 48.91369198160022,
+   "end": 43.33279187206816
+  },
+  "hip_R": {
+   "min": -0.13727852708210594,
+   "max": 6.496883714447754,
+   "end": 4.645857718035355
+  },
+  "knee_R": {
+   "min": -1.996791726116585,
+   "max": 30.61697566081175,
+   "end": 30.61697566081175
+  },
+  "ankle_R": {
+   "min": -56.654592231765456,
+   "max": 29.080578726208085,
+   "end": 12.711744377081775
+  },
+  "toe_R": {
+   "min": -118.87434912123945,
+   "max": -1.099679799563024,
+   "end": -113.62069883458865
+  }
+ },
+ "joint_at_a_limit": [
+  "knee_L",
+  "ankle_L",
+  "knee_R",
+  "ankle_R"
+ ],
+ "rg_peak_mV": {
+  "L RG ext": 5.802822819985979,
+  "R RG ext": 7.013496193597209,
+  "L RG flx": 6.370152890725364,
+  "R RG flx": 5.102511865184563
+ },
+ "mn_range_mV": {
+  "L Hip flx": [
+   -0.42588960493134814,
+   0.23822849255384373
+  ],
+  "L Hip ext": [
+   0.0,
+   4.233448890294839
+  ],
+  "L_knee flexion": [
+   -0.42588960493134814,
+   0.23822849255384373
+  ],
+  "L_knee extension": [
+   0.0,
+   4.233448890294839
+  ],
+  "L_ankle dorsiflexion": [
+   -0.42588960493134814,
+   0.23822849255384373
+  ],
+  "L_ankle plantarflexion": [
+   0.0,
+   4.233448890294839
+  ],
+  "R Hip flx": [
+   -0.2738001150542647,
+   4.233253976928558
+  ],
+  "R Hip ext": [
+   -0.42588960492944017,
+   3.340762260097803
+  ],
+  "R_knee flexion": [
+   -0.27380011505426477,
+   4.233253976928558
+  ],
+  "R_knee extension": [
+   -0.42588960492944017,
+   3.340762260097803
+  ],
+  "R_ankle dorsiflexion": [
+   -0.2738001150542647,
+   4.233253976928558
+  ],
+  "R_ankle plantarflexion": [
+   -0.42588960492944017,
+   3.340762260097803
+  ]
+ },
+ "tension_range_N": {
+  "L Hip flx": [
+   0.0,
+   44.529017657066376
+  ],
+  "L Hip ext": [
+   0.0,
+   932.1714626690961
+  ],
+  "L_knee flexion": [
+   0.0,
+   1000.0
+  ],
+  "L_knee extension": [
+   0.0,
+   1308.6162486629198
+  ],
+  "L_ankle dorsiflexion": [
+   0.0,
+   1000.0
+  ],
+  "L_ankle plantarflexion": [
+   0.0,
+   1500.0
+  ],
+  "R Hip flx": [
+   0.0,
+   852.1127860818322
+  ],
+  "R Hip ext": [
+   0.0,
+   579.4696067348553
+  ],
+  "R_knee flexion": [
+   0.0,
+   883.8351559209304
+  ],
+  "R_knee extension": [
+   0.0,
+   969.1919107759425
+  ],
+  "R_ankle dorsiflexion": [
+   0.0,
+   995.8902167460377
+  ],
+  "R_ankle plantarflexion": [
+   0.0,
+   1052.4712514515602
+  ]
+ },
+ "load_last_2s_over_weight": {
+  "heel L": 0.0,
+  "toe L": 0.0,
+  "heel R": 0.0,
+  "toe R": 0.0
+ },
+ "rail_lateral_force_N": null,
+ "foot_on_ground_time_fraction": {
+  "L": 0.0,
+  "R": 0.0
+ },
+ "steps": {
+  "L": {
+   "stance_episodes_after_2s": 0,
+   "mean_interval_s": null,
+   "mean_stance_s": null
+  },
+  "R": {
+   "stance_episodes_after_2s": 0,
+   "mean_interval_s": null,
+   "mean_stance_s": null
+  }
+ },
+ "rhythm": {
+  "L RG ext": {
+   "bursts_after_2s": 1,
+   "period_s": null
+  },
+  "R RG ext": {
+   "bursts_after_2s": 1,
+   "period_s": null
+  },
+  "extensor_L_R_correlation": -0.6313899360424905,
+  "hip_reading_deg": {
+   "L": [
+    2.0656426203462734,
+    9.795258036843316
+   ],
+   "R": [
+    -0.13727852708210594,
+    6.496883714447754
+   ]
+  },
+  "hip_L_R_correlation": -0.08454748484007395
+ }
+}

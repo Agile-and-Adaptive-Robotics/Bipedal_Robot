@@ -1,0 +1,1743 @@
+{
+  "machine": "easteregg2",
+  "pose_audit": "D:\\Users\\Ben Bolen\\NeuroCampaign_20261031\\spiking\\stance_home_v7\\STANDING_HOME.json",
+  "pose": "D:\\Users\\Ben Bolen\\NeuroCampaign_20261031\\spiking\\stance_home_v7\\standing_home.npz",
+  "pose_sha256": "7c08452d75a4ffc831582fc6b6667c4e12efcffebe3ed98d2f40c8a26cf4b060",
+  "static_home": {
+    "machine": "easteregg2",
+    "baseline": "D:\\Users\\Ben Bolen\\NeuroCampaign_20261031\\spiking\\W2L_VirtualWalker_Newer\\central_combined_ground_v1",
+    "source_sha256": "01ece6edcbcf17c274410b23f1ce7603eab288aadb946d6b548c5102ed5c1154",
+    "qpos": [
+      -3.454,
+      0.9533644861372674,
+      0.0,
+      0.9982593688648058,
+      0.0,
+      0.0,
+      -0.05897654172329496,
+      0.36397576362274275,
+      -0.06801365591229129,
+      0.04363323128938864,
+      0.02337047582363325,
+      -0.15962301197555606,
+      -0.8534118193097395,
+      0.04363323128938864,
+      0.02351703016811681,
+      0.0,
+      0.0
+    ],
+    "optimization_success": true,
+    "parameters": {
+      "root_y_m": 0.9533644861372674,
+      "root_pitch_deg": -6.762137780039676,
+      "hip_flexion_deg": 10.85427510063444,
+      "knee_flexion_deg": 6.1031045669707105,
+      "ankle_dorsiflexion_deg": 2.4999999994001363,
+      "toe_q_rad": [
+        0.02337047582363325,
+        0.02351703016811681
+      ]
+    },
+    "maximum_sole_height_error_m": 7.270270646394378e-07,
+    "COM_world_m": [
+      -3.4353275686268154,
+      0.836670868672179,
+      1.679046297271095e-06
+    ],
+    "support_polygon_min_margin_m": 0.01999857413665218,
+    "original_home": {
+      "feasible": false,
+      "status": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is At lower/fixed bound)",
+      "sagittal_posterior_margin_m": -0.06939403005537548,
+      "polygon_min_margin_m": -0.06942081814304668,
+      "friction_pyramid_mu": 0.5,
+      "contact_points": 8,
+      "capacities": [
+        {
+          "muscle": "hip_L_flx",
+          "minimum_passive_N": 0.0,
+          "maximum_full_command_N": 679.4259106258806,
+          "length_factor": 0.8576253583352549
+        },
+        {
+          "muscle": "hip_R_flx",
+          "minimum_passive_N": 0.0,
+          "maximum_full_command_N": 676.5217689287784,
+          "length_factor": 0.8463668327519391
+        },
+        {
+          "muscle": "knee_L_flx",
+          "minimum_passive_N": 0.0,
+          "maximum_full_command_N": 830.4511789877222,
+          "length_factor": 0.9579215833581761
+        },
+        {
+          "muscle": "ankle_L_ext",
+          "minimum_passive_N": 0.0,
+          "maximum_full_command_N": 438.48371977214083,
+          "length_factor": 0.9999973512662291
+        },
+        {
+          "muscle": "ankle_L_flx",
+          "minimum_passive_N": 0.0,
+          "maximum_full_command_N": 849.9054826703116,
+          "length_factor": 0.9995186409885891
+        },
+        {
+          "muscle": "knee_L_ext",
+          "minimum_passive_N": 32.184122203825666,
+          "maximum_full_command_N": 780.4664334148601,
+          "length_factor": 0.9915241666511176
+        },
+        {
+          "muscle": "knee_R_ext",
+          "minimum_passive_N": 32.28083905884242,
+          "maximum_full_command_N": 780.5246479267378,
+          "length_factor": 0.9914731484683768
+        },
+        {
+          "muscle": "ankle_R_ext",
+          "minimum_passive_N": 0.0,
+          "maximum_full_command_N": 438.5194617828883,
+          "length_factor": 0.9999973838838705
+        },
+        {
+          "muscle": "knee_R_flx",
+          "minimum_passive_N": 0.0,
+          "maximum_full_command_N": 830.2981754203004,
+          "length_factor": 0.9578370176241144
+        },
+        {
+          "muscle": "ankle_R_flx",
+          "minimum_passive_N": 0.0,
+          "maximum_full_command_N": 849.7719085734321,
+          "length_factor": 0.9995172706112888
+        },
+        {
+          "muscle": "hip_R_ext",
+          "minimum_passive_N": 0.0,
+          "maximum_full_command_N": 1083.3133036570232,
+          "length_factor": 0.8576249976338838
+        },
+        {
+          "muscle": "hip_L_ext",
+          "minimum_passive_N": 0.0,
+          "maximum_full_command_N": 1077.9713742994138,
+          "length_factor": 0.8481454810733159
+        }
+      ],
+      "friction_constrained_residual_by_dof": {
+        "0:root": 0.0,
+        "1:root": 0.0,
+        "2:root": 2.1316282072803006e-14,
+        "3:root": -2.1399982480518887e-14,
+        "4:root": -1.4137734259774233e-16,
+        "5:root": 28.54763019027226,
+        "6:hip_L": -2.4868995751603507e-14,
+        "7:knee_L": 2.098321516541546e-14,
+        "8:ankle_L": 5.551115123125783e-17,
+        "9:toe_L": 0.3288474402367384,
+        "10:hip_R": 3.197442310920451e-14,
+        "11:knee_R": 1.6653345369377348e-16,
+        "12:ankle_R": 0.0,
+        "13:toe_R": 0.32884509723625244
+      },
+      "bounded_equilibrium_residual_by_dof": {
+        "0:root": -14.09647397493518,
+        "1:root": -1.5830586770305786,
+        "2:root": -0.018965710611510644,
+        "3:root": -0.020261094495786416,
+        "4:root": 7.892332839531946e-05,
+        "5:root": 15.061885847950748,
+        "6:hip_L": -2.8395930584679263e-06,
+        "7:knee_L": 1.0086773251094527e-06,
+        "8:ankle_L": -1.9279753787904141e-07,
+        "9:toe_L": -0.7376839663195079,
+        "10:hip_R": -1.0105345172206626e-05,
+        "11:knee_R": 4.109457300338626e-06,
+        "12:ankle_R": -5.893774663867646e-07,
+        "13:toe_R": -0.7374640142528401
+      },
+      "bounded_max_residual": 15.061885847950748,
+      "unbounded_matrix_rank": 14,
+      "gravity_required_by_dof": [
+        0.0,
+        411.22540961999994,
+        0.0,
+        -0.0011491880577314305,
+        0.0,
+        14.674250175841507,
+        4.297624976741496,
+        -0.3646778208257707,
+        0.28175974744035587,
+        -0.3288474402367384,
+        4.29619124322473,
+        -0.3629104818114893,
+        0.28175974802525694,
+        -0.32884509723625244
+      ],
+      "bounded_force_estimate": [
+        3.29096146155504e-05,
+        95.84415821763595,
+        288.8262128357311,
+        191.65369684629994,
+        97.42141555803005,
+        79.73594619281222,
+        396.73749207154225,
+        182.0481124203689,
+        78.76141668824877,
+        167.87196064109818,
+        99.73605563697996,
+        303.77321424208054,
+        409.09551794878956,
+        0.015537338967221155,
+        -6.277504621668316,
+        -277.48059522916753,
+        67.79347800351108,
+        -43.40384277193927,
+        303.84579288971605,
+        1.9964762442450543e-12,
+        411.22540615893837,
+        -411.225404370336,
+        2.2520715921618666e-12,
+        348.555537681926,
+        -295.1362960031901,
+        2.151942018444295e-05,
+        21.205395004433942,
+        364.3225720346947,
+        341.8333140810666,
+        50.58359199191487,
+        303.70734722628254,
+        3.5398261889412375e-21,
+        -399.09529067792334,
+        -411.22540847172434,
+        8.708767830664938e-33,
+        -382.8122584762938
+      ]
+    },
+    "CoM_constrained_home": {
+      "feasible": true,
+      "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "sagittal_posterior_margin_m": 0.02000313789182373,
+      "polygon_min_margin_m": 0.01999857413665218,
+      "friction_pyramid_mu": 0.5,
+      "contact_points": 8,
+      "capacities": [
+        {
+          "muscle": "hip_L_flx",
+          "minimum_passive_N": 0.0,
+          "maximum_full_command_N": 753.1676682052567,
+          "length_factor": 0.9091266082169343
+        },
+        {
+          "muscle": "hip_R_flx",
+          "minimum_passive_N": 0.0,
+          "maximum_full_command_N": 597.9745017298152,
+          "length_factor": 0.7854809568872754
+        },
+        {
+          "muscle": "knee_L_flx",
+          "minimum_passive_N": 0.0,
+          "maximum_full_command_N": 875.8545620121013,
+          "length_factor": 0.9808716832587312
+        },
+        {
+          "muscle": "ankle_L_ext",
+          "minimum_passive_N": 2.0177458745293935,
+          "maximum_full_command_N": 446.2871255721105,
+          "length_factor": 0.9999996777298433
+        },
+        {
+          "muscle": "ankle_L_flx",
+          "minimum_passive_N": 0.0,
+          "maximum_full_command_N": 831.6138130036964,
+          "length_factor": 0.9993130596507889
+        },
+        {
+          "muscle": "knee_L_ext",
+          "minimum_passive_N": 0.0,
+          "maximum_full_command_N": 751.3042868875001,
+          "length_factor": 0.9999105102543855
+        },
+        {
+          "muscle": "knee_R_ext",
+          "minimum_passive_N": 0.0,
+          "maximum_full_command_N": 751.3038292449544,
+          "length_factor": 0.9999104864567027
+        },
+        {
+          "muscle": "ankle_R_ext",
+          "minimum_passive_N": 2.0035583342853553,
+          "maximum_full_command_N": 446.27294003822203,
+          "length_factor": 0.9999996822459208
+        },
+        {
+          "muscle": "knee_R_flx",
+          "minimum_passive_N": 0.0,
+          "maximum_full_command_N": 875.8539670922034,
+          "length_factor": 0.9808714162938461
+        },
+        {
+          "muscle": "ankle_R_flx",
+          "minimum_passive_N": 0.0,
+          "maximum_full_command_N": 831.595197837568,
+          "length_factor": 0.9993128320766375
+        },
+        {
+          "muscle": "hip_R_ext",
+          "minimum_passive_N": 0.0,
+          "maximum_full_command_N": 1181.3381848036872,
+          "length_factor": 0.9091411533301286
+        },
+        {
+          "muscle": "hip_L_ext",
+          "minimum_passive_N": 0.0,
+          "maximum_full_command_N": 971.2340452168282,
+          "length_factor": 0.7875855383248758
+        }
+      ],
+      "max_equilibrium_residual": 5.684341886080802e-14,
+      "muscle_tensions_N": {
+        "hip_L_flx": 0.0,
+        "hip_R_flx": 0.0,
+        "knee_L_flx": 0.0,
+        "ankle_L_ext": 2.0177458745293935,
+        "ankle_L_flx": 0.0,
+        "knee_L_ext": 0.0,
+        "knee_R_ext": 32.52659025599929,
+        "ankle_R_ext": 93.79968248080928,
+        "knee_R_flx": 0.0,
+        "ankle_R_flx": 0.0,
+        "hip_R_ext": 0.0,
+        "hip_L_ext": 99.80253023233476
+      },
+      "normal_contact_total_N": 411.22540961999994
+    },
+    "scope": "Symmetric hip/knee/ankle pose, existing geometry/masses/ROM. At least 0.5 degree hip/ankle ROM margin, knee >=3.5 degrees. Foot and toe boxes may touch on their lowest edges; no sole penetration. Passive toe springs preserved. CoM inside standing support hull. Static feasibility uses source Hill force bounds and contact friction pyramid mu=0.5, with no guide/rail reaction. No static forces applied to SNS trials. Not a dynamic balance pass."
+  },
+  "configuration": "D:\\Users\\Ben Bolen\\NeuroCampaign_20261031\\spiking\\CENTRAL_RESET_REST_CANDIDATE.json",
+  "configuration_sha256": "4857b17817e63111b84f6f949d4e9defe0e3dccd50ecfa9624e63c831b1127d9",
+  "ground": {
+    "path": "D:\\Users\\Ben Bolen\\NeuroCampaign_20261031\\spiking\\W2L_VirtualWalker_Newer\\central_combined_CoMhome_ground_v1",
+    "parameters": {
+      "gCa_scale": 4.110920859745151,
+      "threshold_mV": -55.23693997773443,
+      "reset_mV": -60.63994767413323,
+      "syn_tau_s": 0.050886082234290635,
+      "readout_rate_max": 55.37602036895528,
+      "adapt_jump_nA": 0.41243162483529994,
+      "adapt_tau_s": 0.6700793369453123,
+      "pf_ca_scale": 0.6418752675776469,
+      "pf_adapt_jump_scale": 0.8367155070108852,
+      "pf_adapt_tau_scale": 0.6394085264880001,
+      "pf_output_scale": 0.2262021508414773,
+      "rg_reset_mV": -60.0
+    },
+    "ground_gate": true,
+    "qualified_swings": [
+      9,
+      9
+    ],
+    "alternation": 1.0,
+    "knee_min_deg": [
+      2.3291611733641053,
+      2.3813310204339544
+    ],
+    "net_support_BW": 0.42248022518546846,
+    "upward_channel_net_BW": 0.4225565565949342,
+    "downward_channel_net_BW": 7.63314094657162e-05,
+    "mean_foot_load_BW": 0.5779150438994023,
+    "world_root_dx_m": -0.7144570368203493,
+    "belt_relative_progress_m": 0.23036846373715758,
+    "rail_height_offset_m": 0.0,
+    "warmed_wall_s": 6.492416499997489,
+    "simulated_per_wall": 1.5402585462599123
+  },
+  "air": {
+    "deaff": {
+      "path": "D:\\Users\\Ben Bolen\\NeuroCampaign_20261031\\spiking\\W2L_VirtualWalker_Newer\\central_combined_CoMhome_air_deaff_v1",
+      "gate": {
+        "passed": true,
+        "legs": {
+          "L": {
+            "knee_cycles": 10,
+            "period_s": 0.9100000000000001,
+            "knee_range_deg": 6.687057036038383
+          },
+          "R": {
+            "knee_cycles": 10,
+            "period_s": 0.9119999999999999,
+            "knee_range_deg": 8.112590187771403
+          }
+        },
+        "knee_peak_antiphase_error": 0.02246658833962166,
+        "scope": "Fixed elevated pelvis, all collisions disabled, same joint pose after removing free-root coordinates. Ground load/clearance gate intentionally not applied."
+      },
+      "parameters_identical": true,
+      "fixed_air_root_pose": [
+        -3.454,
+        0.9533644861372674,
+        0.0,
+        0.9982593688648058,
+        0.0,
+        0.0,
+        -0.05897654172329496
+      ]
+    },
+    "aff": {
+      "path": "D:\\Users\\Ben Bolen\\NeuroCampaign_20261031\\spiking\\W2L_VirtualWalker_Newer\\central_combined_CoMhome_air_aff_v1",
+      "gate": {
+        "passed": true,
+        "legs": {
+          "L": {
+            "knee_cycles": 10,
+            "period_s": 0.9120000000000008,
+            "knee_range_deg": 8.399156100494203
+          },
+          "R": {
+            "knee_cycles": 10,
+            "period_s": 0.9239999999999995,
+            "knee_range_deg": 8.895831922682227
+          }
+        },
+        "knee_peak_antiphase_error": 0.011295092054677713,
+        "scope": "Fixed elevated pelvis, all collisions disabled, same joint pose after removing free-root coordinates. Ground load/clearance gate intentionally not applied."
+      },
+      "parameters_identical": true,
+      "fixed_air_root_pose": [
+        -3.454,
+        0.9533644861372674,
+        0.0,
+        0.9982593688648058,
+        0.0,
+        0.0,
+        -0.05897654172329496
+      ]
+    }
+  },
+  "release_tests": [
+    {
+      "path": "D:\\Users\\Ben Bolen\\NeuroCampaign_20261031\\spiking\\W2L_VirtualWalker_Newer\\central_combined_CoMhome_release0p00_v1",
+      "release_at_s": 0.0,
+      "duration_completed_s": 1.836,
+      "failure": "root below0.6m: lost upright support",
+      "gate": false,
+      "qualified_swings": [
+        1,
+        1
+      ]
+    },
+    {
+      "path": "D:\\Users\\Ben Bolen\\NeuroCampaign_20261031\\spiking\\W2L_VirtualWalker_Newer\\central_combined_CoMhome_release2p00_v1",
+      "release_at_s": 2.0,
+      "duration_completed_s": 2.7880000000000003,
+      "failure": "root below0.6m: lost upright support",
+      "gate": false,
+      "qualified_swings": [
+        0,
+        1
+      ]
+    }
+  ],
+  "scope": "Initial-state correction only; no neural training, geometry, strength, or ROM changes. Static equilibrium forces diagnostic only, never applied to SNS. Physical guides/rails retained in supported tests; releases still fail.",
+  "fresh_trajectory_parity": {
+    "t": true,
+    "q": true,
+    "angles": true,
+    "neuro": true,
+    "forces": true,
+    "root": true,
+    "rail_vertical": true,
+    "foot_vertical": true,
+    "foot_clearance": true,
+    "harness_force": true,
+    "harness_torque": true,
+    "pelvis_quaternion": true,
+    "pelvis_euler_XYZ_deg": true,
+    "pelvis_omega_world": true,
+    "pelvis_rotational_energy_J": true,
+    "com_position": true,
+    "com_velocity": true,
+    "rail_force_world": true,
+    "rail_torque_about_pelvis": true,
+    "guide_force_world": true,
+    "guide_torque_about_pelvis": true,
+    "guide_contact_count": true,
+    "foot_force_world": true,
+    "foot_region_force_world": true,
+    "foot_cop_world": true,
+    "foot_body_position": true,
+    "guide_carriage_x": true,
+    "guide_carriage_vx": true,
+    "guide_carriage_kinetic_J": true,
+    "perturb_torque": true,
+    "contact_sensor_binary": true,
+    "neural_stimulus_nA": true
+  },
+  "fresh_central_spike_parity": {
+    "t": true,
+    "spike_counts": true,
+    "decoded_activation": true,
+    "trace_t": true,
+    "trace_membrane_mV": true,
+    "trace_adaptation_nA": true,
+    "trace_h_mean": true
+  },
+  "fresh_sensory_spike_parity": {
+    "t": true,
+    "spike_counts": true,
+    "decoded_activation": true,
+    "physical_input_nA": true,
+    "trace_t": true,
+    "trace_membrane_mV": true,
+    "trace_spikes": true
+  },
+  "matched_graded": {
+    "path": "D:\\Users\\Ben Bolen\\NeuroCampaign_20261031\\spiking\\W2L_VirtualWalker_Newer\\graded_CoMhome_ground_v1",
+    "assessment": {
+      "source": "D:\\Users\\Ben Bolen\\NeuroCampaign_20261031\\spiking\\W2L_VirtualWalker_Newer\\graded_CoMhome_ground_v1",
+      "evaluation_start_s": 1.0,
+      "criteria": "Whole-foot clearance>1mm for80ms, peak\u226510mm, load<.025BW; opposite foot bears>.05BW for\u2265half interval. \u22653 swings per leg and\u226580% alternating transitions. Knee peaks separately reported.",
+      "legs": {
+        "L": {
+          "knee_peak_count": 9,
+          "period_median_s": 1.0899999999999999,
+          "unloaded_clear_swings": 8,
+          "swing_intervals": [
+            {
+              "start_s": 1.9100000000000001,
+              "end_s": 2.438,
+              "peak_clearance_m": 0.04453421781890454,
+              "other_stance_fraction": 0.7727272727272727
+            },
+            {
+              "start_s": 3.0060000000000002,
+              "end_s": 3.532,
+              "peak_clearance_m": 0.0506570799089399,
+              "other_stance_fraction": 0.8098859315589354
+            },
+            {
+              "start_s": 4.098,
+              "end_s": 4.618,
+              "peak_clearance_m": 0.04983143927757198,
+              "other_stance_fraction": 0.8
+            },
+            {
+              "start_s": 5.168,
+              "end_s": 5.708,
+              "peak_clearance_m": 0.052321358317945876,
+              "other_stance_fraction": 0.774074074074074
+            },
+            {
+              "start_s": 6.252,
+              "end_s": 6.798,
+              "peak_clearance_m": 0.05160247628523113,
+              "other_stance_fraction": 0.7545787545787546
+            },
+            {
+              "start_s": 7.34,
+              "end_s": 7.886,
+              "peak_clearance_m": 0.05331833651896991,
+              "other_stance_fraction": 0.7582417582417582
+            },
+            {
+              "start_s": 8.43,
+              "end_s": 8.976,
+              "peak_clearance_m": 0.05093018974977066,
+              "other_stance_fraction": 0.7655677655677655
+            },
+            {
+              "start_s": 9.518,
+              "end_s": 9.998,
+              "peak_clearance_m": 0.05275197464139381,
+              "other_stance_fraction": 0.8423236514522822
+            }
+          ],
+          "loaded_fraction": 0.4622222222222222,
+          "max_whole_foot_clearance_m": 0.05331833651896991,
+          "min_anatomical_knee_flexion_deg": 2.1705637054573588
+        },
+        "R": {
+          "knee_peak_count": 10,
+          "period_median_s": 1.088,
+          "unloaded_clear_swings": 8,
+          "swing_intervals": [
+            {
+              "start_s": 1.374,
+              "end_s": 1.9040000000000001,
+              "peak_clearance_m": 0.10987864721455805,
+              "other_stance_fraction": 0.7962264150943397
+            },
+            {
+              "start_s": 2.434,
+              "end_s": 2.994,
+              "peak_clearance_m": 0.09415713107738667,
+              "other_stance_fraction": 0.7964285714285714
+            },
+            {
+              "start_s": 3.5220000000000002,
+              "end_s": 4.0840000000000005,
+              "peak_clearance_m": 0.09430458672399651,
+              "other_stance_fraction": 0.8149466192170819
+            },
+            {
+              "start_s": 4.612,
+              "end_s": 5.178,
+              "peak_clearance_m": 0.09380316375975799,
+              "other_stance_fraction": 0.7632508833922261
+            },
+            {
+              "start_s": 5.702,
+              "end_s": 6.2700000000000005,
+              "peak_clearance_m": 0.09400186622265107,
+              "other_stance_fraction": 0.795774647887324
+            },
+            {
+              "start_s": 6.792,
+              "end_s": 7.36,
+              "peak_clearance_m": 0.09418421925522945,
+              "other_stance_fraction": 0.795774647887324
+            },
+            {
+              "start_s": 7.882000000000001,
+              "end_s": 8.448,
+              "peak_clearance_m": 0.09507967685366817,
+              "other_stance_fraction": 0.7985865724381626
+            },
+            {
+              "start_s": 8.97,
+              "end_s": 9.538,
+              "peak_clearance_m": 0.09422050488613308,
+              "other_stance_fraction": 0.7640845070422535
+            }
+          ],
+          "loaded_fraction": 0.42288888888888887,
+          "max_whole_foot_clearance_m": 0.10987864721455805,
+          "min_anatomical_knee_flexion_deg": 2.1953990059953767
+        }
+      },
+      "alternating_swing_transitions": 15,
+      "alternating_transition_fraction": 1.0,
+      "alternating_supported_stepping_gate": true,
+      "walking_claim": false,
+      "reason": "Passive support rails bear substantial weight; this gate does not establish independent walking."
+    },
+    "result": {
+      "machine": "easteregg2",
+      "source_sha256": "01ece6edcbcf17c274410b23f1ce7603eab288aadb946d6b548c5102ed5c1154",
+      "mode": "supported",
+      "feedback": true,
+      "reference": false,
+      "contact_si": false,
+      "physics_dt": 0.002,
+      "neural_dt": 0.0002,
+      "neurons": 108,
+      "nonspiking_edges": 216,
+      "bank_units": 24,
+      "muscle_actuators": 12,
+      "duration_requested_s": 10,
+      "duration_completed_s": 10.0,
+      "warmed_wall_s": 4.007833400042728,
+      "simulated_s_per_wall_s": 2.4951136940705645,
+      "failure": null,
+      "root_y_min_m": 0.9416464501309172,
+      "root_y_final_m": 0.9451879191201964,
+      "root_x_change_m": -0.8898119425159083,
+      "anatomical_knee_min_deg": [
+        2.1705637054573588,
+        2.1953990059953767
+      ],
+      "joint_range_deg": [
+        24.738783568467312,
+        16.857888584319767,
+        17.758345551309667,
+        21.905724309971642,
+        29.444608226961765,
+        17.63147438029176
+      ],
+      "mean_rail_support_BW": 0.34536503389123796,
+      "mean_foot_vertical_N": [
+        147.2534431951655,
+        115.47299035686986
+      ],
+      "scope": "Source-specific graded controller and Hill law. Vortex/MuJoCo contact dynamics not equivalent. No training or walking pass inferred from rhythm/translation alone.",
+      "shared_pf_knee_flex_scale": 1.0,
+      "tuned_edges": [
+        {
+          "source": "R Knee PF flx",
+          "target": "R Knee MN flx",
+          "source_gmax": 1.516,
+          "scale": 1.0
+        },
+        {
+          "source": "L Knee PF flx",
+          "target": "L Knee MN flx",
+          "source_gmax": 1.516,
+          "scale": 1.0
+        }
+      ],
+      "ankle_pf_crossed": true,
+      "ankle_phase_edits": [
+        {
+          "source": "R Knee PF flx",
+          "old_target": "R Ank MN flx",
+          "new_target": "R Ank MN ext",
+          "gmax_uS": 2.7489999999999997
+        },
+        {
+          "source": "R Knee PF ext",
+          "old_target": "R Ank MN ext",
+          "new_target": "R Ank MN flx",
+          "gmax_uS": 2.7489999999999997
+        },
+        {
+          "source": "L Knee PF flx",
+          "old_target": "L Ank MN flx",
+          "new_target": "L Ank MN ext",
+          "gmax_uS": 2.7489999999999997
+        },
+        {
+          "source": "L Knee PF ext",
+          "old_target": "L Ank MN ext",
+          "new_target": "L Ank MN flx",
+          "gmax_uS": 2.7489999999999997
+        }
+      ],
+      "symmetric_rg_ext_tonic_nA": null,
+      "sagittal_harness_scale": 0.0,
+      "harness_force_rms_N": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "harness_torque_rms_Nm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "neural_time_scale": 1.0,
+      "robot_mass_kg": 41.919002,
+      "belt_motor_end_s": 10.0,
+      "fixed_air_root_pose": null,
+      "v3_output_scale": 1.0,
+      "v3_output_edits": [
+        {
+          "source": "L V3",
+          "target": "R RG ext IN",
+          "source_gmax": 0.02749,
+          "scale": 1.0
+        },
+        {
+          "source": "R V3",
+          "target": "L RG ext IN",
+          "source_gmax": 0.02749,
+          "scale": 1.0
+        }
+      ],
+      "rg_final_current_terms": [
+        {
+          "target": "L RG flx IN",
+          "voltage_mV": -59.996644651322754,
+          "leak_nA": -0.003355348677246184,
+          "calcium_nA": 0.0,
+          "tonic_nA": 0.0,
+          "physical_applied_nA": 0.0,
+          "synaptic_nA": 0.0,
+          "net_nA": -0.003355348677246184,
+          "incoming": [
+            {
+              "source": "L RG flx",
+              "g_active": 0.0,
+              "reversal_mV": -40.0,
+              "current_nA": 0.0
+            }
+          ]
+        },
+        {
+          "target": "R RG flx IN",
+          "voltage_mV": -57.40894351765457,
+          "leak_nA": -2.5910564823454294,
+          "calcium_nA": 0.0,
+          "tonic_nA": 0.0,
+          "physical_applied_nA": 0.0,
+          "synaptic_nA": 3.283064746429747,
+          "net_nA": 0.6920082640843175,
+          "incoming": [
+            {
+              "source": "R RG flx",
+              "g_active": 0.1885849502067923,
+              "reversal_mV": -40.0,
+              "current_nA": 3.283064746429747
+            }
+          ]
+        },
+        {
+          "target": "L RG ext",
+          "voltage_mV": -56.34418493332441,
+          "leak_nA": -3.6558150666755935,
+          "calcium_nA": 3.3923803838431508,
+          "tonic_nA": 0.0,
+          "physical_applied_nA": 0.0,
+          "synaptic_nA": 0.22560690894731125,
+          "net_nA": -0.037827773885131505,
+          "incoming": [
+            {
+              "source": "L RG flx",
+              "g_active": 0.011809895009775771,
+              "reversal_mV": -40.0,
+              "current_nA": 0.19302310808292025
+            },
+            {
+              "source": "L Knee ext Ib",
+              "g_active": 0.001702457648463369,
+              "reversal_mV": -40.0,
+              "current_nA": 0.027825282647637894
+            },
+            {
+              "source": "L Hip ext Ib",
+              "g_active": 0.0005113349864894375,
+              "reversal_mV": -40.0,
+              "current_nA": 0.008357353582062303
+            },
+            {
+              "source": "L RG flx IN",
+              "g_active": 0.00026353867182142164,
+              "reversal_mV": -70.0,
+              "current_nA": -0.0035988353653106445
+            },
+            {
+              "source": "L heel contact",
+              "g_active": 8.881784197001253e-17,
+              "reversal_mV": -40.0,
+              "current_nA": 1.451655234536667e-15
+            }
+          ]
+        },
+        {
+          "target": "R RG ext",
+          "voltage_mV": -59.66621497177962,
+          "leak_nA": -0.33378502822038314,
+          "calcium_nA": 1.3353497430466454,
+          "tonic_nA": 0.0,
+          "physical_applied_nA": 0.0,
+          "synaptic_nA": -1.4779923863552251,
+          "net_nA": -0.4764276715289628,
+          "incoming": [
+            {
+              "source": "R RG flx IN",
+              "g_active": 0.203508979141931,
+              "reversal_mV": -70.0,
+              "current_nA": -2.1030180417653006
+            },
+            {
+              "source": "R RG flx",
+              "g_active": 0.029604180803547077,
+              "reversal_mV": -40.0,
+              "current_nA": 0.5822021837459882
+            },
+            {
+              "source": "R Knee ext Ib",
+              "g_active": 0.0008771911459948072,
+              "reversal_mV": -40.0,
+              "current_nA": 0.017251029648475597
+            },
+            {
+              "source": "R Hip ext Ib",
+              "g_active": 0.0008003235270390156,
+              "reversal_mV": -40.0,
+              "current_nA": 0.01573933452972216
+            },
+            {
+              "source": "R heel contact",
+              "g_active": 0.0004999999999999894,
+              "reversal_mV": -40.0,
+              "current_nA": 0.0098331074858896
+            }
+          ]
+        },
+        {
+          "target": "L RG flx",
+          "voltage_mV": -62.04752624755606,
+          "leak_nA": 2.047526247556057,
+          "calcium_nA": 1.0317410517943577,
+          "tonic_nA": 0.0,
+          "physical_applied_nA": 0.0,
+          "synaptic_nA": -3.4009930196963882,
+          "net_nA": -0.3217257203459738,
+          "incoming": [
+            {
+              "source": "L RG ext IN",
+              "g_active": 0.3492831968751048,
+              "reversal_mV": -70.0,
+              "current_nA": -2.777665455318981
+            },
+            {
+              "source": "R c1",
+              "g_active": 0.203508979141931,
+              "reversal_mV": -70.0,
+              "current_nA": -1.6183998150128682
+            },
+            {
+              "source": "L RG ext",
+              "g_active": 0.03462326026670237,
+              "reversal_mV": -40.0,
+              "current_nA": 0.7633572395060853
+            },
+            {
+              "source": "L Hip flx II",
+              "g_active": 0.01,
+              "reversal_mV": -40.0,
+              "current_nA": 0.22047526247556057
+            },
+            {
+              "source": "R heel contact",
+              "g_active": 0.0004999999999999894,
+              "reversal_mV": -40.0,
+              "current_nA": 0.011023763123777794
+            },
+            {
+              "source": "L Knee flx II",
+              "g_active": 9.796361170511859e-06,
+              "reversal_mV": -40.0,
+              "current_nA": 0.0002159855300373992
+            },
+            {
+              "source": "L Hip flx Ia",
+              "g_active": 0.0,
+              "reversal_mV": -40.0,
+              "current_nA": 0.0
+            },
+            {
+              "source": "L Knee flx Ia",
+              "g_active": 0.0,
+              "reversal_mV": -40.0,
+              "current_nA": 0.0
+            }
+          ]
+        },
+        {
+          "target": "R RG flx",
+          "voltage_mV": -57.59895479911323,
+          "leak_nA": -2.40104520088677,
+          "calcium_nA": 3.6817511144844763,
+          "tonic_nA": 0.0,
+          "physical_applied_nA": 0.0,
+          "synaptic_nA": -0.5849488549226791,
+          "net_nA": 0.695757058675027,
+          "incoming": [
+            {
+              "source": "R RG ext IN",
+              "g_active": 0.09206332611622944,
+              "reversal_mV": -70.0,
+              "current_nA": -1.1416814685113408
+            },
+            {
+              "source": "R RG ext",
+              "g_active": 0.02133514011288153,
+              "reversal_mV": -40.0,
+              "current_nA": 0.37547616647934956
+            },
+            {
+              "source": "R Hip flx II",
+              "g_active": 0.01,
+              "reversal_mV": -40.0,
+              "current_nA": 0.1759895479911323
+            },
+            {
+              "source": "R Hip flx Ia",
+              "g_active": 0.00047516122609171776,
+              "reversal_mV": -40.0,
+              "current_nA": 0.008362340940279362
+            },
+            {
+              "source": "L c1",
+              "g_active": 0.00026353867182142164,
+              "reversal_mV": -70.0,
+              "current_nA": -0.003268154981439114
+            },
+            {
+              "source": "R Knee flx II",
+              "g_active": 9.813830497861886e-06,
+              "reversal_mV": -40.0,
+              "current_nA": 0.00017271315933803022
+            },
+            {
+              "source": "L heel contact",
+              "g_active": 8.881784197001253e-17,
+              "reversal_mV": -40.0,
+              "current_nA": 1.5631011861850325e-15
+            },
+            {
+              "source": "R Knee flx Ia",
+              "g_active": 0.0,
+              "reversal_mV": -40.0,
+              "current_nA": 0.0
+            }
+          ]
+        },
+        {
+          "target": "L RG ext IN",
+          "voltage_mV": -55.55296038900376,
+          "leak_nA": -4.447039610996242,
+          "calcium_nA": 0.0,
+          "tonic_nA": 0.0,
+          "physical_applied_nA": 0.0,
+          "synaptic_nA": 4.479451277837482,
+          "net_nA": 0.03241166684123975,
+          "incoming": [
+            {
+              "source": "L RG ext",
+              "g_active": 0.2871381605226059,
+              "reversal_mV": -40.0,
+              "current_nA": 4.465848436779492
+            },
+            {
+              "source": "R V3",
+              "g_active": 0.0008746142674938932,
+              "reversal_mV": -40.0,
+              "current_nA": 0.013602841057990056
+            }
+          ]
+        },
+        {
+          "target": "R V3",
+          "voltage_mV": -58.88644964124095,
+          "leak_nA": -1.1135503587590492,
+          "calcium_nA": 0.0,
+          "tonic_nA": 0.0,
+          "physical_applied_nA": 0.0,
+          "synaptic_nA": 0.4951352809630219,
+          "net_nA": -0.6184150777960273,
+          "incoming": [
+            {
+              "source": "R RG ext",
+              "g_active": 0.02621642978793809,
+              "reversal_mV": -40.0,
+              "current_nA": 0.4951352809630219
+            }
+          ]
+        },
+        {
+          "target": "L V3",
+          "voltage_mV": -55.56783113674853,
+          "leak_nA": -4.432168863251469,
+          "calcium_nA": 0.0,
+          "tonic_nA": 0.0,
+          "physical_applied_nA": 0.0,
+          "synaptic_nA": 4.470118395932522,
+          "net_nA": 0.03794953268105239,
+          "incoming": [
+            {
+              "source": "L RG ext",
+              "g_active": 0.2871381605226059,
+              "reversal_mV": -40.0,
+              "current_nA": 4.470118395932522
+            }
+          ]
+        },
+        {
+          "target": "R c1",
+          "voltage_mV": -57.40894351765457,
+          "leak_nA": -2.5910564823454294,
+          "calcium_nA": 0.0,
+          "tonic_nA": 0.0,
+          "physical_applied_nA": 0.0,
+          "synaptic_nA": 3.283064746429747,
+          "net_nA": 0.6920082640843175,
+          "incoming": [
+            {
+              "source": "R RG flx",
+              "g_active": 0.1885849502067923,
+              "reversal_mV": -40.0,
+              "current_nA": 3.283064746429747
+            }
+          ]
+        },
+        {
+          "target": "L c1",
+          "voltage_mV": -59.996644651322754,
+          "leak_nA": -0.003355348677246184,
+          "calcium_nA": 0.0,
+          "tonic_nA": 0.0,
+          "physical_applied_nA": 0.0,
+          "synaptic_nA": 0.0,
+          "net_nA": -0.003355348677246184,
+          "incoming": [
+            {
+              "source": "L RG flx",
+              "g_active": 0.0,
+              "reversal_mV": -40.0,
+              "current_nA": 0.0
+            }
+          ]
+        },
+        {
+          "target": "R RG ext IN",
+          "voltage_mV": -58.827858707141495,
+          "leak_nA": -1.1721412928585053,
+          "calcium_nA": 0.0,
+          "tonic_nA": 0.0,
+          "physical_applied_nA": 0.0,
+          "synaptic_nA": 0.5591418749502726,
+          "net_nA": -0.6129994179082328,
+          "incoming": [
+            {
+              "source": "R RG ext",
+              "g_active": 0.02621642978793809,
+              "reversal_mV": -40.0,
+              "current_nA": 0.4935992358529938
+            },
+            {
+              "source": "L V3",
+              "g_active": 0.003481152058593797,
+              "reversal_mV": -40.0,
+              "current_nA": 0.06554263909727875
+            }
+          ]
+        }
+      ],
+      "rg_current_term_scope": "Native-equivalent nA for Size1 source cells evaluated at final state, not the exact previous substep current; includes individually signed synaptic driving terms. Startup pulses have ended by final state.",
+      "guide_clearance_m": 0.03,
+      "guide_geometry": {
+        "source_embedded": true,
+        "side_foreaft_clearance_at_neutral_m": 0.03,
+        "scope": "Actual canonical source apparatus, not additional runtime guidance"
+      },
+      "guide_force_rms_N": [
+        10.86719521281498,
+        1.302639133589505,
+        26.990467078747564
+      ],
+      "guide_torque_rms_Nm": [
+        1.2434210205409437,
+        4.854234904798654,
+        0.4541381264838392
+      ],
+      "guide_contact_fraction": 0.1594,
+      "pelvis_euler_XYZ_range_deg": [
+        1.6394084348282574,
+        7.479527981382693,
+        24.238524310588012
+      ],
+      "pelvis_rotational_energy_max_J": 1.518211973335176,
+      "yaw_perturb_nm": 0.0,
+      "yaw_perturb_start_s": null,
+      "yaw_perturb_duration_s": 0.1,
+      "mean_net_vertical_assistance_BW": 0.3618345220183502,
+      "measurement_axes": "Euler XYZ decomposition Rz(pitchZ) Ry(yawY) Rx(rollX), world angular velocity; pelvis-only rotational energy using its world-oriented principal inertia. Foot forces include all environmental ground bodies, not just moving belt.",
+      "rail_height_offset_m": 0.0,
+      "belt_world_x_change_m": -0.9452688360475443,
+      "root_forward_relative_to_belt_m": 0.055456893531635965,
+      "implementation_sha256": {
+        "native_kernel.py": "70523b6f462b5d304db0e5d96e95a75bb266ef4deac648c1c96045b93478f277",
+        "run_virtual_walker.py": "04287147564f13bdbb8e676ba757292b8c8dd86683de974a837b64bf900b10ee",
+        "import_virtual_walker.py": "48ffcbb357a6edc378279af607b1925c0bb411bd26d46c00c22d3aa103549ace",
+        "contact_guides.py": "f6141f59b45889fd9f9ffaef099e035435142f8fa2909029fb1b3281fc5fd6ca"
+      },
+      "logging": "Post-step mj_forward updates kinematics and contacts before logging; timestamp t denotes command interval start.",
+      "segment_mass_scale": 1.0,
+      "segment_mass_variant": {
+        "segment_mass_scale": 1.0,
+        "applied": false,
+        "body_ledger": [
+          {
+            "body": "femur_L",
+            "body_id": 2,
+            "mass_before_kg": 3.5,
+            "inertia_before_kg_m2": [
+              0.052179166666667,
+              0.0014583333333333,
+              0.052179166666667
+            ],
+            "mass_after_kg": 3.5,
+            "inertia_after_kg_m2": [
+              0.052179166666667,
+              0.0014583333333333,
+              0.052179166666667
+            ]
+          },
+          {
+            "body": "tibia_L",
+            "body_id": 3,
+            "mass_before_kg": 1.5,
+            "inertia_before_kg_m2": [
+              0.0223625,
+              0.0223625,
+              0.000625
+            ],
+            "mass_after_kg": 1.5,
+            "inertia_after_kg_m2": [
+              0.0223625,
+              0.0223625,
+              0.000625
+            ]
+          },
+          {
+            "body": "foot_L",
+            "body_id": 4,
+            "mass_before_kg": 0.4,
+            "inertia_before_kg_m2": [
+              0.00022666666666667,
+              0.00049333333333333,
+              0.00069333333333333
+            ],
+            "mass_after_kg": 0.4,
+            "inertia_after_kg_m2": [
+              0.00022666666666667,
+              0.00049333333333333,
+              0.00069333333333333
+            ]
+          },
+          {
+            "body": "toe_L",
+            "body_id": 5,
+            "mass_before_kg": 0.064,
+            "inertia_before_kg_m2": [
+              3.6266666666667e-05,
+              4.2666666666667e-05,
+              1.0666666666667e-05
+            ],
+            "mass_after_kg": 0.064,
+            "inertia_after_kg_m2": [
+              3.6266666666667e-05,
+              4.2666666666667e-05,
+              1.0666666666667e-05
+            ]
+          },
+          {
+            "body": "femur_R",
+            "body_id": 8,
+            "mass_before_kg": 3.5,
+            "inertia_before_kg_m2": [
+              0.052179166666667,
+              0.0014583333333333,
+              0.052179166666667
+            ],
+            "mass_after_kg": 3.5,
+            "inertia_after_kg_m2": [
+              0.052179166666667,
+              0.0014583333333333,
+              0.052179166666667
+            ]
+          },
+          {
+            "body": "tibia_R",
+            "body_id": 9,
+            "mass_before_kg": 1.5,
+            "inertia_before_kg_m2": [
+              0.0223625,
+              0.0223625,
+              0.000625
+            ],
+            "mass_after_kg": 1.5,
+            "inertia_after_kg_m2": [
+              0.0223625,
+              0.0223625,
+              0.000625
+            ]
+          },
+          {
+            "body": "foot_R",
+            "body_id": 10,
+            "mass_before_kg": 0.4,
+            "inertia_before_kg_m2": [
+              0.00022666666666667,
+              0.00049333333333333,
+              0.00069333333333333
+            ],
+            "mass_after_kg": 0.4,
+            "inertia_after_kg_m2": [
+              0.00022666666666667,
+              0.00049333333333333,
+              0.00069333333333333
+            ]
+          },
+          {
+            "body": "toe_R",
+            "body_id": 11,
+            "mass_before_kg": 0.064,
+            "inertia_before_kg_m2": [
+              3.6266666666667e-05,
+              4.2666666666667e-05,
+              1.0666666666667e-05
+            ],
+            "mass_after_kg": 0.064,
+            "inertia_after_kg_m2": [
+              3.6266666666667e-05,
+              4.2666666666667e-05,
+              1.0666666666667e-05
+            ]
+          }
+        ],
+        "selected_mass_before_kg": 10.928,
+        "selected_mass_after_kg": 10.928,
+        "geometry_changed": false,
+        "source_modified": false,
+        "scope": "Fixed-geometry bilateral limb-density perturbation only; pelvis, apparatus, contact-only bodies, neural parameters, and tendon paths unchanged"
+      },
+      "contact_rg_scale": 1.0,
+      "contact_pf_scale": 1.0,
+      "contact_mn_scale": 1.0,
+      "contact_gmax": null,
+      "contact_edge_edits": [
+        {
+          "source": "R heel contact",
+          "target": "R Ank MN ext",
+          "category": "MN",
+          "absolute_parameter_group": "MN_heel_ankle",
+          "source_gmax_uS": 0.5,
+          "effective_gmax_uS": 0.5,
+          "reversal_mV": -40.0,
+          "threshold_mV": -60.0,
+          "saturation_mV": -40.0
+        },
+        {
+          "source": "R toe contact",
+          "target": "R Ank MN ext",
+          "category": "MN",
+          "absolute_parameter_group": "MN_toe_ankle",
+          "source_gmax_uS": 0.01,
+          "effective_gmax_uS": 0.031839851437587975,
+          "reversal_mV": -40.0,
+          "threshold_mV": -60.0,
+          "saturation_mV": -40.0
+        },
+        {
+          "source": "R heel contact",
+          "target": "R RG ext",
+          "category": "RG",
+          "absolute_parameter_group": "RG",
+          "source_gmax_uS": 0.01,
+          "effective_gmax_uS": 0.01,
+          "reversal_mV": -40.0,
+          "threshold_mV": -60.0,
+          "saturation_mV": -40.0
+        },
+        {
+          "source": "R heel contact",
+          "target": "R Hip PF ext",
+          "category": "PF",
+          "absolute_parameter_group": "PF",
+          "source_gmax_uS": 0.01,
+          "effective_gmax_uS": 0.01,
+          "reversal_mV": -40.0,
+          "threshold_mV": -60.0,
+          "saturation_mV": -40.0
+        },
+        {
+          "source": "R heel contact",
+          "target": "R Knee PF ext",
+          "category": "PF",
+          "absolute_parameter_group": "PF",
+          "source_gmax_uS": 0.01,
+          "effective_gmax_uS": 0.01,
+          "reversal_mV": -40.0,
+          "threshold_mV": -60.0,
+          "saturation_mV": -40.0
+        },
+        {
+          "source": "R heel contact",
+          "target": "R Hip MN ext",
+          "category": "MN",
+          "absolute_parameter_group": "MN_weak",
+          "source_gmax_uS": 0.01,
+          "effective_gmax_uS": 0.01,
+          "reversal_mV": -40.0,
+          "threshold_mV": -60.0,
+          "saturation_mV": -40.0
+        },
+        {
+          "source": "R heel contact",
+          "target": "R Knee MN ext",
+          "category": "MN",
+          "absolute_parameter_group": "MN_weak",
+          "source_gmax_uS": 0.01,
+          "effective_gmax_uS": 0.01,
+          "reversal_mV": -40.0,
+          "threshold_mV": -60.0,
+          "saturation_mV": -40.0
+        },
+        {
+          "source": "L heel contact",
+          "target": "L Ank MN ext",
+          "category": "MN",
+          "absolute_parameter_group": "MN_heel_ankle",
+          "source_gmax_uS": 0.5,
+          "effective_gmax_uS": 0.5,
+          "reversal_mV": -40.0,
+          "threshold_mV": -60.0,
+          "saturation_mV": -40.0
+        },
+        {
+          "source": "L toe contact",
+          "target": "L Ank MN ext",
+          "category": "MN",
+          "absolute_parameter_group": "MN_toe_ankle",
+          "source_gmax_uS": 0.01,
+          "effective_gmax_uS": 0.031839851437587975,
+          "reversal_mV": -40.0,
+          "threshold_mV": -60.0,
+          "saturation_mV": -40.0
+        },
+        {
+          "source": "L heel contact",
+          "target": "L RG ext",
+          "category": "RG",
+          "absolute_parameter_group": "RG",
+          "source_gmax_uS": 0.01,
+          "effective_gmax_uS": 0.01,
+          "reversal_mV": -40.0,
+          "threshold_mV": -60.0,
+          "saturation_mV": -40.0
+        },
+        {
+          "source": "L heel contact",
+          "target": "L Hip PF ext",
+          "category": "PF",
+          "absolute_parameter_group": "PF",
+          "source_gmax_uS": 0.01,
+          "effective_gmax_uS": 0.01,
+          "reversal_mV": -40.0,
+          "threshold_mV": -60.0,
+          "saturation_mV": -40.0
+        },
+        {
+          "source": "L heel contact",
+          "target": "L Knee PF ext",
+          "category": "PF",
+          "absolute_parameter_group": "PF",
+          "source_gmax_uS": 0.01,
+          "effective_gmax_uS": 0.01,
+          "reversal_mV": -40.0,
+          "threshold_mV": -60.0,
+          "saturation_mV": -40.0
+        },
+        {
+          "source": "L heel contact",
+          "target": "L Hip MN ext",
+          "category": "MN",
+          "absolute_parameter_group": "MN_weak",
+          "source_gmax_uS": 0.01,
+          "effective_gmax_uS": 0.01,
+          "reversal_mV": -40.0,
+          "threshold_mV": -60.0,
+          "saturation_mV": -40.0
+        },
+        {
+          "source": "L heel contact",
+          "target": "L Knee MN ext",
+          "category": "MN",
+          "absolute_parameter_group": "MN_weak",
+          "source_gmax_uS": 0.01,
+          "effective_gmax_uS": 0.01,
+          "reversal_mV": -40.0,
+          "threshold_mV": -60.0,
+          "saturation_mV": -40.0
+        },
+        {
+          "source": "R heel contact",
+          "target": "L RG flx",
+          "category": "RG",
+          "absolute_parameter_group": "RG",
+          "source_gmax_uS": 0.01,
+          "effective_gmax_uS": 0.01,
+          "reversal_mV": -40.0,
+          "threshold_mV": -60.0,
+          "saturation_mV": -40.0
+        },
+        {
+          "source": "L heel contact",
+          "target": "R RG flx",
+          "category": "RG",
+          "absolute_parameter_group": "RG",
+          "source_gmax_uS": 0.01,
+          "effective_gmax_uS": 0.01,
+          "reversal_mV": -40.0,
+          "threshold_mV": -60.0,
+          "saturation_mV": -40.0
+        }
+      ],
+      "contact_gain_symmetry_verified": true,
+      "pf_mn_recruitment_scale": 1.305863499088313,
+      "toe_mn_gmax": 0.031839851437587975,
+      "recruitment": {
+        "pf_mn_recruitment_scale": 1.305863499088313,
+        "hip_pf_mn_scale": 0.6,
+        "hip_flexor_pf_mn_scale": 0.5,
+        "hip_pf_mn_edges": [
+          {
+            "source": "R Hip PF ext",
+            "target": "R Hip MN ext",
+            "additional_scale": 0.6,
+            "extra_flexor_scale": 1.0,
+            "effective_gmax_uS": 2.153891255396263
+          },
+          {
+            "source": "R Hip PF flx",
+            "target": "R Hip MN flx",
+            "additional_scale": 0.6,
+            "extra_flexor_scale": 0.5,
+            "effective_gmax_uS": 1.0769456276981315
+          },
+          {
+            "source": "L Hip PF ext",
+            "target": "L Hip MN ext",
+            "additional_scale": 0.6,
+            "extra_flexor_scale": 1.0,
+            "effective_gmax_uS": 2.153891255396263
+          },
+          {
+            "source": "L Hip PF flx",
+            "target": "L Hip MN flx",
+            "additional_scale": 0.6,
+            "extra_flexor_scale": 0.5,
+            "effective_gmax_uS": 1.0769456276981315
+          }
+        ],
+        "hip_flexor_edges": [
+          {
+            "source": "R Hip PF flx",
+            "target": "R Hip MN flx",
+            "extra_flexor_scale": 0.5,
+            "effective_gmax_uS": 1.0769456276981315
+          },
+          {
+            "source": "L Hip PF flx",
+            "target": "L Hip MN flx",
+            "extra_flexor_scale": 0.5,
+            "effective_gmax_uS": 1.0769456276981315
+          }
+        ],
+        "pf_mn_edges": [
+          {
+            "source": "R Knee PF flx",
+            "target": "R Ank MN ext",
+            "source_gmax_uS": 2.7489999999999997,
+            "effective_gmax_uS": 3.5898187589937716
+          },
+          {
+            "source": "R Knee PF ext",
+            "target": "R Ank MN flx",
+            "source_gmax_uS": 2.7489999999999997,
+            "effective_gmax_uS": 3.5898187589937716
+          },
+          {
+            "source": "R Knee PF ext",
+            "target": "R Knee MN ext",
+            "source_gmax_uS": 4.930000000000001,
+            "effective_gmax_uS": 6.437907050505383
+          },
+          {
+            "source": "R Knee PF flx",
+            "target": "R Knee MN flx",
+            "source_gmax_uS": 1.516,
+            "effective_gmax_uS": 1.9796890646178824
+          },
+          {
+            "source": "R Hip PF ext",
+            "target": "R Hip MN ext",
+            "source_gmax_uS": 2.7489999999999997,
+            "effective_gmax_uS": 2.153891255396263
+          },
+          {
+            "source": "R Hip PF flx",
+            "target": "R Hip MN flx",
+            "source_gmax_uS": 2.7489999999999997,
+            "effective_gmax_uS": 1.0769456276981315
+          },
+          {
+            "source": "L Knee PF ext",
+            "target": "L Knee MN ext",
+            "source_gmax_uS": 4.930000000000001,
+            "effective_gmax_uS": 6.437907050505383
+          },
+          {
+            "source": "L Knee PF flx",
+            "target": "L Knee MN flx",
+            "source_gmax_uS": 1.516,
+            "effective_gmax_uS": 1.9796890646178824
+          },
+          {
+            "source": "L Knee PF flx",
+            "target": "L Ank MN ext",
+            "source_gmax_uS": 2.7489999999999997,
+            "effective_gmax_uS": 3.5898187589937716
+          },
+          {
+            "source": "L Knee PF ext",
+            "target": "L Ank MN flx",
+            "source_gmax_uS": 2.7489999999999997,
+            "effective_gmax_uS": 3.5898187589937716
+          },
+          {
+            "source": "L Hip PF ext",
+            "target": "L Hip MN ext",
+            "source_gmax_uS": 2.7489999999999997,
+            "effective_gmax_uS": 2.153891255396263
+          },
+          {
+            "source": "L Hip PF flx",
+            "target": "L Hip MN flx",
+            "source_gmax_uS": 2.7489999999999997,
+            "effective_gmax_uS": 1.0769456276981315
+          }
+        ],
+        "toe_mn_edges": [
+          {
+            "source": "R toe contact",
+            "target": "R Ank MN ext",
+            "effective_gmax_uS": 0.031839851437587975
+          },
+          {
+            "source": "L toe contact",
+            "target": "L Ank MN ext",
+            "effective_gmax_uS": 0.031839851437587975
+          }
+        ],
+        "scope": "Actual conductance edits, bilateral absolute equality asserted; no neuron bias or force allocation."
+      },
+      "initial_qpos": [
+        -3.454,
+        0.9533644861372674,
+        0.0,
+        0.9982593688648058,
+        0.0,
+        0.0,
+        -0.05897654172329496,
+        0.36397576362274275,
+        -0.06801365591229129,
+        0.04363323128938864,
+        0.02337047582363325,
+        -0.15962301197555606,
+        -0.8534118193097395,
+        0.04363323128938864,
+        0.02351703016811681,
+        0.0,
+        0.0
+      ],
+      "hip_pf_mn_scale": 0.6,
+      "hip_flexor_pf_mn_scale": 0.5,
+      "source_neural_clock_scale": 2,
+      "source_profile": {
+        "neural_clock_scale": 2,
+        "guide_clearance_m": 0.03,
+        "rail_height_offset_m": -0.02,
+        "II_homonymous_relays": 12,
+        "II_MN_gmax_uS": 0.005,
+        "source_actual_parameters": true
+      },
+      "source_embedded_guides": true,
+      "neural_pulse": null,
+      "neural_pulse_logged_integral_nA_s": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  }
+}

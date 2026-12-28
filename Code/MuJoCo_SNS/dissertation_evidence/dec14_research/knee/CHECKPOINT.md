@@ -1,0 +1,19 @@
+- full / control, 8.1197148 s wall time, 44.999969886 degrees before, 44.999969886 to 44.999969886 degrees after
+- full / ia, 5.458791 s wall time, 44.999969886 degrees before, 44.005387891 to 44.999969886 degrees after
+- full / ii, 5.5558806 s wall time, 44.999969886 degrees before, 44.136183330 to 44.999969886 degrees after
+- repeat / control, 6.0427675 s wall time, 44.999969886 degrees before, 44.999969886 to 44.999969886 degrees after
+- full / ib, 5.9286736 s wall time, 44.999969886 degrees before, 44.999969886 to 45.115968309 degrees after
+- repeat / ia, 6.0026113 s wall time, 44.999969886 degrees before, 44.005387891 to 44.999969886 degrees after
+- full / torque, 5.8127836 s wall time, 44.999969886 degrees before, 44.999969886 to 45.236657389 degrees after
+- repeat / torque, 5.7153302 s wall time, 44.999969886 degrees before, 44.999969886 to 45.236657389 degrees after
+- full / noII_control, 4.3476299 s wall time, 44.999929246 degrees before, 44.999929233 to 44.999929246 degrees after
+- full / noII_torque, 4.4086824 s wall time, 44.999929246 degrees before, 44.999929246 to 45.236697449 degrees after
+- full / flex, 4.1394333 s wall time, 44.999969886 degrees before, 44.999969886 to 45.453733440 degrees after
+- full / half_ia, 4.2238489 s wall time, 44.999969886 degrees before, 44.503206800 to 44.999969886 degrees after
+- full / off_control, 3.959793 s wall time, 45.000016122 degrees before, 45.000016122 to 45.000051138 degrees after
+- full / off_ia, 3.9325405 s wall time, 45.000016122 degrees before, 45.000016122 to 45.000051137 degrees after
+- full / off_torque, 3.9740168 s wall time, 45.000016122 degrees before, 45.000016122 to 45.485913739 degrees after
+- full / fine_control, 6.4304441 s wall time, 44.999969886 degrees before, 44.999969886 to 44.999969886 degrees after
+- full / fine_ia, 7.0986737 s wall time, 44.999969886 degrees before, 44.005385595 to 44.999969886 degrees after
+- Numerical tests passed for all 14 cases. The control, Ia pulse, and flexion moment repeated exactly in a fresh MATLAB process across all 41 signals.
+- Both vector plots and their alternative text are in this directory. See README.md for interpretation, sources, and reproduction.

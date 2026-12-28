@@ -1,0 +1,62 @@
+JSON: 14 neurons, 16 synapses, 0 inputs, 0 MN outputs
+[Warning: The model name 'SNS_GuiCircuit' is shadowing another name in the MATLAB workspace or path. Type "which -all SNS_GuiCircuit" at
+the command line to find the other uses of this name. You should change the name of the model to avoid problems.] 
+[> In sns_build_from_json (line 74)
+In SNSGui/cbBuild (line 576)
+In reflex_dirusso_network (line 93)
+In sns_build_gui_arm_in (line 10)] 
+saved D:\temp\zcode_pass_20261212\ml\build_arm_in\SNS_GuiCircuit.slx (0 SynSum junctions for >6-synapse neurons)
+smoke run 0.1 s OK (zero input)
+[Warning: The file containing block diagram 'SNS_GuiCircuit' is shadowed by a file of the same name higher on the MATLAB path. This can
+cause unexpected behavior. For more information see <a href="matlab:helpview([docroot '/toolbox/simulink/helptargets.map'],
+'shadowing')">"Avoiding Problems with Shadowed Files"</a> in the Simulink documentation.
+
+The file containing the block diagram is: D:\temp\zcode_pass_20261212\ml\build_arm_in\SNS_GuiCircuit.slx.
+The file higher on the MATLAB path is: D:\GitHub\Bipedal_Robot\Code\Matlab\SNS_Simscape\gui\SNS_GuiCircuit.slx] 
+[> In load_system>i_load_system (line 44)
+In load_system (line 20)
+In reflex_dirusso_network (line 101)
+In sns_build_gui_arm_in (line 10)] 
+GUI Build: 14 neuron masks, 16 signed connections, and every exported weight verified in ArmReflexGUI_Interneurons.
+Relays in pass mode: resting -52.0000 mV, g 0.020225 uS; each relay reaches -44.5000 mV (upper edge of the window) when its afferent does and sits at rest while the afferent is below -45.0000 mV.
+Tonic current of MN_biceps: 3.6724440199999986 nA
+Tonic current of MN_triceps: 3.7718196499999999 nA
+Arm IN feedback 1: sag 2.109125 degrees; biceps 115.871947, triceps 36.620776 N.
+Arm IN feedback 0: sag 19.823085 degrees; biceps 139.405788, triceps 178.943601 N.
+JSON: 14 neurons, 16 synapses, 0 inputs, 0 MN outputs
+[Warning: The model name 'SNS_GuiCircuit' is shadowing another name in the MATLAB workspace or path. Type "which -all SNS_GuiCircuit" at
+the command line to find the other uses of this name. You should change the name of the model to avoid problems.] 
+[> In sns_build_from_json (line 74)
+In SNSGui/cbBuild (line 576)
+In reflex_dirusso_network (line 93)
+In sns_build_biological_knee_in (line 11)] 
+saved D:\temp\zcode_pass_20261212\ml\build_knee_in\SNS_GuiCircuit.slx (0 SynSum junctions for >6-synapse neurons)
+smoke run 0.1 s OK (zero input)
+[Warning: The file containing block diagram 'SNS_GuiCircuit' is shadowed by a file of the same name higher on the MATLAB path. This can
+cause unexpected behavior. For more information see <a href="matlab:helpview([docroot '/toolbox/simulink/helptargets.map'],
+'shadowing')">"Avoiding Problems with Shadowed Files"</a> in the Simulink documentation.
+
+The file containing the block diagram is: D:\temp\zcode_pass_20261212\ml\build_knee_in\SNS_GuiCircuit.slx.
+The file higher on the MATLAB path is: D:\GitHub\Bipedal_Robot\Code\Matlab\SNS_Simscape\gui\SNS_GuiCircuit.slx] 
+[> In load_system>i_load_system (line 44)
+In load_system (line 20)
+In reflex_dirusso_network (line 101)
+In sns_build_biological_knee_in (line 11)] 
+GUI Build: 14 neuron masks, 16 signed connections, and every exported weight verified in KneeReflexHuman_Interneurons.
+Relay IaIN (type Ia afferent, side ext): afferent at -44.5000 mV, g 0.090909 uS, relay resting -45.0057 mV; relay minus afferent -1.80e-05 mV at rest, +0.4943 mV at -1 mV, -0.5051 mV at +5 mV.
+Relay II_E (type II afferent, side ext): afferent at -44.5000 mV, g 0.090909 uS, relay resting -45.0057 mV; relay minus afferent -1.80e-05 mV at rest, +0.4943 mV at -1 mV, -0.5051 mV at +5 mV.
+Relay II_I (type II afferent, side ext): afferent at -44.5000 mV, g 0.090909 uS, relay resting -45.0057 mV; relay minus afferent -1.80e-05 mV at rest, +0.4943 mV at -1 mV, -0.5051 mV at +5 mV.
+Relay IaIN (type Ia afferent, side flex): afferent at -44.5000 mV, g 0.090909 uS, relay resting -45.0057 mV; relay minus afferent -1.80e-05 mV at rest, +0.4943 mV at -1 mV, -0.5051 mV at +5 mV.
+Relay II_E (type II afferent, side flex): afferent at -44.5000 mV, g 0.090909 uS, relay resting -45.0057 mV; relay minus afferent -1.80e-05 mV at rest, +0.4943 mV at -1 mV, -0.5051 mV at +5 mV.
+Relay II_I (type II afferent, side flex): afferent at -44.5000 mV, g 0.090909 uS, relay resting -45.0057 mV; relay minus afferent -1.80e-05 mV at rest, +0.4943 mV at -1 mV, -0.5051 mV at +5 mV.
+Created KneeReflexHuman_Interneurons with elastic Gait2392 antagonists, 3.27763106 Nm static counter-torque, tonic input 4.097380 and 4.081730 nA.
+GUI human IN control: before 44.99999907 deg, range 44.99999907..44.99999907, final 44.99999907 (4.2 s).
+GUI human IN ia_pulse: before 44.99999907 deg, range 44.07926149..44.99999907, final 44.99999256 (4.5 s).
+GUI human IN torque_pulse: before 44.99999907 deg, range 44.99999907..45.23802998, final 44.99999909 (4.6 s).
+GUI human IN off_control: before 45.00001612 deg, range 45.00001612..45.00005114, final 45.00005114 (4.4 s).
+GUI human IN off_ia: before 45.00001612 deg, range 45.00001612..45.00005114, final 45.00005114 (4.4 s).
+GUI human IN off_torque: before 45.00001612 deg, range 45.00001612..45.48591374, final 45.48591374 (4.5 s).
+GUI human IN half_ia: before 44.99999907 deg, range 44.53869385..44.99999907, final 44.99999578 (4.4 s).
+GUI human IN fine_control: before 44.99999907 deg, range 44.99999907..44.99999907, final 44.99999907 (8.0 s).
+GUI human IN fine_ia: before 44.99999907 deg, range 44.07926086..44.99999907, final 44.99999256 (8.0 s).
+ARM_KNEE_DONE

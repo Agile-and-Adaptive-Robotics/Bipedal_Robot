@@ -1,0 +1,1270 @@
+{
+ "schema": "sns-connectome-project/1",
+ "title": "W2L    /    PF inputs and motor feedback",
+ "clock": {
+  "dt_ms": 2
+ },
+ "source": {
+  "scope": "Selected pathways for illustration. The complete controller defines cell dynamics and other synapses."
+ },
+ "presentation": {
+  "style": "schematic",
+  "paper": {
+   "title": "W2L    /    PF inputs and motor feedback",
+   "subtitle": "Bilateral walker   ·   Left knee   ·   Selected connections",
+   "height": 1062,
+   "labels": [],
+   "notes": [
+    "Knee extensor and Knee flexor.",
+    "The extensor and flexor PF neurons each excite the corresponding Ia interneuron through a 0.5 µS synapse."
+   ]
+  }
+ },
+ "nodes": [
+  {
+   "id": "L Knee PF ext",
+   "x": 420,
+   "y": 175,
+   "label": "PF Knee / ankle ext.",
+   "type": "HC-PF-E",
+   "role": "PF",
+   "source_id": "L Knee PF ext",
+   "model": {
+    "kind": "unresolved"
+   },
+   "view": {
+    "width": 324,
+    "height": 60,
+    "fill": "#ffe7a4",
+    "shape": "box"
+   }
+  },
+  {
+   "id": "L Knee PF flx",
+   "x": 900,
+   "y": 175,
+   "label": "PF Knee / ankle flx.",
+   "type": "HC-PF-F",
+   "role": "PF",
+   "source_id": "L Knee PF flx",
+   "model": {
+    "kind": "unresolved"
+   },
+   "view": {
+    "width": 324,
+    "height": 60,
+    "fill": "#ffe7a4",
+    "shape": "box"
+   }
+  },
+  {
+   "id": "EM",
+   "x": 445,
+   "y": 352,
+   "label": "Extensor MN",
+   "type": "MN",
+   "role": "MN",
+   "source_id": "L Knee MN ext",
+   "model": {
+    "kind": "unresolved"
+   },
+   "view": {
+    "width": 250,
+    "height": 81,
+    "fill": "#9cd6ec",
+    "shape": "box"
+   }
+  },
+  {
+   "id": "Emu",
+   "x": 148,
+   "y": 352,
+   "label": "Extensor",
+   "type": "MUSCLE",
+   "role": "MUSCLE",
+   "source_id": "Emu",
+   "model": {
+    "kind": "physical"
+   },
+   "view": {
+    "width": 202,
+    "height": 72,
+    "fill": "#eda899",
+    "shape": "muscle"
+   }
+  },
+  {
+   "id": "EIa",
+   "x": 173,
+   "y": 525,
+   "label": "Ia",
+   "type": "SN-Ia",
+   "role": "sense",
+   "source_id": "L Knee ext Ia IN",
+   "model": {
+    "kind": "unresolved"
+   },
+   "view": {
+    "width": 106,
+    "height": 60,
+    "fill": "#c3e7d5",
+    "shape": "box"
+   }
+  },
+  {
+   "id": "EIb",
+   "x": 173,
+   "y": 690,
+   "label": "Ib",
+   "type": "SN-Ib",
+   "role": "sense",
+   "source_id": "L Knee ext Ib",
+   "model": {
+    "kind": "unresolved"
+   },
+   "view": {
+    "width": 106,
+    "height": 60,
+    "fill": "#c3e7d5",
+    "shape": "box"
+   }
+  },
+  {
+   "id": "ER",
+   "x": 481,
+   "y": 860,
+   "label": "Renshaw",
+   "type": "RC",
+   "role": "RC",
+   "source_id": "L Knee MN ext RE",
+   "model": {
+    "kind": "unresolved"
+   },
+   "view": {
+    "width": 182,
+    "height": 64,
+    "fill": "#d2d1ee",
+    "shape": "box"
+   }
+  },
+  {
+   "id": "Eia",
+   "x": 439,
+   "y": 525,
+   "label": "Ia IN",
+   "type": "IN-IaIN",
+   "role": "IN",
+   "source_id": "L Knee ext Ia",
+   "model": {
+    "kind": "unresolved"
+   },
+   "view": {
+    "width": 166,
+    "height": 58,
+    "fill": "#b9dcf1",
+    "shape": "box"
+   }
+  },
+  {
+   "id": "FM",
+   "x": 875,
+   "y": 352,
+   "label": "Flexor MN",
+   "type": "MN",
+   "role": "MN",
+   "source_id": "L Knee MN flx",
+   "model": {
+    "kind": "unresolved"
+   },
+   "view": {
+    "width": 250,
+    "height": 81,
+    "fill": "#9cd6ec",
+    "shape": "box"
+   }
+  },
+  {
+   "id": "Fmu",
+   "x": 1172,
+   "y": 352,
+   "label": "Flexor",
+   "type": "MUSCLE",
+   "role": "MUSCLE",
+   "source_id": "Fmu",
+   "model": {
+    "kind": "physical"
+   },
+   "view": {
+    "width": 202,
+    "height": 72,
+    "fill": "#eda899",
+    "shape": "muscle"
+   }
+  },
+  {
+   "id": "FIa",
+   "x": 1147,
+   "y": 525,
+   "label": "Ia",
+   "type": "SN-Ia",
+   "role": "sense",
+   "source_id": "L Knee flx Ia IN",
+   "model": {
+    "kind": "unresolved"
+   },
+   "view": {
+    "width": 106,
+    "height": 60,
+    "fill": "#c3e7d5",
+    "shape": "box"
+   }
+  },
+  {
+   "id": "FIb",
+   "x": 1147,
+   "y": 690,
+   "label": "Ib",
+   "type": "SN-Ib",
+   "role": "sense",
+   "source_id": "L Knee flx Ib",
+   "model": {
+    "kind": "unresolved"
+   },
+   "view": {
+    "width": 106,
+    "height": 60,
+    "fill": "#c3e7d5",
+    "shape": "box"
+   }
+  },
+  {
+   "id": "FR",
+   "x": 839,
+   "y": 860,
+   "label": "Renshaw",
+   "type": "RC",
+   "role": "RC",
+   "source_id": "L Knee MN flx RE",
+   "model": {
+    "kind": "unresolved"
+   },
+   "view": {
+    "width": 182,
+    "height": 64,
+    "fill": "#d2d1ee",
+    "shape": "box"
+   }
+  },
+  {
+   "id": "Fia",
+   "x": 881,
+   "y": 525,
+   "label": "Ia IN",
+   "type": "IN-IaIN",
+   "role": "IN",
+   "source_id": "L Knee flx Ia",
+   "model": {
+    "kind": "unresolved"
+   },
+   "view": {
+    "width": 166,
+    "height": 58,
+    "fill": "#b9dcf1",
+    "shape": "box"
+   }
+  }
+ ],
+ "edges": [
+  {
+   "id": "e1",
+   "fromId": "EM",
+   "toId": "Emu",
+   "fromPort": {
+    "side": "left",
+    "offset": 0.5
+   },
+   "toPort": {
+    "side": "right",
+    "offset": 0.5
+   },
+   "pts": [],
+   "kind": "physical",
+   "map": {
+    "quantity": "motor command"
+   },
+   "sign": "physical",
+   "from": "Extensor MN",
+   "to": "Extensor"
+  },
+  {
+   "id": "e2",
+   "fromId": "L Knee PF ext",
+   "toId": "EM",
+   "fromPort": {
+    "side": "bottom",
+    "offset": 0.5
+   },
+   "toPort": {
+    "side": "top",
+    "offset": 0.5
+   },
+   "pts": [
+    {
+     "x": 445.0,
+     "y": 283.5
+    }
+   ],
+   "sign": "exc",
+   "synapse": {
+    "gmax_uS": 1.0008090129865614,
+    "reversal_mV": 8.0,
+    "threshold_mV": 0.0,
+    "saturation_mV": 5.0
+   },
+   "gain": 1.0008090129865614,
+   "source_record": {
+    "source": "L Knee PF ext",
+    "destination": "L Knee MN ext",
+    "conductance_uS": "1.0008090129865614",
+    "reversal_mV": "8.0",
+    "threshold_mV": "0.0",
+    "saturation_mV": "5.0",
+    "sign": "exc",
+    "setting": "inherited"
+   },
+   "from": "PF Knee / ankle ext.",
+   "to": "Extensor MN"
+  },
+  {
+   "id": "e3",
+   "fromId": "Emu",
+   "toId": "EIa",
+   "fromPort": {
+    "side": "left",
+    "offset": 0.5
+   },
+   "toPort": {
+    "side": "left",
+    "offset": 0.5
+   },
+   "pts": [
+    {
+     "x": 34,
+     "y": 352.0
+    },
+    {
+     "x": 34,
+     "y": 525
+    }
+   ],
+   "kind": "physical",
+   "map": {
+    "quantity": "stretch signal"
+   },
+   "sign": "physical",
+   "from": "Extensor",
+   "to": "Ia"
+  },
+  {
+   "id": "e4",
+   "fromId": "Emu",
+   "toId": "EIb",
+   "fromPort": {
+    "side": "left",
+    "offset": 0.418
+   },
+   "toPort": {
+    "side": "left",
+    "offset": 0.5
+   },
+   "pts": [
+    {
+     "x": 21,
+     "y": 346.096
+    },
+    {
+     "x": 21,
+     "y": 690
+    }
+   ],
+   "kind": "physical",
+   "map": {
+    "quantity": "force"
+   },
+   "sign": "physical",
+   "from": "Extensor",
+   "to": "Ib"
+  },
+  {
+   "id": "e5",
+   "fromId": "EM",
+   "toId": "ER",
+   "fromPort": {
+    "side": "right",
+    "offset": 0.68
+   },
+   "toPort": {
+    "side": "right",
+    "offset": 0.5
+   },
+   "pts": [
+    {
+     "x": 618,
+     "y": 366.58
+    },
+    {
+     "x": 618,
+     "y": 860
+    }
+   ],
+   "sign": "exc",
+   "synapse": {
+    "gmax_uS": 1.0,
+    "reversal_mV": 8.0,
+    "threshold_mV": 0.0,
+    "saturation_mV": 5.0
+   },
+   "gain": 1.0,
+   "source_record": {
+    "source": "L Knee MN ext",
+    "destination": "L Knee MN ext RE",
+    "conductance_uS": "1.0",
+    "reversal_mV": "8.0",
+    "threshold_mV": "0.0",
+    "saturation_mV": "5.0",
+    "sign": "exc",
+    "setting": "inherited"
+   },
+   "from": "Extensor MN",
+   "to": "Renshaw"
+  },
+  {
+   "id": "e6",
+   "fromId": "ER",
+   "toId": "EM",
+   "fromPort": {
+    "side": "top",
+    "offset": 0.92
+   },
+   "toPort": {
+    "side": "bottom",
+    "offset": 0.95
+   },
+   "pts": [
+    {
+     "x": 557.44,
+     "y": 803
+    },
+    {
+     "x": 596,
+     "y": 803
+    },
+    {
+     "x": 596,
+     "y": 428
+    },
+    {
+     "x": 557.5,
+     "y": 428
+    }
+   ],
+   "sign": "inh",
+   "synapse": {
+    "gmax_uS": 0.5,
+    "reversal_mV": -5.0,
+    "threshold_mV": 0.0,
+    "saturation_mV": 5.0
+   },
+   "gain": 0.5,
+   "source_record": {
+    "source": "L Knee MN ext RE",
+    "destination": "L Knee MN ext",
+    "conductance_uS": "0.5",
+    "reversal_mV": "-5.0",
+    "threshold_mV": "0.0",
+    "saturation_mV": "5.0",
+    "sign": "inh",
+    "setting": "inherited"
+   },
+   "from": "Renshaw",
+   "to": "Extensor MN"
+  },
+  {
+   "id": "e7",
+   "fromId": "EIa",
+   "toId": "Eia",
+   "fromPort": {
+    "side": "right",
+    "offset": 0.5
+   },
+   "toPort": {
+    "side": "left",
+    "offset": 0.5
+   },
+   "pts": [],
+   "sign": "exc",
+   "synapse": {
+    "gmax_uS": 0.6,
+    "reversal_mV": 8.0,
+    "threshold_mV": 0.0,
+    "saturation_mV": 5.0
+   },
+   "gain": 0.6,
+   "source_record": {
+    "source": "L Knee ext Ia IN",
+    "destination": "L Knee ext Ia",
+    "conductance_uS": "0.6",
+    "reversal_mV": "8.0",
+    "threshold_mV": "0.0",
+    "saturation_mV": "5.0",
+    "sign": "exc",
+    "setting": "inherited"
+   },
+   "from": "Ia",
+   "to": "Ia IN"
+  },
+  {
+   "id": "e8",
+   "fromId": "ER",
+   "toId": "Eia",
+   "fromPort": {
+    "side": "top",
+    "offset": 0.5
+   },
+   "toPort": {
+    "side": "bottom",
+    "offset": 0.5
+   },
+   "pts": [],
+   "sign": "inh",
+   "synapse": {
+    "gmax_uS": 0.5,
+    "reversal_mV": -5.0,
+    "threshold_mV": 0.0,
+    "saturation_mV": 5.0
+   },
+   "gain": 0.5,
+   "source_record": {
+    "source": "L Knee MN ext RE",
+    "destination": "L Knee ext Ia",
+    "conductance_uS": "0.5",
+    "reversal_mV": "-5.0",
+    "threshold_mV": "0.0",
+    "saturation_mV": "5.0",
+    "sign": "inh",
+    "setting": "inherited"
+   },
+   "from": "Renshaw",
+   "to": "Ia IN"
+  },
+  {
+   "id": "e9",
+   "fromId": "L Knee PF ext",
+   "toId": "Eia",
+   "fromPort": {
+    "side": "bottom",
+    "offset": 0.11
+   },
+   "toPort": {
+    "side": "top",
+    "offset": 0.18
+   },
+   "pts": [
+    {
+     "x": 293.64,
+     "y": 445
+    },
+    {
+     "x": 385.88,
+     "y": 445
+    }
+   ],
+   "sign": "exc",
+   "synapse": {
+    "gmax_uS": 0.5,
+    "reversal_mV": 8.0,
+    "threshold_mV": 0.0,
+    "saturation_mV": 5.0
+   },
+   "gain": 0.5,
+   "source_record": {
+    "source": "L Knee PF ext",
+    "destination": "L Knee ext Ia",
+    "conductance_uS": "0.5",
+    "reversal_mV": "8.0",
+    "threshold_mV": "0.0",
+    "saturation_mV": "5.0",
+    "sign": "exc",
+    "setting": "inherited"
+   },
+   "view": {
+    "stroke": "#006ba5"
+   },
+   "from": "PF Knee / ankle ext.",
+   "to": "Ia IN"
+  },
+  {
+   "id": "e10",
+   "fromId": "EIb",
+   "toId": "EM",
+   "fromPort": {
+    "side": "right",
+    "offset": 0.5
+   },
+   "toPort": {
+    "side": "bottom",
+    "offset": 0.092
+   },
+   "pts": [
+    {
+     "x": 291,
+     "y": 690
+    },
+    {
+     "x": 291,
+     "y": 481
+    },
+    {
+     "x": 343,
+     "y": 481
+    }
+   ],
+   "sign": "exc",
+   "synapse": {
+    "gmax_uS": 0.056727589844785285,
+    "reversal_mV": 8.0,
+    "threshold_mV": 0.0,
+    "saturation_mV": 5.0
+   },
+   "gain": 0.056727589844785285,
+   "source_record": {
+    "source": "L Knee ext Ib",
+    "destination": "L Knee MN ext",
+    "conductance_uS": "0.056727589844785285",
+    "reversal_mV": "8.0",
+    "threshold_mV": "0.0",
+    "saturation_mV": "5.0",
+    "sign": "exc",
+    "setting": "inherited"
+   },
+   "from": "Ib",
+   "to": "Extensor MN"
+  },
+  {
+   "id": "e11",
+   "fromId": "FM",
+   "toId": "Fmu",
+   "fromPort": {
+    "side": "right",
+    "offset": 0.5
+   },
+   "toPort": {
+    "side": "left",
+    "offset": 0.5
+   },
+   "pts": [],
+   "kind": "physical",
+   "map": {
+    "quantity": "motor command"
+   },
+   "sign": "physical",
+   "from": "Flexor MN",
+   "to": "Flexor"
+  },
+  {
+   "id": "e12",
+   "fromId": "L Knee PF flx",
+   "toId": "FM",
+   "fromPort": {
+    "side": "bottom",
+    "offset": 0.5
+   },
+   "toPort": {
+    "side": "top",
+    "offset": 0.5
+   },
+   "pts": [
+    {
+     "x": 875.0,
+     "y": 283.5
+    }
+   ],
+   "sign": "exc",
+   "synapse": {
+    "gmax_uS": 0.6126752473167045,
+    "reversal_mV": 8.0,
+    "threshold_mV": 0.0,
+    "saturation_mV": 5.0
+   },
+   "gain": 0.6126752473167045,
+   "source_record": {
+    "source": "L Knee PF flx",
+    "destination": "L Knee MN flx",
+    "conductance_uS": "0.6126752473167045",
+    "reversal_mV": "8.0",
+    "threshold_mV": "0.0",
+    "saturation_mV": "5.0",
+    "sign": "exc",
+    "setting": "inherited"
+   },
+   "from": "PF Knee / ankle flx.",
+   "to": "Flexor MN"
+  },
+  {
+   "id": "e13",
+   "fromId": "Fmu",
+   "toId": "FIa",
+   "fromPort": {
+    "side": "right",
+    "offset": 0.5
+   },
+   "toPort": {
+    "side": "right",
+    "offset": 0.5
+   },
+   "pts": [
+    {
+     "x": 1286,
+     "y": 352.0
+    },
+    {
+     "x": 1286,
+     "y": 525
+    }
+   ],
+   "kind": "physical",
+   "map": {
+    "quantity": "stretch signal"
+   },
+   "sign": "physical",
+   "from": "Flexor",
+   "to": "Ia"
+  },
+  {
+   "id": "e14",
+   "fromId": "Fmu",
+   "toId": "FIb",
+   "fromPort": {
+    "side": "right",
+    "offset": 0.418
+   },
+   "toPort": {
+    "side": "right",
+    "offset": 0.5
+   },
+   "pts": [
+    {
+     "x": 1299,
+     "y": 346.096
+    },
+    {
+     "x": 1299,
+     "y": 690
+    }
+   ],
+   "kind": "physical",
+   "map": {
+    "quantity": "force"
+   },
+   "sign": "physical",
+   "from": "Flexor",
+   "to": "Ib"
+  },
+  {
+   "id": "e15",
+   "fromId": "FM",
+   "toId": "FR",
+   "fromPort": {
+    "side": "left",
+    "offset": 0.68
+   },
+   "toPort": {
+    "side": "left",
+    "offset": 0.5
+   },
+   "pts": [
+    {
+     "x": 702,
+     "y": 366.58
+    },
+    {
+     "x": 702,
+     "y": 860
+    }
+   ],
+   "sign": "exc",
+   "synapse": {
+    "gmax_uS": 1.0,
+    "reversal_mV": 8.0,
+    "threshold_mV": 0.0,
+    "saturation_mV": 5.0
+   },
+   "gain": 1.0,
+   "source_record": {
+    "source": "L Knee MN flx",
+    "destination": "L Knee MN flx RE",
+    "conductance_uS": "1.0",
+    "reversal_mV": "8.0",
+    "threshold_mV": "0.0",
+    "saturation_mV": "5.0",
+    "sign": "exc",
+    "setting": "inherited"
+   },
+   "from": "Flexor MN",
+   "to": "Renshaw"
+  },
+  {
+   "id": "e16",
+   "fromId": "FR",
+   "toId": "FM",
+   "fromPort": {
+    "side": "top",
+    "offset": 0.07999999999999996
+   },
+   "toPort": {
+    "side": "bottom",
+    "offset": 0.050000000000000044
+   },
+   "pts": [
+    {
+     "x": 762.56,
+     "y": 803
+    },
+    {
+     "x": 724,
+     "y": 803
+    },
+    {
+     "x": 724,
+     "y": 428
+    },
+    {
+     "x": 762.5,
+     "y": 428
+    }
+   ],
+   "sign": "inh",
+   "synapse": {
+    "gmax_uS": 0.5,
+    "reversal_mV": -5.0,
+    "threshold_mV": 0.0,
+    "saturation_mV": 5.0
+   },
+   "gain": 0.5,
+   "source_record": {
+    "source": "L Knee MN flx RE",
+    "destination": "L Knee MN flx",
+    "conductance_uS": "0.5",
+    "reversal_mV": "-5.0",
+    "threshold_mV": "0.0",
+    "saturation_mV": "5.0",
+    "sign": "inh",
+    "setting": "inherited"
+   },
+   "from": "Renshaw",
+   "to": "Flexor MN"
+  },
+  {
+   "id": "e17",
+   "fromId": "FIa",
+   "toId": "Fia",
+   "fromPort": {
+    "side": "left",
+    "offset": 0.5
+   },
+   "toPort": {
+    "side": "right",
+    "offset": 0.5
+   },
+   "pts": [],
+   "sign": "exc",
+   "synapse": {
+    "gmax_uS": 0.6,
+    "reversal_mV": 8.0,
+    "threshold_mV": 0.0,
+    "saturation_mV": 5.0
+   },
+   "gain": 0.6,
+   "source_record": {
+    "source": "L Knee flx Ia IN",
+    "destination": "L Knee flx Ia",
+    "conductance_uS": "0.6",
+    "reversal_mV": "8.0",
+    "threshold_mV": "0.0",
+    "saturation_mV": "5.0",
+    "sign": "exc",
+    "setting": "inherited"
+   },
+   "from": "Ia",
+   "to": "Ia IN"
+  },
+  {
+   "id": "e18",
+   "fromId": "FR",
+   "toId": "Fia",
+   "fromPort": {
+    "side": "top",
+    "offset": 0.5
+   },
+   "toPort": {
+    "side": "bottom",
+    "offset": 0.5
+   },
+   "pts": [],
+   "sign": "inh",
+   "synapse": {
+    "gmax_uS": 0.5,
+    "reversal_mV": -5.0,
+    "threshold_mV": 0.0,
+    "saturation_mV": 5.0
+   },
+   "gain": 0.5,
+   "source_record": {
+    "source": "L Knee MN flx RE",
+    "destination": "L Knee flx Ia",
+    "conductance_uS": "0.5",
+    "reversal_mV": "-5.0",
+    "threshold_mV": "0.0",
+    "saturation_mV": "5.0",
+    "sign": "inh",
+    "setting": "inherited"
+   },
+   "from": "Renshaw",
+   "to": "Ia IN"
+  },
+  {
+   "id": "e19",
+   "fromId": "L Knee PF flx",
+   "toId": "Fia",
+   "fromPort": {
+    "side": "bottom",
+    "offset": 0.89
+   },
+   "toPort": {
+    "side": "top",
+    "offset": 0.8200000000000001
+   },
+   "pts": [
+    {
+     "x": 1026.3600000000001,
+     "y": 445
+    },
+    {
+     "x": 934.12,
+     "y": 445
+    }
+   ],
+   "sign": "exc",
+   "synapse": {
+    "gmax_uS": 0.5,
+    "reversal_mV": 8.0,
+    "threshold_mV": 0.0,
+    "saturation_mV": 5.0
+   },
+   "gain": 0.5,
+   "source_record": {
+    "source": "L Knee PF flx",
+    "destination": "L Knee flx Ia",
+    "conductance_uS": "0.5",
+    "reversal_mV": "8.0",
+    "threshold_mV": "0.0",
+    "saturation_mV": "5.0",
+    "sign": "exc",
+    "setting": "inherited"
+   },
+   "view": {
+    "stroke": "#006ba5"
+   },
+   "from": "PF Knee / ankle flx.",
+   "to": "Ia IN"
+  },
+  {
+   "id": "e20",
+   "fromId": "FIb",
+   "toId": "FM",
+   "fromPort": {
+    "side": "left",
+    "offset": 0.5
+   },
+   "toPort": {
+    "side": "bottom",
+    "offset": 0.908
+   },
+   "pts": [
+    {
+     "x": 1029,
+     "y": 690
+    },
+    {
+     "x": 1029,
+     "y": 481
+    },
+    {
+     "x": 977,
+     "y": 481
+    }
+   ],
+   "sign": "exc",
+   "synapse": {
+    "gmax_uS": 0.056727589844785285,
+    "reversal_mV": 8.0,
+    "threshold_mV": 0.0,
+    "saturation_mV": 5.0
+   },
+   "gain": 0.056727589844785285,
+   "source_record": {
+    "source": "L Knee flx Ib",
+    "destination": "L Knee MN flx",
+    "conductance_uS": "0.056727589844785285",
+    "reversal_mV": "8.0",
+    "threshold_mV": "0.0",
+    "saturation_mV": "5.0",
+    "sign": "exc",
+    "setting": "inherited"
+   },
+   "from": "Ib",
+   "to": "Flexor MN"
+  },
+  {
+   "id": "e21",
+   "fromId": "Eia",
+   "toId": "Fia",
+   "fromPort": {
+    "side": "right",
+    "offset": 0.28
+   },
+   "toPort": {
+    "side": "left",
+    "offset": 0.28
+   },
+   "pts": [],
+   "sign": "inh",
+   "synapse": {
+    "gmax_uS": 0.5,
+    "reversal_mV": -5.0,
+    "threshold_mV": 0.0,
+    "saturation_mV": 5.0
+   },
+   "gain": 0.5,
+   "source_record": {
+    "source": "L Knee ext Ia",
+    "destination": "L Knee flx Ia",
+    "conductance_uS": "0.5",
+    "reversal_mV": "-5.0",
+    "threshold_mV": "0.0",
+    "saturation_mV": "5.0",
+    "sign": "inh",
+    "setting": "inherited"
+   },
+   "from": "Ia IN",
+   "to": "Ia IN"
+  },
+  {
+   "id": "e22",
+   "fromId": "Fia",
+   "toId": "Eia",
+   "fromPort": {
+    "side": "left",
+    "offset": 0.72
+   },
+   "toPort": {
+    "side": "right",
+    "offset": 0.72
+   },
+   "pts": [],
+   "sign": "inh",
+   "synapse": {
+    "gmax_uS": 0.5,
+    "reversal_mV": -5.0,
+    "threshold_mV": 0.0,
+    "saturation_mV": 5.0
+   },
+   "gain": 0.5,
+   "source_record": {
+    "source": "L Knee flx Ia",
+    "destination": "L Knee ext Ia",
+    "conductance_uS": "0.5",
+    "reversal_mV": "-5.0",
+    "threshold_mV": "0.0",
+    "saturation_mV": "5.0",
+    "sign": "inh",
+    "setting": "inherited"
+   },
+   "from": "Ia IN",
+   "to": "Ia IN"
+  },
+  {
+   "id": "e23",
+   "fromId": "ER",
+   "toId": "FR",
+   "fromPort": {
+    "side": "bottom",
+    "offset": 0.45
+   },
+   "toPort": {
+    "side": "bottom",
+    "offset": 0.55
+   },
+   "pts": [
+    {
+     "x": 471.9,
+     "y": 927
+    },
+    {
+     "x": 848.1,
+     "y": 927
+    }
+   ],
+   "sign": "inh",
+   "synapse": {
+    "gmax_uS": 0.5,
+    "reversal_mV": -5.0,
+    "threshold_mV": 0.0,
+    "saturation_mV": 5.0
+   },
+   "gain": 0.5,
+   "source_record": {
+    "source": "L Knee MN ext RE",
+    "destination": "L Knee MN flx RE",
+    "conductance_uS": "0.5",
+    "reversal_mV": "-5.0",
+    "threshold_mV": "0.0",
+    "saturation_mV": "5.0",
+    "sign": "inh",
+    "setting": "inherited"
+   },
+   "from": "Renshaw",
+   "to": "Renshaw"
+  },
+  {
+   "id": "e24",
+   "fromId": "FR",
+   "toId": "ER",
+   "fromPort": {
+    "side": "bottom",
+    "offset": 0.8
+   },
+   "toPort": {
+    "side": "bottom",
+    "offset": 0.2
+   },
+   "pts": [
+    {
+     "x": 893.6,
+     "y": 954
+    },
+    {
+     "x": 426.4,
+     "y": 954
+    }
+   ],
+   "sign": "inh",
+   "synapse": {
+    "gmax_uS": 0.5,
+    "reversal_mV": -5.0,
+    "threshold_mV": 0.0,
+    "saturation_mV": 5.0
+   },
+   "gain": 0.5,
+   "source_record": {
+    "source": "L Knee MN flx RE",
+    "destination": "L Knee MN ext RE",
+    "conductance_uS": "0.5",
+    "reversal_mV": "-5.0",
+    "threshold_mV": "0.0",
+    "saturation_mV": "5.0",
+    "sign": "inh",
+    "setting": "inherited"
+   },
+   "from": "Renshaw",
+   "to": "Renshaw"
+  },
+  {
+   "id": "e25",
+   "fromId": "Eia",
+   "toId": "FM",
+   "fromPort": {
+    "side": "top",
+    "offset": 0.65
+   },
+   "toPort": {
+    "side": "left",
+    "offset": 0.32
+   },
+   "pts": [
+    {
+     "x": 615,
+     "y": 462
+    },
+    {
+     "x": 710,
+     "y": 337.42
+    }
+   ],
+   "sign": "inh",
+   "synapse": {
+    "gmax_uS": 0.16730219506957383,
+    "reversal_mV": -5.0,
+    "threshold_mV": 0.0,
+    "saturation_mV": 5.0
+   },
+   "gain": 0.16730219506957383,
+   "source_record": {
+    "source": "L Knee ext Ia",
+    "destination": "L Knee MN flx",
+    "conductance_uS": "0.16730219506957383",
+    "reversal_mV": "-5.0",
+    "threshold_mV": "0.0",
+    "saturation_mV": "5.0",
+    "sign": "inh",
+    "setting": "inherited"
+   },
+   "from": "Ia IN",
+   "to": "Flexor MN"
+  },
+  {
+   "id": "e26",
+   "fromId": "Fia",
+   "toId": "EM",
+   "fromPort": {
+    "side": "top",
+    "offset": 0.35
+   },
+   "toPort": {
+    "side": "right",
+    "offset": 0.32
+   },
+   "pts": [
+    {
+     "x": 705,
+     "y": 462
+    },
+    {
+     "x": 610,
+     "y": 337.42
+    }
+   ],
+   "sign": "inh",
+   "synapse": {
+    "gmax_uS": 0.16730219506957383,
+    "reversal_mV": -5.0,
+    "threshold_mV": 0.0,
+    "saturation_mV": 5.0
+   },
+   "gain": 0.16730219506957383,
+   "source_record": {
+    "source": "L Knee flx Ia",
+    "destination": "L Knee MN ext",
+    "conductance_uS": "0.16730219506957383",
+    "reversal_mV": "-5.0",
+    "threshold_mV": "0.0",
+    "saturation_mV": "5.0",
+    "sign": "inh",
+    "setting": "inherited"
+   },
+   "from": "Ia IN",
+   "to": "Extensor MN"
+  }
+ ],
+ "groups": {}
+}

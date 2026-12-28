@@ -1,5 +1,31 @@
 # AGENTS.md — Standing context for AI coding sessions in Bipedal_Robot
 
+**Submission and cleanup checkpoint, 2026-12-16:** The dissertation has been
+submitted; scientific and prose revisions are closed. Ben permits formatting
+corrections only. The three official PDF/source records are in
+`Documentation/Reports and Papers/Dissertation/Submissions/`: committee October 27,
+ETD November 23, and ETD December 16. Their SHA-256 manifest identifies the exact
+files. `Final` is the sole retained working source tree. Old instructions below
+to preserve or restore ProofFinal and superseded working proofs are historical;
+do not recreate those deleted drafts. Keep standalone FSA research documents,
+simulation data, and editable figure inputs. See
+`Documentation/Project_Digests/dissertation_hygiene_20261216/README.md` for deletion
+records, preserved evidence, external campaigns, and defense-deck backup status.
+The root PDF/ZIP downloads were retained pending Ben's abstract-file disposition;
+do not mistake them for the immutable December submission record.
+
+**Retention clarification, 2026-12-18:** Permanently keep the v34a defense PPTX;
+a cloud backup is not permission to delete it. Keep existing README files in all
+folders and subfolders. Remove empty repository directories on both machines,
+excluding Git metadata and junctions. Retain knee-torque journal work beyond the
+dissertation citations: reverse-pulley optimization, packaging studies, routing
+runs, Blender scenes, CAD, raw measurements, and paper figure sources. Entry point:
+`Documentation/Reports and Papers/Knee_Torque_Test/README.md`. The named
+`tmp/paper_bridge` research directory is protected despite the general tmp rule.
+The standalone FSA example now lives in `Documentation/Research Notes/FSA_Worked_Example`;
+it does not require retaining the old Draft_ZCode dissertation tree. The submission
+ZIP contains the FSA methods and example, but not those complete standalone files.
+
 Loaded automatically at session start. Keep it current; keep it lean.
 **Cleaned 2026-10-18 at Ben's mandate** (he ruled the stale results, old mat-file
 narratives, incorrect Xi values, HX711 detail, and old neuromechanics campaign logs

@@ -1,0 +1,50 @@
+[
+  {
+    "name": "brake80_g4_v2",
+    "base": "D:\\Users\\Ben Bolen\\CAD3DOF_20261102\\contact_handover_20261103\\runs\\nominal_full5_tau10.json",
+    "runner": "control_brake.py",
+    "overrides": {
+      "duration": 28.0,
+      "support_cap_final": 0.8,
+      "support_wean_start": 8.0,
+      "support_wean_duration": 8.0,
+      "knee_brake_gain": 4.0
+    }
+  },
+  {
+    "name": "brake70_g4_v2",
+    "base": "D:\\Users\\Ben Bolen\\CAD3DOF_20261102\\contact_handover_20261103\\runs\\nominal_full5_tau10.json",
+    "runner": "control_brake.py",
+    "overrides": {
+      "duration": 28.0,
+      "support_cap_final": 0.7,
+      "support_wean_start": 8.0,
+      "support_wean_duration": 8.0,
+      "knee_brake_gain": 4.0
+    }
+  },
+  {
+    "name": "brake70_g8_v2",
+    "base": "D:\\Users\\Ben Bolen\\CAD3DOF_20261102\\contact_handover_20261103\\runs\\nominal_full5_tau10.json",
+    "runner": "control_brake.py",
+    "overrides": {
+      "duration": 28.0,
+      "support_cap_final": 0.7,
+      "support_wean_start": 8.0,
+      "support_wean_duration": 8.0,
+      "knee_brake_gain": 8.0
+    }
+  },
+  {
+    "name": "brake60_g8_v2",
+    "base": "D:\\Users\\Ben Bolen\\CAD3DOF_20261102\\contact_handover_20261103\\runs\\nominal_full5_tau10.json",
+    "runner": "control_brake.py",
+    "overrides": {
+      "duration": 28.0,
+      "support_cap_final": 0.6,
+      "support_wean_start": 8.0,
+      "support_wean_duration": 8.0,
+      "knee_brake_gain": 8.0
+    }
+  }
+]

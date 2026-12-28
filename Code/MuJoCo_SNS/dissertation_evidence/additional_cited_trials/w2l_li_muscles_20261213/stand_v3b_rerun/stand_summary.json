@@ -1,0 +1,151 @@
+{
+ "model": "D:\\GitHub\\Bipedal_Robot\\Code\\MuJoCo_SNS\\spinal\\w2l_li\\w2l_li.xml",
+ "static_run": "D:/temp/zcode_pass_20261212/li_statics_w2l_li_r2",
+ "runs": [
+  {
+   "drive_V": "postural (per muscle, see note)",
+   "note": [
+    "hip: needs 1.4 N m of extension; muscle that pulls that way at 88 percent of full drive, its antagonist at 100 percent",
+    "knee: needs 5.1 N m of extension; muscle that pulls that way at 100 percent of full drive, its antagonist at 90 percent",
+    "ankle: needs 5.0 N m of plantarflexion; muscle that pulls that way at 100 percent of full drive, its antagonist at 78 percent"
+   ],
+   "stimulus_V": [
+    0.0,
+    -0.038899928888491565,
+    -0.03918338780694006,
+    -0.04420836043226154,
+    0.0,
+    0.0,
+    0.0,
+    -0.04420836043226154,
+    -0.03918338780694006,
+    0.0,
+    0.0,
+    -0.038899928888491565
+   ],
+   "activation_N_at_rest_length": [
+    999.9546021312975,
+    1353.0486787996672,
+    896.9071622135873,
+    380.51437763434456,
+    999.9546021312975,
+    799.9636817050381,
+    799.9636817050381,
+    380.51437763434456,
+    896.9071622135873,
+    999.9546021312975,
+    999.9546021312975,
+    1353.0486787996672
+   ],
+   "duration_asked_s": 20.0,
+   "duration_completed_s": 2.62,
+   "ended_by_drop_at_s": 2.621,
+   "trunk_height_start_m": 0.9795902443573714,
+   "trunk_height_end_m": 0.879103931859277,
+   "trunk_drop_end_m": 0.10048631249809437,
+   "trunk_pitch_end_deg": 35.5694498229342,
+   "weight_point_end_m": [
+    0.49444465489192807,
+    -0.0004791460631886686,
+    0.7698911171646574
+   ],
+   "mean_load_last_2s_N": [
+    250.98844736002786,
+    208.21328541782358
+   ],
+   "weight_N": 411.0414,
+   "mean_load_over_weight": 1.1171666230648578,
+   "other_parts_vertical_force_max_N": 0.0,
+   "rail_lateral_force_last_2s_N": [
+    4.828144641333315,
+    11.865584438637839
+   ],
+   "rail_lateral_force_max_N": 11.947693261733932,
+   "rail_roll_torque_max_Nm": 1.2520682715861682,
+   "rail_yaw_torque_max_Nm": 1.0856545459923204,
+   "rail_vertical_force_N": 0.0,
+   "rail_fore_aft_force_N": 0.0,
+   "joint_readings_end_deg": {
+    "hip_L": 6.519197976231765,
+    "knee_L": -0.0026221717192889274,
+    "ankle_L": -6.382942639279985,
+    "toe_L": 15.365733360513481,
+    "hip_R": 6.68330591458227,
+    "knee_R": 0.0396463641058688,
+    "ankle_R": -6.511685513686711,
+    "toe_R": 15.808567494901638
+   },
+   "joint_readings_min_deg": {
+    "hip_L": 6.156850350016077,
+    "knee_L": -0.02693104784324852,
+    "ankle_L": -10.013256186088066,
+    "toe_L": -2.00002317487391,
+    "hip_R": 6.068641523967796,
+    "knee_R": -0.04867674547961026,
+    "ankle_R": -10.791432112394746,
+    "toe_R": -2.0000230599484836
+   },
+   "joint_readings_max_deg": {
+    "hip_L": 7.159154889846851,
+    "knee_L": 2.5000001510830363,
+    "ankle_L": -4.964307958952556,
+    "toe_L": 15.430700925134795,
+    "hip_R": 7.024825186631559,
+    "knee_R": 2.5000001510830363,
+    "ankle_R": -4.962908271448695,
+    "toe_R": 15.869112814829382
+   },
+   "joint_limits_deg": {
+    "hip_L": [
+     -15.000000000048734,
+     23.000000002366555
+    ],
+    "knee_L": [
+     0.0,
+     59.99999998873578
+    ],
+    "ankle_L": [
+     -20.00000000006498,
+     -5.000000000016245
+    ],
+    "hip_R": [
+     -15.000000000048734,
+     23.000000002366555
+    ],
+    "knee_R": [
+     0.0,
+     59.99999998873578
+    ],
+    "ankle_R": [
+     -20.00000000006498,
+     -5.000000000016245
+    ]
+   },
+   "joints_that_reached_a_limit_deg": [
+    "knee_L",
+    "ankle_L",
+    "knee_R",
+    "ankle_R"
+   ],
+   "lowest_sole_clearance_m": -0.008871251404770974,
+   "timestep_s": 0.001,
+   "mass_kg": 41.943,
+   "rail": {
+    "lateral N/m": 2000.0,
+    "lateral N s/m": 579.2615989343675,
+    "roll and yaw N m/rad": 200.0,
+    "roll and yaw N m s/rad": 34.64101615137755
+   },
+   "start_posture_readings_deg": {
+    "hip_L": 6.499790839279649,
+    "knee_L": 2.5000001510830363,
+    "ankle_L": -6.000000000064979,
+    "toe_L": -2.00002317487391,
+    "hip_R": 6.499790839279649,
+    "knee_R": 2.5000001510830363,
+    "ankle_R": -6.000000000064979,
+    "toe_R": -2.0000230599484836
+   }
+  }
+ ]
+}

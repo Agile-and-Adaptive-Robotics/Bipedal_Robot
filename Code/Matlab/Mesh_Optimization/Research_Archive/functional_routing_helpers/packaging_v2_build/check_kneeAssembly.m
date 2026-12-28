@@ -1,0 +1,79 @@
+function check_kneeAssembly()
+%CHECK_KNEEASSEMBLY Task 4 verification: fr_kneeAssembly over the sweep.
+% Serial MATLAB -batch; any failed check calls error().
+
+C = fr_setup();
+kin = fr_kinematics(C.osimStock);
+T0 = tic;
+fprintf('ASM: building fr_cases27 (read-only)...\n');
+CASES = fr_cases27(C, kin);
+idxV = find(strcmp({CASES.group}, 'vas_int'), 1);
+idxG = find(strcmp({CASES.group}, 'med_gas'), 1);
+
+% ---- vas_int long knee-crossing (femur -> tibia, L0 from its seed) ------
+cs = CASES(idxV);
+p = struct('L0', cs.L0Seed, 'split', 0.5);
+asm = fr_kneeAssembly(C, cs, p, kin, cs.passes{1}.qStructs);
+fprintf(['ASM: vas_int assembly L0 %.3f m split %.2f (prox %.3f / ' ...
+    'dist %.3f), Rmin %.0f mm (PREVIEW), housing %s\n'], ...
+    asm.params.L0, asm.params.split, asm.params.L0prox, ...
+    asm.params.L0dist, asm.params.Rmin * 1e3, asm.params.housingName);
+for i = 1:numel(asm.perPose)
+    pp = asm.perPose(i);
+    fprintf(['ASM: knee %6.1f deg: chord %6.1f mm apex %5.1f mm ' ...
+        'Rpath %6.1f mm margin %+6.1f mm arc %6.1f mm span %6.1f mm ' ...
+        'flags %d\n'], rad2deg(cs.passes{1}.th1(i)), pp.chord * 1e3, ...
+        pp.apex * 1e3, pp.Rpath * 1e3, pp.bendMargin * 1e3, ...
+        pp.arcLen * 1e3, pp.requiredSpan * 1e3, numel(pp.flags));
+end
+s = asm.summary;
+fprintf(['ASM: summary chord %.1f..%.1f mm | apex %.1f..%.1f mm | ' ...
+    'Rmin margin %+0.2f mm | required span %.1f..%.1f mm | flags %d\n'], ...
+    s.chordMin_m * 1e3, s.chordMax_m * 1e3, s.apexMin_m * 1e3, ...
+    s.apexMax_m * 1e3, s.bendMarginMin_m * 1e3, ...
+    s.requiredSpanMin_m * 1e3, s.requiredSpanMax_m * 1e3, ...
+    numel(s.flags));
+assert(s.bendMarginMin_m >= -1e-9, ...
+    ['arc construction must meet Rmin everywhere (flag path is for ' ...
+    'the apex bound)']);
+for i = 1:numel(asm.perPose)
+    pp = asm.perPose(i);
+    % hardware elements on-path sanity: ferrules between end and stop
+    d1 = norm(pp.stop1 - pp.ferrule1);
+    assert(abs(d1 - (asm.params.stopLen)) < 1e-6, ...
+        'stop1 not one stop-length past ferrule1');
+end
+fprintf('ASM: ferrule/stop/exit positions consistent on the path\n');
+
+% ---- FLAG demo: tiny apex bound must FLAG (never silently resize) -------
+p2 = p;
+p2.apexMax_mm = 8;   % below the geometric apex demand at deep flexion
+asm2 = fr_kneeAssembly(C, cs, p2, kin, cs.passes{1}.qStructs);
+nFlag = numel(asm2.summary.flags);
+assert(nFlag > 0, 'the small-apex run must produce FLAGs');
+fprintf(['ASM: FLAG demo (apexMax 8 mm): %d flagged poses; the geometry ' ...
+    'is reported unchanged (never resized)\n'], nFlag);
+for i = 1:numel(asm2.summary.flags)
+    fprintf('ASM:   %s\n', asm2.summary.flags{i});
+end
+
+% ---- med_gas crossing (the wired knee_bowden structure, 2 sleeves) ------
+cs2 = CASES(idxG);
+asm3 = fr_kneeAssembly(C, cs2, struct('L0', cs2.L0Seed), kin, ...
+    cs2.passes{2}.qStructs);
+fprintf(['ASM: med_gas knee pass: chord %.1f..%.1f mm, Rmin margin ' ...
+    '%+0.2f mm, span max %.1f mm, flags %d\n'], ...
+    asm3.summary.chordMin_m * 1e3, asm3.summary.chordMax_m * 1e3, ...
+    asm3.summary.bendMarginMin_m * 1e3, ...
+    asm3.summary.requiredSpanMax_m * 1e3, ...
+    numel(asm3.summary.flags));
+
+% ---- sava housing variant runs and reports its own OD -------------------
+asm4 = fr_kneeAssembly(C, cs, struct('L0', cs.L0Seed, ...
+    'housing', 'sava'), kin, cs.passes{1}.qStructs);
+assert(asm4.perPose(1).housingOD_mm == 7.747, 'sava finished OD');
+fprintf('ASM: sava variant OD %.3f mm (finished; handoff)\n', ...
+    asm4.perPose(1).housingOD_mm);
+
+fprintf('CHECK_KNEEASSEMBLY PASS (%.1f s)\n', toc(T0));
+end

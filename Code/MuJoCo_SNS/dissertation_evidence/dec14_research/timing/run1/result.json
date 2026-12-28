@@ -1,0 +1,55 @@
+{
+  "mujoco": "2.3.7",
+  "host": "easteregg2",
+  "python": "3.10.21",
+  "initial_angle": 0.45,
+  "initial_velocity": 0,
+  "dt": 0.002,
+  "xml": "<mujoco model=\"passive hinge\">\n  <compiler angle=\"radian\"/>\n  <option gravity=\"0 0 0\" integrator=\"implicitfast\" timestep=\"0.002\"/>\n  <worldbody><body>\n    <inertial pos=\"0 0 0\" mass=\"1\" diaginertia=\".06 .06 .06\"/>\n    <joint name=\"hinge\" type=\"hinge\" axis=\"0 0 1\" range=\"-.6 .6\" limited=\"true\"\n           stiffness=\"0\" damping=\"0\" solreflimit=\".02 1\" solimplimit=\".95 .95 .04 .5 2\"/>\n  </body></worldbody>\n</mujoco>",
+  "profile_s_Nm": [
+    [
+      0.35,
+      0.4
+    ],
+    [
+      0.15,
+      -0.1
+    ],
+    [
+      0.5,
+      0.0
+    ]
+  ],
+  "trace": {
+    "linear": {
+      "samples": 500,
+      "max_abs_angle_rad": 0.4499666666666667,
+      "max_abs_speed_rad_s": 1.1841825347112827,
+      "trace_sha256": "259cd302ac0b0bb3d0e247760c6e6536429e49459d962d02533a6f6b6f64878f",
+      "final_rad": -0.036129487787859474
+    },
+    "nonlinear": {
+      "samples": 500,
+      "max_abs_angle_rad": 0.4499329166666667,
+      "max_abs_speed_rad_s": 1.3894712573639867,
+      "trace_sha256": "3801570f039890072b8e206229ab8489ca5d6d4e1f1e50149f825ecc2621a62e",
+      "final_rad": -0.012061814069986885
+    }
+  },
+  "timing_q25_median_q75_ms": {
+    "linear": [
+      1.080785,
+      1.0927116666666667,
+      1.0987399999999998
+    ],
+    "nonlinear": [
+      1.1651275,
+      1.1776933333333333,
+      1.1839958333333334
+    ]
+  },
+  "paired_median_diff_ms": 0.08847833333333321,
+  "nonlinear_slower_pairs": 18,
+  "pairs": 20,
+  "repeats": 30
+}

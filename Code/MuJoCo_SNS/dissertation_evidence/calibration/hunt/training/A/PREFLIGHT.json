@@ -1,0 +1,60 @@
+{
+  "ok": true,
+  "ready_for_optimization": true,
+  "baseline": {
+    "ok": true,
+    "value": 0.0263498472847723,
+    "diagnostics": {
+      "finite": true,
+      "rg_cycles": [
+        3,
+        3
+      ],
+      "rg_period_s": [
+        2.469,
+        2.466
+      ],
+      "target_period_s": 2.466,
+      "relative_period_error": 0.000608272506082641,
+      "bilateral_phase_error": 0.0007092198581559739,
+      "mn_command_rmse": 0.17281793133173218,
+      "dynamic_pf_cells": 46,
+      "mn_peak_rmse": 0.4307951154449674,
+      "accepted": true,
+      "wall_s": 8.153295199968852,
+      "scope": "Offline neural replay on expected afferents; no physics integration, joint tracking or curriculum acceptance"
+    }
+  },
+  "static": {
+    "constructed": true,
+    "neural_steps": 0,
+    "physics_steps": 0,
+    "optimizer_trials": 0,
+    "neurons": 1029,
+    "inputs": 424,
+    "chemical_slots": 9422,
+    "new_edges_match_compiled": true,
+    "central_coverage": {
+      "II_PF": 104,
+      "II_RG": 18,
+      "Ia_PF": 104,
+      "Ia_RG": 18,
+      "Ib_PF": 14,
+      "Ib_RG": 14
+    },
+    "all_afferent_types_reach_RG_and_PF": true,
+    "new_parameters_mirrored": true,
+    "mirror_errors": [],
+    "missing_extensor_Ib_RG_or_PF": [],
+    "same_sign_contact_flags": [],
+    "duplicate_endpoints": [],
+    "contact_guard_detects_injected_excitation": true,
+    "contact_guard_detects_injected_inhibition": true,
+    "contact_guard_detects_PF_excitation": true,
+    "contact_guard_detects_PF_inhibition": true,
+    "static_pass": true,
+    "scope": "Static graded construction only. No dynamical, training, stage, or spiking acceptance.",
+    "stage3_postural_premotor_replacement": "still_pending_not_created_by_four_command_profile"
+  },
+  "runtime_verification": "First neural replay occurs here, not during preparation"
+}

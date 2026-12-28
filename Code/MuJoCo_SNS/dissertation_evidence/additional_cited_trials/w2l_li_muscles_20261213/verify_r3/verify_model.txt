@@ -1,0 +1,54 @@
+Checks of the corrected model (static only; nothing stepped forward in time)
+
+V0 structure and geometry, compared with the port file in the world frame
+  mass 41.9430 kg (port 41.9430 kg); bodies 14, joints 9, motors 12, tendons 14, step 0.001 s; gravity here [0.0, 0.0, -9.8]
+  Joint anchors and axes with every joint at zero and the trunk upright (differences: this model minus the port):
+    hip_L    anchor differs by (+0.0235, -0.0000, +0.0001) m, 23.5 mm; axis dot -1.000; limits here -15 to +23, port -15 to +23 deg; a positive turn moves the limb the OPPOSITE way; damping here 0.0, port 12.7
+    knee_L   anchor differs by (+0.0361, -0.0000, -0.0008) m, 36.1 mm; axis dot -1.000; limits here +0 to +60, port -60 to -0 deg; a positive turn moves the limb the OPPOSITE way; damping here 0.0, port 3.0
+    ankle_L  anchor differs by (+0.0034, -0.0327, +0.0444) m, 55.2 mm; axis dot -1.000; limits here -20 to -5, port -20 to -5 deg; a positive turn moves the limb the OPPOSITE way; damping here 0.0, port 3.1
+    toe_L    anchor differs by (-0.0001, +0.0007, +0.0008) m, 1.1 mm; axis dot -1.000; limits here +0 to +0, port +0 to +0 deg; damping here 0.0, port 0.0
+    hip_R    anchor differs by (+0.0235, -0.0000, +0.0001) m, 23.5 mm; axis dot -1.000; limits here -15 to +23, port -15 to +23 deg; damping here 0.0, port 12.7
+    knee_R   anchor differs by (+0.0361, -0.0000, -0.0008) m, 36.1 mm; axis dot -1.000; limits here +0 to +60, port -60 to -0 deg; damping here 0.0, port 3.0
+    ankle_R  anchor differs by (+0.0034, -0.0327, +0.0444) m, 55.2 mm; axis dot -1.000; limits here -20 to -5, port -20 to -5 deg; damping here 0.0, port 3.1
+    toe_R    anchor differs by (-0.0001, +0.0007, +0.0008) m, 1.1 mm; axis dot -1.000; limits here +0 to +0, port +0 to +0 deg; damping here 0.0, port 0.0
+  Box extents along the world axes (fore-aft, lateral, up) with every joint at zero and the trunk upright:
+    Root             here 0.200 x 0.278 x 0.200 m, port 0.200 x 0.200 x 0.278 m
+    femur_L          here 0.072 x 0.050 x 0.422 m, port 0.053 x 0.420 x 0.053 m
+    tibia_L          here 0.094 x 0.050 x 0.423 m, port 0.053 x 0.420 x 0.053 m
+    foot_L           here 0.121 x 0.080 x 0.024 m, port 0.131 x 0.096 x 0.034 m
+    toe_L            here 0.041 x 0.080 x 0.023 m, port 0.045 x 0.081 x 0.025 m
+    toe_L_contact    here 0.015 x 0.080 x 0.003 m, port 0.024 x 0.002 x 0.081 m
+    foot_L_contact   here 0.060 x 0.080 x 0.004 m, port 0.060 x 0.080 x 0.009 m
+    femur_R          here 0.072 x 0.050 x 0.422 m, port 0.053 x 0.420 x 0.053 m
+    tibia_R          here 0.094 x 0.050 x 0.423 m, port 0.053 x 0.420 x 0.053 m
+    foot_R           here 0.121 x 0.080 x 0.024 m, port 0.131 x 0.096 x 0.034 m
+    toe_R            here 0.041 x 0.080 x 0.023 m, port 0.045 x 0.081 x 0.025 m
+    toe_R_contact    here 0.015 x 0.080 x 0.003 m, port 0.024 x 0.002 x 0.081 m
+    foot_R_contact   here 0.060 x 0.080 x 0.004 m, port 0.060 x 0.080 x 0.009 m
+  names equal to the port: bodies True, joints True, sites True
+
+V1 standing posture of the static analysis, every muscle at its ceiling
+  posture (joint readings, degrees): hip_L 6.50, knee_L 2.50, ankle_L -6.00, toe_L -2.00, hip_R 6.50, knee_R 2.50, ankle_R -6.00, toe_R -2.00
+  weight 0.8617 m above the lowest sole corner (static analysis: 0.8563 m above the bottom of the foot box, 5.4 mm higher)
+  hip_L_swing     length 0.15177 (static 0.15177)  tension   832.10 N (static   832.10)  arm +0.08332 m (static +0.08332)  torque  +69.333 N m (static  +69.333)
+  hip_R_stance    length 0.16762 (static 0.16762)  tension   854.41 N (static   854.41)  arm -0.09316 m (static -0.09316)  torque  -79.597 N m (static  -79.597)
+  knee_L_swing    length 0.34165 (static 0.34165)  tension   930.16 N (static   930.16)  arm +0.04755 m (static +0.04755)  torque  +44.227 N m (static  +44.227)
+  ankle_L_swing   length 0.23306 (static 0.23306)  tension   474.20 N (static   474.20)  arm +0.08000 m (static +0.08000)  torque  +37.937 N m (static  +37.937)
+  ankle_L_stance  length 0.24371 (static 0.24371)  tension   927.33 N (static   927.33)  arm -0.03711 m (static -0.03711)  torque  -34.412 N m (static  -34.412)
+  knee_L_stance   length 0.35024 (static 0.35024)  tension   787.10 N (static   787.10)  arm -0.05681 m (static -0.05681)  torque  -44.714 N m (static  -44.714)
+  knee_R_stance   length 0.35024 (static 0.35024)  tension   787.10 N (static   787.10)  arm -0.05681 m (static -0.05681)  torque  -44.714 N m (static  -44.714)
+  ankle_R_swing   length 0.23306 (static 0.23306)  tension   474.19 N (static   474.19)  arm +0.08000 m (static +0.08000)  torque  +37.936 N m (static  +37.936)
+  knee_R_swing    length 0.34165 (static 0.34165)  tension   930.16 N (static   930.16)  arm +0.04755 m (static +0.04755)  torque  +44.228 N m (static  +44.228)
+  ankle_R_stance  length 0.24371 (static 0.24371)  tension   927.31 N (static   927.31)  arm -0.03711 m (static -0.03711)  torque  -34.413 N m (static  -34.413)
+  hip_R_swing     length 0.15177 (static 0.15177)  tension   832.11 N (static   832.11)  arm +0.08332 m (static +0.08332)  torque  +69.334 N m (static  +69.334)
+  hip_L_stance    length 0.16779 (static 0.16779)  tension   858.32 N (static   858.32)  arm -0.09319 m (static -0.09319)  torque  -79.988 N m (static  -79.988)
+  largest tension difference 0.000 N, largest moment-arm difference 6.06e-11 m
+  hip_L: MuJoCo actuator torque  +10.655 N m with every muscle at its ceiling; expected from the static analysis  +10.655; difference -2.99e-08. Capacities there: flexion 69.333, extension 79.988 N m
+  knee_L: MuJoCo actuator torque   +0.487 N m with every muscle at its ceiling; expected from the static analysis   +0.487; difference 4.22e-08. Capacities there: flexion 44.227, extension 44.714 N m
+  ankle_L: MuJoCo actuator torque   -3.525 N m with every muscle at its ceiling; expected from the static analysis   -3.525; difference 1.04e-08. Capacities there: dorsiflexion 37.937, plantarflexion 34.412 N m
+
+V2 muscle equation, ankle_L_stance held at 0.24371 m, stimulus switched to its ceiling at t = 0
+  time constant 5.0 ms; after 0.2 s: Euler at 1 ms 927.325 N, fine Runge-Kutta 927.325 N, closed form 927.325 N; largest difference 37.037 N
+
+V4 posture held fixed, stimulus at -0.07 V for 1 s
+  resting activation 0.018 to 0.018 of the ceiling; largest difference from the closed-form limit 0.0000 N; largest tension 58.11 N

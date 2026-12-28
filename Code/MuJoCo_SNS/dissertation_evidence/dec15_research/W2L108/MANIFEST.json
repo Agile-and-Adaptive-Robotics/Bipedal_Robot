@@ -1,0 +1,35 @@
+{
+  "search_space": {
+    "pf_mn_recruitment_scale": {
+      "low": 0.8,
+      "high": 1.5
+    },
+    "hip_pf_mn_scale": {
+      "low": 0.5,
+      "high": 1.3
+    },
+    "neural_time_scale": {
+      "low": 0.85,
+      "high": 1.15
+    },
+    "toe_mn_gmax": {
+      "low": 0,
+      "high": 0.05
+    }
+  },
+  "fixed_parameters": {},
+  "output_dir": "D:\\Users\\Ben Bolen\\NeuroCampaign_20261031\\LiDeng_W2L_20261104",
+  "max_trials": 32,
+  "wall_budget_s": 900,
+  "seed": 110404,
+  "adapter_path": "D:\\GitHub\\Bipedal_Robot\\Code\\MuJoCo_SNS\\spinal\\virtual_walker_20261031\\w2l_ground_optimization_20261104.py",
+  "initial_candidates": [
+    {
+      "pf_mn_recruitment_scale": 1.305863,
+      "hip_pf_mn_scale": 1,
+      "neural_time_scale": 1,
+      "toe_mn_gmax": 0.03184
+    }
+  ],
+  "trial_timeout_s": 120
+}

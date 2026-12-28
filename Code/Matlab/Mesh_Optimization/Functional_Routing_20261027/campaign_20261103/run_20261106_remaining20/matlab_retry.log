@@ -1,0 +1,10 @@
+{Error using assert
+Assertion failed.
+
+Error in fr_robotKneeContext (line 11)
+assert(min(angles)<=-120+1e-7 && max(angles)>0);
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in fr_runRemaining20 (line 6)
+kin=fr_robotKneeContext(C,fr_kinematics(C.osimStock));
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+} 

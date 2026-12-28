@@ -1,0 +1,334 @@
+{
+  "nodes": [
+    {
+      "type": "IN-InF",
+      "label": "L RG flx IN",
+      "x": 145,
+      "y": 205,
+      "grp": "g0"
+    },
+    {
+      "type": "HC-RG-E",
+      "label": "L RG ext",
+      "x": 145,
+      "y": 425,
+      "grp": "g0"
+    },
+    {
+      "type": "IN-InE",
+      "label": "L RG ext IN",
+      "x": 420,
+      "y": 425,
+      "grp": "g0"
+    },
+    {
+      "type": "HC-RG-F",
+      "label": "L RG flx",
+      "x": 420,
+      "y": 205,
+      "grp": "g0"
+    },
+    {
+      "type": "HC-RG-E",
+      "label": "R RG ext",
+      "x": 1435,
+      "y": 425,
+      "grp": "g1"
+    },
+    {
+      "type": "IN-InE",
+      "label": "R RG ext IN",
+      "x": 1160,
+      "y": 425,
+      "grp": "g1"
+    },
+    {
+      "type": "HC-RG-F",
+      "label": "R RG flx",
+      "x": 1160,
+      "y": 205,
+      "grp": "g1"
+    },
+    {
+      "type": "IN-InF",
+      "label": "R RG flx IN",
+      "x": 1435,
+      "y": 205,
+      "grp": "g1"
+    },
+    {
+      "type": "IN-C",
+      "label": "L flx CIN",
+      "x": 645,
+      "y": 85,
+      "grp": "g2"
+    },
+    {
+      "type": "IN-C",
+      "label": "R flx CIN",
+      "x": 935,
+      "y": 85,
+      "grp": "g3"
+    },
+    {
+      "type": "IN-C",
+      "label": "L ext CIN",
+      "x": 645,
+      "y": 575,
+      "grp": "g2"
+    },
+    {
+      "type": "IN-C",
+      "label": "R ext CIN",
+      "x": 935,
+      "y": 575,
+      "grp": "g3"
+    }
+  ],
+  "edges": [
+    {
+      "from": "L RG flx",
+      "to": "L RG flx IN",
+      "sign": "exc",
+      "gain": 4,
+      "tag": "",
+      "pts": []
+    },
+    {
+      "from": "L RG flx IN",
+      "to": "L RG ext",
+      "sign": "inh",
+      "gain": 4,
+      "tag": "",
+      "pts": [
+        {
+          "x": 63,
+          "y": 315
+        }
+      ]
+    },
+    {
+      "from": "L RG flx",
+      "to": "L RG ext",
+      "sign": "exc",
+      "gain": 0.5,
+      "tag": "",
+      "pts": [
+        {
+          "x": 251,
+          "y": 277
+        },
+        {
+          "x": 202,
+          "y": 389
+        }
+      ]
+    },
+    {
+      "from": "L RG ext",
+      "to": "L RG ext IN",
+      "sign": "exc",
+      "gain": 4,
+      "tag": "",
+      "pts": []
+    },
+    {
+      "from": "R ext CIN",
+      "to": "L RG ext IN",
+      "sign": "exc",
+      "gain": 0.08,
+      "tag": "C",
+      "pts": [
+        {
+          "x": 724,
+          "y": 450
+        }
+      ]
+    },
+    {
+      "from": "L RG ext",
+      "to": "L RG flx",
+      "sign": "exc",
+      "gain": 0.5,
+      "tag": "",
+      "pts": [
+        {
+          "x": 313,
+          "y": 352
+        }
+      ]
+    },
+    {
+      "from": "L RG ext IN",
+      "to": "L RG flx",
+      "sign": "inh",
+      "gain": 4,
+      "tag": "",
+      "pts": [
+        {
+          "x": 505,
+          "y": 315
+        }
+      ]
+    },
+    {
+      "from": "R flx CIN",
+      "to": "L RG flx",
+      "sign": "inh",
+      "gain": 3,
+      "tag": "",
+      "pts": [
+        {
+          "x": 724,
+          "y": 177
+        }
+      ]
+    },
+    {
+      "from": "R RG flx",
+      "to": "R RG ext",
+      "sign": "exc",
+      "gain": 0.5,
+      "tag": "",
+      "pts": [
+        {
+          "x": 1329,
+          "y": 277
+        },
+        {
+          "x": 1378,
+          "y": 389
+        }
+      ]
+    },
+    {
+      "from": "R RG flx IN",
+      "to": "R RG ext",
+      "sign": "inh",
+      "gain": 4,
+      "tag": "",
+      "pts": [
+        {
+          "x": 1517,
+          "y": 315
+        }
+      ]
+    },
+    {
+      "from": "R RG ext",
+      "to": "R RG ext IN",
+      "sign": "exc",
+      "gain": 4,
+      "tag": "",
+      "pts": []
+    },
+    {
+      "from": "L ext CIN",
+      "to": "R RG ext IN",
+      "sign": "exc",
+      "gain": 0.08,
+      "tag": "C",
+      "pts": [
+        {
+          "x": 856,
+          "y": 450
+        }
+      ]
+    },
+    {
+      "from": "R RG ext",
+      "to": "R RG flx",
+      "sign": "exc",
+      "gain": 0.5,
+      "tag": "",
+      "pts": [
+        {
+          "x": 1267,
+          "y": 352
+        }
+      ]
+    },
+    {
+      "from": "R RG ext IN",
+      "to": "R RG flx",
+      "sign": "inh",
+      "gain": 4,
+      "tag": "",
+      "pts": [
+        {
+          "x": 1075,
+          "y": 315
+        }
+      ]
+    },
+    {
+      "from": "L flx CIN",
+      "to": "R RG flx",
+      "sign": "inh",
+      "gain": 3,
+      "tag": "",
+      "pts": [
+        {
+          "x": 856,
+          "y": 177
+        }
+      ]
+    },
+    {
+      "from": "R RG flx",
+      "to": "R RG flx IN",
+      "sign": "exc",
+      "gain": 4,
+      "tag": "",
+      "pts": []
+    },
+    {
+      "from": "L RG flx",
+      "to": "L flx CIN",
+      "sign": "exc",
+      "gain": 1,
+      "tag": "",
+      "pts": []
+    },
+    {
+      "from": "R RG flx",
+      "to": "R flx CIN",
+      "sign": "exc",
+      "gain": 1,
+      "tag": "",
+      "pts": []
+    },
+    {
+      "from": "L RG ext",
+      "to": "L ext CIN",
+      "sign": "exc",
+      "gain": 1,
+      "tag": "",
+      "pts": [
+        {
+          "x": 269,
+          "y": 575
+        }
+      ]
+    },
+    {
+      "from": "R RG ext",
+      "to": "R ext CIN",
+      "sign": "exc",
+      "gain": 1,
+      "tag": "",
+      "pts": [
+        {
+          "x": 1311,
+          "y": 575
+        }
+      ]
+    }
+  ],
+  "groups": {
+    "g0": "L · Rhythm generation",
+    "g1": "R · Rhythm generation",
+    "g2": "L · Commissural interneurons",
+    "g3": "R · Commissural interneurons"
+  }
+}

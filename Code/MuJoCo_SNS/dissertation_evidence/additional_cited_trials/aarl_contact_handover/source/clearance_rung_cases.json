@@ -1,0 +1,32 @@
+[
+  {
+    "name": "clearance77p5",
+    "base": "D:\\Users\\Ben Bolen\\CAD3DOF_20261102\\contact_handover_20261103\\runs\\clearance80.json",
+    "runner": "control_clearance.py",
+    "overrides": {
+      "support_cap_final": 0.775,
+      "swing_clearance_gain": 600.0,
+      "swing_clearance_damping": 12.0
+    }
+  },
+  {
+    "name": "clearance75_damped",
+    "base": "D:\\Users\\Ben Bolen\\CAD3DOF_20261102\\contact_handover_20261103\\runs\\clearance80.json",
+    "runner": "control_clearance.py",
+    "overrides": {
+      "support_cap_final": 0.75,
+      "swing_clearance_gain": 400.0,
+      "swing_clearance_damping": 24.0
+    }
+  },
+  {
+    "name": "clearance77p5_damped",
+    "base": "D:\\Users\\Ben Bolen\\CAD3DOF_20261102\\contact_handover_20261103\\runs\\clearance80.json",
+    "runner": "control_clearance.py",
+    "overrides": {
+      "support_cap_final": 0.775,
+      "swing_clearance_gain": 400.0,
+      "swing_clearance_damping": 24.0
+    }
+  }
+]

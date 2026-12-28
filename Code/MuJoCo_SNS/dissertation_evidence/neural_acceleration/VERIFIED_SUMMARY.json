@@ -1,0 +1,943 @@
+{
+  "families": {
+    "hunt": {
+      "neurons": 1033,
+      "active_ion_entries": 4,
+      "compared_steps": 1200,
+      "exact": true,
+      "max_error": {
+        "V": 0.0,
+        "b_gate": 0.0,
+        "c_gate": 0.0,
+        "outputs": 0.0
+      },
+      "timings_3000steps": {
+        "exact_fast": {
+          "median_s": 6.299572199815884,
+          "repeats_s": [
+            8.260365199996158,
+            6.299572199815884,
+            6.182839900022373
+          ]
+        },
+        "sparse_pairwise": {
+          "median_s": 0.8952872001100332,
+          "repeats_s": [
+            0.8952872001100332,
+            0.9069833001121879,
+            0.8825918000657111
+          ]
+        },
+        "compact_pairwise": {
+          "median_s": 0.5550623000599444,
+          "repeats_s": [
+            0.5387067999690771,
+            0.5550623000599444,
+            0.5718863001093268
+          ]
+        }
+      },
+      "new_vs_current_speedup": 1.6129490329524199,
+      "new_vs_old_speedup": 11.349306553760824,
+      "wrapper_dense_workspaces_removed_bytes": 17073424
+    },
+    "s3k": {
+      "neurons": 410,
+      "active_ion_entries": 4,
+      "compared_steps": 1200,
+      "exact": true,
+      "max_error": {
+        "V": 0.0,
+        "b_gate": 0.0,
+        "c_gate": 0.0,
+        "outputs": 0.0
+      },
+      "timings_3000steps": {
+        "exact_fast": {
+          "median_s": 0.7440919999498874,
+          "repeats_s": [
+            0.7644594998564571,
+            0.7440919999498874,
+            0.6515779001638293
+          ]
+        },
+        "sparse_pairwise": {
+          "median_s": 0.35385579988360405,
+          "repeats_s": [
+            0.35385579988360405,
+            0.3569208001717925,
+            0.34931520000100136
+          ]
+        },
+        "compact_pairwise": {
+          "median_s": 0.32700260006822646,
+          "repeats_s": [
+            0.32700260006822646,
+            0.35707950009964406,
+            0.3206442999653518
+          ]
+        }
+      },
+      "new_vs_current_speedup": 1.0821192241583855,
+      "new_vs_old_speedup": 2.275492610134105,
+      "wrapper_dense_workspaces_removed_bytes": 2689600
+    },
+    "w2lvar": {
+      "neurons": 888,
+      "active_ion_entries": 4,
+      "compared_steps": 1200,
+      "exact": true,
+      "max_error": {
+        "V": 0.0,
+        "b_gate": 0.0,
+        "c_gate": 0.0,
+        "outputs": 0.0
+      },
+      "timings_3000steps": {
+        "exact_fast": {
+          "median_s": 4.152616099920124,
+          "repeats_s": [
+            4.895807699998841,
+            4.152616099920124,
+            3.5444224001839757
+          ]
+        },
+        "sparse_pairwise": {
+          "median_s": 0.7814929001033306,
+          "repeats_s": [
+            0.7814929001033306,
+            0.7734555001370609,
+            0.7858684998936951
+          ]
+        },
+        "compact_pairwise": {
+          "median_s": 0.5450401001144201,
+          "repeats_s": [
+            0.5450401001144201,
+            0.5444925997871906,
+            0.5512926001101732
+          ]
+        }
+      },
+      "new_vs_current_speedup": 1.4338264284394342,
+      "new_vs_old_speedup": 7.618918496177376,
+      "wrapper_dense_workspaces_removed_bytes": 12616704
+    },
+    "syn6": {
+      "neurons": 794,
+      "active_ion_entries": 4,
+      "compared_steps": 1200,
+      "exact": true,
+      "max_error": {
+        "V": 0.0,
+        "b_gate": 0.0,
+        "c_gate": 0.0,
+        "outputs": 0.0
+      },
+      "timings_3000steps": {
+        "exact_fast": {
+          "median_s": 2.3806843000929803,
+          "repeats_s": [
+            3.0469107998069376,
+            2.3806843000929803,
+            2.36989470012486
+          ]
+        },
+        "sparse_pairwise": {
+          "median_s": 0.664793300209567,
+          "repeats_s": [
+            0.651277500204742,
+            0.664793300209567,
+            0.6663866001181304
+          ]
+        },
+        "compact_pairwise": {
+          "median_s": 0.45030369982123375,
+          "repeats_s": [
+            0.4918947000987828,
+            0.45030369982123375,
+            0.4433822000864893
+          ]
+        }
+      },
+      "new_vs_current_speedup": 1.476322092120237,
+      "new_vs_old_speedup": 5.286841527258357,
+      "wrapper_dense_workspaces_removed_bytes": 10086976
+    }
+  },
+  "body": {
+    "sparse_final": {
+      "wall_s": 92.94409799994901,
+      "accepted": true,
+      "compiled_scalars": {
+        "neural_step_wall_s": 16.906603014096618,
+        "neurons": 1033,
+        "inputs": 424
+      },
+      "foot_clearance": {
+        "accepted": true,
+        "feet": [
+          {
+            "sustained_swings": 5,
+            "episodes": [
+              {
+                "start_s": 5.18,
+                "end_s": 5.4399999999999995,
+                "duration_s": 0.26,
+                "peak_m": 0.03896560575118824
+              },
+              {
+                "start_s": 7.08,
+                "end_s": 7.359999999999999,
+                "duration_s": 0.28,
+                "peak_m": 0.0389016790788543
+              },
+              {
+                "start_s": 8.88,
+                "end_s": 9.1,
+                "duration_s": 0.22,
+                "peak_m": 0.022046258824922615
+              },
+              {
+                "start_s": 10.66,
+                "end_s": 10.879999999999999,
+                "duration_s": 0.22,
+                "peak_m": 0.020321111627756572
+              },
+              {
+                "start_s": 12.44,
+                "end_s": 12.66,
+                "duration_s": 0.22,
+                "peak_m": 0.020229879559601288
+              }
+            ],
+            "maximum_clearance_m": 0.03896560575118824
+          },
+          {
+            "sustained_swings": 4,
+            "episodes": [
+              {
+                "start_s": 6.2,
+                "end_s": 6.4799999999999995,
+                "duration_s": 0.28,
+                "peak_m": 0.030485267002914616
+              },
+              {
+                "start_s": 7.98,
+                "end_s": 8.24,
+                "duration_s": 0.26,
+                "peak_m": 0.023723069502587187
+              },
+              {
+                "start_s": 9.8,
+                "end_s": 10.02,
+                "duration_s": 0.22,
+                "peak_m": 0.01820331215177412
+              },
+              {
+                "start_s": 11.58,
+                "end_s": 11.78,
+                "duration_s": 0.2,
+                "peak_m": 0.017269012380135576
+              }
+            ],
+            "maximum_clearance_m": 0.030485267002914616
+          }
+        ],
+        "scope": "Engineering clearance gate: 5-13s; >=3 swings/foot with force<.025BW, entire visual foot mesh >1mm for >=80ms, and peak>=10mm. Geometry sampled every20ms. Additional to unchanged movement/contact/frontal gates; not a biological standard."
+      },
+      "ground_contacts": {
+        "accepted": true,
+        "onsets_s": [
+          [
+            5.854,
+            7.5040000000000004,
+            9.274000000000001,
+            11.052,
+            12.828
+          ],
+          [
+            6.672,
+            8.41,
+            10.186,
+            11.962
+          ]
+        ],
+        "cycles": [
+          5,
+          4
+        ],
+        "duty": [
+          0.60475,
+          0.68475
+        ],
+        "phase_error": 0.012659977152790016,
+        "coverage": [
+          1.0,
+          1.0
+        ],
+        "mean_foot_bw": [
+          0.25406520809833405,
+          0.2566377681484442
+        ],
+        "loaded": true,
+        "mean_harness_vertical_bw": 0.4877706572943235,
+        "scope": "Once-counted vertical GRF; 5-13 s window, 0.05/0.025 BW hysteresis, >=80 ms preceding swing and >=100 ms stance. Requires separate movement and frontal gates."
+      },
+      "current_closure": {
+        "source": "D:\\Users\\Ben Bolen\\NeuroAcceleration_20261104\\body\\sparse_final\\capture",
+        "samples": 7700,
+        "neural_and_state_times_exact": true,
+        "all_neural_voltages_finite": true,
+        "maximum_regional_sum_error_N": 1.1368683772161603e-13,
+        "scope": "Read-only audit of saved samples. No reconstruction of missing current, neuronal step, or physics operation.",
+        "optional_currents_recorded": true,
+        "available_samples": 7700,
+        "all_samples_current_available": true,
+        "status_counts": {
+          "1": 7700
+        },
+        "independent_maximum_update_error_mV": 0.0,
+        "saved_maximum_update_residual_mV": 0.0,
+        "independent_closure_passed": true
+      },
+      "model_sha256": {
+        "model.mjb": "6cd0dca1adddb64be3f7711abda9a500b4ec5a254d081ae747997664c183476a"
+      }
+    },
+    "compact_final": {
+      "wall_s": 91.51630390016362,
+      "accepted": true,
+      "compiled_scalars": {
+        "neural_step_wall_s": 16.178931983420625,
+        "neurons": 1033,
+        "inputs": 424
+      },
+      "foot_clearance": {
+        "accepted": true,
+        "feet": [
+          {
+            "sustained_swings": 5,
+            "episodes": [
+              {
+                "start_s": 5.18,
+                "end_s": 5.4399999999999995,
+                "duration_s": 0.26,
+                "peak_m": 0.03896560575118824
+              },
+              {
+                "start_s": 7.08,
+                "end_s": 7.359999999999999,
+                "duration_s": 0.28,
+                "peak_m": 0.0389016790788543
+              },
+              {
+                "start_s": 8.88,
+                "end_s": 9.1,
+                "duration_s": 0.22,
+                "peak_m": 0.022046258824922615
+              },
+              {
+                "start_s": 10.66,
+                "end_s": 10.879999999999999,
+                "duration_s": 0.22,
+                "peak_m": 0.020321111627756572
+              },
+              {
+                "start_s": 12.44,
+                "end_s": 12.66,
+                "duration_s": 0.22,
+                "peak_m": 0.020229879559601288
+              }
+            ],
+            "maximum_clearance_m": 0.03896560575118824
+          },
+          {
+            "sustained_swings": 4,
+            "episodes": [
+              {
+                "start_s": 6.2,
+                "end_s": 6.4799999999999995,
+                "duration_s": 0.28,
+                "peak_m": 0.030485267002914616
+              },
+              {
+                "start_s": 7.98,
+                "end_s": 8.24,
+                "duration_s": 0.26,
+                "peak_m": 0.023723069502587187
+              },
+              {
+                "start_s": 9.8,
+                "end_s": 10.02,
+                "duration_s": 0.22,
+                "peak_m": 0.01820331215177412
+              },
+              {
+                "start_s": 11.58,
+                "end_s": 11.78,
+                "duration_s": 0.2,
+                "peak_m": 0.017269012380135576
+              }
+            ],
+            "maximum_clearance_m": 0.030485267002914616
+          }
+        ],
+        "scope": "Engineering clearance gate: 5-13s; >=3 swings/foot with force<.025BW, entire visual foot mesh >1mm for >=80ms, and peak>=10mm. Geometry sampled every20ms. Additional to unchanged movement/contact/frontal gates; not a biological standard."
+      },
+      "ground_contacts": {
+        "accepted": true,
+        "onsets_s": [
+          [
+            5.854,
+            7.5040000000000004,
+            9.274000000000001,
+            11.052,
+            12.828
+          ],
+          [
+            6.672,
+            8.41,
+            10.186,
+            11.962
+          ]
+        ],
+        "cycles": [
+          5,
+          4
+        ],
+        "duty": [
+          0.60475,
+          0.68475
+        ],
+        "phase_error": 0.012659977152790016,
+        "coverage": [
+          1.0,
+          1.0
+        ],
+        "mean_foot_bw": [
+          0.25406520809833405,
+          0.2566377681484442
+        ],
+        "loaded": true,
+        "mean_harness_vertical_bw": 0.4877706572943235,
+        "scope": "Once-counted vertical GRF; 5-13 s window, 0.05/0.025 BW hysteresis, >=80 ms preceding swing and >=100 ms stance. Requires separate movement and frontal gates."
+      },
+      "current_closure": {
+        "source": "D:\\Users\\Ben Bolen\\NeuroAcceleration_20261104\\body\\compact_final\\capture",
+        "samples": 7700,
+        "neural_and_state_times_exact": true,
+        "all_neural_voltages_finite": true,
+        "maximum_regional_sum_error_N": 1.1368683772161603e-13,
+        "scope": "Read-only audit of saved samples. No reconstruction of missing current, neuronal step, or physics operation.",
+        "optional_currents_recorded": true,
+        "available_samples": 7700,
+        "all_samples_current_available": true,
+        "status_counts": {
+          "1": 7700
+        },
+        "independent_maximum_update_error_mV": 0.0,
+        "saved_maximum_update_residual_mV": 0.0,
+        "independent_closure_passed": true
+      },
+      "model_sha256": {
+        "model.mjb": "6cd0dca1adddb64be3f7711abda9a500b4ec5a254d081ae747997664c183476a"
+      }
+    }
+  },
+  "comparisons": {
+    ".npz": {
+      "numeric_arrays": 9,
+      "all_numeric_arrays_exact": true,
+      "fields": {
+        "t": {
+          "equal": true,
+          "shape": [
+            8000
+          ]
+        },
+        "act": {
+          "equal": true,
+          "shape": [
+            8000,
+            20
+          ]
+        },
+        "ctrl": {
+          "equal": true,
+          "shape": [
+            8000,
+            92
+          ]
+        },
+        "q": {
+          "equal": true,
+          "shape": [
+            8000,
+            13
+          ]
+        },
+        "qfull": {
+          "equal": true,
+          "shape": [
+            8000,
+            105
+          ]
+        },
+        "com": {
+          "equal": true,
+          "shape": [
+            8000,
+            3
+          ]
+        },
+        "neuro": {
+          "equal": true,
+          "shape": [
+            8000,
+            14
+          ]
+        },
+        "contact": {
+          "equal": true,
+          "shape": [
+            8000,
+            2
+          ]
+        },
+        "footz": {
+          "equal": true,
+          "shape": [
+            8000,
+            2
+          ]
+        }
+      },
+      "nonnumeric": [
+        "key_acts",
+        "key_joints",
+        "neuro_names",
+        "cfg"
+      ]
+    },
+    ".assistance.npz": {
+      "numeric_arrays": 1,
+      "all_numeric_arrays_exact": true,
+      "fields": {
+        "samples": {
+          "equal": true,
+          "shape": [
+            8000,
+            21
+          ]
+        }
+      },
+      "nonnumeric": [
+        "columns"
+      ]
+    },
+    ".balance.npz": {
+      "numeric_arrays": 2,
+      "all_numeric_arrays_exact": true,
+      "fields": {
+        "t": {
+          "equal": true,
+          "shape": [
+            8000
+          ]
+        },
+        "state_and_command": {
+          "equal": true,
+          "shape": [
+            8000,
+            8
+          ]
+        }
+      },
+      "nonnumeric": []
+    },
+    ".mechanics.npz": {
+      "numeric_arrays": 13,
+      "all_numeric_arrays_exact": true,
+      "fields": {
+        "t": {
+          "equal": true,
+          "shape": [
+            320
+          ]
+        },
+        "currents": {
+          "equal": true,
+          "shape": [
+            320,
+            5,
+            92
+          ]
+        },
+        "voltage": {
+          "equal": true,
+          "shape": [
+            320,
+            1033
+          ]
+        },
+        "leak_and_bias": {
+          "equal": true,
+          "shape": [
+            320,
+            92
+          ]
+        },
+        "joints": {
+          "equal": true,
+          "shape": [
+            17
+          ]
+        },
+        "qpos": {
+          "equal": true,
+          "shape": [
+            320,
+            105
+          ]
+        },
+        "qvel": {
+          "equal": true,
+          "shape": [
+            320,
+            105
+          ]
+        },
+        "act": {
+          "equal": true,
+          "shape": [
+            320,
+            92
+          ]
+        },
+        "ctrl": {
+          "equal": true,
+          "shape": [
+            320,
+            92
+          ]
+        },
+        "force": {
+          "equal": true,
+          "shape": [
+            320,
+            92
+          ]
+        },
+        "passive_force": {
+          "equal": true,
+          "shape": [
+            320,
+            92
+          ]
+        },
+        "rho": {
+          "equal": true,
+          "shape": [
+            320,
+            17,
+            92
+          ]
+        },
+        "terms": {
+          "equal": true,
+          "shape": [
+            320,
+            6,
+            17
+          ]
+        }
+      },
+      "nonnumeric": [
+        "names",
+        "acts",
+        "current_groups",
+        "torque_terms",
+        "scope"
+      ]
+    },
+    ".regional_contacts.npz": {
+      "numeric_arrays": 2,
+      "all_numeric_arrays_exact": true,
+      "fields": {
+        "t": {
+          "equal": true,
+          "shape": [
+            8000
+          ]
+        },
+        "force_N": {
+          "equal": true,
+          "shape": [
+            8000,
+            4
+          ]
+        }
+      },
+      "nonnumeric": [
+        "columns"
+      ]
+    },
+    ".contact_events.npz": {
+      "numeric_arrays": 2,
+      "all_numeric_arrays_exact": true,
+      "fields": {
+        "t": {
+          "equal": true,
+          "shape": [
+            8000
+          ]
+        },
+        "signals": {
+          "equal": true,
+          "shape": [
+            8000,
+            4
+          ]
+        }
+      },
+      "nonnumeric": [
+        "columns"
+      ]
+    },
+    "/capture/aligned_trace.npz": {
+      "numeric_arrays": 33,
+      "all_numeric_arrays_exact": true,
+      "fields": {
+        "t_state": {
+          "equal": true,
+          "shape": [
+            7700
+          ]
+        },
+        "t_neural": {
+          "equal": true,
+          "shape": [
+            7700
+          ]
+        },
+        "t_neural_input": {
+          "equal": true,
+          "shape": [
+            7700
+          ]
+        },
+        "physics_clock_s": {
+          "equal": true,
+          "shape": [
+            7700
+          ]
+        },
+        "force_interval_start": {
+          "equal": true,
+          "shape": [
+            7700
+          ]
+        },
+        "force_interval_end": {
+          "equal": true,
+          "shape": [
+            7700
+          ]
+        },
+        "neural_voltage": {
+          "equal": true,
+          "shape": [
+            7700,
+            24
+          ]
+        },
+        "qpos": {
+          "equal": true,
+          "shape": [
+            7700,
+            105
+          ]
+        },
+        "qvel": {
+          "equal": true,
+          "shape": [
+            7700,
+            105
+          ]
+        },
+        "activation": {
+          "equal": true,
+          "shape": [
+            7700,
+            92
+          ]
+        },
+        "control": {
+          "equal": true,
+          "shape": [
+            7700,
+            92
+          ]
+        },
+        "joint_qpos_addresses": {
+          "equal": true,
+          "shape": [
+            6
+          ]
+        },
+        "foot_force_anatomical_N": {
+          "equal": true,
+          "shape": [
+            7700,
+            2,
+            3
+          ]
+        },
+        "regional_vertical_N": {
+          "equal": true,
+          "shape": [
+            7700,
+            2,
+            2
+          ]
+        },
+        "harness_wrench_anatomical": {
+          "equal": true,
+          "shape": [
+            7700,
+            6
+          ]
+        },
+        "explicit_support_anatomical_N": {
+          "equal": true,
+          "shape": [
+            7700,
+            3
+          ]
+        },
+        "root_anatomical_m": {
+          "equal": true,
+          "shape": [
+            7700,
+            3
+          ]
+        },
+        "stimulus_nA": {
+          "equal": true,
+          "shape": [
+            7700,
+            24
+          ]
+        },
+        "neural_V_last_mV": {
+          "equal": true,
+          "shape": [
+            7700,
+            24
+          ]
+        },
+        "neural_applied_current_nA": {
+          "equal": true,
+          "shape": [
+            7700,
+            24
+          ]
+        },
+        "neural_chemical_current_nA": {
+          "equal": true,
+          "shape": [
+            7700,
+            24
+          ]
+        },
+        "neural_leak_current_nA": {
+          "equal": true,
+          "shape": [
+            7700,
+            24
+          ]
+        },
+        "neural_bias_current_nA": {
+          "equal": true,
+          "shape": [
+            7700,
+            24
+          ]
+        },
+        "neural_ionic_current_nA": {
+          "equal": true,
+          "shape": [
+            7700,
+            24
+          ]
+        },
+        "neural_synaptic_conductance_uS": {
+          "equal": true,
+          "shape": [
+            7700,
+            24
+          ]
+        },
+        "neural_synaptic_gE_nA": {
+          "equal": true,
+          "shape": [
+            7700,
+            24
+          ]
+        },
+        "neural_membrane_conductance_uS": {
+          "equal": true,
+          "shape": [
+            7700,
+            24
+          ]
+        },
+        "neural_membrane_capacitance_numeric": {
+          "equal": true,
+          "shape": [
+            7700,
+            24
+          ]
+        },
+        "neural_rest_mV": {
+          "equal": true,
+          "shape": [
+            7700,
+            24
+          ]
+        },
+        "neural_time_factor_membrane": {
+          "equal": true,
+          "shape": [
+            7700,
+            24
+          ]
+        },
+        "neural_update_residual_mV": {
+          "equal": true,
+          "shape": [
+            7700,
+            24
+          ]
+        },
+        "neural_current_status": {
+          "equal": true,
+          "shape": [
+            7700
+          ]
+        },
+        "neural_current_available": {
+          "equal": true,
+          "shape": [
+            7700
+          ]
+        }
+      },
+      "nonnumeric": [
+        "neural_names",
+        "joint_names"
+      ]
+    }
+  }
+}

@@ -1,0 +1,27 @@
+robot2372    /    Rhythm and pattern formation
+Reduced pelvic lift   ·   Left side unless marked right   ·   Selected pathways
+VM denotes vastus medialis. A repeated sensory label denotes the same neuron. The drawing selects positive maximum conductances, which can be modulated during a trial.
+RG ext. (RG_E_l) excites Ext. IN (InE_l).
+Ext. IN (InE_l) inhibits RG flx. (RG_F_l).
+RG flx. (RG_F_l) excites Flx. IN (InF_l).
+Flx. IN (InF_l) inhibits RG ext. (RG_E_l).
+Heel (HEEL_l) excites RG ext. (RG_E_l).
+Toe (TOE_l) excites RG ext. (RG_E_l).
+Heel (HEEL_l) inhibits RG flx. (RG_F_l).
+RG ext. (RG_E_l) excites PF E1 (PF_E1_l).
+RG ext. (RG_E_l) excites PF E2 (PF_E2_l).
+RG flx. (RG_F_l) excites PF F1 (PF_F1_l).
+RG flx. (RG_F_l) excites PF F2 (PF_F2_l).
+PF E1 (PF_E1_l) excites Ext. IN (PF_IN_E_l).
+Ext. IN (PF_IN_E_l) inhibits PF F1 (PF_F1_l).
+PF E2 (PF_E2_l) excites Ext. IN (PF_IN_E_l).
+Ext. IN (PF_IN_E_l) inhibits PF F2 (PF_F2_l).
+PF F1 (PF_F1_l) excites Flx. IN (PF_IN_F_l).
+Flx. IN (PF_IN_F_l) inhibits PF E1 (PF_E1_l).
+PF F2 (PF_F2_l) excites Flx. IN (PF_IN_F_l).
+Flx. IN (PF_IN_F_l) inhibits PF E2 (PF_E2_l).
+VM Ib (Ib_vas_med_l) excites Knee Ib IN (IBEXC_knee_ext_l).
+Knee Ib IN (IBEXC_knee_ext_l) excites Load IN (LBIN_l).
+Load IN (LBIN_l) excites RG ext. (RG_E_l).
+RG flx. (RG_F_l) excites Commissural IN (CIN_F_l).
+Commissural IN (CIN_F_l) inhibits Right RG flx. (RG_F_r).

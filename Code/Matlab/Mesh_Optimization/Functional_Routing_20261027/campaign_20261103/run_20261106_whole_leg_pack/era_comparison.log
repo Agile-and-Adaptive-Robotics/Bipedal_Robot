@@ -1,0 +1,41 @@
+fr_targets: ercspn -> targets_v2 exact (ercspn)
+fr_targets: intobl -> targets_v2 exact (intobl)
+fr_targets: extobl -> targets_v2 exact (extobl)
+fr_targets: bifemlh -> targets_v2 exact (bifemlh)
+fr_targets: semimem -> targets_v2 exact (semimem)
+fr_targets: sar -> targets_v2 exact (sar)
+fr_targets: tfl -> targets_v2 exact (tfl)
+fr_targets: rect_fem -> targets_v2 exact (rect_fem)
+fr_targets: grac -> targets_v2 exact (grac)
+fr_targets: bifemsh -> targets_v2 exact (bifemsh)
+fr_targets: vas_int -> targets_v2 exact (vas_int)
+{Dot indexing is not supported for variables of this type.
+
+Error in fr_surfaceDistance (line 5)
+root=fullfile(C.camp,'audit_20261105','surface_fields');key=[root '|' body];
+              ^^^^^^
+Error in fr_tibialLeadMargin (line 25)
+    [conservative, nominal] = fr_surfaceDistance(C, 'tibia_r', samples);
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in fr_locForPass (line 23)
+        if ~isempty(foot) && fr_tibialLeadMargin(C, kin, seedPts, seedFrames, ...
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in fr_cases27>fr_mLSeed27 (line 1101)
+[P, ~] = fr_locForPass([], cs, d, kin, 1);
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in fr_cases27>fr_mLGrid27 (line 1091)
+    mL(i) = fr_mLSeed27(cs, kin, qL{i});
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in fr_cases27>fr_finishCase27 (line 712)
+mLgrid = fr_mLGrid27(cs, kin);
+         ^^^^^^^^^^^^^^^^^^^^
+Error in fr_cases27>fr_buildOne27 (line 125)
+cs = fr_finishCase27(C, kin, cs);
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in fr_cases27 (line 66)
+    cs = fr_buildOne27(C, kin, grp, am, overrides, opts);
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in fr_compareRoutingEras (line 7)
+old=fr_cases27(C,kin,[],struct('routeFromRobotbody',true));
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+} 

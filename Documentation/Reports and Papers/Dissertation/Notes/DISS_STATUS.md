@@ -1,3 +1,14 @@
+## Current status: submitted, 16 December 2026
+
+The dissertation is submitted. Only formatting corrections remain authorized.
+The three official PDF/source editions are in [Submissions](../Submissions/README.md),
+with their identities recorded by SHA-256. `Final` is the sole working source tree.
+Superseded manuscript drafts and verification builds referenced below were deleted
+at Ben's request; these older entries are historical, not instructions to restore
+them. Standalone FSA mathematics, simulation records, and figure inputs are retained.
+See the [cleanup report](../../../Project_Digests/dissertation_hygiene_20261216/README.md)
+and [simulation catalog](../../../Project_Digests/dissertation_hygiene_20261216/SIMULATIONS.md).
+
 ## Latest full figure audit
 
 `Notes/revision_20261123/WORKING_DISSERTATION.pdf` is the latest 360-page working proof. All 80 active assets, 71 PDF sources, and 74 figure pages were covered; five additional crop assets and three minor layout/style issues were repaired. See `Notes/revision_20261123/FULL_FIGURE_AUDIT_REPORT.md`. Both submission PDFs and live Overleaf remain unchanged.

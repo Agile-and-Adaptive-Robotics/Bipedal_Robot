@@ -601,6 +601,47 @@ function segXint(s, o) {
   return { x: s.x1 + t * d1x, y: s.y1 + t * d1y };
 }
 
+// The broad face of an excitatory terminal touches the postsynaptic neuron.
+// Use the tangent at that boundary, even when the last segment is oblique.
+// G is transient drawing geometry. Stored ports and bends are never moved.
+function excitatoryTerminal(G, target, geometry, radius = 0) {
+  const end = G.vs.at(-1), last = G.segs.at(-1);
+  const a = geometry.w / 2, b = geometry.h / 2;
+  let x = end.x - target.x, y = end.y - target.y;
+  if (!x && !y) x = a;
+  let nx, ny;
+  if (geometry.shape === 'circle' || geometry.shape === 'ellipse') {
+    const scale = Math.hypot(x / a, y / b);
+    x /= scale; y /= scale;
+    nx = x / (a * a); ny = y / (b * b);
+  } else {
+    const scale = Math.max(Math.abs(x / a), Math.abs(y / b));
+    x /= scale; y /= scale;
+    const r = Math.min(radius, a, b);
+    const cx = Math.max(r - a, Math.min(a - r, x));
+    const cy = Math.max(r - b, Math.min(b - r, y));
+    if (r > 0) {
+      const d = Math.hypot(x - cx, y - cy);
+      nx = (x - cx) / d; ny = (y - cy) / d;
+      x = cx + r * nx; y = cy + r * ny;
+    } else {
+      nx = Math.abs(x / a) >= Math.abs(y / b) ? Math.sign(x) : 0;
+      ny = nx ? 0 : Math.sign(y);
+    }
+  }
+  end.x = last.x2 = target.x + x;
+  end.y = last.y2 = target.y + y;
+  const norm = Math.hypot(nx, ny);
+  nx /= norm; ny /= norm;
+  let dx = last.x1 - end.x, dy = last.y1 - end.y;
+  if (!dx && !dy) { dx = 15 * nx; dy = 15 * ny; }
+  const fraction = Math.min(2 / 3, 15 / Math.hypot(dx, dy));
+  const half = Math.min(7, fraction * Math.hypot(dx, dy) * 7 / 15);
+  return `${end.x + fraction * dx},${end.y + fraction * dy} ` +
+         `${end.x + half * ny},${end.y - half * nx} ` +
+         `${end.x - half * ny},${end.y + half * nx}`;
+}
+
 // point at fraction f of the total polyline length (sign marker/label)
 function pointAtFrac(segs, f) {
   let L = 0;
@@ -669,6 +710,10 @@ function renderEdge(e, hopFor) {
   if (isHiddenNode(nodeById(e.from)) || isHiddenNode(nodeById(e.to)))
     return;                          // an edge into a hidden layer goes too
   const segs = G.segs;
+  const target = nodeById(e.to), shape = TYPES[target.type].shape;
+  const geometry = shape === 'rect' ? {shape, w:52, h:26} :
+                   shape === 'ellipse' ? {shape, w:60, h:26} : {shape, w:36, h:36};
+  const triangle = e.sign === "inh" ? null : excitatoryTerminal(G, target, geometry);
   const g = document.createElementNS(NS, "g");
   g.setAttribute("class", "edge");
   g.dataset.id = e.id;
@@ -704,27 +749,26 @@ function renderEdge(e, hopFor) {
     dot.setAttribute("r", 6); dot.setAttribute("fill", "#1a1a1a");
     dot.setAttribute("pointer-events", "none");
     g.appendChild(dot);
+    const last = segs[segs.length - 1];
+    const Ll = Math.hypot(last.x2 - last.x1, last.y2 - last.y1) || 1;
+    const ux = (last.x2 - last.x1) / Ll, uy = (last.y2 - last.y1) / Ll;
+    const head = document.createElementNS(NS, "polygon");
+    head.setAttribute("points",
+      `${r2(last.x2)},${r2(last.y2)} ` +
+      `${r2(last.x2 - ux * 9 - uy * 4)},${r2(last.y2 - uy * 9 + ux * 4)} ` +
+      `${r2(last.x2 - ux * 9 + uy * 4)},${r2(last.y2 - uy * 9 - ux * 4)}`);
+    head.setAttribute("fill", "#1a1a1a");
+    head.setAttribute("pointer-events", "none");
+    g.appendChild(head);
   } else {
     const tri = document.createElementNS(NS, "polygon");
-    tri.setAttribute("points", `${mp.x},${mp.y - 8} ${mp.x - 7},${mp.y + 6} ` +
-      `${mp.x + 7},${mp.y + 6}`);
+    tri.setAttribute("points", triangle);
     tri.setAttribute("fill", "#fff");
     tri.setAttribute("stroke", "#1a1a1a");
     tri.setAttribute("stroke-width", "1.4");
     tri.setAttribute("pointer-events", "none");
     g.appendChild(tri);
   }
-  const last = segs[segs.length - 1];
-  const Ll = Math.hypot(last.x2 - last.x1, last.y2 - last.y1) || 1;
-  const ux = (last.x2 - last.x1) / Ll, uy = (last.y2 - last.y1) / Ll;
-  const head = document.createElementNS(NS, "polygon");
-  head.setAttribute("points",
-    `${r2(last.x2)},${r2(last.y2)} ` +
-    `${r2(last.x2 - ux * 9 - uy * 4)},${r2(last.y2 - uy * 9 + ux * 4)} ` +
-    `${r2(last.x2 - ux * 9 + uy * 4)},${r2(last.y2 - uy * 9 - ux * 4)}`);
-  head.setAttribute("fill", "#1a1a1a");
-  head.setAttribute("pointer-events", "none");
-  g.appendChild(head);
   const lab = document.createElementNS(NS, "text");
   lab.setAttribute("x", mp.x); lab.setAttribute("y", mp.y - 10);
   lab.setAttribute("text-anchor", "middle");

@@ -1,0 +1,120 @@
+{
+  "accepted": true,
+  "fresh_reconstruction_matched": true,
+  "best": {
+    "iteration": 23,
+    "gains": {
+      "add_mag3": 0.19194173431666833,
+      "bifemlh": 0.16374958932513414,
+      "bifemsh": 0.4558170922689998,
+      "ext_dig": 0.02,
+      "ext_hal": 0.02,
+      "flex_dig": 0.02,
+      "flex_hal": 0.02,
+      "gem": 1.0,
+      "glut_max1": 0.8948183172492794,
+      "glut_max2": 1.2143290154574937,
+      "glut_max3": 1.8153470436722894,
+      "iliacus": 0.4747525746766632,
+      "lat_gas": 0.04232140016844258,
+      "med_gas": 0.08868885731173207,
+      "per_brev": 0.08753334043024283,
+      "per_long": 0.06446333776468492,
+      "per_tert": 0.02071013860881278,
+      "peri": 1.0,
+      "psoas": 0.9569362941218487,
+      "quad_fem": 1.0,
+      "rect_fem": 3.3158956444453582,
+      "sar": 0.8637950787804849,
+      "semimem": 0.2610351152293484,
+      "semiten": 0.02,
+      "soleus": 0.06935368305235667,
+      "tfl": 1.5444530725858654,
+      "tib_ant": 0.08390571713328336,
+      "tib_post": 0.04107866367933679,
+      "vas_int": 0.022979049954338436,
+      "vas_lat": 0.023119058449048185,
+      "vas_med": 0.024289245677325686
+    },
+    "ok": true,
+    "value": 1.452745043894578,
+    "diagnostics": {
+      "finite": true,
+      "rg_cycles": [
+        9,
+        10
+      ],
+      "rg_period_s": [
+        1.233,
+        1.232
+      ],
+      "target_period_s": 1.233,
+      "relative_period_error": 0.00040551500405516805,
+      "bilateral_phase_error": 0.006693711967545535,
+      "mn_command_rmse": 0.2469681921334619,
+      "dynamic_pf_cells": 12,
+      "mn_peak_rmse": 0.1310760504462564,
+      "accepted": true,
+      "wall_s": 4.708089700026903,
+      "scope": "Offline neural replay on expected afferents; no physics integration, joint tracking or curriculum acceptance"
+    },
+    "observed": {
+      "add_mag3": 0.577215325623435,
+      "bifemlh": 0.35702967244671047,
+      "bifemsh": 0.8316626597387053,
+      "ext_dig": 0.08263252934277417,
+      "ext_hal": 0.07991882165488856,
+      "flex_dig": 0.06708697984358158,
+      "flex_hal": 0.07038289692447902,
+      "gem": 0.0,
+      "glut_max1": 0.22435262960319974,
+      "glut_max2": 0.49313908098316295,
+      "glut_max3": 0.9704001671448663,
+      "iliacus": 0.7609919340677058,
+      "lat_gas": 0.15749191299641013,
+      "med_gas": 0.33525035807965553,
+      "per_brev": 0.08344917637907268,
+      "per_long": 0.127558746304206,
+      "per_tert": 0.08452961992794382,
+      "peri": 0.0,
+      "psoas": 0.7703914820832434,
+      "quad_fem": 0.0,
+      "rect_fem": 0.9558543211531018,
+      "sar": 0.8843064549506587,
+      "semimem": 0.6102487259954761,
+      "semiten": 0.06624320524438777,
+      "soleus": 0.2731374191188164,
+      "tfl": 0.6557606292798002,
+      "tib_ant": 0.30781567686972944,
+      "tib_post": 0.1452956484961656,
+      "vas_int": 0.046595675987027324,
+      "vas_lat": 0.0626073565833167,
+      "vas_med": 0.046582141547313785
+    }
+  },
+  "repeat": {
+    "ok": true,
+    "value": 1.452745043894578,
+    "diagnostics": {
+      "finite": true,
+      "rg_cycles": [
+        9,
+        10
+      ],
+      "rg_period_s": [
+        1.233,
+        1.232
+      ],
+      "target_period_s": 1.233,
+      "relative_period_error": 0.00040551500405516805,
+      "bilateral_phase_error": 0.006693711967545535,
+      "mn_command_rmse": 0.2469681921334619,
+      "dynamic_pf_cells": 12,
+      "mn_peak_rmse": 0.1310760504462564,
+      "accepted": true,
+      "wall_s": 4.960592599993106,
+      "scope": "Offline neural replay on expected afferents; no physics integration, joint tracking or curriculum acceptance"
+    }
+  },
+  "scope": "Shared per-muscle PF->MN gain refit, not independent left/right weights or full PF-basis refit"
+}

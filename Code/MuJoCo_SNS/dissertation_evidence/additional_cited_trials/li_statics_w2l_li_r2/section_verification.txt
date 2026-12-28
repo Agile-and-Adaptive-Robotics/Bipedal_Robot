@@ -1,0 +1,115 @@
+1. Standing torque table
+  ok   Hip needed, two feet                                       chapter 1.4        computed 1.3707202518503694
+  ok   Hip needed, one foot                                       chapter 3.8        computed 3.8383739388351974
+  ok   Hip supplied (extension, summed from T1)                   chapter 80.0       computed 79.9875361940296
+  ok   Hip supplied, one foot                                     chapter 80.0       computed 79.9875361940296
+  ok   Hip direction cell                                         chapter 1          computed 1
+  ok   Knee needed, two feet                                      chapter 5.1        computed 5.1050872005968975
+  ok   Knee needed, one foot                                      chapter 10.3       computed 10.272342212344112
+  ok   Knee supplied (extension, summed from T1)                  chapter 44.7       computed 44.71402723400496
+  ok   Knee supplied, one foot                                    chapter 44.7       computed 44.71402723400496
+  ok   Knee direction cell                                        chapter 1          computed 1
+  ok   Ankle needed, two feet                                     chapter 5.0        computed 4.968770205592327
+  ok   Ankle needed, one foot                                     chapter 10.2       computed 10.224824974118453
+  ok   Ankle supplied (plantarflexion, summed from T1)            chapter 34.4       computed 34.412499972117715
+  ok   Ankle supplied, one foot                                   chapter 34.4       computed 34.412499972117715
+  ok   Ankle direction cell                                       chapter 1          computed 1
+  ok   caption knee flexion \ang{11.6} (computed 11.584)
+  ok   caption dorsiflexion \ang{6.5} (computed 6.515)
+  ok   caption hip flexion \ang{5.1} (computed 5.069)
+  ok   text: \qty{26}{\milli\meter} ahead of the ankle axis
+  ok   text: \qty{21}{\milli\meter} ahead of the heel
+  ok   ankle is the tightest joint                                chapter 1          computed 1
+  ok   knee uses less than an eighth                              chapter 1          computed 1
+  ok   hip uses less than a fiftieth                              chapter 1          computed 1
+  ok   every joint holds on one foot                              chapter 1          computed 1
+1b. Needed torque recomputed by MuJoCo inverse dynamics (ground reaction applied at the feet)
+  ok   knee offset, measured flexion minus reading, from the model chapter 9.083937380556723 computed 9.083929680803891
+     from the model: knee offset 9.0839 deg; heel 4.98 mm behind the ankle axis; weight 411.04 N
+     two feet: inverse dynamics hip -1.3682, knee -5.1077, ankle -4.9658 N m; largest force or moment left on the free joint 0.003
+  ok   hip_L needed, two feet (inverse dynamics, magnitude)       chapter 1.3707202518503694 computed 1.3682131353180391
+  ok   knee_L needed, two feet (inverse dynamics, magnitude)      chapter 5.1050872005968975 computed 5.107710350458891
+  ok   ankle_L needed, two feet (inverse dynamics, magnitude)     chapter 4.968770205592327 computed 4.965801793462715
+     one foot: inverse dynamics hip -3.8334, knee -10.2776, ankle -10.2189 N m; largest force or moment left on the free joint 24.655
+  ok   hip_L needed, one foot (inverse dynamics, magnitude)       chapter 3.8383739388351974 computed 3.8333597057705395
+  ok   knee_L needed, one foot (inverse dynamics, magnitude)      chapter 10.272342212344112 computed 10.2775885120681
+  ok   ankle_L needed, one foot (inverse dynamics, magnitude)     chapter 10.224824974118453 computed 10.218888149859227
+2. Posture limits table and text
+  ok   text: Knee flexion, trunk upright and feet flat & \ang{9.1} to \ang{16.6}
+  ok   upright: weight at most this far ahead of the ankle (mm)   chapter 54         computed 53.934566502595565
+  ok   upright: the lowest admissible weight lies within 1 mm ahead of the back of the heel pad (mm ahead of the ankle axis) chapter 5.6        computed 5.0
+  ok   text: Forward lean from that posture & \ang{1.0} & Ankle joint limit
+  ok   text: Backward lean from that posture & \ang{1.5} & Weight passes the heel
+  ok   forward lean ends at the ankle joint limit                 chapter 1          computed 1
+  ok   backward lean ends with the weight past the heel           chapter 1          computed 1
+  ok   text: Knee flexion, both feet flat at any trunk pitch & \ang{9.1} to \ang{16.6}
+  ok   text: Trunk pitch, both feet flat & \ang{22.5} backward to \ang{20.0} forward
+  ok   text: pitch from \ang{22.5} backward to \ang{20.0} forward while both feet stay flat
+  ok   text: Standing on one leg & Leg within \ang{3.1} of vertical, trunk \ang{17.5} backward to \ang{20} forward
+  ok   text: with the leg within \ang{3.1} of vertical and the trunk pitched from \ang{17.5} backward to \ang{20} forward
+  ok   text: at most \qty{3.8}{\newton\meter} at the hip and \qty{3.1}{\newton\meter} at the knee with the knee flexed \ang
+  ok   text: knee flexor stops pulling beyond \ang{66.7} of knee flexion
+  ok   text: Li's ankle turns through \ang{15} in all, so with the foot level the shank can tilt only \ang{7.5} backward an
+  ok   text: Feet apart, both feet flat & Up to \qty{50}{\milli\meter} & Joint limits
+  ok   text: with both flat up to \qty{50}{\milli\meter} between the ankles, and the tightest joint there still has 2.4 tim
+  ok   text: two flat feet at \qty{116.7}{\milli\meter}, and at \qty{99.5}{\milli\meter} when the weight stays between
+  ok   no posture holds at the next grid separation               chapter 0.0        computed 0
+  ok   no posture at the next grid separation puts the weight over the soles chapter 0.0        computed 0
+  ok   with the weight over the soles the flat-foot limit lies under the next grid separation chapter 1          computed 1
+  ok   for any posture the flat-foot limit lies above the next grid separation and under the one after chapter 1          computed 1
+  ok   Li's step length 0.4 m (speed 0.637 m/s, period from the record) chapter 0.4        computed 0.407043
+  ok   Li's step length 0.4 m (upper)                             chapter 0.4        computed 0.4290195
+  ok   Li's step longer than the flat-foot limit                  chapter 1          computed 1
+  ok   Li's record has double support                             chapter 1          computed 1
+3. Sideways fall and step timing
+  ok   text: the weight can move \qty{100}{\milli\meter} to either side
+  ok   text: the weight already starts \qty{20}{\milli\meter} outside the foot
+  ok   text: time constant of \qty{0.30}{\second}
+  ok   text: reaches the other foot \qty{0.39}{\second} after the first foot lifts and passes it at \qty{0.73}{\second}
+  ok   text: step periods of \qtyrange{1.28}{1.35}{\second}, with each foot on the ground \qtyrange{0.75}{0.87}{\second} an
+  ok   text: the weight \qtyrange{0.5}{3.0}{\centi\meter} inside the near edge
+  ok   timing row 100 mm: 0.39 0.73 0.88 (table 0.39 0.73 0.88)
+  ok   timing row 120 mm: 0.39 0.61 0.73 (table 0.39 0.61 0.73) (Li's walker)
+  ok   timing row 160 mm: 0.39 0.52 0.61 (table 0.39 0.52 0.61)
+  ok   timing row 200 mm: 0.39 0.48 0.55 (table 0.39 0.48 0.55)
+  ok   timing row 240 mm: 0.39 0.46 0.52 (table 0.39 0.46 0.52)
+  ok   timing row 320 mm: 0.39 0.44 0.48 (table 0.39 0.44 0.48)
+  ok   wider stance: earliest time the same                       chapter 1          computed 1
+  ok   wider stance: latest time comes closer                     chapter 1          computed 1
+  ok   text: \qty{80}{\milli\meter} wide placed symmetrically
+  ok   feet are 80 mm wide, centers 120 mm apart (m)              chapter 0.120      computed 0.120
+     foot width from the model: 80.0 mm
+4. Opening paragraph
+  ok   text: \path{li_statics_w2l_li.py}
+  ok   text: Over \num{31992} postures with both feet flat
+  ok   posture grid size in the text                              chapter 31992      computed 31992
+  ok   inverse-dynamics agreement printed                         chapter 2.3e-13    computed 2.3e-13
+  ok   grid of the run of record on Li's body                     chapter 1          computed 1
+  ok   text: converted into MuJoCo with every local coordinate of that project kept
+  ok   text: Those stepping tests ran on an earlier conversion of Li's project into MuJoCo, which differs from this model i
+  ok   banned word or leftover absent: 'TYPE AFTER'
+  ok   banned word or leftover absent: 'hold-out'
+  ok   banned word or leftover absent: 'holdout'
+  ok   banned word or leftover absent: 'basin'
+  ok   banned word or leftover absent: '\\bplants?\\b'
+  ok   banned word or leftover absent: 'landing'
+  ok   banned word or leftover absent: '\\blaw\\b'
+  ok   banned word or leftover absent: ' we '
+  ok   banned word or leftover absent: ' our '
+  ok   banned word or leftover absent: 'sleeve'
+  ok   banned word or leftover absent: 'selected'
+  ok   banned word or leftover absent: 'check'
+  ok   three table labels kept                                    chapter 1          computed 1
+  ok   paragraph of 6 sentences: Li's biped carries twelve muscles, two at each joint of each...
+  ok   paragraph of 6 sentences: The muscles hold the model upright on two feet. Table~\ref{t...
+  ok   paragraph of 4 sentences: The upright posture is narrow. Li's ankle turns through \ang...
+  ok   paragraph of 4 sentences: Away from the upright trunk the ranges are wider, and Table~...
+  ok   paragraph of 4 sentences: The feet can stand apart along the line of walking with both...
+  ok   paragraph of 4 sentences: No muscle acts sideways. A rigid sideways tilt of \ang{5} ab...
+  ok   paragraph of 6 sentences: That fall sets the timing of a step. With the body tipping a...
+  ok   paragraph of 5 sentences: These are static results. They show that the muscles can sup...
+5. Numbers in the former section (port geometry) and whether they remain
+     gone: 0.29, 0.34, 0.38, 0.51, 0.6, 0.60, 0.72, 3.2, 3.6, 4.3, 4.5, 4.9, 5.9, 9.4, 12.3, 12.7, 17.6, 18.2, 20.1, 24.1, 27.6, 30, 35.1, 37.4, 41.5, 44.5, 46.6, 48.5, 52.5, 57.6, 70.2, 105, 159, 350, 22320
+     new : 0.27, 0.30, 0.39, 0.4, 0.44, 0.5, 0.52, 0.61, 0.73, 0.88, 1.4, 1.5, 2.4, 3.1, 3.8, 5.0, 6.5, 9.1, 10.2, 10.3, 11.6, 16.6, 17.5, 20.0, 21, 22.5, 26, 34.4, 39, 43.7, 44.7, 50, 54, 57.1, 66.7, 80.0, 99.5, 116.7, 31992
+
+101 of 101 checks confirmed
